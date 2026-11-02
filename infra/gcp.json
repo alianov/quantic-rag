@@ -1,0 +1,18 @@
+{
+  "project_id": "sturdy-yen-505700-j0",
+  "operator_account": "support@funnelops.cv",
+  "instance": "quantic-rag",
+  "zone": "us-central1-a",
+  "machine_type": "e2-small",
+  "memory_gib": 2,
+  "boot_disk_gb": 20,
+  "boot_disk_type": "pd-standard",
+  "boot_disk_auto_delete": false,
+  "network": "quantic-rag",
+  "subnet": "quantic-rag-us-central1",
+  "ssh": "iap-os-login",
+  "vm_service_account": null,
+  "deployment_directory": "/opt/quantic-rag",
+  "secret_directory": "/etc/quantic-rag/secrets",
+  "planned_hostname": "rag-quantic.druim.io"
+}
