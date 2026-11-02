@@ -15,7 +15,7 @@ no live quality or latency scores are available.
 | Static address | `quantic-rag-origin`: `34.136.219.140` |
 | Ingress | SSH through IAP; web firewall allows Cloudflare IP ranges only |
 | VM service account | None |
-| Gemini API project | `funnelops-quantic-ai-20261101`, linked to existing FunnelOps billing |
+| Gemini API project | `funnelops-quantic-ai-20261101`, linked to Druim Pacific LLC 1 billing |
 | Gemini key | Secret Manager `quantic-rag-gemini-api-key`; VM named file mounted only by app/ingest |
 
 ## DNS and Cloudflare Access handoff
@@ -78,3 +78,19 @@ same-origin writes, source access and public health. Append observed results
 here; do not treat the offline suite or initial database checks as live app
 acceptance. This deployment uses paid VM, disk, static IP and API resources;
 no free-tier capacity or zero-cost operation is promised.
+
+## Observed deployment attempt — 2 November 2026 UTC
+
+Commit `957e90be1d63c0c75e38466df526652e10a98c70` passed
+[push CI](https://github.com/alianov/quantic-rag/actions/runs/41399170699), including
+real database/MCP tests and the Linux image build. Its source was uploaded to
+`/opt/quantic-rag/releases/957e90be1d63c0c75e38466df526652e10a98c70`.
+The image built on the VM and migrations completed. Ingestion then failed with
+HTTP 402, so app/edge startup and the current-release switch did not run.
+The deployment is prepared but is not an accepted running chat service.
+
+The API project was moved to Druim Pacific LLC 1, as approved. The temporary
+billing-link permission was removed. Direct embedding and generation retries,
+and the VM ingestion retry, still reported depleted prepaid credit. Add Gemini
+credit at https://aistudio.google.com/billing under the Druim billing account.
+Do not send the API key in chat. The existing file mounts remain unchanged.

@@ -10,7 +10,8 @@ HTTPS and permitted/denied login have not been accepted yet.
 Base: `e1e06d4`. Final source snapshot SHA-256:
 `857a5bc9f8be7a2ce042be6eaacc0867922fa435d81fd813c85cd1e345c50b75`.
 The source manifest records all 71 files in that snapshot. These review artifacts
-were added afterward; the validated source and tests were rechecked unchanged.
+were added afterward; runtime source and tests were rechecked unchanged.
+Later documentation and billing metadata updates record actual cloud results.
 
 Reviewed against the agreed Docker/PGvector reuse, AnythingLLM widget, five real
 MCP tools, bounded LangChain loop, fixed Northwind data, two workflows, private
@@ -85,3 +86,8 @@ After usable model billing, ingest the 16 sources, run both real workflows and t
 comparison. Save the actual served model, tested commit and measured latency.
 After the user completes DNS and Access, verify HTTPS and allowed/denied access.
 The human-recorded demonstration remains a submission step; see `demo.md`.
+
+Push CI for `957e90be1d63c0c75e38466df526652e10a98c70` passed:
+https://github.com/alianov/quantic-rag/actions/runs/41399170699.
+The VM built its image and completed migrations; ingestion failed with HTTP 402.
+The API project now uses Druim Pacific LLC 1 billing. No app release was accepted.

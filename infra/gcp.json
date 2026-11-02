@@ -19,6 +19,6 @@
   "external_ip_address": "34.136.219.140",
   "web_ingress": "cloudflare-ip-ranges-only",
   "model_api_project_id": "funnelops-quantic-ai-20261101",
-  "model_api_billing": "linked-existing-funnelops-billing",
+  "model_api_billing": "linked-druim-pacific-llc-1",
   "gemini_api_key_secret_id": "quantic-rag-gemini-api-key"
 }

@@ -121,7 +121,8 @@ password file does not rotate an existing database administrator password.
 The provider key is held in Secret Manager as `quantic-rag-gemini-api-key` and in
 its VM file for app/ingest mounts. The VM has no service account and does not
 fetch credentials automatically. API project `funnelops-quantic-ai-20261101` is
-linked to the existing FunnelOps billing account with the user's approval.
+linked to the active Druim Pacific LLC 1 billing account with the user's approval.
+The VM stays in FunnelOps.
 API usage, VM, disk and static IP charges are separate.
 
 ## Checks and deployment
