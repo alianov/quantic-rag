@@ -12,21 +12,23 @@ flowchart LR
   Access --> Edge[Caddy HTTPS edge]
   Edge --> Web[FastAPI adapter]
   Web --> Agent[One bounded LangChain tool-calling loop]
-  Agent <--> Gemini[Gemini 3.6 Flash]
+  Agent <--> Gemini[Vertex Gemini 3.6 Flash global]
   Agent <--> Client[MCP client]
   Client <-->|stdio| MCP[FastMCP server process]
   MCP --> DB[PostgreSQL and pgvector]
   MCP --> Mock[Fixed synthetic employee JSON]
-  MCP --> Embed[Gemini Embedding 001]
+  MCP --> Embed[Vertex Gemini Embedding 001 us-central1]
   Ingest[Explicit ingestion command] --> Embed
   Ingest --> DB
 ```
 
 The widget is a licensed, vendored UI; no separate AnythingLLM server or vector
 index runs. FastAPI and the stdio MCP process share one nonroot application
-container. PostgreSQL is a separate container on an internal-only Docker
-network. Caddy is an optional edge service with no application credentials or
-database-network membership. The initial VM has 2 GiB RAM; model inference and
+container. PostgreSQL is a separate container on internal-only `vector_db`.
+Only app and ingestion have the `model_egress` bridge (`br-quantic-ai`). The app
+and optional Caddy edge share an internal `proxy` network; Caddy has its own
+`edge_egress`, no database-network membership and no application credentials.
+The initial VM has 2 GiB RAM; model inference and
 embedding computation run through Google APIs rather than local model weights.
 
 ## Corpus, chunks and retrieval
@@ -45,7 +47,8 @@ complete document version and its chunks publish in one database transaction.
 A failed embedding or publication leaves the prior active version in place.
 
 `gemini-embedding-001` produces fixed 768-dimensional document and query
-vectors using the appropriate retrieval task types. PostgreSQL stores text,
+vectors using the appropriate retrieval task types through Vertex in `us-central1`.
+Generation uses Vertex `gemini-3.6-flash` in `global`. PostgreSQL stores text,
 vectors, section/page locations and exact source identity together. Exact
 cosine search defaults to `k=5`; approximate indexing and reranking are deferred
 until the small corpus shows a measured need. Section retrieval returns the
@@ -112,14 +115,38 @@ Changing synthetic employees resets active history and evidence. Reset or employ
 change during an answer prevents the old-context answer from being published.
 History is process-local, bounded and expires; one application worker is used.
 
-Passwords and the model key are named file mounts outside Git and build context.
-The app/ingestion process receives only the runtime database password and Gemini
-key. Migration receives only the migrator password. PostgreSQL receives only its
+Database passwords are named file mounts outside Git and build context.
+The app/ingestion process receives only the runtime database password.
+Migration receives only the migrator password. PostgreSQL receives only its
 bootstrap password; the short role-provisioning job receives the three passwords
-it sets. The VM has no service account, so other containers cannot obtain a broad
-VM identity from metadata.
+it sets. No API key or downloaded service-account key is mounted for models.
+
+The intended production credential source is keyless ADC from the scoped VM
+identity `quantic-rag-vertex@sturdy-yen-505700-j0.iam.gserviceaccount.com`. Its
+custom `quanticVertexCaller` role on `funnelops-quantic-ai-20261101` grants only
+`aiplatform.endpoints.predict` and `serviceusage.services.use`. This API project
+is billed to Druim Pacific LLC 1; the VM remains in FunnelOps. The account has
+been created but is not attached yet. Local host-Python development uses
+`gcloud auth application-default login` and an explicitly selected billed Vertex
+quota project, without copying user ADC credentials into Docker images.
+
+The host-native `quantic-metadata-firewall.service` is required before Docker
+starts. Its IPv4 and, when enabled, IPv6 rules allow identity access from
+`br-quantic-ai`, permit metadata-address DNS on TCP/UDP port 53 from other
+container bridges, and reject their remaining metadata access. Network separation
+therefore covers Caddy and database/provisioning/migration containers as well as
+application secret mounts. Host root and Docker administrators remain trusted.
+Live metadata isolation and VM ADC have not yet been verified; these are
+deployment acceptance checks, not inferred from static configuration.
 
 ## Evaluation and reproducibility
+
+The app has one shared allowance of 50 real AI chat attempts per Los Angeles
+calendar day. A PostgreSQL upsert reserves an attempt before MCP/model work and
+enforces the limit across concurrent requests and restarts. Failed attempts stay
+charged; unavailable quota storage prevents model work. Ordinary operator chat
+evaluations use the same gate. The owner authorized two 25-case trials within the same 50-message allowance.
+They use the ordinary metered path, with no evaluation exemption.
 
 `evaluation/cases.json` contains 25 fixed tasks with expected evidence, tools,
 outcomes and scoring rubrics: ordinary policy questions, multi-document tasks,
@@ -145,3 +172,9 @@ migrations must remain backward-compatible with retained releases.
 No evaluation score, public deployment acceptance or production-readiness claim
 is implied by this design document. See observed results and `deployed.md` for
 what has actually been tested.
+
+Operator-authenticated Vertex requests have succeeded for both selected models
+in the configured API project. That proves the operator path, not VM-metadata
+credentials, live ingestion, complete workflows or evaluation. The previous
+Developer API HTTP 402 attempt remains historical evidence; the active plan
+does not depend on that API-key wallet.

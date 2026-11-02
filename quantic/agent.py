@@ -12,8 +12,9 @@ from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_mcp_adapters.client import MultiServerMCPClient
 from langchain_mcp_adapters.tools import load_mcp_tools
 
-from quantic.config import ROOT, database_parameters, limits, secret
+from quantic.config import ROOT, database_parameters, limits, vertex_parameters
 from quantic.retrieval import sources_current
+from quantic.usage import reserve_message
 
 TOOL_NAMES = {
     "search_policy_documents", "get_policy_section", "lookup_employee_profile",
@@ -49,7 +50,8 @@ Do not include hidden reasoning, thoughts, or chain-of-thought. The application 
 @asynccontextmanager
 async def mcp_tools():
     allowed = {"PATH", "PYTHONPATH", "DATABASE_HOST", "DATABASE_PORT", "DATABASE_NAME",
-               "DATABASE_PASSWORD_FILE", "GEMINI_API_KEY_FILE", "CORPUS_DIR", "MOCK_DATA_DIR", "DEMO_AS_OF"}
+               "DATABASE_PASSWORD_FILE", "GOOGLE_CLOUD_PROJECT", "GOOGLE_APPLICATION_CREDENTIALS",
+               "CORPUS_DIR", "MOCK_DATA_DIR", "DEMO_AS_OF"}
     environment = {key: value for key, value in os.environ.items() if key in allowed}
     environment["PYTHONUNBUFFERED"] = "1"
     client = MultiServerMCPClient({"hr": {
@@ -66,7 +68,7 @@ async def mcp_tools():
 def model_client():
     return ChatGoogleGenerativeAI(
         model=os.environ.get("GENERATION_MODEL", "gemini-3.6-flash"),
-        api_key=secret("GEMINI_API_KEY_FILE"), vertexai=False,
+        api_key=None, **vertex_parameters("global"),
         retries=0, request_timeout=45, max_tokens=2500, include_thoughts=False,
         thinking_config={"thinking_level": "MINIMAL"},
     )
@@ -133,6 +135,12 @@ async def answer(question, employee_id, history=None, *, model=None):
     try:
         maximum, timeout = limits()
         async with asyncio.timeout(timeout):
+            if model is None:
+                reserved = await reserve_message()
+                trace.append({"type": "quota", "status": "reserved" if reserved else "exhausted",
+                              "daily_limit": 50, "timezone": "America/Los_Angeles"})
+                if not reserved:
+                    return response("limit", "This app has reached its daily limit of 50 AI messages. It resets at midnight in Los Angeles.", trace)
             async with mcp_tools() as tools:
                 trace.append({"type": "discovery", "tools": sorted(tools)})
                 messages = [SystemMessage(content=SYSTEM + f"\nSelected employee: {employee_id or 'none'}. Use only that employee ID.")]
@@ -141,7 +149,8 @@ async def answer(question, employee_id, history=None, *, model=None):
                         cls = HumanMessage if item.get("role") == "user" else AIMessage
                         messages.append(cls(content=item["content"][:2000]))
                 messages.append(HumanMessage(content=question.strip()))
-                bound_model = (model if model is not None else model_client()).bind_tools(list(tools.values()))
+                chat = model if model is not None else await asyncio.to_thread(model_client)
+                bound_model = chat.bind_tools(list(tools.values()))
                 calls = 0
                 while True:
                     message = await bound_model.ainvoke(messages)

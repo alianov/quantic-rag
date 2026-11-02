@@ -1,0 +1,71 @@
+{
+  "snapshot": "/var/folders/3f/4d6hmqnx7ms215twcww3gdc40000gn/T/quantic-vertex-corrected.ciiiziov",
+  "snapshot_digest": "35ac53b1e47c22ee595c4b9009282d3b33184b1c6143c93aa6c034653787e812",
+  "manifest_all_files_verified": true,
+  "verdict": "PASS for requested corrected boundaries",
+  "daily_cap": 50,
+  "trial_messages_exempt": false,
+  "fresh_mutants_executed": 40,
+  "fresh_behavioral_mutants_killed": 39,
+  "fresh_cosmetic_survivors": 1,
+  "requested_boundary_real_survivors": 0,
+  "cumulative_scoped_counts": {
+    "mutant_cases": 116,
+    "killed": 102,
+    "real_context_survivors": 7,
+    "cosmetic": 5,
+    "equivalent": 2,
+    "cleanup": 0,
+    "proven_impossible": 0
+  },
+  "proofs": {
+    "project": {
+      "head_log": "/private/tmp/quantic-vertex-final-qa/project-head.log",
+      "mutants_killed": 1,
+      "proof": "/private/tmp/quantic-vertex-final-qa/project-proof.json"
+    },
+    "query_count": {
+      "head_log": "/private/tmp/quantic-vertex-final-qa/query_count-head.log",
+      "mutants_killed": 1,
+      "proof": "/private/tmp/quantic-vertex-final-qa/query_count-proof.json"
+    },
+    "mcp_environment": {
+      "head_log": "/private/tmp/quantic-vertex-final-qa/mcp_environment-head.log",
+      "mutants_killed": 9,
+      "proof": "/private/tmp/quantic-vertex-final-qa/mcp_environment-proof.json"
+    },
+    "systemd": {
+      "head_log": "/private/tmp/quantic-vertex-final-qa/systemd-head.log",
+      "mutants_killed": 3,
+      "proof": "/private/tmp/quantic-vertex-final-qa/systemd-proof.json"
+    },
+    "deadlines": {
+      "head_log": "/private/tmp/quantic-vertex-final-qa/deadlines-head.log",
+      "mutants_killed": 2,
+      "proof": "/private/tmp/quantic-vertex-final-qa/deadlines-proof.json"
+    },
+    "quota_sql": {
+      "head_log": "/private/tmp/quantic-vertex-final-qa/quota_sql_manual-head.log",
+      "mutants_killed": 7,
+      "proof": "/private/tmp/quantic-vertex-final-qa/quota_sql_manual-results.json"
+    }
+  },
+  "legacy_constructor_context": {
+    "ids": [
+      33,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41
+    ],
+    "killed": 1,
+    "real_context_survivors": 7,
+    "scope": "Unchanged model override/retry/request timeout/token/thought settings",
+    "source_proof": "/private/tmp/quantic-vertex-qa/client-scope-proof.json",
+    "triage": "/private/tmp/quantic-vertex-qa/clients-triage.json"
+  },
+  "schema_lifecycle_note": "Orchestrator confirmed 20/day schema was never committed/deployed; it exists only in disposable review state. No production upgrade migration is justified by that history. VM absence proof remains owned by root.",
+  "limits": "Bounded generated/directed set, with unchanged-source reuse. Live provider/host acceptance is owned by root."
+}

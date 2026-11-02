@@ -8,6 +8,7 @@ COPY static ./static
 COPY corpus ./corpus
 COPY mock_data ./mock_data
 COPY migrations ./migrations
+COPY evaluation ./evaluation
 USER 10001:10001
 EXPOSE 8041
 CMD ["uvicorn", "quantic.web:app", "--host", "0.0.0.0", "--port", "8041", "--workers", "1"]

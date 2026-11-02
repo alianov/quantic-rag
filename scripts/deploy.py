@@ -70,8 +70,14 @@ def main():
     ssh("sudo install -d -m 0700 /etc/quantic-rag && "
         "if ! sudo test -f /etc/quantic-rag/app.env; then "
         "printf 'APP_ENV=production\\nPUBLIC_ORIGIN=https://rag-quantic.druim.io\\n' "
-        "| sudo tee /etc/quantic-rag/app.env >/dev/null; sudo chmod 0600 /etc/quantic-rag/app.env; fi; "
-        "sudo test -s /etc/quantic-rag/secrets/gemini_api_key")
+        "| sudo tee /etc/quantic-rag/app.env >/dev/null; sudo chmod 0600 /etc/quantic-rag/app.env; fi")
+    ssh("sudo install -m 0755 " + shlex.quote(release + "/infra/metadata-firewall.sh")
+        + " /usr/local/sbin/quantic-metadata-firewall && sudo install -m 0644 "
+        + shlex.quote(release + "/infra/quantic-metadata-firewall.service")
+        + " /etc/systemd/system/quantic-metadata-firewall.service"
+        + " && sudo systemctl daemon-reload && sudo /usr/local/sbin/quantic-metadata-firewall"
+        + " && sudo systemctl enable --now quantic-metadata-firewall.service"
+        + " && sudo systemctl is-active --quiet quantic-metadata-firewall.service")
     dc = compose(release, revision)
     try:
         ssh(dc + " build app && " + dc + " run --rm --no-deps -T migrate && "

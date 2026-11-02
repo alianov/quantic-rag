@@ -1,0 +1,83 @@
+[
+  {
+    "boundary": "Vertex configuration",
+    "killed": 11,
+    "real_survivors": 0,
+    "cosmetic": 1,
+    "equivalent": 0,
+    "score": 100
+  },
+  {
+    "boundary": "ADC client/environment",
+    "killed": 6,
+    "real_survivors": 0,
+    "cosmetic": 0,
+    "equivalent": 0,
+    "score": 100
+  },
+  {
+    "boundary": "MCP shared environment and native transport",
+    "killed": 24,
+    "real_survivors": 0,
+    "cosmetic": 1,
+    "equivalent": 2,
+    "score": 100,
+    "scope_note": "Includes prior actual-MCP transport replays and nine corrected environment assertions."
+  },
+  {
+    "boundary": "Embedding request mapping/validation",
+    "killed": 16,
+    "real_survivors": 0,
+    "cosmetic": 2,
+    "equivalent": 0,
+    "score": 100
+  },
+  {
+    "boundary": "50/day quota gate",
+    "killed": 13,
+    "real_survivors": 0,
+    "cosmetic": 1,
+    "equivalent": 0,
+    "score": 100
+  },
+  {
+    "boundary": "Quota reservation function",
+    "killed": 3,
+    "real_survivors": 0,
+    "cosmetic": 0,
+    "equivalent": 0,
+    "score": 100
+  },
+  {
+    "boundary": "50/day SQL/schema/LA reset",
+    "killed": 7,
+    "real_survivors": 0,
+    "cosmetic": 0,
+    "equivalent": 0,
+    "score": 100
+  },
+  {
+    "boundary": "Metadata firewall packet rules",
+    "killed": 14,
+    "real_survivors": 0,
+    "cosmetic": 0,
+    "equivalent": 0,
+    "score": 100
+  },
+  {
+    "boundary": "Systemd execution/dependency/order",
+    "killed": 5,
+    "real_survivors": 0,
+    "cosmetic": 0,
+    "equivalent": 0,
+    "score": 100
+  },
+  {
+    "boundary": "Off-loop chat/query startup deadlines",
+    "killed": 2,
+    "real_survivors": 0,
+    "cosmetic": 0,
+    "equivalent": 0,
+    "score": 100
+  }
+]

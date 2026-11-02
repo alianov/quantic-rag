@@ -27,6 +27,15 @@ checking reproducibility. AI suggestions still needed checking: the earlier
 Tuttnauer version was a storage/retrieval foundation, not an already complete
 agentic application, and a balance check does not establish manager approval.
 
+Codex also helped replace the earlier Developer API key path with keyless
+Vertex ADC, scope a VM identity to the two required model-call permissions, and
+separate model egress from edge and database networks. The repository includes
+a host-native metadata guard required before Docker starts. Operator requests
+have succeeded for both selected Vertex models; VM identity attachment, live
+metadata isolation, ingestion, deployment and evaluation are still separate
+checks. The former HTTP 402 attempt is retained as history rather than reported
+as a current Vertex failure or a successful wallet-funding event.
+
 Automated checks and measured evaluations must be reported with their actual
 commands, results and environment in the design/evaluation report. This file
 does not claim that an unrun test, live model evaluation, deployment or human

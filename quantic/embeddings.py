@@ -1,14 +1,15 @@
 """One model and dimension for both indexing and query embeddings."""
+import asyncio
 import math
 
 from google import genai
 from google.genai import types
 
-from quantic.config import EMBEDDING_DIMENSIONS, EMBEDDING_MODEL, secret
+from quantic.config import EMBEDDING_DIMENSIONS, EMBEDDING_MODEL, vertex_parameters
 
 
 def client():
-    return genai.Client(api_key=secret("GEMINI_API_KEY_FILE"), vertexai=False)
+    return genai.Client(**vertex_parameters("us-central1"))
 
 
 def vector(values):
@@ -30,22 +31,26 @@ def literal(values):
 
 
 def embed_documents(texts, title):
+    results = []
     with client() as api:
-        response = api.models.embed_content(
-            model=EMBEDDING_MODEL, contents=texts,
-            config=types.EmbedContentConfig(
-                task_type="RETRIEVAL_DOCUMENT", title=title,
-                output_dimensionality=EMBEDDING_DIMENSIONS,
-            ),
-        )
-    results = [vector(item.values) for item in response.embeddings or []]
-    if len(results) != len(texts):
-        raise RuntimeError("Embedding response count does not match input")
+        # Vertex gemini-embedding-001 accepts one input text per online request.
+        for text in texts:
+            response = api.models.embed_content(
+                model=EMBEDDING_MODEL, contents=text,
+                config=types.EmbedContentConfig(
+                    task_type="RETRIEVAL_DOCUMENT", title=title,
+                    output_dimensionality=EMBEDDING_DIMENSIONS,
+                ),
+            )
+            if not response.embeddings or len(response.embeddings) != 1:
+                raise RuntimeError("Embedding response count does not match input")
+            results.append(vector(response.embeddings[0].values))
     return results
 
 
 async def embed_query(text):
-    async with client().aio as api:
+    query_client = await asyncio.to_thread(client)
+    async with query_client.aio as api:
         response = await api.models.embed_content(
             model=EMBEDDING_MODEL, contents=text,
             config=types.EmbedContentConfig(

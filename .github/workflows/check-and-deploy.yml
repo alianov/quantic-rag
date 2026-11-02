@@ -23,7 +23,6 @@ jobs:
         run: |
           export QUANTIC_SECRET_DIR="$RUNNER_TEMP/quantic-secrets"
           python scripts/init-secrets.py
-          printf 'test-only-unused-api-key\n' > "$QUANTIC_SECRET_DIR/gemini_api_key"
           printf 'services:\n  postgres:\n    ports: ["127.0.0.1:5432:5432"]\nnetworks:\n  vector_db:\n    internal: false\n' > "$RUNNER_TEMP/ci-compose.yaml"
           docker compose -f compose.yaml -f "$RUNNER_TEMP/ci-compose.yaml" up -d --wait postgres
           docker compose -f compose.yaml -f "$RUNNER_TEMP/ci-compose.yaml" run --rm -T database_bootstrap
@@ -31,7 +30,6 @@ jobs:
           echo "DATABASE_HOST=127.0.0.1" >> "$GITHUB_ENV"
           echo "DATABASE_PASSWORD_FILE=$QUANTIC_SECRET_DIR/database_runtime_password" >> "$GITHUB_ENV"
           echo "DATABASE_MIGRATOR_PASSWORD_FILE=$QUANTIC_SECRET_DIR/database_migrator_password" >> "$GITHUB_ENV"
-          echo "GEMINI_API_KEY_FILE=$QUANTIC_SECRET_DIR/gemini_api_key" >> "$GITHUB_ENV"
       - name: Migrate and test real MCP and application boundaries
         env:
           QUANTIC_TEST_DATABASE: '1'
@@ -40,6 +38,16 @@ jobs:
           python scripts/check-infra.py
           python -m unittest discover -s tests -v
           node --check static/chat.js
+      - name: Check native firewall in an isolated network namespace
+        run: |
+          sudo unshare --net sh -ec '
+            sh infra/metadata-firewall.sh
+            rules4="$(iptables -S)"
+            rules6="$(ip6tables -S)"
+            sh infra/metadata-firewall.sh
+            test "$rules4" = "$(iptables -S)"
+            test "$rules6" = "$(ip6tables -S)"
+          '
       - name: Build application
         run: docker build -t quantic-rag-ci .
       - name: Stop disposable database

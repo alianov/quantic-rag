@@ -80,12 +80,12 @@ services:
       DATABASE_NAME: quantic_rag
       DATABASE_USER: quantic_runtime
       DATABASE_PASSWORD_FILE: /run/secrets/database_runtime_password
-      GEMINI_API_KEY_FILE: /run/secrets/gemini_api_key
+      GOOGLE_CLOUD_PROJECT: funnelops-quantic-ai-20261101
       EMBEDDING_MODEL: gemini-embedding-001
-    secrets: [database_runtime_password, gemini_api_key]
+    secrets: [database_runtime_password]
     command: [python, -m, quantic.ingest]
     tmpfs: ["/tmp:uid=10001,gid=10001,mode=1777,size=128m"]
-    networks: [vector_db, app_egress]
+    networks: [vector_db, model_egress]
     depends_on:
       migrate: {condition: service_completed_successfully}
     logging: *logging
@@ -109,14 +109,14 @@ services:
       DATABASE_NAME: quantic_rag
       DATABASE_USER: quantic_runtime
       DATABASE_PASSWORD_FILE: /run/secrets/database_runtime_password
-      GEMINI_API_KEY_FILE: /run/secrets/gemini_api_key
+      GOOGLE_CLOUD_PROJECT: funnelops-quantic-ai-20261101
       GENERATION_MODEL: gemini-3.6-flash
       EMBEDDING_MODEL: gemini-embedding-001
       AGENT_MAX_TOOL_CALLS: "8"
       AGENT_TIMEOUT_SECONDS: "60"
-    secrets: [database_runtime_password, gemini_api_key]
+    secrets: [database_runtime_password]
     tmpfs: ["/tmp:uid=10001,gid=10001,mode=1777,size=128m"]
-    networks: [vector_db, app_egress]
+    networks: [vector_db, proxy, model_egress]
     depends_on:
       migrate: {condition: service_completed_successfully}
     healthcheck:
@@ -139,13 +139,17 @@ services:
     environment: {PUBLIC_HOSTNAME: rag-quantic.druim.io}
     volumes: ["./infra/Caddyfile:/etc/caddy/Caddyfile:ro", "caddy_data:/data", "caddy_config:/config"]
     tmpfs: ["/tmp:mode=1777,size=32m"]
-    networks: [app_egress]
+    networks: [proxy, edge_egress]
     depends_on: [app]
     logging: *logging
 
 networks:
   vector_db: {driver: bridge, internal: true}
-  app_egress: {driver: bridge}
+  model_egress:
+    driver: bridge
+    driver_opts: {com.docker.network.bridge.name: br-quantic-ai}
+  proxy: {driver: bridge, internal: true}
+  edge_egress: {driver: bridge}
 
 volumes:
   postgres_data:
@@ -156,4 +160,3 @@ secrets:
   postgres_bootstrap_password: {file: "${QUANTIC_SECRET_DIR:?Set QUANTIC_SECRET_DIR outside the repository}/postgres_bootstrap_password"}
   database_migrator_password: {file: "${QUANTIC_SECRET_DIR:?}/database_migrator_password"}
   database_runtime_password: {file: "${QUANTIC_SECRET_DIR:?}/database_runtime_password"}
-  gemini_api_key: {file: "${QUANTIC_SECRET_DIR:?}/gemini_api_key"}

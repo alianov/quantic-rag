@@ -11,7 +11,7 @@
   "network": "quantic-rag",
   "subnet": "quantic-rag-us-central1",
   "ssh": "iap-os-login",
-  "vm_service_account": null,
+  "vm_service_account": "quantic-rag-vertex@sturdy-yen-505700-j0.iam.gserviceaccount.com",
   "deployment_directory": "/opt/quantic-rag",
   "secret_directory": "/etc/quantic-rag/secrets",
   "planned_hostname": "rag-quantic.druim.io",
@@ -20,5 +20,7 @@
   "web_ingress": "cloudflare-ip-ranges-only",
   "model_api_project_id": "funnelops-quantic-ai-20261101",
   "model_api_billing": "linked-druim-pacific-llc-1",
-  "gemini_api_key_secret_id": "quantic-rag-gemini-api-key"
+  "model_provider": "vertex-ai",
+  "metadata_firewall_service": "quantic-metadata-firewall.service",
+  "model_identity_bridge": "br-quantic-ai"
 }

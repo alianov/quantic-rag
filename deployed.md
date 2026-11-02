@@ -1,10 +1,12 @@
 # Deployment status
 
-The implementation is ready for review and CI. **Live application deployment and
-acceptance have not passed.** The latest embedding attempt returned HTTP 402
-because Google's prepaid wallet needs funding. The user has been asked to fund
-it. Live ingestion, model workflows and evaluation must be retried afterward;
-no live quality or latency scores are available.
+**Live application deployment and acceptance have not passed.** Operator-authenticated
+Vertex requests succeeded for `gemini-embedding-001` (768 dimensions,
+`us-central1`) and `gemini-3.6-flash` (`global`). The older Developer API prepaid
+wallet failure is recorded below as history; it no longer describes the selected
+provider path. VM identity attachment, container metadata isolation, VM-ADC
+ingestion, model workflows and evaluation remain pending. No live quality or
+latency scores are available.
 
 | Resource | Current setting |
 | --- | --- |
@@ -14,9 +16,11 @@ no live quality or latency scores are available.
 | Retained disk | 20 GB `pd-standard`; existing PostgreSQL volume preserved |
 | Static address | `quantic-rag-origin`: `34.136.219.140` |
 | Ingress | SSH through IAP; web firewall allows Cloudflare IP ranges only |
-| VM service account | None |
-| Gemini API project | `funnelops-quantic-ai-20261101`, linked to Druim Pacific LLC 1 billing |
-| Gemini key | Secret Manager `quantic-rag-gemini-api-key`; VM named file mounted only by app/ingest |
+| VM service account | `quantic-rag-vertex@sturdy-yen-505700-j0.iam.gserviceaccount.com`, created; attachment pending |
+| Vertex API project | `funnelops-quantic-ai-20261101`, linked to Druim Pacific LLC 1 billing |
+| Model credentials | Planned keyless ADC from VM metadata; no API-key or service-account-key mount |
+| API-project role | `quanticVertexCaller`: `aiplatform.endpoints.predict`, `serviceusage.services.use` only |
+| Model identity network | App/ingest-only `model_egress`, host bridge `br-quantic-ai` |
 
 ## DNS and Cloudflare Access handoff
 
@@ -64,22 +68,33 @@ waits for app health. It selects the new release only after success and retains
 the previous app image for rollback. PostgreSQL data is retained. It never
 uploads local environment files, secret directories or GitHub credentials.
 
-The provider key's VM path is `/etc/quantic-rag/secrets/gemini_api_key`; the three
-database password files stay in the same owner-only directory. Each consumer
-gets only its named files; see [README.md](README.md). The VM has no automatic
-Secret Manager access. Existing database roles and volumes must be preserved.
+The three database password files remain in `/etc/quantic-rag/secrets`; their
+consumer boundaries are unchanged. App and ingestion receive only the runtime
+database password. Model credentials come from VM metadata ADC, not a provider
+key file or downloaded service-account key. Existing database roles and volumes
+must be preserved.
+
+The native `quantic-metadata-firewall.service` is required before Docker starts.
+Only the app/ingest `br-quantic-ai` bridge may access metadata identity endpoints.
+Other container bridges retain TCP/UDP port 53 access to the metadata address for
+DNS; metadata token access is denied. The app/edge proxy and database networks
+are internal, while the edge has its own egress bridge. Host root and Docker
+administrators remain trusted. These rules require live VM verification; static
+Compose checks do not prove runtime isolation.
 
 ## Remaining acceptance evidence
 
-After wallet funding, rerun ingestion and the two real-model workflows, then
-record the tested commit, actual model served and evaluation results. After the
+Attach the scoped VM account and verify both permitted app/ingest metadata ADC
+and denied metadata token access from other containers, including after Docker
+restart. Run ingestion and the two real-model workflows, then record the tested
+commit, actual model served and evaluation results. After the
 user completes DNS and Access, verify HTTPS, permitted login, denied login,
 same-origin writes, source access and public health. Append observed results
 here; do not treat the offline suite or initial database checks as live app
 acceptance. This deployment uses paid VM, disk, static IP and API resources;
 no free-tier capacity or zero-cost operation is promised.
 
-## Observed deployment attempt — 2 November 2026 UTC
+## Historical Developer API deployment attempt — 2 November 2026 UTC
 
 Commit `957e90be1d63c0c75e38466df526652e10a98c70` passed
 [push CI](https://github.com/alianov/quantic-rag/actions/runs/41399170699), including
@@ -89,8 +104,22 @@ The image built on the VM and migrations completed. Ingestion then failed with
 HTTP 402, so app/edge startup and the current-release switch did not run.
 The deployment is prepared but is not an accepted running chat service.
 
-The API project was moved to Druim Pacific LLC 1, as approved. The temporary
-billing-link permission was removed. Direct embedding and generation retries,
-and the VM ingestion retry, still reported depleted prepaid credit. Add Gemini
-credit at https://aistudio.google.com/billing under the Druim billing account.
-Do not send the API key in chat. The existing file mounts remain unchanged.
+That attempt used the previous Developer API key path. After the API project
+was moved to Druim Pacific LLC 1, direct retries and the VM ingestion retry still
+reported depleted prepaid credit. The temporary billing-link permission was
+removed. No successful model run or application release is attributed to that
+attempt.
+
+## Observed Vertex operator proof; VM runtime pending
+
+The selected provider is now Vertex in API project
+`funnelops-quantic-ai-20261101`, billed to Druim Pacific LLC 1. Operator-authenticated
+requests succeeded for both the 768-dimensional embedding model in `us-central1`
+and generation model in `global`. This resolves model availability for that
+operator path, rather than proving the earlier wallet was funded.
+
+The FunnelOps VM service account has been created with the two-permission custom
+role on the API project and no service-account keys. It is not attached to the VM
+yet. The repository now uses metadata ADC and the host-native network guard;
+account attachment, firewall behavior, VM-ADC ingestion, public deployment and
+evaluation must still be observed before they can be marked passed.

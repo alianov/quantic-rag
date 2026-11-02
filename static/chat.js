@@ -2,6 +2,7 @@
 (() => {
   const $ = id => document.getElementById(id);
   const sessionKey = "allm_quantic-chat_session_id";
+  const allowance = "50 AI messages/day shared · Eight tool calls maximum · 60-second overall limit";
   let revision = -1;
   let stopped = false;
   let syncing = false;
@@ -17,7 +18,7 @@
     return response.json();
   }
   function render(state) {
-    notice(state.busy ? "Preparing a grounded answer…" : "Eight tool calls maximum · 60-second overall limit");
+    notice(state.busy ? "Preparing a grounded answer…" : allowance);
     if (state.revision === revision) return;
     revision = state.revision;
     const result = state.result || {};
@@ -39,7 +40,7 @@
       item.append(element("pre", JSON.stringify(step, null, 2))); $("trace").append(item);
     });
     $("trace-panel").hidden = !Array.isArray(result.trace) || !result.trace.length;
-    notice(state.busy ? "Preparing a grounded answer…" : "Eight tool calls maximum · 60-second overall limit");
+    notice(state.busy ? "Preparing a grounded answer…" : allowance);
   }
   async function syncEmployee() {
     const id = sessionId(); if (!id) return;

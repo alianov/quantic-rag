@@ -4,13 +4,19 @@ A fictional Northwind HR assistant for the Quantic MSAIE project. It combines th
 AnythingLLM embedded chat widget, FastAPI, PostgreSQL/pgvector, and a bounded
 LangChain tool-calling loop. Each answer allows at most **eight MCP tool calls
 and 60 seconds**. The app shows policy citations, source snippets and tool traces.
+Real AI chat is limited to **50 attempts per day across the whole app**, shared
+by all users. The PostgreSQL counter survives restarts and resets at midnight in
+Los Angeles. Failed AI attempts count; rejected or malformed requests make no
+model call. The two 25-case operator trials also count toward this allowance.
 
 Two example workflows cover PTO eligibility and remote-work requests. The agent
 retrieves policy sections, checks fixed synthetic employee records and balances,
 and can draft an HR email. It never sends email, approves requests or changes a
 balance. The five tools run through FastMCP over stdio in the app container.
 Generation uses `gemini-3.6-flash`; embeddings use `gemini-embedding-001` with
-768 dimensions. Policy sources and attribution are in [corpus](corpus), with
+768 dimensions. Both use Google Cloud Vertex with Application Default
+Credentials (ADC): generation in `global`, embeddings in `us-central1`.
+Policy sources and attribution are in [corpus](corpus), with
 synthetic employee fixtures in [mock_data](mock_data).
 
 The Docker database setup reuses Tuttnauer RAG commit `5fb8b40`, including its
@@ -20,11 +26,16 @@ AnythingLLM widget bundle. There is no Box, file manager or Keycloak service.
 ## Current status
 
 The application, migrations, ingestion, tests and deployment script are present.
-The existing VM database and volume have been preserved. At the last live
-embedding check, Google returned **HTTP 402: prepaid wallet funding required**.
-The user has been asked to fund it; live ingestion and real-model evaluation
-remain blocked until a successful retry. A billed API project does not by itself
-establish usable model quota. No free-tier availability is assumed.
+The existing VM database and volume have been preserved. Authenticated operator
+requests through Vertex succeeded for both the 768-dimensional embedding model
+and Gemini 3.6 Flash in API project `funnelops-quantic-ai-20261101`, billed to
+Druim Pacific LLC 1. The former Developer API path returned HTTP 402; that is
+historical evidence, not the status of the current Vertex path.
+
+The scoped VM service account has been created but is not attached yet.
+VM-metadata ADC, container identity isolation, live ingestion and real-model
+evaluation remain pending. Operator success does not prove the VM runtime path.
+No free-tier availability is assumed.
 
 Public deployment, HTTPS, Cloudflare login and end-to-end acceptance are still
 pending. See [deployed.md](deployed.md) for the current host and DNS handoff, and
@@ -59,32 +70,24 @@ export DATABASE_HOST=127.0.0.1 DATABASE_PORT=5432 DATABASE_NAME=quantic_rag
 DATABASE_MIGRATOR_PASSWORD_FILE="$QUANTIC_SECRET_DIR/database_migrator_password" \
   .venv/bin/python -m quantic.migrate
 export DATABASE_PASSWORD_FILE="$QUANTIC_SECRET_DIR/database_runtime_password"
-export GEMINI_API_KEY_FILE="$QUANTIC_SECRET_DIR/gemini_api_key"
+export GOOGLE_CLOUD_PROJECT="YOUR_VERTEX_ENABLED_BILLED_PROJECT"
+gcloud auth application-default login
+gcloud auth application-default set-quota-project "$GOOGLE_CLOUD_PROJECT"
 ```
 
 The override's `internal: false` is **local testing only**. Do not copy it to the
-VM. Provide the Gemini key as the named file below; the prompt hides input and
-the value is never a shell argument. Its parent directory is owner-only.
+VM. Replace the project placeholder with your own billed, Vertex-enabled project
+and authenticate an identity allowed to predict and use its services. The ADC
+login stores local Google credentials outside the repository; never commit or
+copy them into an image. No Gemini API key is required.
 
 ```sh
-.venv/bin/python - <<'PY'
-from getpass import getpass
-import os
-from pathlib import Path
-key = getpass("Gemini API key: ").strip()
-if not key or "\n" in key or "\r" in key:
-    raise SystemExit("Expected one nonempty line")
-path = Path(os.environ["GEMINI_API_KEY_FILE"])
-with path.open("x") as stream:
-    stream.write(key + "\n")
-path.chmod(0o444)
-PY
 .venv/bin/python -m quantic.ingest
 APP_ENV=local .venv/bin/uvicorn quantic.web:app \
   --host 127.0.0.1 --port 8041 --no-proxy-headers
 ```
 
-Open http://127.0.0.1:8041. Ingestion needs a usable funded API credential. An
+Open http://127.0.0.1:8041. Ingestion needs working Vertex ADC and project quota. An
 empty index reports unavailable at `/health`; parsing alone can be checked with
 `.venv/bin/python -m quantic.ingest --check` without API calls.
 
@@ -100,8 +103,8 @@ volume. Neither local shutdown nor deployment deletes the existing VM database.
 
 ## Secret boundaries
 
-Credentials are individual files outside the repository, never values in Git,
-`.env`, image layers or command arguments. On the VM they are under the root-only
+Database credentials are individual files outside the repository, never values
+in Git, `.env`, image layers or command arguments. On the VM they are under the root-only
 `/etc/quantic-rag/secrets` directory, with named read-only container mounts.
 
 | Consumer | Secret files |
@@ -109,7 +112,7 @@ Credentials are individual files outside the repository, never values in Git,
 | PostgreSQL | `postgres_bootstrap_password` |
 | Database role provisioning | Bootstrap, `database_migrator_password`, `database_runtime_password` |
 | One-shot migrations | `database_migrator_password` |
-| App and its MCP child; one-shot ingestion | `database_runtime_password`, `gemini_api_key` |
+| App and its MCP child; one-shot ingestion | `database_runtime_password` only |
 | Caddy ingress | None |
 
 Host root and the Docker daemon are trusted. The app never receives the bootstrap
@@ -118,12 +121,24 @@ without printing or rotating existing values. Repeat provisioning after changing
 role passwords; never delete a volume to rotate a password. Changing a bootstrap
 password file does not rotate an existing database administrator password.
 
-The provider key is held in Secret Manager as `quantic-rag-gemini-api-key` and in
-its VM file for app/ingest mounts. The VM has no service account and does not
-fetch credentials automatically. API project `funnelops-quantic-ai-20261101` is
-linked to the active Druim Pacific LLC 1 billing account with the user's approval.
-The VM stays in FunnelOps.
-API usage, VM, disk and static IP charges are separate.
+Production model calls use short-lived ADC from VM metadata, with no API-key or
+service-account-key mount. The intended VM identity is
+`quantic-rag-vertex@sturdy-yen-505700-j0.iam.gserviceaccount.com`; it has been
+created and still needs attachment and runtime verification. Its custom role
+`quanticVertexCaller` on API project `funnelops-quantic-ai-20261101` grants only
+`aiplatform.endpoints.predict` and `serviceusage.services.use`. The model API
+project is billed to Druim Pacific LLC 1; the VM stays in FunnelOps. API usage,
+VM, disk and static IP charges are separate.
+
+Only app and ingestion join `model_egress`, whose host bridge is `br-quantic-ai`.
+The app and Caddy also share an internal `proxy` network; Caddy uses its own
+`edge_egress` network, and `vector_db` stays internal. The host-native
+`quantic-metadata-firewall.service` is required before Docker starts. Its rules
+allow metadata identity access from the model bridge, allow TCP/UDP DNS port 53
+from other container bridges, and deny their metadata token access. The guard
+also denies nonroot host processes metadata HTTP/HTTPS, while preserving host
+DNS, DHCP and time services. Host root remains trusted. The guard
+and VM identity must be validated on the VM before deployment acceptance.
 
 ## Checks and deployment
 
@@ -149,5 +164,5 @@ python3 scripts/deploy.py --account=support@funnelops.cv --edge
 The script uploads only committed source, builds a versioned app image, migrates,
 ingests and waits for health before selecting the new release. CI has no VM
 administrator role. Deployment retains the PostgreSQL volume and the previous
-app release; migrations must remain compatible with app rollback. Funding and
-Cloudflare setup must be completed before public acceptance can pass.
+app release; migrations must remain compatible with app rollback. VM identity
+and network validation and Cloudflare setup must complete before public acceptance.

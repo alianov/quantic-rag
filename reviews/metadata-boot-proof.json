@@ -1,0 +1,21 @@
+{
+  "snapshot": "/var/folders/3f/4d6hmqnx7ms215twcww3gdc40000gn/T/quantic-vertex-boot.5v4bu7u9",
+  "snapshot_digest": "5955736171998cb1e1af5177e83768fc40e688e137bd3cd9e5378ecd4c2ba555",
+  "manifest_all_files_verified": true,
+  "changed_files": [
+    "infra/quantic-metadata-firewall.service",
+    "tests/test_metadata_firewall.py"
+  ],
+  "all_runtime_sql_guard_files_unchanged": true,
+  "prior_proof": "/private/tmp/quantic-vertex-final-qa/final-proof.json",
+  "head_pass": true,
+  "directed_mutants": 12,
+  "killed": 12,
+  "real_survivors": 0,
+  "cosmetic": 0,
+  "equivalent": 0,
+  "cleanup": 0,
+  "proven_impossible": 0,
+  "verdict": "PASS",
+  "limits": "Semantic unit-field mutation proof only; native dependency graph and reboot acceptance remain root-owned."
+}

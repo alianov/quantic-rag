@@ -1,5 +1,11 @@
 # Evaluation
 
+Real chat evaluations count toward the app's shared 50-attempt daily allowance,
+which resets at midnight in Los Angeles. The owner authorized two
+25-case trials within that allowance; both count, with no exemption. Do not reset
+the live usage row to make an evaluation pass. Ingestion and retrieval-only
+index checks are administrative operations, not chat messages.
+
 `cases.json` contains 25 independently authored questions/tasks with fixed
 2026-11-01 fixture assumptions, expected policy IDs, required/optional tool sets,
 gold answers, and case-specific rubrics. No result is prefilled. Do not change

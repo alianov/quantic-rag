@@ -2,9 +2,21 @@
 import os
 from pathlib import Path
 
+import google.auth
+
 ROOT = Path(__file__).resolve().parents[1]
 EMBEDDING_MODEL = "gemini-embedding-001"
 EMBEDDING_DIMENSIONS = 768
+
+
+def vertex_parameters(location):
+    project = os.environ.get("GOOGLE_CLOUD_PROJECT", "").strip()
+    if not project:
+        raise RuntimeError("GOOGLE_CLOUD_PROJECT is not configured")
+    credentials, _ = google.auth.default(
+        scopes=["https://www.googleapis.com/auth/cloud-platform"], quota_project_id=project,
+    )
+    return dict(vertexai=True, project=project, location=location, credentials=credentials)
 
 
 def secret(variable):

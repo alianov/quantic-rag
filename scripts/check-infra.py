@@ -11,8 +11,8 @@ expected = {
     'postgres': {'postgres_bootstrap_password'},
     'database_bootstrap': {'postgres_bootstrap_password', 'database_migrator_password', 'database_runtime_password'},
     'migrate': {'database_migrator_password'},
-    'ingest': {'database_runtime_password', 'gemini_api_key'},
-    'app': {'database_runtime_password', 'gemini_api_key'},
+    'ingest': {'database_runtime_password'},
+    'app': {'database_runtime_password'},
     'edge': set(),
 }
 with tempfile.TemporaryDirectory(prefix='quantic-infra-check-') as directory:
@@ -28,8 +28,16 @@ with tempfile.TemporaryDirectory(prefix='quantic-infra-check-') as directory:
         service = config['services'][name]
         assert {secret['source'] for secret in service.get('secrets', [])} == allowed, name
         assert service['read_only'] and service['cap_drop'] == ['ALL'], name
-        networks = {'app_egress'} if name == 'edge' else {'vector_db', 'app_egress'} if name in {'app', 'ingest'} else {'vector_db'}
+        networks = ({'proxy', 'edge_egress'} if name == 'edge' else
+                    {'vector_db', 'proxy', 'model_egress'} if name == 'app' else
+                    {'vector_db', 'model_egress'} if name == 'ingest' else {'vector_db'})
         assert set(service['networks']) == networks, name
+        egress = {network for network in networks if not config['networks'][network].get('internal', False)}
+        assert egress == ({'edge_egress'} if name == 'edge' else
+                          {'model_egress'} if name in {'app', 'ingest'} else set()), name
+        if name in {'app', 'ingest'}:
+            assert service['environment']['GOOGLE_CLOUD_PROJECT'] == 'funnelops-quantic-ai-20261101', name
+        assert not any('KEY' in key or 'CREDENTIALS' in key for key in service.get('environment', {})), name
         ports = service.get('ports', [])
         if name == 'app':
             assert len(ports) == 1 and ports[0]['host_ip'] == '127.0.0.1' and ports[0]['target'] == 8041
@@ -42,8 +50,12 @@ with tempfile.TemporaryDirectory(prefix='quantic-infra-check-') as directory:
                 assert mount['read_only'], name
                 assert mount['source'] in {str(root / 'docker/postgres/provision.sh'), str(root / 'infra/Caddyfile')}, name
     assert config['networks']['vector_db']['internal']
+    assert config['networks']['proxy']['internal']
+    assert set(config['networks']) == {'vector_db', 'model_egress', 'proxy', 'edge_egress'}
+    assert config['networks']['model_egress']['driver_opts']['com.docker.network.bridge.name'] == 'br-quantic-ai'
     assert set(config['secrets']) == all_secrets
     for name, secret in config['secrets'].items():
         assert secret['file'] == str(Path(directory) / name)
 subprocess.run(['bash', '-n', str(root / 'docker/postgres/provision.sh')], check=True)
-print('Container secret scopes, network boundaries, port bindings, and shell syntax passed.')
+subprocess.run(['bash', '-n', str(root / 'infra/metadata-firewall.sh')], check=True)
+print('Container secret scopes, metadata network route, port bindings, and shell syntax passed.')

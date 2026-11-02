@@ -1,0 +1,238 @@
+import asyncio
+from contextlib import asynccontextmanager
+import os
+from threading import Event
+from types import SimpleNamespace
+import unittest
+from unittest.mock import AsyncMock, MagicMock, patch
+
+from google.auth.credentials import AnonymousCredentials
+from google.auth.exceptions import DefaultCredentialsError
+
+from quantic import agent, config, embeddings
+
+PROJECT = "quantic-test-api"
+ENVIRONMENT = {
+    "GOOGLE_CLOUD_PROJECT": PROJECT,
+    "GOOGLE_API_KEY": "unused-google-key",
+    "GEMINI_API_KEY": "unused-gemini-key",
+    "GOOGLE_GENAI_USE_VERTEXAI": "false",
+}
+
+
+def embedded(values):
+    return SimpleNamespace(embeddings=[SimpleNamespace(values=values)])
+
+
+class VertexSettingsTests(unittest.TestCase):
+    def test_project_required_before_credential_discovery(self):
+        for environment in ({}, {"GOOGLE_CLOUD_PROJECT": " "}):
+            with self.subTest(environment=environment), patch.dict(os.environ, environment, clear=True), \
+                    patch.object(config.google.auth, "default") as discover:
+                with self.assertRaisesRegex(RuntimeError, "GOOGLE_CLOUD_PROJECT"):
+                    config.vertex_parameters("global")
+                discover.assert_not_called()
+
+    def test_both_clients_use_explicit_adc_project_quota_and_locations(self):
+        credentials = AnonymousCredentials()
+        with patch.dict(os.environ, ENVIRONMENT, clear=True), \
+                patch.object(config.google.auth, "default", return_value=(credentials, "ignored-project")) as discover, \
+                patch.object(embeddings.genai, "Client") as embedding_client, \
+                patch.object(agent, "ChatGoogleGenerativeAI") as chat_client:
+            embeddings.client()
+            agent.model_client()
+        self.assertEqual(discover.call_count, 2)
+        for call in discover.call_args_list:
+            self.assertEqual(call.kwargs, {
+                "scopes": ["https://www.googleapis.com/auth/cloud-platform"],
+                "quota_project_id": PROJECT,
+            })
+        for factory, location in ((embedding_client, "us-central1"), (chat_client, "global")):
+            parameters = factory.call_args.kwargs
+            self.assertIs(parameters["credentials"], credentials)
+            self.assertIs(parameters["vertexai"], True)
+            self.assertEqual(parameters["project"], PROJECT)
+            self.assertEqual(parameters["location"], location)
+            self.assertIsNone(parameters.get("api_key"))
+        self.assertEqual(chat_client.call_args.kwargs["model"], "gemini-3.6-flash")
+
+    def test_missing_adc_never_falls_back_to_ambient_api_keys(self):
+        with patch.dict(os.environ, ENVIRONMENT, clear=True), \
+                patch.object(config.google.auth, "default", side_effect=DefaultCredentialsError("No ADC")), \
+                patch.object(embeddings.genai, "Client") as embedding_client, \
+                patch.object(agent, "ChatGoogleGenerativeAI") as chat_client:
+            for factory in (embeddings.client, agent.model_client):
+                with self.assertRaises(DefaultCredentialsError):
+                    factory()
+            embedding_client.assert_not_called()
+            chat_client.assert_not_called()
+
+    def test_installed_sdks_keep_vertex_adc_even_with_ambient_api_keys(self):
+        with patch.dict(os.environ, ENVIRONMENT, clear=True), \
+                patch.object(config.google.auth, "default", return_value=(AnonymousCredentials(), None)):
+            embedding_client = embeddings.client()
+            chat = agent.model_client()
+            try:
+                for client in (embedding_client, chat.client):
+                    self.assertTrue(client._api_client.vertexai)
+                    self.assertEqual(client._api_client.project, PROJECT)
+                    self.assertIsNone(client._api_client.api_key)
+            finally:
+                embedding_client.close()
+                chat.client.close()
+
+
+class VertexEmbeddingTests(unittest.IsolatedAsyncioTestCase):
+    def test_document_requests_are_single_text_in_order_on_one_client(self):
+        opened = MagicMock()
+        api = opened.__enter__.return_value
+        api.models.embed_content.side_effect = [
+            embedded([3.0, 4.0] + [0.0] * 766),
+            embedded([-4.0, 3.0] + [0.0] * 766),
+        ]
+        with patch.object(embeddings, "client", return_value=opened) as factory:
+            result = embeddings.embed_documents(["First text", "Second text"], "PTO policy")
+        factory.assert_called_once_with()
+        self.assertEqual(result, [[0.6, 0.8] + [0.0] * 766, [-0.8, 0.6] + [0.0] * 766])
+        requests = api.models.embed_content.call_args_list
+        self.assertEqual([call.kwargs["contents"] for call in requests], ["First text", "Second text"])
+        for call in requests:
+            self.assertEqual(call.kwargs["model"], "gemini-embedding-001")
+            settings = call.kwargs["config"]
+            self.assertEqual(settings.task_type, "RETRIEVAL_DOCUMENT")
+            self.assertEqual(settings.title, "PTO policy")
+            self.assertEqual(settings.output_dimensionality, 768)
+
+    def test_document_count_and_dimensions_fail_before_next_request(self):
+        bad_responses = [
+            SimpleNamespace(embeddings=None),
+            SimpleNamespace(embeddings=[]),
+            SimpleNamespace(embeddings=[SimpleNamespace(values=[1.0] * 768)] * 2),
+            embedded([1.0] * 767),
+        ]
+        for bad in bad_responses:
+            with self.subTest(response=bad), patch.object(embeddings, "client") as factory:
+                api = factory.return_value.__enter__.return_value
+                api.models.embed_content.return_value = bad
+                with self.assertRaises((RuntimeError, ValueError)):
+                    embeddings.embed_documents(["First", "Never requested"], "PTO")
+                self.assertEqual(api.models.embed_content.call_count, 1)
+
+    async def test_query_uses_query_task_type_and_validates_single_result(self):
+        opened = MagicMock()
+        api = opened.aio.__aenter__.return_value
+        api.models.embed_content = AsyncMock(return_value=embedded([1.0] + [0.0] * 767))
+        with patch.object(embeddings, "client", return_value=opened):
+            self.assertEqual(await embeddings.embed_query("PTO?"), [1.0] + [0.0] * 767)
+            request = api.models.embed_content.call_args.kwargs
+            self.assertEqual(request["contents"], "PTO?")
+            self.assertEqual(request["config"].task_type, "RETRIEVAL_QUERY")
+            self.assertEqual(request["config"].output_dimensionality, 768)
+            api.models.embed_content.return_value = SimpleNamespace(embeddings=[])
+            with self.assertRaises(RuntimeError):
+                await embeddings.embed_query("PTO?")
+            api.models.embed_content.return_value = SimpleNamespace(
+                embeddings=[SimpleNamespace(values=[1.0] * 768)] * 2,
+            )
+            with self.assertRaises(RuntimeError):
+                await embeddings.embed_query("PTO?")
+            api.models.embed_content.return_value = embedded([1.0] * 767)
+            with self.assertRaises(ValueError):
+                await embeddings.embed_query("PTO?")
+
+    async def test_query_deadline_cancels_blocked_factory_before_rpc(self):
+        loop = asyncio.get_running_loop()
+        deadline = asyncio.timeout(None)
+        release, finished = Event(), Event()
+        opened = MagicMock()
+
+        async def pending_rpc(*args, **kwargs):
+            await asyncio.Future()
+
+        rpc = opened.aio.__aenter__.return_value.models.embed_content = AsyncMock(side_effect=pending_rpc)
+
+        def blocked_factory():
+            # Start the short deadline only once the factory really enters.
+            loop.call_soon_threadsafe(deadline.reschedule, loop.time() + 0.01)
+            try:
+                # Watchdog lets this regression test terminate on blocking code.
+                release.wait(1)
+                return opened
+            finally:
+                finished.set()
+
+        try:
+            with patch.object(embeddings, "client", side_effect=blocked_factory):
+                with self.assertRaises(TimeoutError):
+                    async with deadline:
+                        await embeddings.embed_query("PTO?")
+                rpc.assert_not_awaited()
+        finally:
+            release.set()
+            self.assertTrue(await asyncio.to_thread(finished.wait, 5))
+
+    async def test_answer_deadline_cancels_blocked_factory_before_rpc(self):
+        loop = asyncio.get_running_loop()
+        deadline = asyncio.timeout(None)
+        release, finished = Event(), Event()
+        model = MagicMock()
+        model.bind_tools.return_value = model
+
+        async def pending_rpc(*args, **kwargs):
+            await asyncio.Future()
+
+        model.ainvoke = AsyncMock(side_effect=pending_rpc)
+
+        @asynccontextmanager
+        async def opened_tools():
+            yield {name: MagicMock() for name in agent.TOOL_NAMES}
+
+        def blocked_factory():
+            loop.call_soon_threadsafe(deadline.reschedule, loop.time() + 0.01)
+            try:
+                release.wait(1)
+                return model
+            finally:
+                finished.set()
+
+        try:
+            with patch.object(agent, "reserve_message", AsyncMock(return_value=True)), \
+                    patch.object(agent, "mcp_tools", opened_tools), \
+                    patch.object(agent, "model_client", side_effect=blocked_factory), \
+                    patch.object(agent.asyncio, "timeout", return_value=deadline):
+                result = await agent.answer("Can I take PTO?", "E003")
+            self.assertEqual(result["status"], "timeout")
+            model.bind_tools.assert_not_called()
+            model.ainvoke.assert_not_awaited()
+        finally:
+            release.set()
+            self.assertTrue(await asyncio.to_thread(finished.wait, 5))
+
+    async def test_mcp_child_receives_adc_settings_without_api_keys(self):
+        client = MagicMock()
+        session = client.session.return_value.__aenter__.return_value
+        environment = {**ENVIRONMENT, "GOOGLE_APPLICATION_CREDENTIALS": "/local/adc.json",
+                       "GEMINI_API_KEY_FILE": "/unused/key", "DATABASE_MIGRATOR_PASSWORD_FILE": "/unused/migrator"}
+        shared = {"DATABASE_HOST": "custom-db", "DATABASE_PORT": "5437", "DATABASE_NAME": "quantic-test",
+                  "DATABASE_PASSWORD_FILE": "/local/runtime", "CORPUS_DIR": "/local/policies",
+                  "MOCK_DATA_DIR": "/local/fixtures", "DEMO_AS_OF": "2026-11-01",
+                  "PATH": "/usr/local/bin:/usr/bin", "PYTHONPATH": "/app"}
+        environment.update(shared)
+        with patch.dict(os.environ, environment, clear=True), \
+                patch.object(agent, "MultiServerMCPClient", return_value=client) as factory, \
+                patch.object(agent, "load_mcp_tools", AsyncMock(
+                    return_value=[SimpleNamespace(name=name) for name in agent.TOOL_NAMES])) as load:
+            async with agent.mcp_tools():
+                pass
+        load.assert_awaited_once_with(session, handle_tool_errors=False)
+        child_environment = factory.call_args.args[0]["hr"]["env"]
+        self.assertEqual(child_environment["GOOGLE_CLOUD_PROJECT"], PROJECT)
+        self.assertEqual(child_environment["GOOGLE_APPLICATION_CREDENTIALS"], "/local/adc.json")
+        for name, value in shared.items():
+            self.assertEqual(child_environment[name], value)
+        self.assertFalse({"GOOGLE_API_KEY", "GEMINI_API_KEY", "GEMINI_API_KEY_FILE",
+                          "DATABASE_MIGRATOR_PASSWORD_FILE"} & child_environment.keys())
+
+
+if __name__ == "__main__":
+    unittest.main()

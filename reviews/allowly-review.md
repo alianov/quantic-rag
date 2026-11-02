@@ -1,4 +1,6 @@
-# Quantic implementation review
+Current Vertex and usage review: [vertex-and-usage-review.md](vertex-and-usage-review.md).
+
+# Historical initial implementation review
 
 **Overall: INCOMPLETE. Scoped local implementation gates: PASS.**
 Live Gemini ingestion/workflows/evaluation remain blocked by a prepaid-wallet
