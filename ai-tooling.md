@@ -27,23 +27,45 @@ checking reproducibility. AI suggestions still needed checking: the earlier
 Tuttnauer version was a storage/retrieval foundation, not an already complete
 agentic application, and a balance check does not establish manager approval.
 
-Codex also helped replace the earlier Developer API key path with keyless
-Vertex ADC, scope a VM identity to the two required model-call permissions, and
-separate model egress from edge and database networks. The repository includes
-a host-native metadata guard required before networking, DNS and Docker start.
-Operator requests succeeded for both selected Vertex models; native VM-ADC
-ingestion then published 16 documents and 202 vectors of 768 dimensions. Boot
-ordering, container metadata isolation and the deployed app's infrastructure
-health passed. These results do not establish generation quality: the first two
-evaluation cases failed before tools with generic `ExceptionGroup`, and the run
-paused during Q03 with three counted attempts. Further operator diagnostics were
-paused for CLI reauthentication at that checkpoint. The two authorized 25-case trials share the
-normal 50-attempt Los Angeles daily limit; failures are not refunded.
-The former HTTP 402 is historical, and the unused dedicated API key was revoked;
-no successful wallet-funding event or completed semantic evaluation is claimed.
+Codex helped replace the earlier Developer API key path with keyless Vertex
+ADC, scope the VM identity to the two required permissions, and separate model
+egress from edge/database networks. Native ingestion published 16 documents and
+202 vectors of 768 dimensions; metadata boot/container checks and app health
+passed. The unused dedicated API key was revoked. The earlier HTTP 402 is
+historical, not evidence of a current Vertex failure or wallet-funding success.
 
-Automated checks and measured evaluations must be reported with their actual
-commands, results and environment in the design/evaluation report. This file
-does not claim that an unrun test, live model evaluation, deployment or human
-review has passed. Fictional company policies are demonstration data, not
-independent evidence of current employment law.
+Two actual 25-attempt trials consumed the shared 50-attempt Los Angeles daily
+allowance without refund, reset or evaluation exemption. Codex AI reviewers
+compared the preserved answers and tool traces with the fixed gold and original
+sources; these are labelled AI judgments, not human certification. Calibrated
+primary reviews passed 5/25 and 13/25 cases overall. No Google generation calls
+were made to grade or rewrite those outputs.
+
+The initial public-text-block join could corrupt model JSON. Later, valid
+comma-grouped citation markers were misparsed by a single-marker regex. Focused
+regressions and review supported strict group normalization while preserving all
+original citation guards, including exact declared-ID/inline-marker equality. The later
+validator was replayed against held outputs with real source freshness checks;
+Q09/Q17/Q25 recovered at publication, without new model/MCP calls or quota use.
+That is not a new live trial. A separate semantic review records remaining
+citation errors. Original trial outputs and scores were preserved.
+
+An explicit **Draft email — not sent** preview now renders subject/body from an
+actual unsent tool result using text content. These fields already existed in
+the API trace; this improves visibility without another API action, model call
+or requirement for the model to repeat the body. Local DOM, five directed-mutant
+checks and a held real Q25 artifact render validated the display, separately
+from the recorded live trials.
+
+What still did not work reliably: some personal facts were grounded in HR tools
+but cited to policy sections that cannot prove them; some requests were refused
+or lacked explicitly requested details. High grounding on returned claims does
+not excuse absent answers. The mixed-version second trial does not prove which
+change caused the score difference. See the [evaluation summary](evaluation/results/summary.md)
+for denominators, measured latency, retrieval comparison and limitations.
+
+Tests, source review, mutation checks and actual runtime evidence are reported
+separately in the repository. No unrun test, future release, public SSO or human
+review is claimed. Public DNS/Access handoff and the human-recorded 7–10 minute
+demo remain pending. The student remains responsible for reviewing, explaining
+and submitting the work with the required attribution.

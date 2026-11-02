@@ -124,6 +124,10 @@ async def finish(message, evidence, trace, employee_id):
             trace.append({"type": "final", "status": status, "basis": "Insufficient policy evidence; HR escalation"})
             return response(status, "The available policy evidence does not support a reliable answer. Please ask People Operations.", trace)
         validation_code = "citation_set"
+        text = re.sub(
+            r"\[(c_[a-f0-9]{20}(?:[ \t]*,[ \t]*c_[a-f0-9]{20})+)\]",
+            lambda match: " ".join(f"[{value.strip()}]" for value in match[1].split(",")), text,
+        )
         markers = set(re.findall(r"\[(c_[a-f0-9]{20})\]", text))
         if not ids or len(ids) != len(set(ids)) or set(ids) != markers or not set(ids) <= evidence.keys():
             raise ValueError("Answer cited evidence that was not retrieved")

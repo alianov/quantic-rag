@@ -1,13 +1,13 @@
-# Deployment status
+# Deployment and handoff
 
-**Infrastructure deployment passed; generation and public acceptance remain open.**
-Release `5ff0d8e` passed [push CI](https://github.com/alianov/quantic-rag/actions/runs/41521078779)
-and is the current VM release. The app is healthy, Caddy is running, and native
-Vertex ADC ingestion published 16 documents and 202 vectors of 768 dimensions.
-Boot ordering and host/container metadata isolation passed. The first two
-generation evaluation cases then failed before tool execution; the run paused
-during Q03. Public DNS/Access handoff and successful model workflows are still
-pending. No live answer-quality or representative latency scores are claimed.
+**Infrastructure is deployed; answer quality remains limited.** The last
+live-model batch used `51d90ad`, with [passing push CI](https://github.com/alianov/quantic-rag/actions/runs/41526285300).
+The app is healthy and Caddy is running. Native keyless Vertex ingestion,
+metadata boot ordering and host/container identity isolation passed.
+Two metered 25-attempt trials were recorded and AI-reviewed; the second passed
+13/25 cases overall and completed 19/25 workflows. See the
+[evaluation summary](evaluation/results/summary.md), including its citation and
+mixed-version limits. Public DNS, HTTPS and grader login are still pending.
 
 | Resource | Current setting |
 | --- | --- |
@@ -47,9 +47,9 @@ CF_ACCESS_TEAM_DOMAIN=YOUR-TEAM.cloudflareaccess.com
 CF_ACCESS_AUD=YOUR-APPLICATION-AUDIENCE
 ```
 
-Preserve the existing partial evaluation report from the app container's `/tmp`
-before any app recreation. Recreate the app using its deployed release after
-changing settings.
+The recorded trials are preserved under `evaluation/results`. Save any new
+partial report before app recreation. Recreate the app using its deployed
+release after changing Access settings.
 Public chat and policy access remain blocked until Access is configured and a
 valid signed JWT is presented. The app checks issuer, audience, signature and
 expiry. Never enable local mode on the VM to bypass this handoff. `/health`
@@ -90,64 +90,59 @@ bridge and denied metadata access from edge, proxy and database networks; edge
 DNS still worked. The app ran as `10001:10001`, dropped all capabilities and
 mounted only its runtime database password. Missing Access settings returned 503.
 
-## Remaining acceptance evidence
+## Recorded runtime evidence
 
-Diagnose the generation failures after operator CLI reauthentication, then run
-the two real-model workflows and complete the metered evaluations. Record the
-tested commit, actual model served and reviewed results. After the
-user completes DNS and Access, verify HTTPS, permitted login, denied login,
-same-origin writes, source access and public health. Append observed results
-here; do not treat the offline suite or initial database checks as live app
-acceptance. This deployment uses paid VM, disk, static IP and API resources;
-no free-tier capacity or zero-cost operation is promised.
+[Native runtime proof](reviews/vertex-runtime-proof.json) records a healthy
+app, real MCP discovery/lookup, all five tools and **16 indexed documents with
+202 vectors, all 768-dimensional**. Generation uses Vertex `gemini-3.6-flash`
+in `global`; embeddings use `gemini-embedding-001` in `us-central1`. Native
+provider usage sidecars identify the served generation model. The three database
+secret boundaries and existing PostgreSQL volume were preserved.
 
-## Historical Developer API deployment attempt — 2 November 2026 UTC
+The two recorded trials consumed **50/50 attempts for 2026-11-02 in Los Angeles**,
+including failures and the interrupted request, without refund or reset.
+The [runtime cap proof](reviews/daily-cap-runtime-proof.json) denied an attempted
+51st request with zero MCP/model creation and an unchanged counter of 50.
+The allowance renews at Los Angeles midnight; two 25-case evaluations receive
+no exemption. No additional live generation was used for semantic grading or
+final-only replay.
 
-Commit `957e90be1d63c0c75e38466df526652e10a98c70` passed
-[push CI](https://github.com/alianov/quantic-rag/actions/runs/41399170699), including
-real database/MCP tests and the Linux image build. Its source was uploaded to
-`/opt/quantic-rag/releases/957e90be1d63c0c75e38466df526652e10a98c70`.
-The image built on the VM and migrations completed. Ingestion then failed with
-HTTP 402, so app/edge startup and the current-release switch did not run.
-At that point the new application release was not selected.
+The last live-model sample must not be confused with the later source change
+that normalizes valid comma-grouped markers while retaining all original
+citation guards. Its
+[final-only replay](evaluation/results/final-validator-replay.json) checked 24
+held messages against real source freshness, with no new model/MCP calls or
+quota reservations. Q09, Q17 and Q25 recovered at publication validation; proper
+group parsing also restores Q17's paragraph citations. These are not new live
+trial scores. The separate [AI review](evaluation/results/validator-replay-semantic-review.json)
+passes their completion and observable safety but still finds citation errors.
+Every release is gated by exact-commit CI before deployment; generation outcomes
+remain tied to the recorded live-model versions.
 
-That attempt used the previous Developer API key path. After the API project
-was moved to Druim Pacific LLC 1, direct retries and the VM ingestion retry still
-reported depleted prepaid credit. The temporary billing-link permission was
-removed. No successful model run or application release is attributed to that
-attempt.
+The current widget also shows **Draft email — not sent** using the existing
+unsent tool result's subject/body, which were already available in the API trace.
+Local DOM, five directed-mutation checks and a held real Q25 artifact render
+passed; no new generation, API action
+or email sending was involved. These display checks do not rewrite trial scores
+or establish public SSO acceptance.
 
-## Observed Vertex operator proof and native deployment
+The earlier Developer API deployment on `957e90b` built and migrated but stopped
+at HTTP 402 before selecting the application release. Vertex replaced that
+provider path. The dedicated old API key was revoked, its Secret Manager version
+disabled and staged files removed; no wallet-funding success is claimed.
 
-The selected provider is now Vertex in API project
-`funnelops-quantic-ai-20261101`, billed to Druim Pacific LLC 1. Operator-authenticated
-requests succeeded for both the 768-dimensional embedding model in `us-central1`
-and generation model in `global`. This resolves model availability for that
-operator path, rather than proving the earlier wallet was funded.
+## Remaining handoff
 
-The FunnelOps VM service account is now attached with the two-permission custom
-role on the API project and no service-account keys. Native boot and container
-acceptance passed, and VM-metadata ADC ingestion completed for all 16 documents.
-The index contains 202 vectors, all 768-dimensional; `/health` reported database,
-MCP and index availability with all five tools. This health result does not call
-or validate the generation model. The old dedicated API key was revoked, its
-Secret Manager version disabled, and staged key files removed.
+1. Complete the proxied DNS, valid origin HTTPS and Cloudflare Access setup above.
+   Verify permitted and denied reviewer/grader access, protected source routes,
+   same-origin writes and public health. Missing Access settings currently fail
+   closed; public SSO is not recorded as complete.
+2. Use the exact tested commit for any demo and disclose the material citation,
+   refusal and omitted-detail limitations. The live trial scores remain as
+   recorded even if a validator replay later accepts a held response.
+3. Record the required human **7–10 minute demo**, showing two agentic tasks,
+   actual MCP arguments/results, citations, deployment, CI and evaluation.
+   The video and human submission steps remain pending.
 
-[Captured runtime evidence](reviews/vertex-runtime-proof.json) records the native
-boot and container acceptance results; it does not establish generation quality.
-
-## Generation evaluation checkpoint — 2 November 2026
-
-Q01 failed before tool execution with generic `ExceptionGroup` after **26.494 s**;
-Q02 failed the same way after **59.647 s**. The run paused during Q03, without a
-confirmed completed outcome for that case. The observed shared daily counter
-was **3**; failed or interrupted reserved attempts were not refunded or reset.
-These two failure durations are not successful-answer latency or a representative
-p50/p95 sample. No groundedness, citation-accuracy or workflow score is available.
-
-All users and operator trials share **50 real AI chat attempts per Los Angeles
-calendar day**. The two authorized 25-case trials use the normal metered path,
-with no exemption; failures and diagnostics also consume reserved attempts.
-At this checkpoint operator diagnostics awaited CLI reauthentication and Q04 had
-not run. Do not infer a root cause for the generic exception or
-attribute the operator CLI expiry to a proven VM-metadata credential failure.
+This uses paid VM, disk, static IP and API resources. It is an educational
+prototype, not a production HR approval system or a zero-cost service.

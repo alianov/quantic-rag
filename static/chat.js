@@ -22,7 +22,7 @@
     if (state.revision === revision) return;
     revision = state.revision;
     const result = state.result || {};
-    $("citations").replaceChildren(); $("trace").replaceChildren();
+    $("drafts").replaceChildren(); $("citations").replaceChildren(); $("trace").replaceChildren();
     const citations = Array.isArray(result.citations) ? result.citations : [];
     $("evidence-empty").hidden = Boolean(result.answer);
     citations.forEach(source => {
@@ -35,6 +35,13 @@
       $("citations").append(card);
     });
     (Array.isArray(result.trace) ? result.trace : []).forEach((step, index) => {
+      if (step.name === "draft_hr_email" && step.result?.draft_only === true && step.result.sent === false) {
+        const draft = step.result;
+        const card = document.createElement("article");
+        card.append(element("h3", "Draft email · Not sent"), element("p", `To: ${draft.recipient}`),
+          element("p", `Subject: ${draft.subject}`), element("pre", draft.body), element("p", draft.note));
+        $("drafts").append(card);
+      }
       const item = document.createElement("article");
       item.append(element("h3", `${index + 1}. ${step.tool || step.name || step.type || "Result"}`));
       item.append(element("pre", JSON.stringify(step, null, 2))); $("trace").append(item);

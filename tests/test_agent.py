@@ -165,6 +165,29 @@ class AgentTests(unittest.IsolatedAsyncioTestCase):
                 self.assertEqual(result["citations"], [])
                 current.assert_not_awaited()
 
+    async def test_grouped_citations_keep_both_sources_and_reject_unknown_or_undeclared_ids(self):
+        second = "c_" + "b" * 20
+        text = f"Policy requirements. [{CID}] Further requirements. [{CID}, {second}]"
+        for retrieved, declared in ((True, [CID, second]), (False, [CID]), (True, [CID])):
+            evidence = {CID: SOURCE}
+            if retrieved:
+                evidence[second] = dict(SOURCE, id=second, snippet="Second retrieved evidence")
+            payload = json.dumps({"status": "ok", "answer": text, "citations": declared})
+            with self.subTest(second_retrieved=retrieved, declared=declared), patch.object(agent, "sources_current", AsyncMock(return_value=True)) as current:
+                result = await agent.finish(AIMessage(content=payload), evidence, [], "E003")
+                if retrieved and second in declared:
+                    self.assertEqual(result["status"], "ok")
+                    self.assertEqual([item["id"] for item in result["citations"]], [CID, second])
+                    self.assertEqual(result["snippets"], [{"id": CID, "text": SOURCE["snippet"]},
+                                                          {"id": second, "text": "Second retrieved evidence"}])
+                    self.assertEqual(result["answer"], text.replace(f"[{CID}, {second}]", f"[{CID}] [{second}]"))
+                    current.assert_awaited_once_with([CID, second])
+                else:
+                    self.assertEqual(result["status"], "unsupported")
+                    self.assertEqual(result["citations"], [])
+                    self.assertEqual(result["trace"][-1]["error"], "citation_set")
+                    current.assert_not_awaited()
+
     async def test_valid_text_blocks_and_fenced_json_preserve_evidence(self):
         text = f"Manager approval is required. [{CID}]"
         payload = json.dumps({"status": "ok", "answer": text, "citations": [CID]})

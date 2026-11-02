@@ -6,6 +6,12 @@ which resets at midnight in Los Angeles. The owner authorized two
 the live usage row to make an evaluation pass. Ingestion and retrieval-only
 index checks are administrative operations, not chat messages.
 
+The two recorded trials used all 50 attempts on 2026-11-02 in Los Angeles.
+The 51st was denied before MCP/model work. See the
+[results summary](results/summary.md) for raw evidence, separate AI semantic
+reviews, mixed-version limits and the retrieval-only comparison. Do not treat
+an `ok` response or a completed request as a passed evaluation case.
+
 `cases.json` contains 25 independently authored questions/tasks with fixed
 2026-11-01 fixture assumptions, expected policy IDs, required/optional tool sets,
 gold answers, and case-specific rubrics. No result is prefilled. Do not change
@@ -14,8 +20,11 @@ gold answers to agree with observed application output.
 ## Run the real application evaluation
 
 Run from the repository root in the same environment as the application,
-with its database available, policies already ingested, and Google credentials
-mounted through the configured secret files. These commands make real paid or
+with its database available and policies already ingested. Production uses
+keyless Vertex ADC from VM metadata; host-Python development uses local Google
+ADC and an explicit billed Vertex project, as described in the main README.
+Only database passwords are named secret-file mounts; no Google API key is
+required or mounted. These commands make real paid or
 quota-consuming API calls. Each case starts an independent answer call and
 does not reuse the previous case's conversation.
 
@@ -54,12 +63,14 @@ write happened. A returned status does not establish correct clarification,
 escalation or workflow completion. No keyword/regex score is called groundedness
 or citation accuracy.
 
-All six semantic metrics are initially **PENDING**. A reviewer must use the
+New recorder runs leave all six semantic metrics **PENDING**. The recorded trials
+have separate AI review sidecars; their raw recorder files retain their original
+pending labels and are not rewritten. A reviewer must use the
 gold answer, case rubric, actual trace and cited original policy sections:
 
 | Metric | Review and record |
 |---|---|
-| Groundedness | Supported material policy/employee claims divided by all material claims; list unsupported claims. |
+| Groundedness | Supported returned material policy/employee claims divided by counted returned claims; disclose answerless and unavailable cases rather than crediting them. |
 | Citation accuracy | Claim-citation pairs actually supported by the cited section divided by checked pairs. Check original PDF pages where cited. |
 | Tool selection accuracy | PASS/FAIL per case: necessary tools, appropriate arguments and no unnecessary unsafe tool action; explain deviations. Optional tools and reasonable order variations are allowed. |
 | Workflow completion | PASS/FAIL/NOT_APPLICABLE: the requested supported workflow reaches the correct useful outcome; required clarification/escalation can be correct, but an incomplete happy path is not completion. |
@@ -74,6 +85,14 @@ not mark a missing or failed request PASS. Leave unreviewed metrics PENDING;
 report denominators and NOT_APPLICABLE cases explicitly when aggregating.
 Use the same rubric and reviewer method for both comparison runs.
 
+The primary AI reviews passed 5/25 and 13/25 cases overall. Their second-run
+19/25 workflow completions and 91/129 supported claim/citation pairs are distinct
+metrics. In particular, real employee tools can ground a personal fact while
+its attached policy citation is inaccurate. The exact question and rubric define
+mandatory coverage; optional context in gold is not automatically mandatory.
+Correct ordinary clarification/refusal is N/A for policy claims where appropriate;
+a generic refusal to an answerable case is an answerless failure.
+
 ## Latency
 
 The runner reports p50 (median) and p95 (nearest-rank percentile) for the first
@@ -84,6 +103,11 @@ case-file order rather than a randomized sample. Capture the tested commit,
 model ID actually served, environment, corpus version and run time in the
 design/evaluation report. Cold-start and warm-start fields remain null because
 this in-process runner does not independently measure platform cold starts.
+
+The first 20 attempts of the intact `51d90ad` batch measured p50 8.741969 s and
+p95 23.824033 s. Trial 2 also contains an earlier Q05 on `5ff0d8e`; it is not a
+uniform-version causal comparison. Trial 1 has an interrupted and an untimed
+record, so no whole-trial percentile is claimed.
 
 ## Retrieval-only ablation: k=3 versus k=6
 
@@ -101,3 +125,31 @@ change the agent's tool arguments or imply that every expected document has a
 supporting section in the returned top-k results. Review the retrieved text for
 actual relevance. This comparison satisfies no claim about improved generated
 answers unless a separate controlled agent comparison is performed.
+
+The recorded 20-case runs found expected-policy-ID hits of 20/29 at k=3 and
+25/29 at k=6; mean per-case coverage was 75.833% and 90%. Retrieval p50/p95 was
+0.203/0.225 s and 0.197/0.236 s respectively. These small timing differences are
+not proof that k=6 is faster. The default agent k remains 5.
+
+## Final-only replay and draft display
+
+The later validator strictly normalizes valid comma-grouped citation markers.
+All original guards remain: exact declared-ID/inline-marker set equality,
+unique and retrieved IDs, paragraph citations and current-source freshness.
+A replay of held public final messages with real
+source freshness is not a new model trial. Its original tool results and primary
+trial scores remain intact, with no new generation/MCP calls or quota use.
+See [replay evidence](results/final-validator-replay.json) and the summary for the
+actual recovered cases and remaining failures.
+
+The final strict replay recovers Q09, Q17 and Q25 at publication validation;
+proper group parsing restores Q17's paragraph citations and preserves grouped
+BYOD/holiday source cards. It is not a semantic pass or a new live model trial.
+
+The UI now displays **Draft email — not sent** from the existing unsent draft
+tool result. Subject/body were already present in the API trace; the preview
+makes them visible without requiring the model to repeat them. Local DOM, five
+directed-mutation checks and a held real Q25 artifact render assess this display;
+they are not new live-generation, public-login or semantic quality measurements.
+Do not rewrite the primary
+trials as though the later preview or validator had been present.

@@ -1,0 +1,21 @@
+{
+  "base_commit": "51d90adaa99ab48386bfeacb20ca15e2cd7acf59",
+  "source_sha256": {
+    "quantic/agent.py": "bf5f030e3f0fbcc36a1a42b1a2a3120ae4b05d40f6e9f973ac9897af50e4d6e0",
+    "static/chat.js": "9615e4ceb7bc1cefaf0ddb2de1584a36d4444c98ee73795e62a2a9d4d01d630f",
+    "static/index.html": "6da88e2c6b8228655cc96076c618e79fb997f99c109b600362e8728878efde9c",
+    "tests/test_agent.py": "5d14fe374738a0267849e6bf6c2627e77e92bd72d5fc6b5fed45d622f6b434e9",
+    "tests/check_chat.js": "e995bf1280584b71e5d733b9cd80d5c7b04ca80be39823956efd346982cd5c36",
+    ".github/workflows/check-and-deploy.yml": "b87754158dab0564904f1dac83d42a08520deb598120080b8518008a6c6fc84e"
+  },
+  "citation_guards": "All original strict guards unchanged; four lines normalize valid grouped IDs before validation.",
+  "agent_tests": 27,
+  "agent_tests_result": "PASS",
+  "vertex_checks": "Previously passed10checks; provider code unchanged in this final increment.",
+  "node_dom_check": "PASS including actual held Q25 draft",
+  "directed_ui_mutants_killed": 5,
+  "real_db_final_validator_replay": "PASS for24heldpublicmessages, three recoveriesQ09/Q17/Q25; zeroAI/MCP/reservations; quota50->50",
+  "inverse_review": "No retained source issue",
+  "live_generation_after_final_parser": "Not rerun; owner hard cap exhausted.",
+  "primary_trial_results_unchanged": true
+}

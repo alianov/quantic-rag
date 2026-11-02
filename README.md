@@ -25,28 +25,34 @@ AnythingLLM widget bundle. There is no Box, file manager or Keycloak service.
 
 ## Current status
 
-The application, migrations, ingestion, tests and deployment script are present.
-The existing VM database and volume have been preserved. Authenticated operator
-requests through Vertex succeeded for both the 768-dimensional embedding model
-and Gemini 3.6 Flash in API project `funnelops-quantic-ai-20261101`, billed to
-Druim Pacific LLC 1. The former Developer API path returned HTTP 402; that is
-historical evidence, not the status of the current Vertex path.
+The VM app is healthy and Caddy is running. Keyless Vertex ingestion published
+**16 documents and 202 vectors of 768 dimensions**; native boot and metadata
+isolation checks passed. The last live-model batch used release `51d90ad`, whose
+[push CI passed](https://github.com/alianov/quantic-rag/actions/runs/41526285300).
+The database and existing volume were preserved.
 
-Release `5ff0d8e` passed CI and is deployed on the VM: the app is healthy, Caddy
-is running, and native keyless Vertex ingestion published **16 documents and
-202 vectors of 768 dimensions**. The scoped VM account is attached. Native boot
-ordering and host/container metadata isolation checks passed.
+This remains a prototype with material citation and answer-completion limits.
+Two recorded 25-attempt trials received AI semantic review: **5/25** and
+**13/25** overall case passes; the second completed **19/25** workflows. Some
+answers cite general policies for personal facts known only from HR tools, and
+some answerable requests return no useful answer. The mixed-version second
+trial is not a controlled before/after experiment. See the
+[evaluation summary](evaluation/results/summary.md) for denominators and evidence.
 
-Generation acceptance remains open: the first two evaluation cases failed with
-generic `ExceptionGroup` errors before tool execution. The run paused during
-Q03; the shared daily counter was **3**, with no reset or refund. Operator
-diagnostics were paused for CLI reauthentication at that checkpoint. These failures establish no answer-quality
-or representative latency score. No free-tier availability is assumed.
+A later fix for valid comma-grouped citations recovered three held responses in
+a final-only replay, with all original citation guards retained. An explicit
+unsent-email preview exposes the draft already
+present in a tool result. Neither is a new live-generation trial or a rewrite
+of the recorded scores.
+All **50 daily attempts were used on 2026-11-02 in Los Angeles**, including
+failures, with no reset or exemption. A 51st request was denied before MCP/model
+work. The allowance renews at Los Angeles midnight.
 
-Public DNS, HTTPS/Cloudflare login handoff and end-to-end workflow acceptance
-remain pending. See [deployed.md](deployed.md) for observed evidence and handoff, and
-[design-and-evaluation.md](design-and-evaluation.md) for the design and evaluation
-method. No live evaluation scores are claimed.
+Public DNS, HTTPS and Cloudflare reviewer/grader login remain the user handoff.
+The human-recorded 7–10 minute demo is also pending. See [deployed.md](deployed.md)
+for the handoff and [design-and-evaluation.md](design-and-evaluation.md) for the
+design. Infrastructure success does not establish reliable HR advice or public
+end-to-end acceptance; no zero-cost operation is promised.
 
 ## Run locally
 

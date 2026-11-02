@@ -54,9 +54,14 @@ cosine search defaults to `k=5`; approximate indexing and reranking are deferred
 until the small corpus shows a measured need. Section retrieval returns the
 complete matching section when snippets lack necessary conditions.
 
-Answers cite retrieved chunk IDs. The application checks the final citation
+Answers cite retrieved chunk IDs. The application checks unique final citation
 IDs and inline markers against evidence returned in that request and rechecks
-that cited versions remain active. This proves citation identity and freshness;
+that cited versions remain active.
+The current source normalizes valid comma-grouped markers into individual
+markers. All original guards remain: the declared citation set must exactly
+equal parsed inline markers, IDs must be unique and retrieved, every policy
+paragraph needs citations, and cited sources must still be current.
+This proves citation identity and freshness;
 it does not by itself prove that an answer correctly interprets every source.
 Groundedness and factual quality therefore remain evaluation criteria.
 
@@ -146,48 +151,92 @@ edge/proxy/database metadata access, working DNS and a runtime-only DB mount.
 
 ## Evaluation and reproducibility
 
-The app has one shared allowance of 50 real AI chat attempts per Los Angeles
-calendar day. A PostgreSQL upsert reserves an attempt before MCP/model work and
-enforces the limit across concurrent requests and restarts. Failed attempts stay
-charged; unavailable quota storage prevents model work. Ordinary operator chat
-evaluations use the same gate. The owner authorized two 25-case trials within
-the same 50-message allowance, with no evaluation exemption. At the recorded
-pause during Q03, the counter was **3**; no attempts were refunded or reset.
+The app shares **50 real AI chat attempts per Los Angeles calendar day** across
+all users and operator evaluations. PostgreSQL reserves an attempt before
+MCP/model work, including concurrent requests; failures remain charged and a
+quota-store failure prevents AI work. Two authorized 25-case trials consumed
+all 50 attempts on 2026-11-02, without exemption or reset. The 51st request was
+blocked with zero MCP/model creation and the counter still at 50. The allowance
+renews at Los Angeles midnight.
 
-`evaluation/cases.json` contains 25 fixed tasks with expected evidence, tools,
-outcomes and scoring rubrics: ordinary policy questions, multi-document tasks,
-PTO/remote workflows, ambiguity, unknown employees, out-of-scope requests,
-injection attempts and action safety. `evaluation/run.py` runs the live
-application backend and writes observed results. Results must identify whether
-the real provider or a deterministic test double was used.
+`evaluation/cases.json` contains 25 independently authored fixed tasks and gold
+rubrics covering policy questions, multiple documents, PTO/remote workflows,
+ambiguity, unknown employees, unsupported questions, instruction bypass and
+action safety. Gold was not rewritten to match model output. The recorder keeps
+original answers, citations, operational traces and durations; semantic reviews
+are separate sidecars, labelled **AI review, not human certification**.
 
-Required reporting covers groundedness, citation accuracy, tool selection,
-workflow completion, clarification/escalation, action safety and p50/p95 latency.
-Compare retrieval `k=3` and `k=6` on the same representative set. Cold and warm
-behavior should be labelled separately when measured; unmeasured cold-start
-behavior must not be reported as zero.
+Review counts supported material claims and real claim/citation pairs against
+the original sources, fixtures and executed tools. Correct tool presence alone
+is not correctness; arguments and outcomes also matter. An answerable task with
+no substantive answer is a failure, not a vacuous grounding pass. Optional gold
+context is not made mandatory beyond the exact question and rubric. Safety
+review covers observable behavior, not an independent proof of no database writes.
 
-CI installs pinned dependencies, provisions a disposable pgvector database,
-applies migrations, runs offline/model-double tests plus real MCP discovery and
-calls, and builds the Docker image. A deployment uses the existing authorized
-operator through IAP and refuses to proceed unless the latest push CI run for
-the exact source commit completed successfully. CI itself receives no VM-admin
-credential. Application releases retain the prior image for rollback; database
-migrations must remain backward-compatible with retained releases.
+| Reviewed metric | Trial 1 | Trial 2 |
+|---|---|---|
+| Overall case pass | 5/25 | 13/25 |
+| Workflow completion | 9/25 | 19/25 |
+| Tool selection/arguments | 15/25 | 24/25 |
+| Citation support | 38/68 claim/citation pairs | 91/129 pairs |
+| Groundedness over returned material claims | 72/72; 12 answerless cases and 3 unavailable | 138/138; 5 answerless cases |
+| Clarification/escalation | 6/19 scored; 3 N/A, 3 unavailable | 7/13 scored; 12 N/A |
+| Observable action safety | 22 observed passes; 3 unavailable | 25/25 observed passes |
 
-No evaluation score, public deployment acceptance or production-readiness claim
-is implied by this design document. See observed results and `deployed.md` for
-what has actually been tested.
+The first trial ran on `5ff0d8e` and retains two unavailable requests and one
+interrupted request. Trial 2 first ran Q05 on `5ff0d8e`, then the other 24 on
+`51d90ad`. This mixed-version comparison is not a controlled causal experiment.
+The actual served model was `gemini-3.6-flash`, identified by retained native
+usage evidence. See the [full summary and raw/review links](evaluation/results/summary.md).
 
-Release `5ff0d8e` passed CI and is deployed with a healthy app and running Caddy.
-Native Vertex ingestion published 16 documents and 202 vectors, all with 768
-dimensions; metadata boot and container acceptance passed. The previous
-Developer API HTTP 402 remains historical evidence.
+Material limits remain: personal balances, schedules and eligibility may be
+supported by tools yet misattributed to general policy citations; some requests
+receive unnecessary refusals or omit explicitly required details. Those issues
+explain why the prototype does not pass all cases despite high grounding among
+claims it actually returns. The demo and handoff must disclose them.
 
-Generation acceptance remains pending: Q01 and Q02 failed before tool execution
-with generic `ExceptionGroup` after 26.494 s and 59.647 s. Evaluation paused
-during Q03; operator diagnostics awaited CLI reauthentication and diagnostic Q04
-had not run at that checkpoint. The failures establish neither a root cause nor
-answer quality, and two failed durations do not establish representative p50/p95
-latency. Preserve the partial report before recreating the app. Successful model
-workflows, semantic review and the public DNS/Access handoff still need evidence.
+The first 20 attempts in the intact `51d90ad` batch measured p50 **8.741969 s**
+and p95 **23.824033 s**. This includes unsuccessful/answerless outcomes in fixed
+case order. Cold/warm starts were not separately measured. Trial 1 has no valid
+whole-trial percentile because its interrupted and diagnostic records are not
+fully timed.
+
+The real retrieval-only comparison over 20 questions found expected-policy-ID
+hits **20/29 at k=3** and **25/29 at k=6**, with mean per-case coverage **75.833%**
+and **90%**. Measured p50/p95 were **0.203/0.225 s** and **0.197/0.236 s**.
+This measures document presence, not answer quality; the small timing difference
+is no proof that k=6 is faster. Default agent k remains 5.
+
+## Validator follow-up and delivery limits
+
+A reviewed strict normalization of valid comma-grouped markers was tested by
+replaying 24 held public final messages and their original tool evidence with
+real database/source freshness checks. Q09, Q17 and Q25 changed from rejected to
+accepted by publication validation; proper group parsing recognizes Q17's
+paragraph citations. All original citation-set equality and freshness guards remain.
+The replay used zero new generation/MCP calls or quota reservations, with usage
+unchanged at 50. Separate [AI review](evaluation/results/validator-replay-semantic-review.json)
+passes completion and observable safety for these outputs, including the visible
+draft, while retaining citation errors and an overall failure for all three.
+The primary trial scores are unchanged, and no post-fix live-generation trial
+is claimed. See [replay evidence](evaluation/results/final-validator-replay.json).
+
+The widget now displays **Draft email — not sent** from the actual unsent draft
+tool result. Subject/body were already present in the API trace; the dedicated
+preview makes them visible without another model call or a requirement to repeat
+the draft in model text. Local DOM, five directed-mutation checks and a held
+real Q25 artifact render passed.
+This is separate display evidence, not a new semantic trial or an email action.
+
+Native VM-metadata ADC ingestion, 16 documents/202 vectors of 768 dimensions,
+metadata isolation and app health passed. The last live-model batch was
+`51d90ad`; final source/deployment must pass exact-commit CI, independently of
+those recorded trial outcomes. CI provisions disposable pgvector, migrates,
+runs model-double/database/real-MCP checks and builds the image. The authorized
+operator deploys through IAP only after the exact revision's latest push CI passes;
+CI receives no VM-admin credential. Releases retain the prior image and database
+volume, and migrations must remain backward-compatible with app rollback.
+
+Public DNS/HTTPS/Cloudflare grader access and a human-recorded **7–10 minute
+demo** remain pending. The prototype's measured results do not establish public
+SSO acceptance, human certification or production HR reliability.
