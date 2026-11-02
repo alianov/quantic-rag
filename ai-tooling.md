@@ -30,11 +30,17 @@ agentic application, and a balance check does not establish manager approval.
 Codex also helped replace the earlier Developer API key path with keyless
 Vertex ADC, scope a VM identity to the two required model-call permissions, and
 separate model egress from edge and database networks. The repository includes
-a host-native metadata guard required before Docker starts. Operator requests
-have succeeded for both selected Vertex models; VM identity attachment, live
-metadata isolation, ingestion, deployment and evaluation are still separate
-checks. The former HTTP 402 attempt is retained as history rather than reported
-as a current Vertex failure or a successful wallet-funding event.
+a host-native metadata guard required before networking, DNS and Docker start.
+Operator requests succeeded for both selected Vertex models; native VM-ADC
+ingestion then published 16 documents and 202 vectors of 768 dimensions. Boot
+ordering, container metadata isolation and the deployed app's infrastructure
+health passed. These results do not establish generation quality: the first two
+evaluation cases failed before tools with generic `ExceptionGroup`, and the run
+paused during Q03 with three counted attempts. Further operator diagnostics were
+paused for CLI reauthentication at that checkpoint. The two authorized 25-case trials share the
+normal 50-attempt Los Angeles daily limit; failures are not refunded.
+The former HTTP 402 is historical, and the unused dedicated API key was revoked;
+no successful wallet-funding event or completed semantic evaluation is claimed.
 
 Automated checks and measured evaluations must be reported with their actual
 commands, results and environment in the design/evaluation report. This file

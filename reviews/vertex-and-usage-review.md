@@ -1,6 +1,13 @@
 # Vertex and daily usage review
 
 **Scoped implementation gates: PASS. Runtime deployment acceptance: pending.**
+Runtime follow-up on 2 November: boot/container isolation, keyless ingestion and
+app health passed on commit `5ff0d8e`; see [runtime proof](vertex-runtime-proof.json).
+Generation is still unaccepted: two recorded requests failed before tools, and
+the third was interrupted. All three remain counted. CLI reauthentication is
+required before the next diagnostic case. The source review below is preserved
+with its original pre-deployment status.
+
 Reviewed against the approved GCP deployment and the owner's final hard limit:
 50 real AI chat attempts per Los Angeles day across the whole app, including
 two 25-case trials. There is no evaluation exemption in the running app.

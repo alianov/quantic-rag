@@ -8,6 +8,7 @@ from unittest.mock import AsyncMock, patch
 
 from langchain_core.messages import AIMessage, HumanMessage, ToolMessage
 
+from evaluation.run import operational_response
 from quantic import agent
 
 CID = "c_" + "a" * 20
@@ -124,6 +125,28 @@ class AgentTests(unittest.IsolatedAsyncioTestCase):
                 self.assertEqual(result["snippets"], [])
                 current.assert_not_awaited()
 
+    async def test_validation_trace_codes_explain_rejection_without_model_content(self):
+        private = "PRIVATE GENERATED TEXT"
+        valid = {"status": "ok", "answer": f"{private} [{CID}]", "citations": [CID]}
+        cases = [
+            (private + " {", "invalid_json"),
+            (json.dumps(dict(valid, status="approved")), "invalid_payload"),
+            (json.dumps(dict(valid, citations=[CID, CID])), "citation_set"),
+            (json.dumps(dict(valid, answer=private + "\n\n" + valid["answer"])), "uncited_paragraph"),
+        ]
+        for payload, code in cases:
+            with self.subTest(code=code), patch.object(agent, "sources_current", AsyncMock()) as current:
+                result = await agent.finish(AIMessage(content=payload), {CID: SOURCE}, [], "E003")
+                self.assertEqual(result["status"], "unsupported")
+                self.assertEqual(result["trace"], [{"type": "validation_error", "error": code}])
+                saved = operational_response(result)
+                self.assertEqual(saved["trace"], [{"error": code}])
+                self.assertEqual(result["citations"], [])
+                self.assertEqual(result["snippets"], [])
+                self.assertNotIn(private, json.dumps(result))
+                self.assertNotIn(private, json.dumps(saved))
+                current.assert_not_awaited()
+
     async def test_invalid_citation_sets_and_uncited_paragraphs_fail_closed(self):
         unknown = "c_" + "b" * 20
         cases = [
@@ -161,6 +184,21 @@ class AgentTests(unittest.IsolatedAsyncioTestCase):
                 self.assertEqual([item["id"] for item in result["citations"]], [CID])
                 self.assertEqual(result["snippets"], [{"id": CID, "text": SOURCE["snippet"]}])
                 self.assertNotIn("text", result["citations"][0])
+                self.assertNotIn("PRIVATE INTERNAL CONTENT", json.dumps(result))
+                current.assert_awaited_once_with([CID])
+
+    async def test_public_json_text_blocks_can_split_inside_string_and_escape(self):
+        text = f'Manager approval is "required". [{CID}]'
+        payload = json.dumps({"status": "ok", "answer": text, "citations": [CID]})
+        for split in (payload.index("approval") + 3, payload.index('\\"') + 1):
+            content = [{"type": "text", "text": payload[:split]},
+                       {"type": "thinking", "thinking": "PRIVATE INTERNAL CONTENT"},
+                       "ignored non-text block", {"type": "text", "text": payload[split:]}]
+            with self.subTest(split=split), patch.object(agent, "sources_current", AsyncMock(return_value=True)) as current:
+                result = await agent.finish(AIMessage(content=content), {CID: SOURCE}, [], "E003")
+                self.assertEqual(result["status"], "ok")
+                self.assertEqual(result["answer"], text)
+                self.assertEqual([item["id"] for item in result["citations"]], [CID])
                 self.assertNotIn("PRIVATE INTERNAL CONTENT", json.dumps(result))
                 current.assert_awaited_once_with([CID])
 

@@ -32,13 +32,19 @@ and Gemini 3.6 Flash in API project `funnelops-quantic-ai-20261101`, billed to
 Druim Pacific LLC 1. The former Developer API path returned HTTP 402; that is
 historical evidence, not the status of the current Vertex path.
 
-The scoped VM service account has been created but is not attached yet.
-VM-metadata ADC, container identity isolation, live ingestion and real-model
-evaluation remain pending. Operator success does not prove the VM runtime path.
-No free-tier availability is assumed.
+Release `5ff0d8e` passed CI and is deployed on the VM: the app is healthy, Caddy
+is running, and native keyless Vertex ingestion published **16 documents and
+202 vectors of 768 dimensions**. The scoped VM account is attached. Native boot
+ordering and host/container metadata isolation checks passed.
 
-Public deployment, HTTPS, Cloudflare login and end-to-end acceptance are still
-pending. See [deployed.md](deployed.md) for the current host and DNS handoff, and
+Generation acceptance remains open: the first two evaluation cases failed with
+generic `ExceptionGroup` errors before tool execution. The run paused during
+Q03; the shared daily counter was **3**, with no reset or refund. Operator
+diagnostics were paused for CLI reauthentication at that checkpoint. These failures establish no answer-quality
+or representative latency score. No free-tier availability is assumed.
+
+Public DNS, HTTPS/Cloudflare login handoff and end-to-end workflow acceptance
+remain pending. See [deployed.md](deployed.md) for observed evidence and handoff, and
 [design-and-evaluation.md](design-and-evaluation.md) for the design and evaluation
 method. No live evaluation scores are claimed.
 
@@ -122,23 +128,27 @@ role passwords; never delete a volume to rotate a password. Changing a bootstrap
 password file does not rotate an existing database administrator password.
 
 Production model calls use short-lived ADC from VM metadata, with no API-key or
-service-account-key mount. The intended VM identity is
-`quantic-rag-vertex@sturdy-yen-505700-j0.iam.gserviceaccount.com`; it has been
-created and still needs attachment and runtime verification. Its custom role
+service-account-key mount. The attached VM identity is
+`quantic-rag-vertex@sturdy-yen-505700-j0.iam.gserviceaccount.com`, with the
+`cloud-platform` OAuth scope. Its custom role
 `quanticVertexCaller` on API project `funnelops-quantic-ai-20261101` grants only
 `aiplatform.endpoints.predict` and `serviceusage.services.use`. The model API
 project is billed to Druim Pacific LLC 1; the VM stays in FunnelOps. API usage,
 VM, disk and static IP charges are separate.
+The old dedicated Gemini API key was revoked, its Secret Manager version
+disabled, and its staged key files removed.
 
 Only app and ingestion join `model_egress`, whose host bridge is `br-quantic-ai`.
 The app and Caddy also share an internal `proxy` network; Caddy uses its own
 `edge_egress` network, and `vector_db` stays internal. The host-native
-`quantic-metadata-firewall.service` is required before Docker starts. Its rules
+`quantic-metadata-firewall.service` is required before networking, DNS and Docker
+start. Its rules
 allow metadata identity access from the model bridge, allow TCP/UDP DNS port 53
 from other container bridges, and deny their metadata token access. The guard
 also denies nonroot host processes metadata HTTP/HTTPS, while preserving host
-DNS, DHCP and time services. Host root remains trusted. The guard
-and VM identity must be validated on the VM before deployment acceptance.
+DNS, DHCP and time services. Host root remains trusted. Native boot and container
+acceptance verified these boundaries on the VM; this does not establish correct
+generation answers or workflow completion.
 
 ## Checks and deployment
 
@@ -164,5 +174,5 @@ python3 scripts/deploy.py --account=support@funnelops.cv --edge
 The script uploads only committed source, builds a versioned app image, migrates,
 ingests and waits for health before selecting the new release. CI has no VM
 administrator role. Deployment retains the PostgreSQL volume and the previous
-app release; migrations must remain compatible with app rollback. VM identity
-and network validation and Cloudflare setup must complete before public acceptance.
+app release; migrations must remain compatible with app rollback. Generation
+workflow validation and Cloudflare setup must complete before public acceptance.

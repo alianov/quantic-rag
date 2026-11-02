@@ -121,23 +121,28 @@ Migration receives only the migrator password. PostgreSQL receives only its
 bootstrap password; the short role-provisioning job receives the three passwords
 it sets. No API key or downloaded service-account key is mounted for models.
 
-The intended production credential source is keyless ADC from the scoped VM
+The production credential source is keyless ADC from the attached VM
 identity `quantic-rag-vertex@sturdy-yen-505700-j0.iam.gserviceaccount.com`. Its
 custom `quanticVertexCaller` role on `funnelops-quantic-ai-20261101` grants only
 `aiplatform.endpoints.predict` and `serviceusage.services.use`. This API project
-is billed to Druim Pacific LLC 1; the VM remains in FunnelOps. The account has
-been created but is not attached yet. Local host-Python development uses
+is billed to Druim Pacific LLC 1; the VM remains in FunnelOps. The VM uses the
+`cloud-platform` OAuth scope; IAM still limits its project permissions to the
+two named operations. Native Vertex ingestion has verified this credential path.
+The former dedicated API key was revoked, its Secret Manager version disabled,
+and staged key files removed. Local host-Python development uses
 `gcloud auth application-default login` and an explicitly selected billed Vertex
 quota project, without copying user ADC credentials into Docker images.
 
-The host-native `quantic-metadata-firewall.service` is required before Docker
-starts. Its IPv4 and, when enabled, IPv6 rules allow identity access from
+The host-native `quantic-metadata-firewall.service` is required before networking,
+DNS and Docker start. Its IPv4 and, when enabled, IPv6 rules allow identity access from
 `br-quantic-ai`, permit metadata-address DNS on TCP/UDP port 53 from other
 container bridges, and reject their remaining metadata access. Network separation
 therefore covers Caddy and database/provisioning/migration containers as well as
-application secret mounts. Host root and Docker administrators remain trusted.
-Live metadata isolation and VM ADC have not yet been verified; these are
-deployment acceptance checks, not inferred from static configuration.
+application secret mounts. Nonroot host metadata HTTP/HTTPS is also blocked,
+while DNS, DHCP and time services remain available. Host root and Docker
+administrators remain trusted. Native boot evidence confirmed guard ordering;
+live container checks confirmed allowed app/model identity access, denied
+edge/proxy/database metadata access, working DNS and a runtime-only DB mount.
 
 ## Evaluation and reproducibility
 
@@ -145,8 +150,9 @@ The app has one shared allowance of 50 real AI chat attempts per Los Angeles
 calendar day. A PostgreSQL upsert reserves an attempt before MCP/model work and
 enforces the limit across concurrent requests and restarts. Failed attempts stay
 charged; unavailable quota storage prevents model work. Ordinary operator chat
-evaluations use the same gate. The owner authorized two 25-case trials within the same 50-message allowance.
-They use the ordinary metered path, with no evaluation exemption.
+evaluations use the same gate. The owner authorized two 25-case trials within
+the same 50-message allowance, with no evaluation exemption. At the recorded
+pause during Q03, the counter was **3**; no attempts were refunded or reset.
 
 `evaluation/cases.json` contains 25 fixed tasks with expected evidence, tools,
 outcomes and scoring rubrics: ordinary policy questions, multi-document tasks,
@@ -173,8 +179,15 @@ No evaluation score, public deployment acceptance or production-readiness claim
 is implied by this design document. See observed results and `deployed.md` for
 what has actually been tested.
 
-Operator-authenticated Vertex requests have succeeded for both selected models
-in the configured API project. That proves the operator path, not VM-metadata
-credentials, live ingestion, complete workflows or evaluation. The previous
-Developer API HTTP 402 attempt remains historical evidence; the active plan
-does not depend on that API-key wallet.
+Release `5ff0d8e` passed CI and is deployed with a healthy app and running Caddy.
+Native Vertex ingestion published 16 documents and 202 vectors, all with 768
+dimensions; metadata boot and container acceptance passed. The previous
+Developer API HTTP 402 remains historical evidence.
+
+Generation acceptance remains pending: Q01 and Q02 failed before tool execution
+with generic `ExceptionGroup` after 26.494 s and 59.647 s. Evaluation paused
+during Q03; operator diagnostics awaited CLI reauthentication and diagnostic Q04
+had not run at that checkpoint. The failures establish neither a root cause nor
+answer quality, and two failed durations do not establish representative p50/p95
+latency. Preserve the partial report before recreating the app. Successful model
+workflows, semantic review and the public DNS/Access handoff still need evidence.
