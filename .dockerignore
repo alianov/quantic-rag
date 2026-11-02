@@ -1,0 +1,12 @@
+.git
+.venv
+.env
+.env.*
+!.env.example
+secrets
+**/__pycache__
+**/*.pyc
+reviews
+output
+evaluation/results*
+gha-creds-*.json

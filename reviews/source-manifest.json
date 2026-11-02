@@ -1,0 +1,290 @@
+{
+  "snapshot": "/var/folders/3f/4d6hmqnx7ms215twcww3gdc40000gn/T/quantic-review-r3.rtwt2yeo",
+  "digest": "857a5bc9f8be7a2ce042be6eaacc0867922fa435d81fd813c85cd1e345c50b75",
+  "files": [
+    {
+      "path": ".dockerignore",
+      "sha256": "2192230ff4731b3892067a77cf3aeae02d9c5fc6778d1fabc286ed13e10856ee"
+    },
+    {
+      "path": ".env.example",
+      "sha256": "8ab8e5b33fb93cf87aae00827ff1267f55fef97dba7b95c2b48c137211a0806b"
+    },
+    {
+      "path": ".gitattributes",
+      "sha256": "547f59603028195ff9f8a87d04c4651551e8bd0d68f075257dfd549cd846b25b"
+    },
+    {
+      "path": ".github/workflows/check-and-deploy.yml",
+      "sha256": "166322764579f1685a5695fee8f7ca0451e2508b2bd8b44441ead4f391c4d690"
+    },
+    {
+      "path": ".gitignore",
+      "sha256": "bc645808874f58e3fed091d48007fbba6ac45a39fec86adfd7d8bad8e59a625f"
+    },
+    {
+      "path": "Dockerfile",
+      "sha256": "7af64121bdb3b4094b89e6503558c2ba76b4c93e1345711f1f72dc703a654bc7"
+    },
+    {
+      "path": "README.md",
+      "sha256": "d8273f9c4710a44b8da67feb2e5c3b9211f8ec07ac285bc1cfbc81c8040f6039"
+    },
+    {
+      "path": "ai-tooling.md",
+      "sha256": "c91ea17979c0fc62154964fa7711cb9bdc65ccbd2b2a95e6905bf680f00ddef3"
+    },
+    {
+      "path": "compose.yaml",
+      "sha256": "0ba2593c73fd420cda046d5448f80ab5691a9842d531beeec77004018265753c"
+    },
+    {
+      "path": "corpus/html/holiday-schedule.html",
+      "sha256": "1c58f4d02db8b11a832e678e64647ef1dc652fb20256e13a1e9ce51c8fccf1c4"
+    },
+    {
+      "path": "corpus/html/it-acceptable-use-policy.html",
+      "sha256": "00da9b23e8375e6b62424258ebe94a66e667438986cedbaebc0c31f59a2e1f00"
+    },
+    {
+      "path": "corpus/md/byod-policy.md",
+      "sha256": "03ec3dec84057921e44dae62f5e25edb88b1ee612f97ad70de319f5cc92cc7e2"
+    },
+    {
+      "path": "corpus/md/expense-reimbursement-policy.md",
+      "sha256": "4c88ed0e58bdb37323631a67938a935c30b5737f59743a21159961426b2b5079"
+    },
+    {
+      "path": "corpus/md/incident-response-policy.md",
+      "sha256": "e2c530a87255b0297b922b74c8ff497608d960f410710d5306c8e09f0f753be1"
+    },
+    {
+      "path": "corpus/md/information-security-policy.md",
+      "sha256": "af11c0d37960274bb63665e4b5587048592ceb746abe1716f6a9323b406504c2"
+    },
+    {
+      "path": "corpus/md/parental-leave-policy.md",
+      "sha256": "e1926497eee2e657bf250513f46e5e9640aad393dbea3308cb12c331019da35d"
+    },
+    {
+      "path": "corpus/md/procurement-policy.md",
+      "sha256": "61b3f4548836df7a8272bb8d6a4755425947b211689dc0f9a76072a246a355f7"
+    },
+    {
+      "path": "corpus/md/pto-vacation-policy.md",
+      "sha256": "69d96cdc5112177096752b9a030bf93b4eaa9a5f7124fd686e75ae59bcb9b065"
+    },
+    {
+      "path": "corpus/md/remote-work-policy.md",
+      "sha256": "884be9fd01108d1a235aa373cc2e23110b3c34bc9c485c1d6f7acce1aa798380"
+    },
+    {
+      "path": "corpus/pdf/anti-harassment-policy.pdf",
+      "sha256": "7ffb091cf18681e77e2dc92acee3bc10f9b205a7f38f88a775696a93a9e35056"
+    },
+    {
+      "path": "corpus/pdf/code-of-conduct.pdf",
+      "sha256": "2a5469586e012022dd9241bd01586500980a7cd566a9dfd47a0835cbd5e146bc"
+    },
+    {
+      "path": "corpus/pdf/data-privacy-policy.pdf",
+      "sha256": "30325a582a1a483849d8e93903385127c2fd6159c71ddd2e9449925eb25650b8"
+    },
+    {
+      "path": "corpus/txt/business-travel-policy.txt",
+      "sha256": "624caedf7a82191f87eae00ee8aea53cfb458e374403951b2db6c6b9e7ed59ec"
+    },
+    {
+      "path": "corpus/txt/holiday-schedule-2026-demo.txt",
+      "sha256": "dc4f8c05b911ee0146070882bd637a36dee49a1933dbb65dde367c6f000daf0f"
+    },
+    {
+      "path": "corpus/txt/performance-review-process.txt",
+      "sha256": "c67fce16cf033de1b7afbf83b3b62a1215579e224f6467b25470be6a03ffd2ba"
+    },
+    {
+      "path": "demo.md",
+      "sha256": "ea3187d16872d319838d83fc80aaa6148cb412dadc0b6568b1048a16e11df723"
+    },
+    {
+      "path": "deployed.md",
+      "sha256": "7a6ad5d017674010d85699d3dc081adb57f589b7f51c1d43338e5fe4980fe13b"
+    },
+    {
+      "path": "design-and-evaluation.md",
+      "sha256": "41dd5000c76106b0f06fa613c8617526d40d91c882e7acce1e8da1bf02c36b8a"
+    },
+    {
+      "path": "docker/postgres/provision.sh",
+      "sha256": "e8a60f4608c35bf69fc774835e1b308761f06b4087f4827e831af6d000fc9fdb"
+    },
+    {
+      "path": "evaluation/README.md",
+      "sha256": "7781c2a1f8ff32c401dc172542e7baf637a467baf1f2884708c9ae5ca5311baf"
+    },
+    {
+      "path": "evaluation/cases.json",
+      "sha256": "be689a32a48d5eb7d0b252d6443089f2e046257db6dd014a4725fd7e794a9494"
+    },
+    {
+      "path": "evaluation/run.py",
+      "sha256": "df1744980157c130d3734155884b3d54123ee72fbdc6f3f2985b2bc07dfd702c"
+    },
+    {
+      "path": "infra/Caddyfile",
+      "sha256": "a166e882c1b82c38d8f2ce1c71a5e61a64a35abed9bf2270f03a9ef4c7aaf18b"
+    },
+    {
+      "path": "infra/gcp.json",
+      "sha256": "4c82d8f2c563be4646618b9f42b2713cf145febc46782eea0a412b41854388c9"
+    },
+    {
+      "path": "infra/startup.sh",
+      "sha256": "aa4f7b2aa6668960af46545276257d2cfe87d4377e0749316f410a0bb4552d62"
+    },
+    {
+      "path": "migrations/001_policies.sql",
+      "sha256": "e09731bf2692c709c78ced7a37da26f6a45e681943a8be05a8460bb2600ab50b"
+    },
+    {
+      "path": "mock_data/README.md",
+      "sha256": "b746eaeddbf2fc23b1185275319a7621be46d7ff2383908bee2908a8e90b5ccf"
+    },
+    {
+      "path": "mock_data/employees.json",
+      "sha256": "c1f1ceb6763ed0b2eaee8aff247b227197bd0696af4e102a2fa50a5e84368e2b"
+    },
+    {
+      "path": "mock_data/holidays.json",
+      "sha256": "6d5ba3544399bfc161fc21f4d333a5900a6efedf604ec8aa87c00541045ec953"
+    },
+    {
+      "path": "quantic/__init__.py",
+      "sha256": "8dc3a11cec8d62c09ddb88e4d1b4fd9bbeb48577002413be30148a957bb7f7a4"
+    },
+    {
+      "path": "quantic/agent.py",
+      "sha256": "210a0c6afcca8b1564d96e8718d56e653fef98511cd85058f6b45fcdb262978a"
+    },
+    {
+      "path": "quantic/auth.py",
+      "sha256": "44d35b4a9c1a2c3e482c8645df64c8c331aed432af11da68d2d6a0548d05c92e"
+    },
+    {
+      "path": "quantic/config.py",
+      "sha256": "96e7424239a5734cff82cb54561139a68255303efd97c064b555ccdd477989ef"
+    },
+    {
+      "path": "quantic/embeddings.py",
+      "sha256": "376597df155e3b7dbf1b0a74a2c146bffe0ff93d29890125d65d296ab525e20c"
+    },
+    {
+      "path": "quantic/ingest.py",
+      "sha256": "02336a74ba1eae0cf06e7e5d1deadfec5c009c772986befbc5e5adc401543abf"
+    },
+    {
+      "path": "quantic/mcp_server.py",
+      "sha256": "88a8c057d8658e77c5574ea71732387960c898b9316442ff91549e0771f90aba"
+    },
+    {
+      "path": "quantic/migrate.py",
+      "sha256": "93341e95a07462978348623bf51b9a8fb8f54d0893092feeb46c54ead329857d"
+    },
+    {
+      "path": "quantic/retrieval.py",
+      "sha256": "dd2a0819370db5b43dfe1086bc6ac1615e2af44fcd8e55ff11f3ccd574b28034"
+    },
+    {
+      "path": "quantic/tools.py",
+      "sha256": "369301816dc173a241b9808dddc33c74711a2403b1646934ecb618cba3640e33"
+    },
+    {
+      "path": "quantic/web.py",
+      "sha256": "0e301945587ed48a043c536d92d50781fd21d9a46c83cce6e0c6071170e18f15"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "450047fbee0fd563ef427becb263595f4f9263787c09edd54c3392447aad1a9f"
+    },
+    {
+      "path": "scripts/check-database.py",
+      "sha256": "ae69c0b272b17ab482a82cd4cbe9b5c6654db81b75274b3ec5a1067192d159cf"
+    },
+    {
+      "path": "scripts/check-infra.py",
+      "sha256": "5394e15e111f7ee9685a9c512f2f2071afa5e7f5daca63491e9065648ed5ae0a"
+    },
+    {
+      "path": "scripts/deploy.py",
+      "sha256": "af676b3384b0cf6b4d8b4543a73bb9b12095d9ca58488bb327c264bfa18519ce"
+    },
+    {
+      "path": "scripts/init-secrets.py",
+      "sha256": "ded82f48ae3b88046d7be008f35533c063ff38734840f1448cee6cc79ebeb0ce"
+    },
+    {
+      "path": "sources.md",
+      "sha256": "085fd425f10d43d222a353d111a27a867ca68ebcb39c5e195cbc5c636090ce3b"
+    },
+    {
+      "path": "static/chat.css",
+      "sha256": "60d7e0f607c0bcd3dba976880c4a9596ae165caa604ed4e79e6d2f4a54c7dcef"
+    },
+    {
+      "path": "static/chat.js",
+      "sha256": "68a5576147b186d1164b16134ed35e067384d44c7431ea68746340d429f442ec"
+    },
+    {
+      "path": "static/index.html",
+      "sha256": "70c1c80ed19ea4a7b59c471769938ebf0617aa8a3972f0118b642005ee64dd4a"
+    },
+    {
+      "path": "static/widget/LICENSE",
+      "sha256": "782d2dc18a1ed9028ca992520f42b2e0b6187807da0d14455b8ae608e2e5692e"
+    },
+    {
+      "path": "static/widget/README.md",
+      "sha256": "eb78b00036ba98aaed29a1c275699873c47386e533855224411149754feed748"
+    },
+    {
+      "path": "static/widget/anythingllm-chat-widget.min.css",
+      "sha256": "d1fb1733044c923908cbbf839897fcced3ee5bd9c6ce066ca35822c79b7a5937"
+    },
+    {
+      "path": "static/widget/anythingllm-chat-widget.min.js",
+      "sha256": "de7a20594df81ff1e5c6719aa2fac31d9f7201636a636e179b7142a427ba3376"
+    },
+    {
+      "path": "tests/test_agent.py",
+      "sha256": "ee025e43f19ff76a6d495fc3571960eea32aa9b875c055083c90b147f9fd2c5a"
+    },
+    {
+      "path": "tests/test_auth.py",
+      "sha256": "cd1a02ff5c60a6d582318f3d960e742fe7b6c1829c5cd1771660d568b47ff96a"
+    },
+    {
+      "path": "tests/test_deploy.py",
+      "sha256": "782d2652eec2fc764b8efab0bc48424b61b86ebc780f780e7b0cdb3b66e10659"
+    },
+    {
+      "path": "tests/test_evaluation.py",
+      "sha256": "273b73416b8ea71b0160927b204e51aa6fc317c15c2e0019ec6d31d3c4c4f701"
+    },
+    {
+      "path": "tests/test_hr_data.py",
+      "sha256": "44d84616b5384f2c58b31f496d70a5c13fcc34f18145a5c1e7f1b4d99baac370"
+    },
+    {
+      "path": "tests/test_retrieval.py",
+      "sha256": "c459e0fb6a344727da9c5b832460427801c8996e36c2e9dda9536fbf2ad34450"
+    },
+    {
+      "path": "tests/test_tools.py",
+      "sha256": "d31263dd923ea01d4ac6ec3a90f61718b92a276063c313f9d08d80720dff9c82"
+    },
+    {
+      "path": "tests/test_web.py",
+      "sha256": "99f664dd5f85687a5f6330c45b57d8cdc885b22f353e4aeeef68b25bc01cf4ea"
+    }
+  ]
+}

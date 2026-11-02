@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quantic HR assistant</title>
+  <link rel="stylesheet" href="/static/chat.css?v=1">
+  <script src="/static/chat.js" defer></script>
+</head>
+<body>
+<header><div><p class="eyebrow">QUANTIC MSAIE · NORTHWIND TECHNOLOGIES</p><h1>HR policy assistant</h1></div><div><span id="identity"></span><a href="/cdn-cgi/access/logout">Sign out</a></div></header>
+<main>
+  <section class="intro"><p>Explore company policies and practical next steps using fictional employee records. Answers include policy evidence and the tools used.</p><p class="disclaimer">Educational demo. All employees are synthetic. This assistant provides guidance and drafts; managers and HR make approval decisions.</p></section>
+  <section class="toolbar" aria-label="Conversation settings">
+    <label for="employee">Synthetic employee</label><select id="employee" disabled></select>
+    <button id="pto" disabled>Try PTO guidance</button><button id="remote" disabled>Try remote-work guidance</button>
+  </section>
+  <p id="notice" role="status" aria-live="polite">Connecting…</p>
+  <div class="workspace">
+    <section id="chat-stage" class="chat-stage" aria-label="Chat"></section>
+    <aside aria-label="Answer evidence">
+      <h2>Evidence &amp; actions</h2>
+      <p id="evidence-empty">Ask a question to see cited policy snippets and the MCP tool calls behind the answer.</p>
+      <section id="citations" aria-label="Policy citations"></section>
+      <details id="trace-panel"><summary>Tool-call trace</summary><p>Operational steps only; no hidden model reasoning.</p><div id="trace"></div></details>
+    </aside>
+  </div>
+</main>
+</body>
+</html>

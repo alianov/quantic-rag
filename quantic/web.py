@@ -1,0 +1,195 @@
+"""AnythingLLM widget adapter and authenticated HR chat API."""
+import asyncio
+from dataclasses import dataclass, field
+import json
+from pathlib import Path
+import time
+from uuid import UUID, uuid4
+
+from fastapi import Depends, FastAPI, HTTPException, Request
+from fastapi.responses import FileResponse, JSONResponse, Response
+from fastapi.staticfiles import StaticFiles
+
+from quantic import agent
+from quantic.auth import current_user, write_user
+
+ROOT = Path(__file__).resolve().parents[1]
+app = FastAPI(title="Quantic HR assistant", docs_url=None, redoc_url=None, openapi_url=None)
+app.mount("/static", StaticFiles(directory=ROOT / "static"), name="static")
+
+
+@dataclass
+class Conversation:
+    employee_id: str
+    history: list = field(default_factory=list)
+    result: dict = field(default_factory=dict)
+    revision: int = 0
+    touched: float = field(default_factory=time.monotonic)
+    lock: asyncio.Lock = field(default_factory=asyncio.Lock)
+
+
+# ponytail: one worker, process-local demo history; add shared storage before scaling workers.
+sessions: dict[tuple[str, str], Conversation] = {}
+
+
+def employees():
+    records = json.loads((ROOT / "mock_data/employees.json").read_text())
+    return records if isinstance(records, list) else records["employees"]
+
+
+def conversation(user, session_id):
+    try:
+        if str(UUID(str(session_id))) != str(session_id):
+            raise ValueError()
+    except (ValueError, TypeError, AttributeError):
+        raise HTTPException(400, "A canonical session UUID is required") from None
+    now = time.monotonic()
+    for key in list(sessions):
+        if now - sessions[key].touched > 3600 and not sessions[key].lock.locked():
+            del sessions[key]
+    key = (user["sub"], str(session_id))
+    if key not in sessions:
+        if len(sessions) >= 256:
+            raise HTTPException(503, "Chat capacity reached; retry later")
+        sessions[key] = Conversation(employees()[0]["employee_id"])
+    sessions[key].touched = now
+    return sessions[key]
+
+
+def set_employee(state, employee_id):
+    if not isinstance(employee_id, str) or employee_id not in {row["employee_id"] for row in employees()}:
+        raise HTTPException(400, "Choose a listed synthetic employee")
+    if state.employee_id != employee_id:
+        state.employee_id = employee_id
+        state.history.clear()
+        state.result.clear()
+        state.revision += 1
+
+
+async def payload(request):
+    body = bytearray()
+    async for part in request.stream():
+        body.extend(part)
+        if len(body) > 16384:
+            raise HTTPException(413, "Request is too large")
+    try:
+        value = json.loads(body)
+        if not isinstance(value, dict):
+            raise ValueError()
+        return value
+    except (ValueError, TypeError):
+        raise HTTPException(400, "A JSON object is required") from None
+
+
+async def run_chat(user, session_id, message, employee_id=None):
+    if not isinstance(message, str) or not 0 < len(message.strip()) <= 4000:
+        raise HTTPException(400, "Message must contain 1–4000 characters")
+    state = conversation(user, session_id)
+    if state.lock.locked():
+        raise HTTPException(409, "This conversation already has a request running")
+    async with state.lock:
+        if employee_id is not None:
+            set_employee(state, employee_id)
+        revision = state.revision
+        result = await agent.answer(message.strip(), state.employee_id, history=list(state.history))
+        if state.revision != revision:
+            return {"answer": "The conversation changed while answering. Ask again for the selected employee.",
+                    "citations": [], "snippets": [], "trace": [], "status": "clarification"}
+        state.history.extend([{"role": "user", "content": message.strip()},
+                              {"role": "assistant", "content": result["answer"]}])
+        state.history[:] = state.history[-12:]
+        state.result = result
+        state.revision += 1
+        state.touched = time.monotonic()
+        return result
+
+
+@app.middleware("http")
+async def security_headers(request, call_next):
+    response = await call_next(request)
+    response.headers.update({"X-Content-Type-Options": "nosniff", "Referrer-Policy": "same-origin"})
+    response.headers.setdefault("Content-Security-Policy", "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'")
+    if not request.url.path.startswith("/static/"):
+        response.headers["Cache-Control"] = "no-store"
+    return response
+
+
+@app.get("/health")
+async def health():
+    try:
+        result = await asyncio.wait_for(agent.health(), timeout=10)
+        return JSONResponse(result, status_code=200 if result.get("status") == "ok" else 503)
+    except (TimeoutError, RuntimeError, OSError):
+        return JSONResponse({"status": "unavailable", "database": False, "mcp": False}, status_code=503)
+
+
+@app.get("/")
+@app.get("/chat")
+def chat_page(user=Depends(current_user)):
+    return FileResponse(ROOT / "static/index.html")
+
+
+@app.get("/api/me")
+def me(user=Depends(current_user)):
+    return {"authenticated": True, "user": user}
+
+
+@app.get("/api/employees")
+def employee_list(user=Depends(current_user)):
+    return {"employees": [{"employee_id": row["employee_id"], "name": row["name"]} for row in employees()]}
+
+
+@app.post("/api/chat")
+async def chat(request: Request, user=Depends(write_user)):
+    body = await payload(request)
+    return await run_chat(user, body.get("session_id"), body.get("message"), body.get("employee_id"))
+
+
+@app.get("/api/chat/state/{session_id}")
+async def state(session_id: str, user=Depends(current_user)):
+    state = conversation(user, session_id)
+    return {"employee_id": state.employee_id, "revision": state.revision, "busy": state.lock.locked(),
+            "result": state.result}
+
+
+@app.post("/api/chat/session/{session_id}")
+async def select_employee(session_id: str, request: Request, user=Depends(write_user)):
+    body = await payload(request)
+    state = conversation(user, session_id)
+    set_employee(state, body.get("employee_id"))
+    return {"employee_id": state.employee_id, "revision": state.revision}
+
+
+@app.get("/api/chat/embed/quantic-chat/{session_id}")
+async def history(session_id: str, user=Depends(current_user)):
+    return {"history": list(conversation(user, session_id).history)}
+
+
+@app.post("/api/chat/embed/quantic-chat/stream-chat")
+async def widget_chat(request: Request, user=Depends(write_user)):
+    body = await payload(request)
+    result = await run_chat(user, body.get("sessionId"), body.get("message"))
+    event = {"uuid": str(uuid4()), "type": "textResponse", "textResponse": result["answer"],
+             "sources": [], "close": True}
+    return Response("data: " + json.dumps(event) + "\n\n", media_type="text/event-stream")
+
+
+@app.delete("/api/chat/embed/quantic-chat/{session_id}")
+async def reset(session_id: str, user=Depends(write_user)):
+    state = conversation(user, session_id)
+    state.history.clear()
+    state.result.clear()
+    state.revision += 1
+    return {"success": True}
+
+
+@app.get("/api/policies/{document_id}")
+async def policy(document_id: str, user=Depends(current_user)):
+    from quantic.retrieval import policy_path
+    try:
+        path = await policy_path(document_id)
+    except (ValueError, KeyError, FileNotFoundError):
+        raise HTTPException(404, "Policy not found") from None
+    content_type = "application/pdf" if path.suffix.lower() == ".pdf" else "text/plain; charset=utf-8"
+    return FileResponse(path, media_type=content_type,
+                        headers={"Content-Security-Policy": "sandbox; default-src 'none'"})

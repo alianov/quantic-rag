@@ -1,116 +1,152 @@
 # Quantic RAG
 
-Infrastructure for the Quantic MSAIE fictional-company HR assistant. This first
-step starts PostgreSQL with pgvector and provisions restricted database roles.
-The application, LangChain agent, MCP tools, policy ingestion, and web login are
-not implemented by this infrastructure setup.
+A fictional Northwind HR assistant for the Quantic MSAIE project. It combines the
+AnythingLLM embedded chat widget, FastAPI, PostgreSQL/pgvector, and a bounded
+LangChain tool-calling loop. Each answer allows at most **eight MCP tool calls
+and 60 seconds**. The app shows policy citations, source snippets and tool traces.
 
-The PostgreSQL container settings and role-provisioning pattern are adapted from
-Tuttnauer RAG commit `5fb8b40`. There is no Box, file manager, or Keycloak service.
-The pgvector image is pinned to the same digest as that working setup.
+Two example workflows cover PTO eligibility and remote-work requests. The agent
+retrieves policy sections, checks fixed synthetic employee records and balances,
+and can draft an HR email. It never sends email, approves requests or changes a
+balance. The five tools run through FastMCP over stdio in the app container.
+Generation uses `gemini-3.6-flash`; embeddings use `gemini-embedding-001` with
+768 dimensions. Policy sources and attribution are in [corpus](corpus), with
+synthetic employee fixtures in [mock_data](mock_data).
 
-## Start locally or on the VM
+The Docker database setup reuses Tuttnauer RAG commit `5fb8b40`, including its
+pinned pgvector image and restricted database roles. The UI reuses its licensed
+AnythingLLM widget bundle. There is no Box, file manager or Keycloak service.
 
-Create an owner-only secrets directory **outside the repository**. Supply three
-independent, non-empty, single-line password files named
-`postgres_bootstrap_password`, `database_migrator_password`, and
-`database_runtime_password`. Do not put secret values in `.env`, Git, command
-arguments, or the application container. The directory must be readable by the
-Docker daemon; container-mounted files must be readable by their intended users.
+## Current status
+
+The application, migrations, ingestion, tests and deployment script are present.
+The existing VM database and volume have been preserved. At the last live
+embedding check, Google returned **HTTP 402: prepaid wallet funding required**.
+The user has been asked to fund it; live ingestion and real-model evaluation
+remain blocked until a successful retry. A billed API project does not by itself
+establish usable model quota. No free-tier availability is assumed.
+
+Public deployment, HTTPS, Cloudflare login and end-to-end acceptance are still
+pending. See [deployed.md](deployed.md) for the current host and DNS handoff, and
+[design-and-evaluation.md](design-and-evaluation.md) for the design and evaluation
+method. No live evaluation scores are claimed.
+
+## Run locally
+
+Use Python 3.13 and Docker Compose v2. This recipe starts a separate local
+PostgreSQL volume and runs Python on the host. It temporarily publishes the DB
+only on `127.0.0.1`; the production Compose configuration publishes no DB port.
+Keep the commands in one terminal and use an unused local port 5432.
 
 ```sh
-export QUANTIC_SECRET_DIR=/etc/quantic-rag/secrets
-python3 scripts/init-secrets.py
-docker compose up -d --wait postgres
-docker compose run --rm database_bootstrap
-docker compose ps
-python3 scripts/check-infra.py
-python3 scripts/check-database.py
+python3.13 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+export QUANTIC_LOCAL_DIR="$(mktemp -d "${TMPDIR:-/tmp}/quantic-rag-local.XXXXXX")"
+export QUANTIC_SECRET_DIR="$QUANTIC_LOCAL_DIR/secrets"
+.venv/bin/python scripts/init-secrets.py
+cat > "$QUANTIC_LOCAL_DIR/compose.local.yaml" <<'YAML'
+services:
+  postgres:
+    ports: ["127.0.0.1:5432:5432"]
+networks:
+  vector_db:
+    internal: false
+YAML
+dc() { docker compose -p quantic-rag-local -f compose.yaml -f "$QUANTIC_LOCAL_DIR/compose.local.yaml" "$@"; }
+dc up -d --wait postgres
+dc run --rm database_bootstrap
+export DATABASE_HOST=127.0.0.1 DATABASE_PORT=5432 DATABASE_NAME=quantic_rag
+DATABASE_MIGRATOR_PASSWORD_FILE="$QUANTIC_SECRET_DIR/database_migrator_password" \
+  .venv/bin/python -m quantic.migrate
+export DATABASE_PASSWORD_FILE="$QUANTIC_SECRET_DIR/database_runtime_password"
+export GEMINI_API_KEY_FILE="$QUANTIC_SECRET_DIR/gemini_api_key"
 ```
 
-The database is `quantic_rag`. It has the `vector` extension and an `app` schema;
-application tables will be added by migrations. PostgreSQL has no published port
-and uses an internal Docker network. The named `postgres_data` volume preserves
-data across container replacement. `docker compose down` retains it; do not use
-`--volumes` unless deliberately deleting the database.
+The override's `internal: false` is **local testing only**. Do not copy it to the
+VM. Provide the Gemini key as the named file below; the prompt hides input and
+the value is never a shell argument. Its parent directory is owner-only.
 
-The bootstrap job is repeatable, including for existing volumes. Its role and
-password updates run in one transaction. Re-run it after changing the migrator
-or runtime password files, then recreate the affected consumers. Changing the
-bootstrap password file does not rotate an existing database administrator's
-password; coordinate that separately. Never delete a volume to rotate passwords.
+```sh
+.venv/bin/python - <<'PY'
+from getpass import getpass
+import os
+from pathlib import Path
+key = getpass("Gemini API key: ").strip()
+if not key or "\n" in key or "\r" in key:
+    raise SystemExit("Expected one nonempty line")
+path = Path(os.environ["GEMINI_API_KEY_FILE"])
+with path.open("x") as stream:
+    stream.write(key + "\n")
+path.chmod(0o444)
+PY
+.venv/bin/python -m quantic.ingest
+APP_ENV=local .venv/bin/uvicorn quantic.web:app \
+  --host 127.0.0.1 --port 8041 --no-proxy-headers
+```
+
+Open http://127.0.0.1:8041. Ingestion needs a usable funded API credential. An
+empty index reports unavailable at `/health`; parsing alone can be checked with
+`.venv/bin/python -m quantic.ingest --check` without API calls.
+
+`APP_ENV=local` permits login bypass only when both the actual client address
+and requested hostname are loopback. A request sent through Docker's published
+port arrives from a bridge address, so it correctly fails this check. Use the
+host-Python command above for local chat. Production requires verified Cloudflare
+Access JWTs; plain identity headers are never sufficient.
+
+Stop the local DB with `dc stop postgres`. Keep the generated secret directory
+to reuse that local volume: new passwords do not match a previously initialized
+volume. Neither local shutdown nor deployment deletes the existing VM database.
 
 ## Secret boundaries
 
-| Consumer | Permitted secrets |
+Credentials are individual files outside the repository, never values in Git,
+`.env`, image layers or command arguments. On the VM they are under the root-only
+`/etc/quantic-rag/secrets` directory, with named read-only container mounts.
+
+| Consumer | Secret files |
 | --- | --- |
-| PostgreSQL | Bootstrap password only |
-| One-shot database provisioning | Bootstrap, migrator, and runtime passwords, because it provisions those roles |
-| Future migrations | Migrator password only |
-| Future application/MCP process | Runtime password and its model-provider API key only |
+| PostgreSQL | `postgres_bootstrap_password` |
+| Database role provisioning | Bootstrap, `database_migrator_password`, `database_runtime_password` |
+| One-shot migrations | `database_migrator_password` |
+| App and its MCP child; one-shot ingestion | `database_runtime_password`, `gemini_api_key` |
+| Caddy ingress | None |
 
-Each consumer receives named read-only file mounts, never the entire secrets
-directory. Host root and the Docker daemon remain trusted. The application must
-never receive bootstrap credentials. `quantic_runtime` can use `app` objects and
-has ordinary data access to tables created there by `quantic_migrator`, without
-schema creation, role administration, or database creation rights.
+Host root and the Docker daemon are trusted. The app never receives the bootstrap
+or migrator password. `init-secrets.py` creates missing database password files
+without printing or rotating existing values. Repeat provisioning after changing
+role passwords; never delete a volume to rotate a password. Changing a bootstrap
+password file does not rotate an existing database administrator password.
 
-## Confirmed application direction
+The provider key is held in Secret Manager as `quantic-rag-gemini-api-key` and in
+its VM file for app/ingest mounts. The VM has no service account and does not
+fetch credentials automatically. API project `funnelops-quantic-ai-20261101` is
+linked to the existing FunnelOps billing account with the user's approval.
+API usage, VM, disk and static IP charges are separate.
 
-- AnythingLLM embedded widget, FastAPI, one LangChain agent, and one FastMCP server
-  over stdio in the application container.
-- At most eight MCP tool calls per user request; proposed overall timeout is
-  60 seconds. These settings are documented in `.env.example` but are not yet
-  enforced by application code.
-- Gemini 3.6 Flash for generation and tool choice; `gemini-embedding-001` through
-  the Gemini Developer API free tier for embeddings.
-- Northwind policy documents with attribution, plus fixed synthetic employee
-  JSON. No policy documents or employee data have been imported yet.
-- PTO and remote-work guidance, with citations, snippets, and operational tool
-  traces. Email actions produce drafts only.
-- Cloudflare Access with an email allowlist and one-time codes at
-  `rag-quantic.druim.io`, backed by a small GCP VM in the FunnelOps project.
-
-The runnable infrastructure check verifies the rendered Compose secret matrix,
-closed host ports, internal network, read-only bind mounts, and shell syntax.
-It does not establish live SQL grants, cloud connectivity, or application readiness.
-
-## GCP host
-
-The infrastructure target is `quantic-rag` in FunnelOps project
-`sturdy-yen-505700-j0`, zone `us-central1-a`: an `e2-small` VM (2 GiB RAM)
-with a 20 GB standard persistent boot disk. The disk is retained if the VM is
-deleted. This size uses paid GCP resources; the embedding API free tier does
-not cover VM, disk, or external-IP costs.
-
-The dedicated `quantic-rag` network permits SSH only from Google's IAP range.
-OS Login is enabled, project-wide SSH keys are blocked, and the VM has no
-service account. No web or PostgreSQL ports are opened publicly. A public IP
-currently provides outbound internet access for installation and image pulls.
-The planned hostname and Cloudflare Access are not configured by this step.
+## Checks and deployment
 
 ```sh
-gcloud compute ssh quantic-rag --project=sturdy-yen-505700-j0 \
-  --zone=us-central1-a --account=support@funnelops.cv --tunnel-through-iap
+.venv/bin/python scripts/check-infra.py
+.venv/bin/python -m unittest discover -s tests
+node --check static/chat.js
 ```
 
-Docker installation is in `infra/startup.sh`; nonsecret resource settings are
-in `infra/gcp.json`. Infrastructure files deploy to `/opt/quantic-rag` and each
-secret file is held under the root-only `/etc/quantic-rag/secrets` directory.
-Individual files are readable inside their named container mounts; their host
-parent directory stays mode `0700`. Host root and Docker remain trusted.
+The infrastructure check renders Compose without live credentials. Tests use
+fake model responses for repeatable offline checks and exercise real MCP stdio;
+SQL integration checks additionally need `QUANTIC_TEST_DATABASE=1` and the local
+runtime database settings. See [evaluation/README.md](evaluation/README.md) for
+real-model runs and the separate review of answer quality.
 
-`init-secrets.py` creates random passwords only when a named file is absent.
-It never prints values or rotates existing files. On the VM, run these commands
-as root (or use `sudo env QUANTIC_SECRET_DIR=...`). `check-database.py` creates
-and removes its own uniquely named test table and verifies real runtime login,
-vector ranking, schema ownership, and restricted privileges.
+GitHub CI runs tests and builds the image. An authorized operator deploys through
+IAP after the latest push CI run for the **exact committed revision** succeeds:
 
-## Verified infrastructure
+```sh
+python3 scripts/deploy.py --account=support@funnelops.cv --edge
+```
 
-On 1 November 2026, the FunnelOps VM passed Compose isolation checks, real
-pgvector cosine retrieval, runtime-password authentication, schema ownership
-and restricted-privilege checks. Repeating role provisioning succeeded, and
-the database checks still passed after replacing the PostgreSQL container,
-confirming the volume retained database roles and the extension. No application
-or public chat endpoint is deployed yet.
+The script uploads only committed source, builds a versioned app image, migrates,
+ingests and waits for health before selecting the new release. CI has no VM
+administrator role. Deployment retains the PostgreSQL volume and the previous
+app release; migrations must remain compatible with app rollback. Funding and
+Cloudflare setup must be completed before public acceptance can pass.

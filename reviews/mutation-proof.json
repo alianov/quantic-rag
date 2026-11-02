@@ -1,0 +1,22 @@
+{
+  "snapshot": "/var/folders/3f/4d6hmqnx7ms215twcww3gdc40000gn/T/quantic-review-r3.rtwt2yeo",
+  "snapshot_digest": "857a5bc9f8be7a2ce042be6eaacc0867922fa435d81fd813c85cd1e345c50b75",
+  "manifest_all_files_verified": true,
+  "production_unchanged_from_r2": true,
+  "head_passes": [
+    "/private/tmp/quantic-qa-r3/auth-head-delta.log",
+    "/private/tmp/quantic-qa-r3/agent-head-delta.log",
+    "/private/tmp/quantic-qa-r3/pto-head-delta.log",
+    "/private/tmp/quantic-qa-r3/vector-head-delta.log"
+  ],
+  "final_replay_count": 48,
+  "counts": {
+    "killed": 401,
+    "real_gap_survivors": 0,
+    "equivalent_survivors": 3,
+    "cosmetic_survivors": 35,
+    "cleanup_survivors": 0,
+    "proven_impossible_survivors": 0
+  },
+  "all_boundaries_above_80": true
+}

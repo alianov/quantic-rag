@@ -44,13 +44,116 @@ services:
       postgres: {condition: service_healthy}
     logging: *logging
 
+
+  migrate:
+    image: ${QUANTIC_APP_IMAGE:-quantic-rag-app:local}
+    build: {context: .}
+    restart: "no"
+    user: "10001:10001"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    environment:
+      DATABASE_HOST: postgres
+      DATABASE_NAME: quantic_rag
+      DATABASE_USER: quantic_migrator
+      DATABASE_MIGRATOR_PASSWORD_FILE: /run/secrets/database_migrator_password
+    secrets: [database_migrator_password]
+    command: [python, -m, quantic.migrate]
+    tmpfs: ["/tmp:uid=10001,gid=10001,mode=1777,size=64m"]
+    networks: [vector_db]
+    depends_on:
+      database_bootstrap: {condition: service_completed_successfully}
+    logging: *logging
+
+  ingest:
+    image: ${QUANTIC_APP_IMAGE:-quantic-rag-app:local}
+    build: {context: .}
+    profiles: [ingest]
+    restart: "no"
+    user: "10001:10001"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    environment:
+      DATABASE_HOST: postgres
+      DATABASE_NAME: quantic_rag
+      DATABASE_USER: quantic_runtime
+      DATABASE_PASSWORD_FILE: /run/secrets/database_runtime_password
+      GEMINI_API_KEY_FILE: /run/secrets/gemini_api_key
+      EMBEDDING_MODEL: gemini-embedding-001
+    secrets: [database_runtime_password, gemini_api_key]
+    command: [python, -m, quantic.ingest]
+    tmpfs: ["/tmp:uid=10001,gid=10001,mode=1777,size=128m"]
+    networks: [vector_db, app_egress]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+    logging: *logging
+
+  app:
+    image: ${QUANTIC_APP_IMAGE:-quantic-rag-app:local}
+    build: {context: .}
+    init: true
+    restart: unless-stopped
+    user: "10001:10001"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    ports: ["127.0.0.1:8041:8041"]
+    environment:
+      APP_ENV: ${APP_ENV:-production}
+      PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:-https://rag-quantic.druim.io}
+      CF_ACCESS_TEAM_DOMAIN: ${CF_ACCESS_TEAM_DOMAIN:-}
+      CF_ACCESS_AUD: ${CF_ACCESS_AUD:-}
+      DATABASE_HOST: postgres
+      DATABASE_NAME: quantic_rag
+      DATABASE_USER: quantic_runtime
+      DATABASE_PASSWORD_FILE: /run/secrets/database_runtime_password
+      GEMINI_API_KEY_FILE: /run/secrets/gemini_api_key
+      GENERATION_MODEL: gemini-3.6-flash
+      EMBEDDING_MODEL: gemini-embedding-001
+      AGENT_MAX_TOOL_CALLS: "8"
+      AGENT_TIMEOUT_SECONDS: "60"
+    secrets: [database_runtime_password, gemini_api_key]
+    tmpfs: ["/tmp:uid=10001,gid=10001,mode=1777,size=128m"]
+    networks: [vector_db, app_egress]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8041/health', timeout=15)"]
+      interval: 30s
+      timeout: 20s
+      retries: 5
+      start_period: 30s
+    logging: *logging
+
+  edge:
+    image: caddy:2.10-alpine
+    profiles: [edge]
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    cap_add: [NET_BIND_SERVICE]
+    security_opt: [no-new-privileges:true]
+    ports: ["80:80", "443:443"]
+    environment: {PUBLIC_HOSTNAME: rag-quantic.druim.io}
+    volumes: ["./infra/Caddyfile:/etc/caddy/Caddyfile:ro", "caddy_data:/data", "caddy_config:/config"]
+    tmpfs: ["/tmp:mode=1777,size=32m"]
+    networks: [app_egress]
+    depends_on: [app]
+    logging: *logging
+
 networks:
   vector_db: {driver: bridge, internal: true}
+  app_egress: {driver: bridge}
 
 volumes:
   postgres_data:
+  caddy_data:
+  caddy_config:
 
 secrets:
   postgres_bootstrap_password: {file: "${QUANTIC_SECRET_DIR:?Set QUANTIC_SECRET_DIR outside the repository}/postgres_bootstrap_password"}
   database_migrator_password: {file: "${QUANTIC_SECRET_DIR:?}/database_migrator_password"}
   database_runtime_password: {file: "${QUANTIC_SECRET_DIR:?}/database_runtime_password"}
+  gemini_api_key: {file: "${QUANTIC_SECRET_DIR:?}/gemini_api_key"}

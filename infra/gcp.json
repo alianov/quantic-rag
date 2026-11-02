@@ -14,5 +14,11 @@
   "vm_service_account": null,
   "deployment_directory": "/opt/quantic-rag",
   "secret_directory": "/etc/quantic-rag/secrets",
-  "planned_hostname": "rag-quantic.druim.io"
+  "planned_hostname": "rag-quantic.druim.io",
+  "static_address_name": "quantic-rag-origin",
+  "external_ip_address": "34.136.219.140",
+  "web_ingress": "cloudflare-ip-ranges-only",
+  "model_api_project_id": "funnelops-quantic-ai-20261101",
+  "model_api_billing": "linked-existing-funnelops-billing",
+  "gemini_api_key_secret_id": "quantic-rag-gemini-api-key"
 }

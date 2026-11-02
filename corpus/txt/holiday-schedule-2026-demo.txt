@@ -1,0 +1,63 @@
+2026 U.S. DEMO HOLIDAY SCHEDULE
+=============================
+
+Document ID: POL-HR-004-2026
+Version: demo-1.0
+Effective Date: January 1, 2026
+Owner: Fictional Northwind People Operations (Quantic project adaptation)
+
+1. SYNTHETIC SCOPE AND PRECEDENCE
+--------------------------------
+This is an explicitly synthetic company calendar authored for this educational
+application. It is not an official public-holiday schedule or legal guidance.
+It extends the fictional Northwind 2025 Holiday Schedule (POL-HR-004) for the
+U.S. demo employees and the 2026 calendar year only. Use this document for 2026
+U.S. date calculations; do not reuse the 2025 dates. Other policy provisions
+remain unchanged. The application contains no 2026 non-U.S. employee calendar.
+
+2. FIXED COMPANY HOLIDAYS
+------------------------
+2026-01-01: New Year's Day
+2026-01-19: Martin Luther King Jr. Day
+2026-02-16: Presidents' Day
+2026-05-25: Memorial Day
+2026-06-19: Juneteenth
+2026-07-03: Independence Day (company observed)
+2026-09-07: Labor Day
+2026-10-12: Indigenous Peoples' Day
+2026-11-11: Veterans Day
+2026-11-26: Thanksgiving Day
+2026-11-27: Day after Thanksgiving
+2026-12-25: Christmas Day
+
+3. WINTER CLOSURE
+-----------------
+U.S. demo offices are additionally closed on:
+2026-12-24: Winter closure
+2026-12-28: Winter closure
+2026-12-29: Winter closure
+2026-12-30: Winter closure
+2026-12-31: Winter closure
+
+These days and the fixed company holidays
+do not consume PTO. This dataset does not establish the 2027 calendar.
+Any coverage exception must be confirmed with the manager; the demo cannot
+approve an exception or invent an on-call compensation rate.
+
+4. BUSINESS DAYS AND EMPLOYEE SCHEDULES
+--------------------------------------
+Company business days are Monday through Friday excluding the dates listed
+above. PTO is charged only for an employee's scheduled work days that are not
+company holidays or closure days. A full scheduled day consumes one day of the
+employee's fixed balance; no PTO is charged for a non-working day. The synthetic
+part-time employee E005 works Monday, Wednesday and Friday, eight hours each.
+Balances are fixed illustrative snapshots as of 2026-11-01, not a live accrual
+ledger. This calendar does not override the PTO notice, blackout, probation or
+manager-approval requirements in POL-HR-001. The assistant gives guidance and
+drafts only; it never approves leave or updates balances.
+
+5. FIXTURE METADATA
+------------------
+The exact same holiday dates and names are stored in mock_data/holidays.json.
+All employee profiles are fictional, employed in the United States, and use
+their explicit work_days and hours_per_day schedule in mock_data/employees.json.
