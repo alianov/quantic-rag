@@ -48,7 +48,16 @@ All **50 daily attempts were used on 2026-11-02 in Los Angeles**, including
 failures, with no reset or exemption. A 51st request was denied before MCP/model
 work. The allowance renews at Los Angeles midnight.
 
-Public DNS, HTTPS and Cloudflare reviewer/grader login remain the user handoff.
+The user confirmed proxied DNS and the two-email Cloudflare Access app/policy.
+The app now has the Access issuer/audience, can fetch its signing keys, and
+rejects missing or invalid login tokens with 401; its internal health check passes.
+Native Caddy HTTPS is verified with a Let's Encrypt certificate. Main Access
+protection is restored: the root, chat API, health and widget routes redirect to
+login. Cloudflare Full (strict) is owner-confirmed. The owner configured a narrow
+certificate-renewal Bypass app, but its HTTPS path still redirects to Access;
+renewal routing needs correction. An authenticated reviewer/grader login remains
+unverified. See the
+[sanitized runtime proof](reviews/cloudflare-access-runtime-proof.json).
 The human-recorded 7–10 minute demo is also pending. See [deployed.md](deployed.md)
 for the handoff and [design-and-evaluation.md](design-and-evaluation.md) for the
 design. Infrastructure success does not establish reliable HR advice or public

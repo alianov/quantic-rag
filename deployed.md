@@ -1,13 +1,17 @@
 # Deployment and handoff
 
 **Infrastructure is deployed; answer quality remains limited.** The last
-live-model batch used `51d90ad`, with [passing push CI](https://github.com/alianov/quantic-rag/actions/runs/41526285300).
+live-model batch used `51d90ad`; the later deployed source `e35b010` has
+[passing push CI](https://github.com/alianov/quantic-rag/actions/runs/41531981446).
 The app is healthy and Caddy is running. Native keyless Vertex ingestion,
 metadata boot ordering and host/container identity isolation passed.
 Two metered 25-attempt trials were recorded and AI-reviewed; the second passed
 13/25 cases overall and completed 19/25 workflows. See the
 [evaluation summary](evaluation/results/summary.md), including its citation and
-mixed-version limits. Public DNS, HTTPS and grader login are still pending.
+mixed-version limits. The user has set proxied DNS and the Access app/policy.
+Native origin HTTPS and app health are verified. Main Access protection is
+restored, but certificate-renewal routing still redirects to Access. An
+authenticated reviewer/grader login remains unverified.
 
 | Resource | Current setting |
 | --- | --- |
@@ -25,35 +29,53 @@ mixed-version limits. Public DNS, HTTPS and grader login are still pending.
 
 ## DNS and Cloudflare Access handoff
 
-The user will create a **proxied A record** for `rag-quantic.druim.io` pointing to
-`34.136.219.140`. The optional Caddy edge serves the origin over HTTPS after DNS
-and certificate validation succeed. Use Cloudflare SSL/TLS **Full (strict)** once
-the valid origin certificate is issued. A certificate attempt or a DNS record
-alone does not establish a working application.
+The user confirmed the **proxied A record** for `rag-quantic.druim.io` pointing to
+`34.136.219.140`, and a self-hosted Access app covering the hostname. The
+owner-confirmed policy allows exactly `projects@quantic.edu` and
+`alianov@gmail.com`. After removing the temporary whole-host Bypass, the root,
+`/api/chat`, `/health` and `/static/chat.js` all return 302 redirects to
+`druim.cloudflareaccess.com` with the configured audience;
+the two-email policy has not been independently read back through the API.
 
-Let Caddy finish certificate issuance before enabling Access. Otherwise Access
-can intercept the ACME HTTP challenge. Protected app routes stay closed while
-the Access settings are missing.
+The optional Caddy edge retains native automatic HTTPS. With the whole-host
+Access Bypass temporarily enabled, Caddy obtained a production Let's Encrypt
+certificate using HTTP-01 validation. Native origin TLS 1.3 passed standard-root
+and hostname verification for `rag-quantic.druim.io`; the issuer is Let's Encrypt
+YE1. It expires **2027-02-01 01:12:15 UTC** (**2027-01-31 17:12:15 PST**).
+During certificate issuance, public HTTPS `/health` returned 200 with the database,
+MCP, 16 indexed documents and all five tools available; the anonymous public root
+returned 401 from the app. With Access restored, both now redirect to login.
+No Origin CA certificate or additional secret mount is deployed. See the
+[sanitized runtime proof](reviews/cloudflare-access-runtime-proof.json).
 
-In Cloudflare Zero Trust, create a self-hosted Access application covering the
-entire hostname, including `/api`. Enable email one-time codes and allow only
-the intended reviewer emails, including the grader. Add these **nonsecret**
-settings to root-owned `/etc/quantic-rag/app.env` on the VM:
+The owner configured a second self-hosted Access app for the certificate-challenge
+path with **Bypass Everyone**, removed Bypass from the main hostname app, and
+confirmed Cloudflare SSL/TLS **Full (strict)** mode. Protected routes pass the
+login-redirect check, but renewal routing does not: an HTTP probe of
+`/.well-known/acme-challenge/quantic-final-probe` returns 301 to HTTPS, then the
+HTTPS path returns 302 to Access. The narrow app's routing needs correction and
+another probe before unattended renewal can be claimed. The allowlist and SSL
+mode are owner-confirmed; neither has been independently read back through the API.
+
+The following **nonsecret** settings are configured in root-owned
+`/etc/quantic-rag/app.env` on the VM:
 
 ```dotenv
 APP_ENV=production
 PUBLIC_ORIGIN=https://rag-quantic.druim.io
-CF_ACCESS_TEAM_DOMAIN=YOUR-TEAM.cloudflareaccess.com
-CF_ACCESS_AUD=YOUR-APPLICATION-AUDIENCE
+CF_ACCESS_TEAM_DOMAIN=druim.cloudflareaccess.com
+CF_ACCESS_AUD=da2c0505a9a0e0eb065c4471f4dc4d6901554c797e1efa4e7576ae7932c3a114
 ```
 
 The recorded trials are preserved under `evaluation/results`. Save any new
 partial report before app recreation. Recreate the app using its deployed
 release after changing Access settings.
-Public chat and policy access remain blocked until Access is configured and a
-valid signed JWT is presented. The app checks issuer, audience, signature and
-expiry. Never enable local mode on the VM to bypass this handoff. `/health`
-checks database/MCP/index availability without calling the generation model.
+The app can fetch the configured team's two signing keys. Missing or invalid Access
+tokens now return 401, and the internal `/health` check passes. Public chat and
+policy access require a valid signed Access JWT. The app checks issuer, audience,
+signature and expiry; those app checks also held during the temporary edge Bypass.
+Never enable local mode on the VM to bypass this handoff. `/health` checks
+database/MCP/index availability without calling the generation model.
 
 ## Operator deployment after green CI
 
@@ -133,10 +155,10 @@ disabled and staged files removed; no wallet-funding success is claimed.
 
 ## Remaining handoff
 
-1. Complete the proxied DNS, valid origin HTTPS and Cloudflare Access setup above.
+1. Correct and verify the narrow certificate-renewal Bypass routing above.
    Verify permitted and denied reviewer/grader access, protected source routes,
-   same-origin writes and public health. Missing Access settings currently fail
-   closed; public SSO is not recorded as complete.
+   same-origin writes and public health. Public SSO is not recorded as complete;
+   the owner confirmed DNS and the two-email Access policy.
 2. Use the exact tested commit for any demo and disclose the material citation,
    refusal and omitted-detail limitations. The live trial scores remain as
    recorded even if a validator replay later accepts a held response.
