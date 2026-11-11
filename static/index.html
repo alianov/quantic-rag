@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Quantic HR assistant</title>
-  <link rel="stylesheet" href="/static/chat.css?v=1">
-  <script src="/static/chat.js" defer></script>
+  <link rel="stylesheet" href="/static/chat.css?v=2">
+  <script src="/static/chat.js?v=2" defer></script>
 </head>
 <body>
 <header><div><p class="eyebrow">QUANTIC MSAIE · NORTHWIND TECHNOLOGIES</p><h1>HR policy assistant</h1></div><div><span id="identity"></span><a href="/cdn-cgi/access/logout">Sign out</a></div></header>
@@ -17,13 +17,10 @@
   <p id="notice" role="status" aria-live="polite">Connecting…</p>
   <div class="workspace">
     <section id="chat-stage" class="chat-stage" aria-label="Chat"></section>
-    <aside aria-label="Answer evidence">
-      <h2>Evidence &amp; actions</h2>
-      <p id="evidence-empty">Ask a question to see cited policy snippets and the MCP tool calls behind the answer.</p>
+    <section id="chat-results" class="chat-results" aria-label="Answer details" hidden>
       <section id="drafts" aria-label="Draft emails"></section>
-      <section id="citations" aria-label="Policy citations"></section>
-      <details id="trace-panel"><summary>Tool-call trace</summary><p>Operational steps only; no hidden model reasoning.</p><div id="trace"></div></details>
-    </aside>
+      <details id="trace-panel" hidden><summary>Tool-call trace</summary><p>Operational steps only; no hidden model reasoning.</p><div id="trace"></div></details>
+    </section>
   </div>
 </main>
 </body>

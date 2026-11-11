@@ -22,18 +22,7 @@
     if (state.revision === revision) return;
     revision = state.revision;
     const result = state.result || {};
-    $("drafts").replaceChildren(); $("citations").replaceChildren(); $("trace").replaceChildren();
-    const citations = Array.isArray(result.citations) ? result.citations : [];
-    $("evidence-empty").hidden = Boolean(result.answer);
-    citations.forEach(source => {
-      const card = document.createElement("article");
-      card.append(element("h3", source.title || source.document_id || "Policy"));
-      const link = element("a", [source.document_id, source.section, source.page_start ? `page ${source.page_start}` : ""].filter(Boolean).join(" · "));
-      link.href = `/api/policies/${encodeURIComponent(source.document_id)}` + (source.page_start ? `#page=${Number(source.page_start)}` : "");
-      link.target = "_blank"; link.rel = "noopener noreferrer";
-      card.append(link, element("p", source.snippet || source.text || ""));
-      $("citations").append(card);
-    });
+    $("drafts").replaceChildren(); $("trace").replaceChildren();
     (Array.isArray(result.trace) ? result.trace : []).forEach((step, index) => {
       if (step.name === "draft_hr_email" && step.result?.draft_only === true && step.result.sent === false) {
         const draft = step.result;
@@ -47,6 +36,7 @@
       item.append(element("pre", JSON.stringify(step, null, 2))); $("trace").append(item);
     });
     $("trace-panel").hidden = !Array.isArray(result.trace) || !result.trace.length;
+    $("chat-results").hidden = !$("drafts").children.length && $("trace-panel").hidden;
     notice(state.busy ? "Preparing a grounded answer…" : allowance);
   }
   async function syncEmployee() {

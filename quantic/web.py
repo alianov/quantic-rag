@@ -3,7 +3,9 @@ import asyncio
 from dataclasses import dataclass, field
 import json
 from pathlib import Path
+from string import punctuation
 import time
+from urllib.parse import quote
 from uuid import UUID, uuid4
 
 from fastapi import Depends, FastAPI, HTTPException, Request
@@ -81,6 +83,32 @@ async def payload(request):
         raise HTTPException(400, "A JSON object is required") from None
 
 
+def widget_text(answer, citations=()):
+    """Attach each reply's sources for display, without changing the model's history."""
+    def plain(value):
+        return str(value).translate(str.maketrans({mark: "\\" + mark for mark in punctuation}))
+
+    sources = []
+    for source in citations:
+        if not isinstance(source, dict) or not isinstance(source.get("document_id"), str) or not source["document_id"]:
+            continue
+        document_id = source["document_id"]
+        title = " ".join(str(source.get("title") or document_id).split())
+        labels = [document_id, source.get("section")]
+        url = "/api/policies/" + quote(document_id, safe="")
+        page = source.get("page_start")
+        if type(page) is int and page > 0:
+            labels.append(f"page {page}")
+            url += f"#page={page}"
+        label = " · ".join(" ".join(str(value).split()) for value in labels if value)
+        entry = f"**{plain(title)}**\n\n[{plain(label)}]({url})"
+        snippet = str(source.get("snippet") or source.get("text") or "")[:500]
+        if snippet:
+            entry += "\n\n" + "\n".join("> " + plain(line) for line in snippet.splitlines())
+        sources.append(entry)
+    return answer + "\n\n### Sources\n\n" + "\n\n".join(sources) if sources else answer
+
+
 async def run_chat(user, session_id, message, employee_id=None):
     if not isinstance(message, str) or not 0 < len(message.strip()) <= 4000:
         raise HTTPException(400, "Message must contain 1–4000 characters")
@@ -96,7 +124,8 @@ async def run_chat(user, session_id, message, employee_id=None):
             return {"answer": "The conversation changed while answering. Ask again for the selected employee.",
                     "citations": [], "snippets": [], "trace": [], "status": "clarification"}
         state.history.extend([{"role": "user", "content": message.strip()},
-                              {"role": "assistant", "content": result["answer"]}])
+                              {"role": "assistant", "content": result["answer"],
+                               "citations": result.get("citations", [])}])
         state.history[:] = state.history[-12:]
         state.result = result
         state.revision += 1
@@ -162,14 +191,19 @@ async def select_employee(session_id: str, request: Request, user=Depends(write_
 
 @app.get("/api/chat/embed/quantic-chat/{session_id}")
 async def history(session_id: str, user=Depends(current_user)):
-    return {"history": list(conversation(user, session_id).history)}
+    return {"history": [
+        {"role": item["role"], "content": widget_text(item["content"], item.get("citations", []))
+         if item["role"] == "assistant" else item["content"]}
+        for item in conversation(user, session_id).history
+    ]}
 
 
 @app.post("/api/chat/embed/quantic-chat/stream-chat")
 async def widget_chat(request: Request, user=Depends(write_user)):
     body = await payload(request)
     result = await run_chat(user, body.get("sessionId"), body.get("message"))
-    event = {"uuid": str(uuid4()), "type": "textResponse", "textResponse": result["answer"],
+    event = {"uuid": str(uuid4()), "type": "textResponse",
+             "textResponse": widget_text(result["answer"], result.get("citations", [])),
              "sources": [], "close": True}
     return Response("data: " + json.dumps(event) + "\n\n", media_type="text/event-stream")
 

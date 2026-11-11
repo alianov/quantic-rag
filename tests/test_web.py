@@ -15,6 +15,7 @@ ROSTER = [{"employee_id": "E001", "name": "Example One"}, {"employee_id": "E002"
 RESULT = {"answer": "Five days remain [c1].", "citations": [{"id": "c1", "document_id": "PTO", "title": "PTO", "snippet": "Manager approval is required."}],
           "snippets": [{"id": "c1", "snippet": "Manager approval is required."}],
           "trace": [{"tool": "check_pto_balance", "arguments": {"employee_id": "E001"}, "result": {"available_days": 5}}], "status": "ok"}
+DISPLAY = "Five days remain [c1].\n\n### Sources\n\n**PTO**\n\n[PTO](/api/policies/PTO)\n\n> Manager approval is required\\."
 
 
 async def fake_answer(question, employee_id, history=None):
@@ -41,12 +42,56 @@ class WebTests(unittest.TestCase):
                                     json={"message": "Can I take Friday off?", "sessionId": self.sid})
         self.assertEqual(response.status_code, 200)
         event = json.loads(response.text.removeprefix("data: ").strip())
-        self.assertEqual(event["textResponse"], RESULT["answer"])
+        self.assertEqual(event["textResponse"], DISPLAY)
         self.assertTrue(event["close"])
         state = self.client.get("/api/chat/state/" + self.sid).json()
         self.assertEqual(state["result"]["citations"], RESULT["citations"])
         self.assertEqual(state["result"]["trace"], RESULT["trace"])
-        self.assertEqual(self.client.get("/api/chat/embed/quantic-chat/" + self.sid).json()["history"][0]["role"], "user")
+        self.assertEqual(self.client.get("/api/chat/embed/quantic-chat/" + self.sid).json()["history"],
+                         [{"role": "user", "content": "Can I take Friday off?"},
+                          {"role": "assistant", "content": DISPLAY}])
+
+    def test_sources_stay_with_each_reply_and_out_of_model_history(self):
+        second = {**RESULT, "answer": "Use company equipment [c2].", "citations": [{
+            "id": "c2", "document_id": "POL/SEC", "title": "Security", "section": "4. Devices",
+            "page_start": 2, "snippet": "Use the company laptop.", "url": "https://untrusted.invalid/source",
+        }]}
+        self.answer_mock.side_effect = [RESULT.copy(), second]
+        for message in ("PTO?", "Equipment?"):
+            self.client.post("/api/chat/embed/quantic-chat/stream-chat", headers=self.headers,
+                             json={"message": message, "sessionId": self.sid})
+        expected_second = ("Use company equipment [c2].\n\n### Sources\n\n**Security**\n\n"
+                           "[POL\\/SEC · 4\\. Devices · page 2](/api/policies/POL%2FSEC#page=2)\n\n"
+                           "> Use the company laptop\\.")
+        entries = self.client.get("/api/chat/embed/quantic-chat/" + self.sid).json()["history"]
+        self.assertEqual(entries, [{"role": "user", "content": "PTO?"},
+                                   {"role": "assistant", "content": DISPLAY},
+                                   {"role": "user", "content": "Equipment?"},
+                                   {"role": "assistant", "content": expected_second}])
+        raw_history = self.answer_mock.call_args_list[1].kwargs["history"]
+        self.assertEqual(raw_history[1]["content"], RESULT["answer"])
+        self.assertEqual(raw_history[1]["citations"], RESULT["citations"])
+        self.assertEqual(next(iter(web.sessions.values())).history[1]["content"], RESULT["answer"])
+        self.assertEqual(self.client.get("/api/chat/state/" + self.sid).json()["result"], second)
+        self.assertEqual(self.client.delete("/api/chat/embed/quantic-chat/" + self.sid,
+                                           headers=self.headers).json(), {"success": True})
+        self.assertEqual(self.client.get("/api/chat/embed/quantic-chat/" + self.sid).json(), {"history": []})
+
+    def test_source_display_escapes_untrusted_markdown_and_uses_internal_links(self):
+        citation = {"document_id": "PTO](https://evil.invalid)",
+                    "title": "[Title](https://evil.invalid)\n<img src=x>",
+                    "section": "# Rules", "page_start": True,
+                    "snippet": "![image](https://evil.invalid)\n<script>alert(1)</script>\n### Fake heading",
+                    "url": "javascript:unsafe()"}
+        expected = ("Answer.\n\n### Sources\n\n"
+                    "**\\[Title\\]\\(https\\:\\/\\/evil\\.invalid\\) \\<img src\\=x\\>**\n\n"
+                    "[PTO\\]\\(https\\:\\/\\/evil\\.invalid\\) · \\# Rules]"
+                    "(/api/policies/PTO%5D%28https%3A%2F%2Fevil.invalid%29)\n\n"
+                    "> \\!\\[image\\]\\(https\\:\\/\\/evil\\.invalid\\)\n"
+                    "> \\<script\\>alert\\(1\\)\\<\\/script\\>\n> \\#\\#\\# Fake heading")
+        self.assertEqual(web.widget_text("Answer.", [citation]), expected)
+        self.assertEqual(web.widget_text("Clarify dates.", []), "Clarify dates.")
+        self.assertEqual(web.widget_text("No evidence.", [None, "invalid", {"document_id": None}]), "No evidence.")
 
     def test_employee_change_clears_history_and_invalid_ids_are_rejected(self):
         self.client.post("/api/chat", headers=self.headers, json={"message": "PTO?", "session_id": self.sid})

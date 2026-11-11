@@ -33,6 +33,9 @@ async function main() {
   });
   await new Promise(resolve => setImmediate(resolve));
   assert.equal(get("drafts").children.length, 1, "Only an unsent draft may be previewed");
+  assert.equal(get("chat-results").hidden, false, "Answer details must show the draft and trace");
+  assert.equal(get("trace-panel").hidden, false, "Tool-call trace must remain available");
+  assert.equal(get("trace").children.length, 3, "Keep all operational trace entries");
   const card = get("drafts").children[0];
   assert.equal(card.children[0].textContent, "Draft email · Not sent");
   assert.equal(card.children.find(child => child.tag === "pre").textContent, draft.body);
@@ -40,6 +43,9 @@ async function main() {
   state = {employee_id: "E004", revision: 2, busy: false, result: {}};
   await timers.shift()();
   assert.equal(get("drafts").children.length, 0, "Reset/employee changes must clear the old draft");
-  console.log("Draft preview check passed: plain text, unsent only, cleared on reset.");
+  assert.equal(get("trace").children.length, 0, "Reset must clear old tool results");
+  assert.equal(get("trace-panel").hidden, true);
+  assert.equal(get("chat-results").hidden, true, "Hide empty answer details");
+  console.log("Draft and trace check passed: plain text, unsent only, trace retained, reset clears both.");
 }
 main().catch(error => { console.error(error); process.exitCode = 1; });
