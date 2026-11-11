@@ -13,9 +13,9 @@ async def search_policy_documents(query: str, k: int = 5) -> dict:
 
 
 @mcp.tool
-async def get_policy_section(document_id: str, section: str) -> dict:
-    """Read every chunk of an exact policy section. Use document ID and heading returned by policy search."""
-    return await retrieval.get_policy_section(document_id, section)
+async def get_policy_section(source_id: str) -> dict:
+    """Read the complete section containing a source ID returned by policy search. Copy its id exactly; never guess headings."""
+    return await retrieval.get_policy_section(source_id)
 
 
 @mcp.tool

@@ -134,6 +134,18 @@ class WebTests(unittest.TestCase):
             self.assertEqual(self.client.get("/health").json(), {"status": "ok", "database": True, "mcp": True, "indexed_documents": 16})
         self.assertEqual(self.answer_mock.call_count, 0)
 
+    def test_health_allows_readiness_to_finish_within_its_own_budget(self):
+        async def slow_health():
+            await asyncio.sleep(10.05)
+            return {"status": "ok", "database": True, "mcp": True, "indexed_documents": 16}
+
+        with patch.object(web.agent, "health", side_effect=slow_health):
+            response = self.client.get("/health")
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json(), {"status": "ok", "database": True, "mcp": True,
+                                           "indexed_documents": 16})
+        self.assertEqual(self.answer_mock.call_count, 0)
+
 
 class SessionTests(unittest.IsolatedAsyncioTestCase):
     async def asyncSetUp(self):

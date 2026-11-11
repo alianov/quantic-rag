@@ -1,0 +1,8 @@
+{
+  "checked_at_los_angeles": "2026-11-11T14:38:53.372016-08:00",
+  "repository": "alianov/quantic-rag",
+  "quantic_grader_permission": "none",
+  "pending_invitation": false,
+  "method": "Read-only GitHub REST via authenticated gh CLI; connector permission lookup returned null. No invitations or permission changes made.",
+  "repository_private": true
+}

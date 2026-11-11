@@ -146,7 +146,7 @@ async def security_headers(request, call_next):
 @app.get("/health")
 async def health():
     try:
-        result = await asyncio.wait_for(agent.health(), timeout=10)
+        result = await agent.health()
         return JSONResponse(result, status_code=200 if result.get("status") == "ok" else 503)
     except (TimeoutError, RuntimeError, OSError):
         return JSONResponse({"status": "unavailable", "database": False, "mcp": False}, status_code=503)

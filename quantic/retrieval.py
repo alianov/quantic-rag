@@ -1,5 +1,6 @@
 """Exact cosine retrieval, shared by every policy access path."""
 import hashlib
+import re
 from urllib.parse import quote
 
 import psycopg
@@ -37,18 +38,20 @@ ORDER BY distance,c.chunk_id LIMIT %s
         return {"sources": [evidence(row) for row in await cursor.fetchall()]}
 
 
-async def get_policy_section(document_id: str, section: str):
-    if not isinstance(document_id, str) or not 1 <= len(document_id) <= 80 or not isinstance(section, str) or not 1 <= len(section) <= 300:
-        raise ValueError("A document ID and section heading are required")
+async def get_policy_section(source_id: str):
+    if not isinstance(source_id, str) or not re.fullmatch(r"c_[a-f0-9]{20}", source_id):
+        raise ValueError("A source ID returned by policy search is required")
     async with await psycopg.AsyncConnection.connect(**database_parameters(), row_factory=dict_row) as connection:
         cursor = await connection.execute(f"""
-SELECT {FIELDS} FROM app.policy_chunks c JOIN app.policy_versions v USING(version_id)
-WHERE v.active AND v.document_id=%s AND c.section=%s
+SELECT {FIELDS} FROM app.policy_chunks a
+JOIN app.policy_chunks c ON c.version_id=a.version_id AND c.section=a.section
+JOIN app.policy_versions v ON v.version_id=c.version_id
+WHERE v.active AND a.chunk_id=%s
 ORDER BY c.ordinal
-""", (document_id, section))
+""", (source_id,))
         rows = await cursor.fetchall()
         if not rows:
-            return {"error": "section_not_found", "message": "Search for the exact document ID and section heading first."}
+            return {"error": "section_not_found", "message": "Search current policies and pass a returned source ID."}
         return {"sources": [evidence(row) for row in rows]}
 
 

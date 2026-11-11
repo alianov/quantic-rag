@@ -120,9 +120,9 @@ services:
     depends_on:
       migrate: {condition: service_completed_successfully}
     healthcheck:
-      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8041/health', timeout=15)"]
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8041/health', timeout=20)"]
       interval: 30s
-      timeout: 20s
+      timeout: 25s
       retries: 5
       start_period: 30s
     logging: *logging

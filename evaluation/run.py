@@ -38,8 +38,15 @@ def operational_response(response):
              if key in response}
     trace_keys = {'tool', 'name', 'tool_name', 'arguments', 'input', 'result',
                   'output', 'status', 'error', 'duration_ms', 'elapsed_ms'}
-    saved['trace'] = [{key: value for key, value in event.items() if key in trace_keys}
-                      for event in response.get('trace', []) if isinstance(event, dict)]
+    saved['trace'] = []
+    for event in response.get('trace', []):
+        if not isinstance(event, dict):
+            continue
+        item = {key: value for key, value in event.items() if key in trace_keys}
+        if isinstance(event.get('causes'), list):
+            item['causes'] = [{key: cause[key] for key in ('error', 'cause_error', 'status_code') if key in cause}
+                              for cause in event['causes'] if isinstance(cause, dict)]
+        saved['trace'].append(item)
     return saved
 
 
@@ -71,15 +78,23 @@ def fixture_hashes():
 
 
 async def run(args):
+    cases = json.loads((ROOT / 'evaluation/cases.json').read_text())
+    selected = set(getattr(args, 'case_ids', None) or ())
+    if selected:
+        unknown = selected - {case['id'] for case in cases}
+        if unknown:
+            raise ValueError('Unknown evaluation case IDs: ' + ', '.join(sorted(unknown)))
+        cases = [case for case in cases if case['id'] in selected]
+    cases = cases[:args.limit]
     if args.retrieval_only:
         from quantic.retrieval import search_policy_documents
     else:
         from quantic.agent import answer
-    cases = json.loads((ROOT / 'evaluation/cases.json').read_text())[:args.limit]
     before = fixture_hashes()
     report = {'run_started_utc': datetime.now(timezone.utc).isoformat(),
               'mode': 'retrieval_only' if args.retrieval_only else 'live_agent',
               'retrieval_k': args.retrieval_k if args.retrieval_only else None,
+              'case_ids': [case['id'] for case in cases],
               'data_snapshot': '2026-11-01', 'records': [],
               'review_status': 'PENDING',
               'review_metrics': {metric: 'PENDING' for metric in REVIEW_METRICS}}
@@ -122,6 +137,7 @@ async def run(args):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--limit', type=int, choices=range(1, 26), default=25, metavar='1..25')
+    parser.add_argument('--case-ids', nargs='+', help='Run only these fixed case IDs, in original case-file order')
     parser.add_argument('--output', type=Path, default=ROOT / 'evaluation/results' /
                         ('run-' + datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ') + '.json'))
     parser.add_argument('--retrieval-only', action='store_true', help='Measure real retrieval; do not invoke the answer agent')

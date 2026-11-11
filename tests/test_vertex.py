@@ -8,6 +8,7 @@ from unittest.mock import AsyncMock, MagicMock, patch
 
 from google.auth.credentials import AnonymousCredentials
 from google.auth.exceptions import DefaultCredentialsError
+from langchain_core.messages import HumanMessage
 
 from quantic import agent, config, embeddings
 
@@ -55,6 +56,8 @@ class VertexSettingsTests(unittest.TestCase):
             self.assertEqual(parameters["location"], location)
             self.assertIsNone(parameters.get("api_key"))
         self.assertEqual(chat_client.call_args.kwargs["model"], "gemini-3.6-flash")
+        self.assertEqual(chat_client.call_args.kwargs["retries"], 2)
+        self.assertEqual(chat_client.call_args.kwargs["request_timeout"], 45)
 
     def test_missing_adc_never_falls_back_to_ambient_api_keys(self):
         with patch.dict(os.environ, ENVIRONMENT, clear=True), \
@@ -77,6 +80,9 @@ class VertexSettingsTests(unittest.TestCase):
                     self.assertTrue(client._api_client.vertexai)
                     self.assertEqual(client._api_client.project, PROJECT)
                     self.assertIsNone(client._api_client.api_key)
+                request = chat._prepare_request([HumanMessage(content="Offline retry configuration check")])
+                self.assertEqual(request["config"].http_options.retry_options.attempts, 2)
+                self.assertEqual(request["config"].http_options.timeout, 45000)
             finally:
                 embedding_client.close()
                 chat.client.close()

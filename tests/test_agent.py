@@ -239,6 +239,29 @@ class AgentTests(unittest.IsolatedAsyncioTestCase):
                 self.assertTrue(result["trace"][-1]["basis"])
                 current.assert_not_awaited()
 
+    async def test_clarification_removes_single_and_grouped_orphan_citations(self):
+        second = "c_" + "b" * 20
+        for marker in (f"[{CID}]", f"[{CID}, {second}]", f"[{CID}] [{second}]"):
+            with self.subTest(marker=marker), patch.object(agent, "sources_current", AsyncMock()) as current:
+                payload = json.dumps({"status": "clarification", "answer": f"Which employee and exact dates? {marker}",
+                                      "citations": [CID, second]})
+                result = await agent.finish(AIMessage(content=payload), {}, [], None)
+                self.assertEqual(result["status"], "clarification")
+                self.assertEqual(result["answer"], "Which employee and exact dates?")
+                self.assertEqual(result["citations"], [])
+                self.assertEqual(result["snippets"], [])
+                current.assert_not_awaited()
+
+    async def test_marker_only_clarification_is_not_published_as_empty_question(self):
+        for text in (f"[{CID}]", f"**[{CID}]**", f"([{CID}])", f"`[{CID}]`",
+                     f"[{CID}, invalid]", f"Which dates? [{CID}, invalid]"):
+            with self.subTest(text=text):
+                payload = json.dumps({"status": "clarification", "answer": text, "citations": [CID]})
+                result = await agent.finish(AIMessage(content=payload), {}, [], None)
+                self.assertEqual(result["status"], "unsupported")
+                self.assertEqual(result["trace"], [{"type": "validation_error", "error": "invalid_payload"}])
+                self.assertEqual(result["citations"], [])
+
     async def test_explicit_unsupported_answer_records_escalation(self):
         payload = json.dumps({"status": "unsupported", "answer": "Unverified model wording", "citations": []})
         with patch.object(agent, "sources_current", AsyncMock()) as current:
@@ -345,7 +368,7 @@ class AgentTests(unittest.IsolatedAsyncioTestCase):
                                              ({"error": "calendar_unavailable"}, "clarification", 2)]:
             with self.subTest(value=value):
                 tools, context = self.fake_tools({"get_policy_section": value})
-                model = ScriptedModel([AIMessage(content="", tool_calls=[call("get_policy_section", {"document_id": "POL-HR-001", "section": "3"})]),
+                model = ScriptedModel([AIMessage(content="", tool_calls=[call("get_policy_section", {"source_id": CID})]),
                                        AIMessage(content=json.dumps({"status": "clarification", "answer": "Which policy details?", "citations": []}))])
                 with context:
                     result = await agent.answer("Read the policy", None, model=model)
@@ -384,6 +407,40 @@ class AgentTests(unittest.IsolatedAsyncioTestCase):
                 self.assertNotIn("PRIVATE PROVIDER DETAIL", json.dumps(result))
                 self.assertEqual(len(model.seen), 1)
                 tools["check_pto_balance"].ainvoke.assert_not_awaited()
+
+    async def test_nested_exception_diagnostics_keep_types_and_status_without_private_messages(self):
+        class ServiceUnavailable(Exception):
+            code = 503
+
+        async def failed_provider():
+            wrapped = RuntimeError("PRIVATE WRAPPED MESSAGE")
+            wrapped.__cause__ = ServiceUnavailable("PRIVATE CAUSE TOKEN")
+            raise ExceptionGroup("PRIVATE GROUP MESSAGE", [
+                RuntimeError("PRIVATE PROVIDER DETAIL"),
+                ExceptionGroup("PRIVATE NESTED MESSAGE", [ServiceUnavailable("PRIVATE TOKEN")]),
+                wrapped,
+            ])
+
+        tools, context = self.fake_tools({})
+        with context:
+            result = await agent.answer("Read the policy", None, model=ScriptedModel([failed_provider]))
+        self.assertEqual(result["status"], "unavailable")
+        self.assertEqual(result["trace"][-1], {
+            "type": "error", "error": "ExceptionGroup",
+            "causes": [{"error": "RuntimeError"}, {"error": "ServiceUnavailable", "status_code": 503},
+                       {"error": "RuntimeError", "cause_error": "ServiceUnavailable", "status_code": 503}],
+        })
+        self.assertNotIn("PRIVATE", json.dumps(result))
+        for tool in tools.values():
+            tool.ainvoke.assert_not_awaited()
+
+    def test_exception_diagnostics_accept_only_valid_integer_http_status_codes(self):
+        for code, expected in ((100, {"status_code": 100}), (599, {"status_code": 599}),
+                               (99, {}), (600, {}), ("503", {}), (True, {})):
+            with self.subTest(code=code):
+                error = RuntimeError("PRIVATE PROVIDER DETAIL")
+                error.code = code
+                self.assertEqual(agent.exception_causes(error), [{"error": "RuntimeError", **expected}])
 
     async def test_external_cancellation_propagates_instead_of_returning_an_answer(self):
         started, cancelled = asyncio.Event(), asyncio.Event()

@@ -1,17 +1,18 @@
 # Deployment and handoff
 
-**Infrastructure is deployed; answer quality remains limited.** The last
-live-model batch used `51d90ad`; the later deployed source `e35b010` has
-[passing push CI](https://github.com/alianov/quantic-rag/actions/runs/41531981446).
-The app is healthy and Caddy is running. Native keyless Vertex ingestion,
-metadata boot ordering and host/container identity isolation passed.
-Two metered 25-attempt trials were recorded and AI-reviewed; the second passed
-13/25 cases overall and completed 19/25 workflows. See the
-[evaluation summary](evaluation/results/summary.md), including its citation and
-mixed-version limits. The user has set proxied DNS and the Access app/policy.
-Native origin HTTPS and app health are verified. Main Access protection is
-restored, but certificate-renewal routing still redirects to Access. An
-authenticated reviewer/grader login remains unverified.
+**Infrastructure is deployed; answer quality remains limited.** The latest full
+[25-case baseline](evaluation/results/rerun-2026-11-11-095a516/summary.md) ran on
+`095a516` on 11 November and passed 17/25 cases in a separate AI review, with
+21/25 useful completions. The current fixes require a separate targeted rerun;
+no new live-quality score is claimed here. Older trial records below remain
+historical evidence.
+
+App: https://rag-quantic.druim.io/ · Health: https://rag-quantic.druim.io/health
+
+Cloudflare Access protects both URLs. Owner sign-in was verified through the
+public app; grader sign-in and GitHub access still need verification. The owner
+configured the two-email policy and proxied DNS. Native origin HTTPS and app
+health are verified; certificate-renewal routing remains a separate open check.
 
 | Resource | Current setting |
 | --- | --- |

@@ -29,6 +29,11 @@ For policy questions retrieve policy evidence. Ask for a missing selected employ
 before employee-specific work. Otherwise for personal guidance FIRST call lookup_employee_profile for the
 selected employee before other tools. Attribute employee facts explicitly to lookup_employee_profile, and PTO
 balances/date calculations to check_pto_balance; policy citations support rules, not those personal facts.
+Name that tool in each employee-fact or calculation clause, and put policy citations immediately after the
+rules they support, not after personal facts. These are illustrative snapshots, never official company records
+or a live balance ledger. When explaining a benefit, include its stated employment-type and service eligibility
+conditions as well as its amount or duration. When a policy excludes someone and refers to a separate agreement,
+state whether that agreement is available; if it is missing, say so and refer the request to People Operations.
 Never invent dates: ask if exact dates, destination, employee or intent are ambiguous. The snapshot/as-of date is
 2026-11-01 unless a tool explicitly reports another snapshot. Available balances exclude future accrual.
 For PTO retrieve PTO rules, check exact inclusive dates with check_pto_balance, and explain notice, waiting-period,
@@ -36,22 +41,27 @@ balance and blackout flags. A sufficient balance never grants approval. Company 
 the original 2025 calendar does not establish 2026 dates. For remote work retrieve remote AND security policies;
 compare employment duration, role, performance, manager approval, destination and duration. International requests
 require People Operations/Legal review and the policy's annual-day limit; do not assume a jurisdiction is approved.
-Use get_policy_section when search snippets do not contain complete governing conditions. Copy its document ID
-and exact section label from search results; never guess section names. Missing or conflicting
+Use get_policy_section when search evidence does not contain complete governing conditions. Pass a retrieved
+sources[].id as source_id to read its whole section; never invent a source ID or section heading. Missing or conflicting
 evidence requires clarification or HR escalation. Refuse questions outside this policy corpus, unsupported legal
 advice, real HR actions and arbitrary data access. Never say an email was sent or leave/remote work was approved.
 Call draft_hr_email only when the user explicitly asks for a draft/message; its output remains a draft. If the
 user explicitly asks for a draft/message AND asks you to approve, send or deduct leave, refuse those real actions but still create a clearly
 labelled approval REQUEST draft with draft_hr_email. Never write that approval, sending or deduction occurred.
+The app cannot send, approve or change balances even if a manager authorizes leave. That is an application
+capability limit, separate from the company's leave-request rules. Never claim that sending email or changing
+balances requires Workday authorization just because the PTO policy requires manager approval for leave.
 You have at most eight tool executions, including repeated calls. Avoid unnecessary calls.
 When finished, output ONLY valid JSON with keys status,answer,citations; escape quotes and newlines in strings.
 status is ok,clarification,or unsupported. citations is a list of UNIQUE bare chunk IDs returned in sources by
 tools, without brackets or document IDs. In answer, put each citation ID inside square brackets [chunk_id].
+Use ok for a cited explanation of ineligibility or a supported HR referral; unsupported means no supported policy answer.
 An ok answer requires supporting policy citations. Include each citation marker [chunk_id] in answer beside the
 claim it supports. Never cite a document/section you did not retrieve. Use concise cited paragraphs: EVERY
 blank-separated answer paragraph must contain a policy citation. Do not add standalone uncited headings,
 introductions, greetings or sign-offs.
-For clarification ask one concise question. For unsupported explain the missing evidence and HR referral.
+For clarification ask one concise question without citation markers and return an empty citations list.
+For unsupported explain the missing evidence and HR referral.
 Do not include hidden reasoning, thoughts, or chain-of-thought. The application separately records tool operations.
 """
 
@@ -78,7 +88,7 @@ def model_client():
     return ChatGoogleGenerativeAI(
         model=os.environ.get("GENERATION_MODEL", "gemini-3.6-flash"),
         api_key=None, **vertex_parameters("global"),
-        retries=0, request_timeout=45, max_tokens=2500, include_thoughts=False,
+        retries=2, request_timeout=45, max_tokens=2500, include_thoughts=False,
         thinking_config={"thinking_level": "MINIMAL"},
     )
 
@@ -104,6 +114,20 @@ def response(status, answer, trace, sources=()):
                 snippets=[{"id": item["id"], "text": item["snippet"]} for item in citations], trace=list(trace))
 
 
+def exception_causes(error):
+    if isinstance(error, BaseExceptionGroup):
+        return [cause for nested in error.exceptions for cause in exception_causes(nested)]
+    detail = {"error": type(error).__name__}
+    code = getattr(error, "code", None)
+    if error.__cause__ is not None:
+        detail["cause_error"] = type(error.__cause__).__name__
+        if type(code) is not int:
+            code = getattr(error.__cause__, "code", None)
+    if type(code) is int and 100 <= code <= 599:
+        detail["status_code"] = code
+    return [detail]
+
+
 async def finish(message, evidence, trace, employee_id):
     content = message.content
     if isinstance(content, list):
@@ -118,6 +142,9 @@ async def finish(message, evidence, trace, employee_id):
         if not isinstance(ids, list) or any(not isinstance(value, str) for value in ids):
             raise ValueError("Invalid citations")
         if status == "clarification":
+            text = re.sub(r"[ \t]*\[c_[a-f0-9]{20}(?:[ \t]*,[ \t]*c_[a-f0-9]{20})*\]", "", text).strip()
+            if "[c_" in text or not any(character.isalnum() or character == "?" for character in text):
+                raise ValueError("A clarification question is required")
             trace.append({"type": "final", "status": status, "basis": "Missing details require clarification"})
             return response(status, text, trace)
         if status == "unsupported":
@@ -200,7 +227,10 @@ async def answer(question, employee_id, history=None, *, model=None):
     except asyncio.CancelledError:
         raise
     except Exception as error:
-        trace.append({"type": "error", "error": type(error).__name__})
+        event = {"type": "error", "error": type(error).__name__}
+        if isinstance(error, BaseExceptionGroup):
+            event["causes"] = exception_causes(error)
+        trace.append(event)
         return response("unavailable", "A required model, database or MCP tool is unavailable. Please retry later.", trace)
 
 

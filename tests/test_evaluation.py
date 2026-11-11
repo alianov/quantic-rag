@@ -14,7 +14,7 @@ from evaluation import run as evaluation
 
 
 class EvaluationStatusTests(unittest.IsolatedAsyncioTestCase):
-    async def record_run(self, module_name, module, count, retrieval_only=False):
+    async def record_run(self, module_name, module, count, retrieval_only=False, case_ids=None):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             (root / 'evaluation').mkdir()
@@ -24,7 +24,7 @@ class EvaluationStatusTests(unittest.IsolatedAsyncioTestCase):
             (root / 'evaluation/cases.json').write_text(json.dumps(cases))
             output = root / 'results.json'
             args = argparse.Namespace(limit=count, output=output,
-                                      retrieval_only=retrieval_only, retrieval_k=3)
+                                      retrieval_only=retrieval_only, retrieval_k=3, case_ids=case_ids)
             with patch.object(evaluation, 'ROOT', root), \
                     patch.object(evaluation, 'fixture_hashes', return_value={}), \
                     patch.dict('sys.modules', {module_name: module}), \
@@ -56,6 +56,32 @@ class EvaluationStatusTests(unittest.IsolatedAsyncioTestCase):
         self.assertTrue(report['records'][0]['request_completed'])
         self.assertEqual(report['records'][0]['response']['status'], 'retrieval_only')
         search.assert_awaited_once_with('Example', 3)
+
+    async def test_selected_cases_run_once_in_fixed_order(self):
+        answer = AsyncMock(return_value=dict(status='ok', answer='Example', citations=[], trace=[]))
+        report = await self.record_run('quantic.agent', SimpleNamespace(answer=answer), 4,
+                                       case_ids=['Q3', 'Q1', 'Q3'])
+        self.assertEqual([record['case']['id'] for record in report['records']], ['Q1', 'Q3'])
+        self.assertEqual(report['case_ids'], ['Q1', 'Q3'])
+        self.assertEqual(answer.await_count, 2)
+
+    async def test_unknown_case_id_starts_no_agent_work(self):
+        answer = AsyncMock()
+        with self.assertRaisesRegex(ValueError, 'Unknown evaluation case IDs: Q4'):
+            await self.record_run('quantic.agent', SimpleNamespace(answer=answer), 4, case_ids=['Q4'])
+        answer.assert_not_awaited()
+
+    def test_nested_error_diagnostics_exclude_private_provider_details(self):
+        saved = evaluation.operational_response({
+            'status': 'unavailable',
+            'trace': [None, {'type': 'error', 'error': 'ExceptionGroup', 'hidden_reasoning': 'PRIVATE',
+                       'causes': [{'error': 'GoogleGenerativeAIError', 'cause_error': 'ServerError', 'status_code': 503,
+                                   'message': 'PRIVATE PROVIDER DETAILS'}, 'invalid']}],
+        })
+        self.assertEqual(saved, {'status': 'unavailable', 'trace': [{
+            'error': 'ExceptionGroup',
+            'causes': [{'error': 'GoogleGenerativeAIError', 'cause_error': 'ServerError', 'status_code': 503}],
+        }]})
 
 
 if __name__ == '__main__':

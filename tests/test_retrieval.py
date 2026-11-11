@@ -68,6 +68,26 @@ class IngestionTests(unittest.TestCase):
                 self.assertAlmostEqual(sum(value * value for value in result), 1.0)
 
 
+class SectionLookupTests(unittest.IsolatedAsyncioTestCase):
+    async def test_real_mcp_section_schema_uses_only_source_identity(self):
+        from quantic import agent
+        async with agent.mcp_tools() as tools:
+            schema = tools["get_policy_section"].args_schema
+            self.assertEqual(set(schema["properties"]), {"source_id"})
+            self.assertEqual(schema["required"], ["source_id"])
+            self.assertEqual(schema["properties"]["source_id"]["type"], "string")
+
+    async def test_invalid_source_ids_fail_before_database_access(self):
+        from quantic import retrieval
+        with patch.object(retrieval.psycopg.AsyncConnection, "connect", AsyncMock()) as connect:
+            for value in (None, 1, "", "POL-HR-001", "9. Blackout Periods",
+                          "c_" + "a" * 19, "c_" + "A" * 20,
+                          "c_" + "a" * 20 + "\n"):
+                with self.subTest(value=value), self.assertRaises(ValueError):
+                    await retrieval.get_policy_section(value)
+            connect.assert_not_awaited()
+
+
 @unittest.skipUnless(os.environ.get("QUANTIC_TEST_DATABASE") == "1", "Needs disposable provisioned PostgreSQL")
 class DatabaseTests(unittest.IsolatedAsyncioTestCase):
     async def asyncSetUp(self):
@@ -81,7 +101,8 @@ class DatabaseTests(unittest.IsolatedAsyncioTestCase):
     async def asyncTearDown(self):
         import psycopg
         with psycopg.connect(**database_parameters()) as connection:
-            connection.execute("DELETE FROM app.policy_versions WHERE document_id=%s", (self.document_id,))
+            connection.execute("DELETE FROM app.policy_versions WHERE document_id=ANY(%s)",
+                               ([self.document_id, self.document_id + "-OTHER"],))
 
     async def test_publication_is_idempotent_and_failed_replacement_preserves_prior(self):
         import psycopg
@@ -106,6 +127,51 @@ class DatabaseTests(unittest.IsolatedAsyncioTestCase):
         second = self.document("replacement")
         publish(second, [embedding])
         self.assertFalse(await retrieval.sources_current([first["chunks"][0]["chunk_id"]]))
+
+    async def test_section_expands_source_identity_without_crossing_version_or_heading(self):
+        from quantic import retrieval
+        from quantic.agent import mcp_tools, tool_result
+        document = self.document()
+        document["chunks"] = [
+            dict(chunk_id="c_" + hashlib.sha256((self.document_id + str(ordinal)).encode()).hexdigest()[:20],
+                 ordinal=ordinal, section=heading, page_start=None, page_end=None, content=text)
+            for ordinal, heading, text in (
+                (2, "9. Blackout Periods", "Continued blackout conditions."),
+                (1, "6. Sick Leave", "Unrelated sick leave."),
+                (0, "9. Blackout Periods", "Initial blackout conditions."),
+            )
+        ]
+        embedding = [1.0] + [0.0] * 767
+        publish(document, [embedding] * 3)
+        other = self.document("other-document", "Unrelated document with the same heading.")
+        other["document_id"] += "-OTHER"
+        other["chunks"][0]["section"] = "9. Blackout Periods"
+        publish(other, [embedding])
+
+        anchor = document["chunks"][0]["chunk_id"]
+        result = await retrieval.get_policy_section(anchor)
+        expected = [document["chunks"][2], document["chunks"][0]]
+        self.assertEqual([source["id"] for source in result["sources"]],
+                         [chunk["chunk_id"] for chunk in expected])
+        self.assertEqual([source["text"] for source in result["sources"]],
+                         [chunk["content"] for chunk in expected])
+        self.assertEqual({source["document_id"] for source in result["sources"]}, {self.document_id})
+        self.assertEqual({source["section"] for source in result["sources"]}, {"9. Blackout Periods"})
+        async with mcp_tools() as tools:
+            through_mcp = tool_result(await tools["get_policy_section"].ainvoke({"source_id": anchor}))
+        self.assertEqual(through_mcp, result)
+
+        missing = "c_" + hashlib.sha256((self.document_id + "missing").encode()).hexdigest()[:20]
+        self.assertEqual((await retrieval.get_policy_section(missing))["error"], "section_not_found")
+        replacement = self.document("replacement", "Replacement current section.")
+        publish(replacement, [embedding])
+        self.assertEqual((await retrieval.get_policy_section(anchor))["error"], "section_not_found")
+        current = await retrieval.get_policy_section(replacement["chunks"][0]["chunk_id"])
+        self.assertEqual([source["id"] for source in current["sources"]],
+                         [replacement["chunks"][0]["chunk_id"]])
+        async with mcp_tools() as tools:
+            stale = tool_result(await tools["get_policy_section"].ainvoke({"source_id": anchor}))
+            self.assertEqual(stale["error"], "section_not_found")
 
 
 if __name__ == "__main__":

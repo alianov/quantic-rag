@@ -1,0 +1,145 @@
+{
+  "checked_at_los_angeles": "2026-11-11T14:35:06.474927-08:00",
+  "source_revision": "095a51658b5958e5ba7866f0b56ca4d4240a93f5",
+  "scope": "Read-only source and PDF requirements verification. No current remote authorization, deployment-state or video-link check.",
+  "fixed_case_count": 25,
+  "fixed_cases_sha256": "be689a32a48d5eb7d0b252d6443089f2e046257db6dd014a4725fd7e794a9494",
+  "required_artifacts": [
+    {
+      "path": "README.md",
+      "purpose": "description/setup/local/deployment instructions",
+      "present": true
+    },
+    {
+      "path": "design-and-evaluation.md",
+      "purpose": "architecture, RAG, MCP, orchestration, schemas, safety, deployment and evaluation",
+      "present": true
+    },
+    {
+      "path": "ai-tooling.md",
+      "purpose": "AI tools used, what worked and what did not",
+      "present": true
+    },
+    {
+      "path": "deployed.md",
+      "purpose": "deployed app URL, available health URL, cold-start notes",
+      "present": true
+    },
+    {
+      "path": "evaluation/cases.json",
+      "purpose": "20\u201330 tasks with gold/rubric",
+      "present": true
+    },
+    {
+      "path": "evaluation/run.py",
+      "purpose": "evaluation script",
+      "present": true
+    },
+    {
+      "path": "mock_data/employees.json",
+      "purpose": "synthetic structured data",
+      "present": true
+    },
+    {
+      "path": "quantic/mcp_server.py",
+      "purpose": "MCP server and tool definitions; equivalent to mcp/",
+      "present": true
+    }
+  ],
+  "submission_requirements": [
+    {
+      "pdf_pages": [
+        5,
+        6
+      ],
+      "requirement": "Two submitted links: recorded presentation and GitHub repository"
+    },
+    {
+      "pdf_pages": [
+        5
+      ],
+      "requirement": "7\u201310 minute deployed screen-share demo with voiceover; all group members speak, appear on camera and show government ID"
+    },
+    {
+      "pdf_pages": [
+        5,
+        6
+      ],
+      "requirement": "Two completed end-to-end agentic tasks; explain actual MCP names, arguments, outputs, retrieved citations and final answer/action"
+    },
+    {
+      "pdf_pages": [
+        6
+      ],
+      "requirement": "Quick design, deployment, CI/CD and evaluation walkthrough"
+    },
+    {
+      "pdf_pages": [
+        6
+      ],
+      "requirement": "Share repository with GitHub account quantic-grader"
+    },
+    {
+      "pdf_pages": [
+        5
+      ],
+      "requirement": "Include public deployed app URL in repository README"
+    },
+    {
+      "pdf_pages": [
+        4
+      ],
+      "requirement": "20\u201330 task evaluation, answer and agent metrics, p50/p95 over 10\u201320 tasks, at least one comparison"
+    },
+    {
+      "pdf_pages": [
+        4
+      ],
+      "requirement": "Page 4 asks for an equivalent free-tier or zero-cost host. Paid GCP is a disclosed specification tradeoff to confirm with Quantic; the PDF does not explicitly make all spending an automatic failure. Self-hosted PostgreSQL does not itself require a paid database service."
+    },
+    {
+      "pdf_pages": [
+        2
+      ],
+      "requirement": "About 5\u201320 source documents totaling 30\u2013120 pages"
+    }
+  ],
+  "verified_documentation_gaps": [
+    {
+      "path": "README.md",
+      "issue": "No https://rag-quantic.druim.io public app link; PDF explicitly requires deployed URL in README."
+    },
+    {
+      "path": "deployed.md",
+      "issue": "App URL is listed, but public health URL is not explicit; add https://rag-quantic.druim.io/health plus login/access notes."
+    },
+    {
+      "paths": [
+        "README.md",
+        "deployed.md",
+        "design-and-evaluation.md",
+        "ai-tooling.md",
+        "evaluation/README.md"
+      ],
+      "issue": "Current-status prose and metrics still refer to November 2 versions/trials and pending login. Preserve history but add a dated latest-run/current-deployment section after fresh evidence."
+    },
+    {
+      "path": "demo.md",
+      "issue": "Nov9\u201311 PTO instruction says show short-notice flag; fixed tool output is 5 business days notice, 3 required, standard_notice_met=true. Correct this script."
+    }
+  ],
+  "still_requires_current_evidence": [
+    "quantic-grader repository access/invitation status",
+    "grader email login/access and current deployment revision/CI",
+    "human video link, identity/presentation rules and final submission links",
+    "corpus page-equivalent count: sources.md cites upstream estimate about37 pages; only12 physical PDF pages independently counted"
+  ],
+  "grading_notes": [
+    "Do not change fixed gold/rubrics to match outputs.",
+    "Question/rubric defines mandatory content; extra gold context alone does not create a new failure.",
+    "Status ok, tool presence and expected-source-ID coverage do not establish semantic pass.",
+    "Correct useful workflow completion and precise claim/citation support are separate metrics.",
+    "Appropriate ordinary clarification/refusal uses N/A policy-citation metrics; answerless responses to answerable tasks are failures with no material-answer denominator, not perfect scores.",
+    "New 25-case run is distinct from Nov2 mixed-version trial and prior8UI smoke attempts."
+  ]
+}

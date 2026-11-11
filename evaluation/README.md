@@ -26,11 +26,14 @@ ADC and an explicit billed Vertex project, as described in the main README.
 Only database passwords are named secret-file mounts; no Google API key is
 required or mounted. These commands make real paid or
 quota-consuming API calls. Each case starts an independent answer call and
-does not reuse the previous case's conversation.
+does not reuse the previous case's conversation. `--case-ids` selects fixed cases
+in their original order, runs duplicates only once and rejects unknown IDs before
+agent work; it never rewrites the gold file.
 
 ```sh
 python -m evaluation.run --limit 2 --output evaluation/results/live-smoke.json
 python -m evaluation.run --output evaluation/results/live-baseline.json
+python -m evaluation.run --case-ids Q01 Q06 Q11 Q15 Q18 Q20 Q24 Q25 --output evaluation/results/targeted-eight.json
 ```
 
 The runner imports `quantic.agent.answer(question, employee_id)` only for an
@@ -52,6 +55,8 @@ retrieval, model or deployment works.
 The JSON saves each complete case, actual answer/citations/snippets, concise
 operational tool trace and returned status, elapsed time, request failures,
 observed tool names, required-tool coverage, and expected-source-ID coverage.
+Nested error diagnostics retain only exception classes and numeric HTTP status
+codes, including chained SDK errors; provider messages and bodies are excluded.
 It also flags a tool outside the five-tool read-only/draft-only catalog and
 checks whether the two local fixture files changed. It excludes model internals,
 hidden reasoning, environment variables, credentials and raw provider exceptions.

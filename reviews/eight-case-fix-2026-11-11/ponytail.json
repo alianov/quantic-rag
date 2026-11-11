@@ -1,0 +1,55 @@
+{
+  "review": "Independent correctness and Ponytail full complexity review",
+  "status": "NO_FINDINGS",
+  "source_snapshot": "/private/tmp/quantic-eight-review-snapshot-v2-i9g0d5sq",
+  "base": "095a51658b5958e5ba7866f0b56ca4d4240a93f5",
+  "patch": "/private/tmp/quantic-eight-review.patch",
+  "findings": [],
+  "recommendations": [],
+  "evidence": [
+    "All changed-file hashes match the frozen source manifest. All 11 files listed in the new baseline sha256.json match their recorded hashes.",
+    "Traced answer callers from the authenticated web/widget adapter and evaluation runner; reserve_message, the shared eight-call counter, employee argument binding, and sources_current validation remain in the actual path.",
+    "Traced get_policy_section through its MCP wrapper, retrieval SQL, ingestion chunk identity, schema constraints, documentation, and tests. The query anchors on one chunk ID and expands only its exact active version and section, in ordinal order.",
+    "The pinned-client configuration test confirms native retry attempts=2 and a 45000 ms request timeout. The existing asyncio request deadline still encloses discovery, model, tools, and final citation validation.",
+    "Traced grouped and single clarification-marker removal through response construction and widget rendering. Empty marker-only clarification is rejected.",
+    "Traced nested error creation, the operational_response allowlist, saved evaluation records, and public trace rendering. The new producer emits exception class names and integer HTTP codes without exception messages.",
+    "The case selector deduplicates requested IDs, preserves original case-file order, rejects unknown IDs before importing the agent, and retains exclusive output creation to preserve original evidence.",
+    "Prompt changes express general eligibility, separate-agreement referral, personal-tool attribution, and application-capability rules. No per-case response branch, canned answer, new dependency, or unnecessary abstraction was added.",
+    "Coordinator full-suite log records 99 passing tests, including real MCP schema discovery, disposable-database section expansion, selected-case behavior, native SDK configuration, quota, binding, and cancellation checks."
+  ],
+  "verification": {
+    "ordinary_tests": "Not rerun; coordinator logs show 99 passing tests for v1 and v2. Latest: /private/tmp/quantic-eight-review-full-tests-v2.log.",
+    "independent_checks": [
+      "Frozen source manifest SHA-256 verification",
+      "New baseline evidence SHA-256 verification",
+      "V2 frozen source manifest SHA-256 verification"
+    ],
+    "source_method": "Exact-source read and rg fallback. Parent reported graph listing/coverage/indexing blocked outside its allowed root; no graph mutation attempted.",
+    "provider_or_production_calls": false,
+    "code_edits": false
+  },
+  "limits": [
+    "This review does not establish improved live answer quality; the targeted rerun remains a separate empirical step.",
+    "The documented historical scores were treated as recorded measurements, not new behavior guarantees."
+  ],
+  "initial_source_snapshot": "/private/tmp/quantic-eight-review-snapshot-i9g0d5sq",
+  "accepted_manifest": "/private/tmp/quantic-eight-review-manifest-v2.json",
+  "refinement_round": 1,
+  "refinement_review": {
+    "status": "NO_FINDINGS",
+    "scope": [
+      "quantic/agent.py: clarification cleanup guard",
+      "tests/test_agent.py: formatting and malformed marker variants",
+      "tests/test_retrieval.py: active and stale section reads through real MCP"
+    ],
+    "evidence": [
+      "All changed-file hashes match the v2 manifest.",
+      "The new guard rejects leftover [c_ markers and formatting-only remnants after cleanup while preserving the existing single-question-mark boundary.",
+      "The added tests assert rejection of marker-only formatting and malformed grouped markers, including malformed markers beside real clarification wording.",
+      "The disposable-database section test now verifies both active expansion and stale rejection through the actual MCP wrapper and adapter.",
+      "The coordinator v2 suite log ends with 99 tests passing in 22.989 seconds; no ordinary checks were repeated for this delta review."
+    ],
+    "findings": [],
+    "recommendations": []
+  }
+}

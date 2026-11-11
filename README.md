@@ -25,43 +25,28 @@ AnythingLLM widget bundle. There is no Box, file manager or Keycloak service.
 
 ## Current status
 
-The VM app is healthy and Caddy is running. Keyless Vertex ingestion published
-**16 documents and 202 vectors of 768 dimensions**; native boot and metadata
-isolation checks passed. The last live-model batch used release `51d90ad`, whose
-[push CI passed](https://github.com/alianov/quantic-rag/actions/runs/41526285300).
-The database and existing volume were preserved.
+Live app: [rag-quantic.druim.io](https://rag-quantic.druim.io/).
+Sign-in uses Cloudflare Access; the owner configured the reviewer email allowlist.
+Policy sources appear below each chat answer, and the tool-call trace remains expandable.
 
-This remains a prototype with material citation and answer-completion limits.
-Two recorded 25-attempt trials received AI semantic review: **5/25** and
-**13/25** overall case passes; the second completed **19/25** workflows. Some
-answers cite general policies for personal facts known only from HR tools, and
-some answerable requests return no useful answer. The mixed-version second
-trial is not a controlled before/after experiment. See the
-[evaluation summary](evaluation/results/summary.md) for denominators and evidence.
+The [11 November 25-case baseline](evaluation/results/rerun-2026-11-11-095a516/summary.md)
+ran on `095a516` and passed **17/25** cases in a separate AI semantic review.
+It completed **21/25** useful workflows; two requests were unavailable. These
+are prototype measurements, not human certification or reliable HR advice.
+The older [2 November trials](evaluation/results/summary.md) retain their original
+scores and mixed-version limits. Their review calibration differs from the new baseline.
 
-A later fix for valid comma-grouped citations recovered three held responses in
-a final-only replay, with all original citation guards retained. An explicit
-unsent-email preview exposes the draft already
-present in a tool result. Neither is a new live-generation trial or a rewrite
-of the recorded scores.
-All **50 daily attempts were used on 2026-11-02 in Los Angeles**, including
-failures, with no reset or exemption. A 51st request was denied before MCP/model
-work. The allowance renews at Los Angeles midnight.
+The current fixes use retrieved source IDs for complete-section reads, one native
+retry for transient generation failures within the 60-second limit, aligned health
+check deadlines, and clearer eligibility, referral and evidence guidance. A targeted
+rerun must be recorded separately before these changes receive a live-quality score.
+The five tools, draft-only actions, source freshness, employee binding and shared
+50-attempt public daily allowance remain in place.
 
-The user confirmed proxied DNS and the two-email Cloudflare Access app/policy.
-The app now has the Access issuer/audience, can fetch its signing keys, and
-rejects missing or invalid login tokens with 401; its internal health check passes.
-Native Caddy HTTPS is verified with a Let's Encrypt certificate. Main Access
-protection is restored: the root, chat API, health and widget routes redirect to
-login. Cloudflare Full (strict) is owner-confirmed. The owner configured a narrow
-certificate-renewal Bypass app, but its HTTPS path still redirects to Access;
-renewal routing needs correction. An authenticated reviewer/grader login remains
-unverified. See the
-[sanitized runtime proof](reviews/cloudflare-access-runtime-proof.json).
-The human-recorded 7–10 minute demo is also pending. See [deployed.md](deployed.md)
-for the handoff and [design-and-evaluation.md](design-and-evaluation.md) for the
-design. Infrastructure success does not establish reliable HR advice or public
-end-to-end acceptance; no zero-cost operation is promised.
+Native keyless Vertex ingestion and the origin deployment were verified. Grader
+GitHub access and the human-recorded **7–10 minute demo** remain pending. See
+[deployed.md](deployed.md) for access, TLS and handoff details and
+[design-and-evaluation.md](design-and-evaluation.md) for the architecture.
 
 ## Run locally
 

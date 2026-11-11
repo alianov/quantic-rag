@@ -1,0 +1,10 @@
+test_nested_error_diagnostics_exclude_private_provider_details (test_evaluation.EvaluationStatusTests.test_nested_error_diagnostics_exclude_private_provider_details) ... ok
+test_returned_failure_statuses_are_failed_attempts (test_evaluation.EvaluationStatusTests.test_returned_failure_statuses_are_failed_attempts) ... ok
+test_selected_cases_run_once_in_fixed_order (test_evaluation.EvaluationStatusTests.test_selected_cases_run_once_in_fixed_order) ... ok
+test_successful_retrieval_only_attempt_is_completed (test_evaluation.EvaluationStatusTests.test_successful_retrieval_only_attempt_is_completed) ... ok
+test_unknown_case_id_starts_no_agent_work (test_evaluation.EvaluationStatusTests.test_unknown_case_id_starts_no_agent_work) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.008s
+
+OK

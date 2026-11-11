@@ -1,5 +1,10 @@
 # Design and evaluation
 
+The latest full baseline is the [11 November evaluation](evaluation/results/rerun-2026-11-11-095a516/summary.md):
+17/25 overall passes and 21/25 useful completions on `095a516`. Current changes
+address its eight failures; targeted live quality remains unscored until the new
+run is recorded. November 2 measurements below are historical and unchanged.
+
 This is a fictional-company educational HR assistant. It combines policy RAG
 with two multi-step workflows: PTO guidance and remote-work guidance. It never
 approves leave, approves travel, sends email, or changes employee records.
@@ -51,8 +56,9 @@ vectors using the appropriate retrieval task types through Vertex in `us-central
 Generation uses Vertex `gemini-3.6-flash` in `global`. PostgreSQL stores text,
 vectors, section/page locations and exact source identity together. Exact
 cosine search defaults to `k=5`; approximate indexing and reranking are deferred
-until the small corpus shows a measured need. Section retrieval returns the
-complete matching section when snippets lack necessary conditions.
+until the small corpus shows a measured need. Section retrieval takes a retrieved chunk ID and returns every chunk from its exact
+active version and section. This avoids generating or guessing section headings
+when search evidence lacks necessary conditions.
 
 Answers cite retrieved chunk IDs. The application checks unique final citation
 IDs and inline markers against evidence returned in that request and rechecks
@@ -72,6 +78,10 @@ adapter. Gemini chooses tools from the discovered catalogue, receives results,
 and either requests another tool or returns a cited answer. At most eight actual
 tool executions are allowed per request, including repeated calls. The overall
 60-second asynchronous timeout covers discovery, provider and tool operations.
+Generation uses the installed SDK’s native two-attempt setting (at most one retry
+for its transient error classes), within the same 60-second overall limit. The
+readiness handler uses its existing 15-second internal deadline; the web adapter
+does not add a shorter deadline, and the Docker HTTP probe allows 20 seconds.
 Tool execution is sequential; a model response containing several tool requests
 still consumes the same shared counter. No planner/critic team or custom graph
 is needed for these two workflows.
@@ -83,7 +93,7 @@ through MCP rather than bypassing the protocol:
 | Tool | Arguments | Result |
 | --- | --- | --- |
 | `search_policy_documents` | `query`, optional `k` | Evidence chunks with IDs, titles, sections, snippets and source links |
-| `get_policy_section` | `document_id`, `section` | Complete matching section chunks or a not-found result |
+| `get_policy_section` | `source_id` returned by search | Complete matching section chunks or a not-found result |
 | `lookup_employee_profile` | `employee_id` | One fixed synthetic employee profile |
 | `check_pto_balance` | `employee_id`, `start_date`, `end_date` | Chargeable days, balance and relevant policy flags |
 | `draft_hr_email` | `employee_id`, `subject`, `body` | A mock manager-message draft; never sent |
@@ -149,7 +159,7 @@ administrators remain trusted. Native boot evidence confirmed guard ordering;
 live container checks confirmed allowed app/model identity access, denied
 edge/proxy/database metadata access, working DNS and a runtime-only DB mount.
 
-## Evaluation and reproducibility
+## Historical evaluation and reproducibility (2 November 2026)
 
 The app shares **50 real AI chat attempts per Los Angeles calendar day** across
 all users and operator evaluations. PostgreSQL reserves an attempt before
@@ -237,6 +247,6 @@ operator deploys through IAP only after the exact revision's latest push CI pass
 CI receives no VM-admin credential. Releases retain the prior image and database
 volume, and migrations must remain backward-compatible with app rollback.
 
-Public DNS/HTTPS/Cloudflare grader access and a human-recorded **7–10 minute
-demo** remain pending. The prototype's measured results do not establish public
+Public DNS/HTTPS and owner sign-in have since been verified. Grader sign-in
+and a human-recorded **7–10 minute demo** remain pending. The prototype's measured results do not establish public
 SSO acceptance, human certification or production HR reliability.
