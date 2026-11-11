@@ -1,0 +1,8 @@
+{
+  "mode": "OFFLINE_HARNESS_ONLY",
+  "provider_calls": 0,
+  "normal_slots": 5,
+  "override_slots": 3,
+  "ninth_reservation_denied": true,
+  "audit_roundtrip": true
+}

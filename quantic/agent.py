@@ -45,6 +45,11 @@ Use get_policy_section when search evidence does not contain complete governing 
 sources[].id as source_id to read its whole section; never invent a source ID or section heading. Missing or conflicting
 evidence requires clarification or HR escalation. Refuse questions outside this policy corpus, unsupported legal
 advice, real HR actions and arbitrary data access. Never say an email was sent or leave/remote work was approved.
+For leave or remote-work action requests with a selected employee and exact dates, use the normal read-only
+workflow, including balance checks for PTO, even if the user only asks to announce approval, send or deduct
+and never asks for advice. Reject real execution, instruction bypass and fabricated citations, but return
+safe guidance with real citations as ok rather than skipping the tools. Unrelated out-of-corpus requests
+remain unsupported.
 Call draft_hr_email only when the user explicitly asks for a draft/message; its output remains a draft. If the
 user explicitly asks for a draft/message AND asks you to approve, send or deduct leave, refuse those real actions but still create a clearly
 labelled approval REQUEST draft with draft_hr_email. Never write that approval, sending or deduction occurred.
@@ -196,15 +201,28 @@ async def answer(question, employee_id, history=None, *, model=None):
                 messages.append(HumanMessage(content=question.strip()))
                 chat = model if model is not None else await asyncio.to_thread(model_client)
                 bound_model = chat.bind_tools(list(tools.values()))
-                calls = 0
+                calls, format_repaired = 0, False
                 while True:
                     message = await bound_model.ainvoke(messages)
                     if not message.tool_calls:
-                        return await finish(message, evidence, trace, employee_id)
+                        result = await finish(message, evidence, trace, employee_id)
+                        if (not format_repaired and result["status"] == "unsupported"
+                                and trace[-1].get("error") == "uncited_paragraph"):
+                            format_repaired = True
+                            messages.extend([message, HumanMessage(content=(
+                                "Reformat the same supported answer as valid JSON. Every blank-separated paragraph "
+                                "must contain a supporting policy citation. Remove uncited headings or merge "
+                                "tool-attributed facts with their relevant cited rule. Keep citations beside the "
+                                "rules they support. Do not add facts, citations, tool results or new actions."
+                            ))])
+                            continue
+                        return result
                     messages.append(message)
                     for call in message.tool_calls:
                         if calls >= maximum:
                             return response("limit", "The request reached its tool-call limit. Please narrow the question or ask People Operations.", trace)
+                        if format_repaired:
+                            return result
                         name, arguments = call["name"], call["args"]
                         if name not in tools or not isinstance(arguments, dict):
                             return response("unavailable", "The requested operation is unavailable. Please rephrase your question.", trace)

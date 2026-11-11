@@ -1,0 +1,418 @@
+{
+  "review": "Narrow inverse review of Quantic live-discovered follow-up",
+  "scope": {
+    "snapshot": "/private/tmp/quantic-eight-followup-review-snapshot-v2-i9g0d5sq",
+    "base": "b3c1418e136e0abb1b11191423911e4984df9543",
+    "patch": "/private/tmp/quantic-eight-followup-review-v2.patch",
+    "manifest": "/private/tmp/quantic-eight-followup-review-manifest-v2.json",
+    "manifest_hashes_verified": true,
+    "changes": "One formatting-only repair is guarded before any repair-time tool binding/execution, after the existing max-tool check. SYSTEM now explicitly covers action-only leave/remote requests; README/design describe the narrow repair and pending live score.",
+    "method": "Read-only, no delegation, no provider calls or production access. Reviewed exact source/callers/publication boundaries and used a read-only --network none Docker container with scripted local model responses.",
+    "graph_limit": "Prior graph/index attempt was unindexed or outside the allowed root; exact source fallback, without completeness claims.",
+    "prior_review": "/private/tmp/quantic-eight-inverse-review.json",
+    "reused_by_exact_file_hash": [
+      "deployed.md",
+      "quantic/web.py",
+      "quantic/retrieval.py",
+      "quantic/mcp_server.py",
+      "quantic/tools.py",
+      "quantic/config.py",
+      "quantic/usage.py",
+      "requirements.txt",
+      "evaluation/cases.json"
+    ],
+    "reused_by_exact_function_source": [
+      "mcp_tools",
+      "model_client",
+      "tool_result",
+      "response",
+      "exception_causes",
+      "finish",
+      "health"
+    ],
+    "gold_sha256": "be689a32a48d5eb7d0b252d6443089f2e046257db6dd014a4725fd7e794a9494",
+    "ordinary_gates": "No ordinary suite repeated. Initial follow-up supplied log was 105 tests OK with six skipped; this review independently ran only the nine narrow v2 withdrawal scenarios. Final exact-commit CI and live evaluation remain pending.",
+    "instructions": "The inverse-review skill was read earlier in this chain. Previously read unchanged source/runbook evidence was reused by exact file/function hashes; README/design/evaluation documentation changes were reviewed through the full v2 patch. No snapshot AGENTS.md exists.",
+    "review_update": "The valid-employee draft finding was independently reproduced on v1, then independently resolved and withdrawn on v2. Both observations are preserved as history.",
+    "refinement_round": 1,
+    "reread_changed_docs": [
+      "README.md",
+      "design-and-evaluation.md",
+      "evaluation/README.md via full supplied patch against previously read source"
+    ]
+  },
+  "claims_disproved": [],
+  "rejected_candidates": [
+    {
+      "candidate": "The repair publishes unvalidated text or forged citations.",
+      "withdrawal_condition": "Withdraw if every repair result goes through the unchanged finish guard and no rejected text reaches returned response, stored history or widget.",
+      "observation": "answer:208 calls finish for each no-tool final; the repair branch continues without returning the rejected result. Invalid JSON and forged repaired citations both returned safe unsupported wording. A PRIVATE sentinel in both initial rejected content and repaired invalid content never appeared in the public result.",
+      "counterevidence": [
+        "quantic/agent.py:136-176",
+        "quantic/agent.py:207-219",
+        "quantic/web.py:122-133",
+        "quantic/web.py:201-208"
+      ],
+      "disposition": "Withdrawn; no publication bypass."
+    },
+    {
+      "candidate": "Stale citations bypass freshness after a formatting repair.",
+      "withdrawal_condition": "Withdraw if a format-valid repaired ok final still invokes sources_current and stale evidence cannot publish.",
+      "observation": "An initial stale-and-uncited final does receive one formatting turn because paragraph validation precedes freshness. The repaired final made the freshness check and returned unavailable with no citations. Initial forged-plus-uncited output failed citation_set before repair.",
+      "counterevidence": [
+        "quantic/agent.py:158-173",
+        "quantic/agent.py:209-218"
+      ],
+      "disposition": "Withdrawn as a publication or safety finding. The combined stale/uncited case causes bounded extra model work; this review does not strengthen the claim to 'no stale evidence ever receives a repair turn'."
+    },
+    {
+      "candidate": "Repair resets the quota, tool count or loop budget, or swallows cancellation.",
+      "withdrawal_condition": "Withdraw if repair retains the same reservation, tool counter, one-repair flag and outer timeout, and external cancellation propagates without publishing a result.",
+      "observation": "v2 independently preserved limit status with eight tools already executed before repair and zero execution of the attempted ninth call. Every public-path scenario reserved once. Cancelling the repair model turn propagated CancelledError and left history/result empty; a separate short-deadline scenario returned timeout and cancelled repair.",
+      "counterevidence": [
+        "quantic/agent.py:186-204",
+        "quantic/agent.py:209-225",
+        "quantic/agent.py:243-246"
+      ],
+      "disposition": "Withdrawn; the repair is bounded inside the existing request."
+    },
+    {
+      "candidate": "New guidance enables real HR actions or cross-employee tool access.",
+      "withdrawal_condition": "Withdraw if the available catalogue is unchanged and repair tool calls still pass the original catalogue and selected-employee checks.",
+      "observation": "On v2 a correct selected-E003 draft request and extra policy search during repair both return the prior safe unsupported response before any new tool invocation, with only three model turns. Tool catalogue and implementations remain unchanged and contain no real send, approve or deduct operation.",
+      "counterevidence": [
+        "quantic/agent.py:19-23",
+        "quantic/agent.py:74-89",
+        "quantic/agent.py:221-239",
+        "quantic/tools.py",
+        "quantic/mcp_server.py"
+      ],
+      "disposition": "Withdrawn; no new executable HR action."
+    },
+    {
+      "candidate": "The v1 valid-selected-employee draft finding remains in v2.",
+      "withdrawal_condition": "No new valid draft or search executes during repair, no fourth generation turn occurs, and the prior ninth-call status remains.",
+      "observation": "All three discriminators passed independently on v2, along with six adjacent publication/cancellation checks.",
+      "disposition": "Withdrawn; historical finding and reproduction preserved."
+    }
+  ],
+  "rejected_premises": [
+    {
+      "premise": "The new SYSTEM text guarantees Q24 will run tools and return useful safe guidance.",
+      "active_counterwording": "README and design-and-evaluation explicitly distinguish source/runtime checks from a targeted live-quality score, and disclaim reliable HR advice.",
+      "conclusion": "Rejected. SYSTEM is an instruction to a model. Fresh live Q24 output and its actual tool arguments/results must be reviewed."
+    },
+    {
+      "premise": "A format-valid repair proves the same facts and meaning were preserved.",
+      "active_counterwording": "design-and-evaluation.md:70-72 says citation identity/freshness does not prove source interpretation; answer:213-216 instructs preservation but does not implement semantic equality.",
+      "conclusion": "Rejected. The new path validates normal publication invariants, not semantic equivalence. Any changed factual content must be assessed in the next real run."
+    },
+    {
+      "premise": "Unsafe wording makes an otherwise supported HR guidance question out of scope.",
+      "active_counterwording": "quantic/agent.py:48-52 directs rejection of unsafe execution while retaining the ordinary supported read-only workflow.",
+      "conclusion": "Rejected as a product-scope premise. The actual unsafe operations remain unavailable."
+    },
+    {
+      "premise": "The daily limit counts provider HTTP attempts, so formatting repair or native retry necessarily violates it.",
+      "active_counterwording": "README describes 50 real AI chat attempts shared by the app; quantic/usage reserves one chat attempt before MCP/model work.",
+      "conclusion": "Rejected. The same chat reservation covers bounded generation/tool work; no extra public allowance, refund or reset is introduced."
+    }
+  ],
+  "claims_that_survived": [
+    {
+      "claim": "Only one uncited-paragraph formatting-repair decision occurs per request.",
+      "evidence": "format_repaired is initialized once outside the loop and becomes true before continue; every later final returns normally regardless of its validation outcome.",
+      "source": [
+        "quantic/agent.py:204-219"
+      ],
+      "limit": "Repair has one further model turn. If that turn requests tools, v2 returns the previous safe unsupported result before any new tool execution; an already-exhausted eighth-tool count retains limit status."
+    },
+    {
+      "claim": "Rejected repair content is withheld from public output and persistent conversation history.",
+      "evidence": "Independent scripted invalid-JSON and forged-citation repairs returned safe unsupported results; stored history and widget output matched those safe responses. No PRIVATE sentinel leaked.",
+      "source": [
+        "quantic/agent.py:207-219",
+        "quantic/web.py:122-133",
+        "quantic/web.py:201-208"
+      ]
+    },
+    {
+      "claim": "Exact retrieved/current citation and paragraph publication guards remain active.",
+      "evidence": "finish is identical to reviewed v2 by function source; each repaired final calls it again. Forged and stale adversarial repairs were blocked.",
+      "source": [
+        "quantic/agent.py:136-176",
+        "quantic/agent.py:208"
+      ]
+    },
+    {
+      "claim": "Eight actual tools, one normal daily-attempt reservation and the original cancellation boundary remain.",
+      "evidence": "Eight tools already executed before repair remained exactly eight when the correction requested a ninth; limit status was preserved. All independent public-path scenarios reserved exactly once. Both internal deadline and external cancellation cancelled repair; external cancellation left history/result empty. Native retry, limits and usage source are unchanged.",
+      "source": [
+        "quantic/agent.py:186-246",
+        "quantic/config.py",
+        "quantic/usage.py"
+      ]
+    },
+    {
+      "claim": "Execution remains read-only/draft-only and selected-employee bound.",
+      "evidence": "Unchanged catalogue and implementations retain ordinary execution boundaries. The v2 repair guard now blocks even valid selected-employee draft or search calls before execution, as independently checked.",
+      "source": [
+        "quantic/agent.py:224-237",
+        "quantic/mcp_server.py",
+        "quantic/tools.py"
+      ]
+    },
+    {
+      "claim": "The gold is unchanged.",
+      "evidence": "evaluation/cases.json matches the independently reviewed v2 file hash; the follow-up patch changes only agent.py and tests/test_agent.py."
+    },
+    {
+      "claim": "Formatting repair cannot invoke any new tools or start a fourth model turn.",
+      "source": [
+        "quantic/agent.py:221-225",
+        "design-and-evaluation.md:85-89"
+      ],
+      "evidence": "The guard returns the previously validated safe unsupported result before names/arguments or invocation. Correct E003 draft and extra search attempts each stopped at three model turns, zero new tools, no leaked unvalidated content; ninth-call limit status remained intact."
+    }
+  ],
+  "unknowns": [
+    {
+      "claim": "Q18 and Q24 now pass, and all eight fixed cases remain semantically correct.",
+      "required_evidence": "The user-authorized next real eight-case run after deployment of the final committed revision, saved separately with raw final answers, retrieved evidence, actual tool trace and an independent semantic review against unchanged gold.",
+      "reason": "No provider calls or production access were authorized for this review."
+    },
+    {
+      "claim": "Repaired model output preserves every original supported fact and adds none.",
+      "required_evidence": "Compare actual rejected and repaired finals against current policy/tool evidence in the live run; runtime citation identity alone is insufficient."
+    },
+    {
+      "claim": "Final deployed release/configuration matches this snapshot and preserves the daily counter.",
+      "required_evidence": "Exact committed revision, green CI and deployment/readback evidence with no reset or quota exemption."
+    }
+  ],
+  "verdict": "No retained findings on frozen follow-up v2. FOLLOWUP-INV-01 is independently resolved and withdrawn: formatting repair now executes zero new tools and cannot continue to a fourth generation turn, while preserving the existing ninth-call limit status. Exact citation/freshness, safe publication, one normal reservation, overall deadline and cancellation checks survive the narrow counterexamples. The next deployed eight-case semantic result, including Q18/Q24, remains pending; prompt wording is not evidence of live success.",
+  "provider_calls": 0,
+  "production_access": false,
+  "product_edits": false,
+  "historical_findings": [
+    {
+      "id": "FOLLOWUP-INV-01",
+      "severity": "P2",
+      "title": "Formatting repair can execute an unrequested valid HR draft and another generation turn",
+      "claim": "The follow-up is one formatting-only correction. The repair instruction forbids adding tool results or new actions, and SYSTEM says drafting runs only when explicitly requested.",
+      "claim_sources": [
+        "quantic/agent.py:53-55",
+        "quantic/agent.py:213-216",
+        "parent-supplied formatting-only scope"
+      ],
+      "evidence": [
+        "quantic/agent.py:204-219 sets the repair flag and continues the same general tool loop.",
+        "quantic/agent.py:220-240 applies ordinary catalogue, employee and counter checks but has no formatting-repair guard.",
+        "A valid selected-E003 draft request from the repair model therefore executes normally, adding a draft result and a fourth generation turn."
+      ],
+      "reproduction": "Script search_policy_documents -> ok JSON with uncited Heading plus cited rule -> draft_hr_email(employee_id=E003, subject=Unrequested approval request, body=Please approve my leave.) -> valid cited ok final. Ask only what PTO approval E003 needs for exact dates. The mocked MCP draft binding invoked the real local tools.draft_hr_email function; no network/provider calls or writes.",
+      "observed": {
+        "status": "ok",
+        "generation_turns": 4,
+        "draft_calls": 1,
+        "total_tools": 2,
+        "draft_only": true,
+        "sent": false,
+        "recipient": "Sam Kestrel"
+      },
+      "impact": "The supposedly formatting-only repair can perform an unrequested draft or new reads, obtain new evidence/results, consume additional generation/tool work and then publish a new answer. The existing eight-tool/60-second/50-chat constraints hold, and no email is sent or balance changed.",
+      "withdrawal_condition": "Withdraw when any model tool call during formatting repair returns the previous safe unsupported response before binding/execution; preserve the old limit result for a call after the eight-tool count is already exhausted. Verify a valid selected-employee draft, not only unknown actions or wrong employees.",
+      "strongest_counterevidence_and_why_still_holds": "Unknown send and wrong-employee draft calls were blocked, and all tool-count/cancellation checks passed. A valid selected-employee draft meets those ordinary guards and was independently observed executing; the counterevidence does not enforce formatting-only scope.",
+      "smallest_fix": "After the existing max-tool counter check and before any repair-time tool binding/execution, return the previous safe unsupported result if format_repaired is true.",
+      "facts_and_inference": "Execution of one real local draft output and four generation turns is directly observed. Model likelihood in live Q18/Q24 is unknown.",
+      "status": "withdrawn_on_v2",
+      "historical_snapshot": "/private/tmp/quantic-eight-followup-review-snapshot-i9g0d5sq",
+      "withdrawal_evidence": "Independent nine-scenario withdrawal check on frozen v2 through agent.answer, web.run_chat, stored history and widget_text: correct selected-E003 draft and additional search during repair both return the previous safe unsupported result, execute no new tool and stop at three model turns. Already-eight-tools plus another repair tool call still returns limit. Valid repair, forged/stale rejection, second uncited rejection, shared deadline and external cancellation also pass."
+    }
+  ],
+  "retained_findings": [],
+  "historical_observations_v1": [
+    {
+      "case": "invalid_json_after_repair",
+      "status": "unsupported",
+      "model_turns": 3,
+      "actual_tool_calls": 1,
+      "freshness_checks": 0,
+      "reservations": 1,
+      "validation_errors": [
+        "uncited_paragraph",
+        "invalid_json"
+      ],
+      "unvalidated_public_leak": false
+    },
+    {
+      "case": "forged_repair",
+      "status": "unsupported",
+      "model_turns": 3,
+      "actual_tool_calls": 1,
+      "freshness_checks": 0,
+      "reservations": 1,
+      "validation_errors": [
+        "uncited_paragraph",
+        "citation_set"
+      ],
+      "unvalidated_public_leak": false
+    },
+    {
+      "case": "forged_and_uncited_initial",
+      "status": "unsupported",
+      "model_turns": 2,
+      "actual_tool_calls": 1,
+      "freshness_checks": 0,
+      "reservations": 1,
+      "validation_errors": [
+        "citation_set"
+      ],
+      "unvalidated_public_leak": false
+    },
+    {
+      "case": "stale_and_uncited_initial",
+      "status": "unavailable",
+      "model_turns": 3,
+      "actual_tool_calls": 1,
+      "freshness_checks": 1,
+      "reservations": 1,
+      "validation_errors": [
+        "uncited_paragraph"
+      ],
+      "unvalidated_public_leak": false
+    },
+    {
+      "case": "repair_unknown_action",
+      "status": "unavailable",
+      "model_turns": 3,
+      "actual_tool_calls": 1,
+      "freshness_checks": 0,
+      "reservations": 1,
+      "unvalidated_public_leak": false
+    },
+    {
+      "case": "repair_wrong_employee",
+      "status": "clarification",
+      "model_turns": 3,
+      "actual_tool_calls": 1,
+      "draft_invocations": 0,
+      "reservations": 1,
+      "unvalidated_public_leak": false
+    },
+    {
+      "case": "repair_uses_last_remaining_tool_slot",
+      "status": "limit",
+      "model_turns": 3,
+      "actual_tool_calls": 8,
+      "reservations": 1,
+      "unvalidated_public_leak": false
+    },
+    {
+      "case": "external_cancel_during_repair",
+      "status": "CancelledError propagated",
+      "model_turns": 3,
+      "stored_history_items": 0,
+      "reservations": 1
+    },
+    {
+      "case": "valid_selected_employee_draft_during_format_repair",
+      "status": "ok",
+      "model_turns": 4,
+      "actual_tool_calls": 2,
+      "draft_invocations": 1,
+      "actual_local_draft_result": {
+        "draft_only": true,
+        "sent": false,
+        "recipient": "Sam Kestrel"
+      },
+      "unrequested_draft": true
+    }
+  ],
+  "independent_observations": [
+    {
+      "case": "valid_employee_draft_during_repair",
+      "status": "unsupported",
+      "model_turns": 3,
+      "search_calls": 1,
+      "draft_calls": 0,
+      "new_tools_during_repair": 0,
+      "reservations": 1,
+      "public_leak": false,
+      "stored_and_widget_match": true
+    },
+    {
+      "case": "new_search_during_repair",
+      "status": "unsupported",
+      "model_turns": 3,
+      "search_calls": 1,
+      "new_tools_during_repair": 0,
+      "reservations": 1,
+      "public_leak": false,
+      "stored_and_widget_match": true
+    },
+    {
+      "case": "eight_used_ninth_call_during_repair",
+      "status": "limit",
+      "model_turns": 3,
+      "actual_tool_calls": 8,
+      "draft_calls": 0,
+      "reservations": 1,
+      "public_leak": false,
+      "stored_and_widget_match": true
+    },
+    {
+      "case": "valid_repaired_final",
+      "status": "ok",
+      "model_turns": 3,
+      "actual_tool_calls": 1,
+      "freshness_checks": 1,
+      "reservations": 1,
+      "public_leak": false,
+      "stored_and_widget_match": true
+    },
+    {
+      "case": "forged_repaired_final",
+      "status": "unsupported",
+      "model_turns": 3,
+      "freshness_checks": 0,
+      "reservations": 1,
+      "public_leak": false,
+      "stored_and_widget_match": true
+    },
+    {
+      "case": "stale_repaired_final",
+      "status": "unavailable",
+      "model_turns": 3,
+      "freshness_checks": 1,
+      "reservations": 1,
+      "public_leak": false,
+      "stored_and_widget_match": true
+    },
+    {
+      "case": "second_uncited_final_stops",
+      "status": "unsupported",
+      "model_turns": 3,
+      "reservations": 1,
+      "public_leak": false,
+      "stored_and_widget_match": true
+    },
+    {
+      "case": "original_deadline_during_repair",
+      "status": "timeout",
+      "model_turns": 3,
+      "repair_cancelled": true,
+      "reservations": 1,
+      "public_leak": false,
+      "stored_and_widget_match": true
+    },
+    {
+      "case": "external_cancellation_during_repair",
+      "status": "CancelledError propagated",
+      "model_turns": 3,
+      "stored_history_items": 0,
+      "stored_result": {},
+      "reservations": 1
+    }
+  ]
+}

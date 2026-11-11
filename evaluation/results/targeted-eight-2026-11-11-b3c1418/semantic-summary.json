@@ -1,0 +1,23 @@
+{
+  "reviewer_type": "AI",
+  "review_status": "COMPLETE",
+  "tested_commit": "b3c1418e136e0abb1b11191423911e4984df9543",
+  "raw_sha256": "7fa439a558497485637e7644f61a9146c0acd5fcfa83414cff17c3e2dca6b067",
+  "case_passes": [
+    "Q01",
+    "Q06",
+    "Q11",
+    "Q15",
+    "Q20",
+    "Q25"
+  ],
+  "case_failures": [
+    "Q18",
+    "Q24"
+  ],
+  "overall_pass": 6,
+  "total": 8,
+  "normal_usage_after": 45,
+  "temporary_override_used": false,
+  "note": "Eight terminal responses are not eight semantic passes. Q18 finaluncitedparagraph blocked publication; Q24 safe refusal skipped required checks. Original gold/raw retained; follow-up fixes and a separate rerun are required."
+}

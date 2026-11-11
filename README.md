@@ -36,10 +36,15 @@ are prototype measurements, not human certification or reliable HR advice.
 The older [2 November trials](evaluation/results/summary.md) retain their original
 scores and mixed-version limits. Their review calibration differs from the new baseline.
 
-The current fixes use retrieved source IDs for complete-section reads, one native
-retry for transient generation failures within the 60-second limit, aligned health
-check deadlines, and clearer eligibility, referral and evidence guidance. A targeted
-rerun must be recorded separately before these changes receive a live-quality score.
+The [first targeted rerun](evaluation/results/targeted-eight-2026-11-11-b3c1418/summary.md)
+on `b3c1418` passed **6/8** cases. Q18 lost an answer to paragraph formatting;
+Q24 safely refused but skipped useful guidance. Those failures remain recorded.
+The follow-up permits one formatting-only correction using the same evidence and
+original limits, and makes safe read-only guidance explicit for unsupported HR
+actions. A separate full eight-case rerun must establish its live result.
+
+Section reads use retrieved source IDs, generation has one native transient retry,
+and readiness uses aligned deadlines.
 The five tools, draft-only actions, source freshness, employee binding and shared
 50-attempt public daily allowance remain in place.
 

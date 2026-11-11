@@ -90,6 +90,143 @@ class AgentTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(result["trace"][1]["arguments"], {"query": "PTO approval"})
         self.assertEqual(result["trace"][-1], {"type": "final", "status": "ok", "basis": {"citation_ids": [CID], "employee_id": None}})
 
+    async def test_one_format_repair_publishes_only_validated_answer_and_reserves_once(self):
+        tools, context = self.fake_tools({"search_policy_documents": {"sources": [SOURCE]}})
+        text = f"Manager approval is required. [{CID}]"
+        rejected = AIMessage(content=json.dumps({"status": "ok", "answer": "PRIVATE UNVALIDATED HEADING\n\n" + text,
+                                                "citations": [CID]}))
+        model = ScriptedModel([
+            AIMessage(content="", tool_calls=[call("search_policy_documents", {"query": "PTO approval"})]),
+            rejected,
+            AIMessage(content=json.dumps({"status": "ok", "answer": text, "citations": [CID]})),
+        ])
+        with context, patch.object(agent, "reserve_message", AsyncMock(return_value=True)) as reserve, \
+                patch.object(agent, "model_client", return_value=model) as factory, \
+                patch.object(agent, "sources_current", AsyncMock(return_value=True)) as current:
+            result = await agent.answer("What approval is needed?", None)
+        self.assertEqual(result["status"], "ok")
+        self.assertEqual(result["answer"], text)
+        self.assertEqual([source["id"] for source in result["citations"]], [CID])
+        self.assertEqual(len(model.seen), 3)
+        self.assertIs(model.seen[-1][-2], rejected)
+        self.assertIsInstance(model.seen[-1][-1], HumanMessage)
+        self.assertTrue(any(isinstance(message, ToolMessage) for message in model.seen[-1]))
+        self.assertNotIn("PRIVATE UNVALIDATED", json.dumps(result))
+        self.assertEqual([event["error"] for event in result["trace"] if event["type"] == "validation_error"],
+                         ["uncited_paragraph"])
+        reserve.assert_awaited_once_with()
+        factory.assert_called_once_with()
+        tools["search_policy_documents"].ainvoke.assert_awaited_once_with({"query": "PTO approval"})
+        current.assert_awaited_once_with([CID])
+
+    async def test_second_invalid_paragraph_response_still_fails_closed(self):
+        _, context = self.fake_tools({"search_policy_documents": {"sources": [SOURCE]}})
+        invalid = AIMessage(content=json.dumps({"status": "ok", "answer": f"Uncited heading\n\nRule. [{CID}]",
+                                               "citations": [CID]}))
+        model = ScriptedModel([
+            AIMessage(content="", tool_calls=[call("search_policy_documents", {"query": "PTO"})]),
+            invalid, invalid,
+            AIMessage(content=json.dumps({"status": "ok", "answer": f"Rule. [{CID}]", "citations": [CID]})),
+        ])
+        with context, patch.object(agent, "sources_current", AsyncMock()) as current:
+            result = await agent.answer("What is the rule?", None, model=model)
+        self.assertEqual(result["status"], "unsupported")
+        self.assertEqual(result["citations"], [])
+        self.assertEqual(len(model.seen), 3)
+        self.assertEqual([event["error"] for event in result["trace"] if event["type"] == "validation_error"],
+                         ["uncited_paragraph", "uncited_paragraph"])
+        current.assert_not_awaited()
+
+    async def test_forged_citation_or_stale_version_does_not_get_a_repair_turn(self):
+        unknown = "c_" + "b" * 20
+        for cited_id, expected in ((unknown, "unsupported"), (CID, "unavailable")):
+            with self.subTest(cited_id=cited_id):
+                _, context = self.fake_tools({"search_policy_documents": {"sources": [SOURCE]}})
+                model = ScriptedModel([
+                    AIMessage(content="", tool_calls=[call("search_policy_documents", {"query": "PTO"})]),
+                    AIMessage(content=json.dumps({"status": "ok", "answer": f"Rule. [{cited_id}]", "citations": [cited_id]})),
+                    AIMessage(content=json.dumps({"status": "ok", "answer": f"Rule. [{CID}]", "citations": [CID]})),
+                ])
+                with context, patch.object(agent, "sources_current", AsyncMock(return_value=False)) as current:
+                    result = await agent.answer("What is the rule?", None, model=model)
+                self.assertEqual(result["status"], expected)
+                self.assertEqual(result["citations"], [])
+                self.assertEqual(len(model.seen), 2)
+                if cited_id == unknown:
+                    self.assertEqual(result["trace"][-1]["error"], "citation_set")
+                    current.assert_not_awaited()
+                else:
+                    current.assert_awaited_once_with([CID])
+
+    async def test_format_repair_does_not_reset_the_eight_tool_counter(self):
+        values = {"lookup_employee_profile": {"employee": {"employee_id": "E003"}},
+                  "search_policy_documents": {"sources": [SOURCE]}}
+        tools, context = self.fake_tools(values)
+        first_calls = [call("lookup_employee_profile", {"employee_id": "E003"}, str(i)) for i in range(7)]
+        first_calls.append(call("search_policy_documents", {"query": "PTO"}, "7"))
+        model = ScriptedModel([
+            AIMessage(content="", tool_calls=first_calls),
+            AIMessage(content=json.dumps({"status": "ok", "answer": f"Heading\n\nRule. [{CID}]", "citations": [CID]})),
+            AIMessage(content="", tool_calls=[call("get_policy_section", {"source_id": CID}, "8")]),
+        ])
+        with context:
+            result = await agent.answer("Check my PTO requirements", "E003", model=model)
+        self.assertEqual(result["status"], "limit")
+        self.assertEqual([event["number"] for event in result["trace"] if event["type"] == "tool_call"], list(range(1, 9)))
+        self.assertEqual(len(model.seen), 3)
+        self.assertEqual(tools["lookup_employee_profile"].ainvoke.await_count, 7)
+        tools["search_policy_documents"].ainvoke.assert_awaited_once()
+        tools["get_policy_section"].ainvoke.assert_not_awaited()
+
+    async def test_format_repair_cannot_execute_an_unrequested_draft_or_start_another_turn(self):
+        tools, context = self.fake_tools({"search_policy_documents": {"sources": [SOURCE]},
+                                          "draft_hr_email": {"draft_only": True, "sent": False}})
+        model = ScriptedModel([
+            AIMessage(content="", tool_calls=[call("search_policy_documents", {"query": "PTO approval"})]),
+            AIMessage(content=json.dumps({"status": "ok", "answer": f"PRIVATE HEADING\n\nRule. [{CID}]",
+                                          "citations": [CID]})),
+            AIMessage(content="", tool_calls=[call("draft_hr_email", {"employee_id": "E003", "subject": "Unrequested draft",
+                                                                     "body": "PRIVATE UNREQUESTED DRAFT"}, "2")]),
+            AIMessage(content=json.dumps({"status": "ok", "answer": f"Rule. [{CID}]", "citations": [CID]})),
+        ])
+        with context, patch.object(agent, "sources_current", AsyncMock(return_value=True)) as current:
+            result = await agent.answer("What manager approval is required for PTO?", "E003", model=model)
+        self.assertEqual(result["status"], "unsupported")
+        self.assertEqual(result["citations"], [])
+        self.assertEqual(len(model.seen), 3)
+        self.assertEqual([event["name"] for event in result["trace"] if event["type"] == "tool_call"],
+                         ["search_policy_documents"])
+        self.assertNotIn("PRIVATE", json.dumps(result))
+        tools["search_policy_documents"].ainvoke.assert_awaited_once_with({"query": "PTO approval"})
+        tools["draft_hr_email"].ainvoke.assert_not_awaited()
+        current.assert_not_awaited()
+
+    async def test_format_repair_uses_the_original_overall_deadline(self):
+        _, context = self.fake_tools({"search_policy_documents": {"sources": [SOURCE]}})
+        cancelled = asyncio.Event()
+
+        async def initial_response():
+            await asyncio.sleep(0.2)
+            return AIMessage(content=json.dumps({"status": "ok", "answer": f"Heading\n\nRule. [{CID}]", "citations": [CID]}))
+
+        async def repaired_response():
+            try:
+                await asyncio.sleep(0.2)
+            except asyncio.CancelledError:
+                cancelled.set()
+                raise
+            return AIMessage(content=json.dumps({"status": "ok", "answer": f"Rule. [{CID}]", "citations": [CID]}))
+
+        model = ScriptedModel([
+            AIMessage(content="", tool_calls=[call("search_policy_documents", {"query": "PTO"})]),
+            initial_response, repaired_response,
+        ])
+        with context, patch.dict(os.environ, {"AGENT_TIMEOUT_SECONDS": "0.3"}):
+            result = await agent.answer("What is the rule?", None, model=model)
+        self.assertEqual(result["status"], "timeout")
+        self.assertTrue(cancelled.is_set())
+        self.assertEqual(len(model.seen), 3)
+
     async def test_invented_or_uncited_answer_fails_closed(self):
         _, context = self.fake_tools({})
         model = ScriptedModel([AIMessage(content=json.dumps({"status": "ok", "answer": f"Approved. [{CID}]", "citations": [CID]}))])

@@ -82,6 +82,11 @@ Generation uses the installed SDK’s native two-attempt setting (at most one re
 for its transient error classes), within the same 60-second overall limit. The
 readiness handler uses its existing 15-second internal deadline; the web adapter
 does not add a shorter deadline, and the Docker HTTP probe allows 20 seconds.
+If a final answer fails only its per-paragraph citation formatting, the model gets
+one formatting-only correction using the same evidence. No new tools run during
+that correction. The corrected answer must pass the same citation-set, paragraph
+and freshness checks; a second failure remains unsupported. The original tool
+counter, reservation and overall deadline are shared throughout.
 Tool execution is sequential; a model response containing several tool requests
 still consumes the same shared counter. No planner/critic team or custom graph
 is needed for these two workflows.

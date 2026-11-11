@@ -36,6 +36,12 @@ python -m evaluation.run --output evaluation/results/live-baseline.json
 python -m evaluation.run --case-ids Q01 Q06 Q11 Q15 Q18 Q20 Q24 Q25 --output evaluation/results/targeted-eight.json
 ```
 
+For the 11 November fixes, the owner separately authorized a temporary operator
+allowance if the normal daily counter is exhausted. It is limited to the selected
+eight-case process and recorded in its usage audit; it does not change the public
+50-message setting, reset/refund the database counter or persist in the web process.
+Normal reservations are always attempted first.
+
 The runner imports `quantic.agent.answer(question, employee_id)` only for an
 actual agent run. An unavailable model/database or failed request is recorded as
 a failure; there is no simulated answer fallback. Existing output files are
