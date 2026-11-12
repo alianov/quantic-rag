@@ -1,0 +1,24 @@
+test_unbound_check_uses_full_evidence_and_filtered_candidate_to_correct_extra_claim (test_agent.AgentTests.test_unbound_check_uses_full_evidence_and_filtered_candidate_to_correct_extra_claim) ... FAIL
+
+======================================================================
+FAIL: test_unbound_check_uses_full_evidence_and_filtered_candidate_to_correct_extra_claim (test_agent.AgentTests.test_unbound_check_uses_full_evidence_and_filtered_candidate_to_correct_extra_claim)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/asyncio/runners.py", line 119, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/local/lib/python3.13/asyncio/base_events.py", line 726, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "/workspace/tests/test_agent.py", line 182, in test_unbound_check_uses_full_evidence_and_filtered_candidate_to_correct_extra_claim
+    self.assertEqual(result["status"], "ok")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'unavailable' != 'ok'
+- unavailable
++ ok
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.004s
+
+FAILED (failures=1)

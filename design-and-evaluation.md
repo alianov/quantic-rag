@@ -1,9 +1,12 @@
 # Design and evaluation
 
 The latest full baseline is the [11 November evaluation](evaluation/results/rerun-2026-11-11-095a516/summary.md):
-17/25 overall passes and 21/25 useful completions on `095a516`. Current changes
-address its eight failures; targeted live quality remains unscored until the new
-run is recorded. November 2 measurements below are historical and unchanged.
+17/25 overall passes and 21/25 useful completions on `095a516`. Two later targeted
+eight-case runs each passed 6/8, with their distinct failures retained in the
+[first](evaluation/results/targeted-eight-2026-11-11-b3c1418/summary.md) and
+[second](evaluation/results/targeted-eight-2026-11-11-ff2f5ca/summary.md) reports.
+The current evidence-check change requires its own live rerun. November 2
+measurements below are historical and unchanged.
 
 This is a fictional-company educational HR assistant. It combines policy RAG
 with two multi-step workflows: PTO guidance and remote-work guidance. It never
@@ -82,11 +85,17 @@ Generation uses the installed SDK’s native two-attempt setting (at most one re
 for its transient error classes), within the same 60-second overall limit. The
 readiness handler uses its existing 15-second internal deadline; the web adapter
 does not add a shorter deadline, and the Docker HTTP probe allows 20 seconds.
-If a final answer fails only its per-paragraph citation formatting, the model gets
-one formatting-only correction using the same evidence. No new tools run during
-that correction. The corrected answer must pass the same citation-set, paragraph
-and freshness checks; a second failure remains unsupported. The original tool
-counter, reservation and overall deadline are shared throughout.
+Before publication, an otherwise valid substantive answer gets one final model
+check against the exact question, full retrieved policy text, selected employee's
+actual tool results and the app's read-only/draft-only capabilities. This call
+has no tools or conversation history. It can correct unsupported extra claims and
+paragraph citation formatting. An eligible uncited-paragraph draft also gets
+this check after source identity and freshness validation. Other invalid or stale
+drafts fail closed. The checked answer must pass the same citation-set, paragraph
+and freshness checks; failure never publishes the unchecked draft. The original
+tool counter, reservation and overall deadline apply throughout. This is an AI
+quality check, not a guarantee that every claim is correct; independent live
+evaluation remains necessary.
 Tool execution is sequential; a model response containing several tool requests
 still consumes the same shared counter. No planner/critic team or custom graph
 is needed for these two workflows.

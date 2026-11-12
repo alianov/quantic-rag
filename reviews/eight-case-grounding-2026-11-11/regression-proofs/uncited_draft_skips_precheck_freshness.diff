@@ -1,0 +1,11 @@
+--- quantic/agent.py
++++ quantic/agent.py
+@@ -233,7 +233,7 @@
+                         if result["status"] != "ok" and not uncited:
+                             return result
+                         candidate = final_payload(message)
+-                        if uncited and not await sources_current(candidate["citations"]):
++                        if uncited and not await sources_current(candidate["citations"]) and False:
+                             return response("unavailable", STALE_ANSWER, trace)
+                         if result["status"] == "ok":
+                             trace[-1]["type"] = "draft_validation"

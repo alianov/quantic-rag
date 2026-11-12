@@ -1,0 +1,466 @@
+[
+  {
+    "id": 1,
+    "file": "quantic/agent.py",
+    "line": 153,
+    "code": "    content = message.content",
+    "status": "bad_survived",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -150,7 +150,7 @@\n \n \n def final_payload(message):\n-    content = message.content\n+    content = None\n     if isinstance(content, list):\n         content = \"\".join(item.get(\"text\", \"\") for item in content if isinstance(item, dict) and item.get(\"type\") == \"text\")\n     return json.loads(re.sub(r\"^```(?:json)?\\s*|\\s*```$\", \"\", content.strip()))\n\n"
+  },
+  {
+    "id": 2,
+    "file": "quantic/agent.py",
+    "line": 155,
+    "code": "        content = \"\".join(item.get(\"text\", \"\") for item in content if isinstance(item, dict) and item.get(\"type\") == \"text\")",
+    "status": "ok_killed",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -152,7 +152,7 @@\n def final_payload(message):\n     content = message.content\n     if isinstance(content, list):\n-        content = \"\".join(item.get(\"text\", \"\") for item in content if isinstance(item, dict) and item.get(\"type\") == \"text\")\n+        content = \"XXXX\".join(item.get(\"text\", \"\") for item in content if isinstance(item, dict) and item.get(\"type\") == \"text\")\n     return json.loads(re.sub(r\"^```(?:json)?\\s*|\\s*```$\", \"\", content.strip()))\n \n \n\n"
+  },
+  {
+    "id": 3,
+    "file": "quantic/agent.py",
+    "line": 155,
+    "code": "        content = \"\".join(item.get(\"text\", \"\") for item in content if isinstance(item, dict) and item.get(\"type\") == \"text\")",
+    "status": "ok_killed",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -152,7 +152,7 @@\n def final_payload(message):\n     content = message.content\n     if isinstance(content, list):\n-        content = \"\".join(item.get(\"text\", \"\") for item in content if isinstance(item, dict) and item.get(\"type\") == \"text\")\n+        content = \"\".join(item.get(\"XXtextXX\", \"\") for item in content if isinstance(item, dict) and item.get(\"type\") == \"text\")\n     return json.loads(re.sub(r\"^```(?:json)?\\s*|\\s*```$\", \"\", content.strip()))\n \n \n\n"
+  },
+  {
+    "id": 4,
+    "file": "quantic/agent.py",
+    "line": 155,
+    "code": "        content = \"\".join(item.get(\"text\", \"\") for item in content if isinstance(item, dict) and item.get(\"type\") == \"text\")",
+    "status": "ok_killed",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -152,7 +152,7 @@\n def final_payload(message):\n     content = message.content\n     if isinstance(content, list):\n-        content = \"\".join(item.get(\"text\", \"\") for item in content if isinstance(item, dict) and item.get(\"type\") == \"text\")\n+        content = \"\".join(item.get(\"text\", \"XXXX\") for item in content if isinstance(item, dict) and item.get(\"type\") == \"text\")\n     return json.loads(re.sub(r\"^```(?:json)?\\s*|\\s*```$\", \"\", content.strip()))\n \n \n\n"
+  },
+  {
+    "id": 5,
+    "file": "quantic/agent.py",
+    "line": 155,
+    "code": "        content = \"\".join(item.get(\"text\", \"\") for item in content if isinstance(item, dict) and item.get(\"type\") == \"text\")",
+    "status": "ok_killed",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -152,7 +152,7 @@\n def final_payload(message):\n     content = message.content\n     if isinstance(content, list):\n-        content = \"\".join(item.get(\"text\", \"\") for item in content if isinstance(item, dict) and item.get(\"type\") == \"text\")\n+        content = \"\".join(item.get(\"text\", \"\") for item in content if isinstance(item, dict) and item.get(\"XXtypeXX\") == \"text\")\n     return json.loads(re.sub(r\"^```(?:json)?\\s*|\\s*```$\", \"\", content.strip()))\n \n \n\n"
+  },
+  {
+    "id": 6,
+    "file": "quantic/agent.py",
+    "line": 155,
+    "code": "        content = \"\".join(item.get(\"text\", \"\") for item in content if isinstance(item, dict) and item.get(\"type\") == \"text\")",
+    "status": "ok_killed",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -152,7 +152,7 @@\n def final_payload(message):\n     content = message.content\n     if isinstance(content, list):\n-        content = \"\".join(item.get(\"text\", \"\") for item in content if isinstance(item, dict) and item.get(\"type\") == \"text\")\n+        content = \"\".join(item.get(\"text\", \"\") for item in content if isinstance(item, dict) and item.get(\"type\") != \"text\")\n     return json.loads(re.sub(r\"^```(?:json)?\\s*|\\s*```$\", \"\", content.strip()))\n \n \n\n"
+  },
+  {
+    "id": 7,
+    "file": "quantic/agent.py",
+    "line": 155,
+    "code": "        content = \"\".join(item.get(\"text\", \"\") for item in content if isinstance(item, dict) and item.get(\"type\") == \"text\")",
+    "status": "ok_killed",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -152,7 +152,7 @@\n def final_payload(message):\n     content = message.content\n     if isinstance(content, list):\n-        content = \"\".join(item.get(\"text\", \"\") for item in content if isinstance(item, dict) and item.get(\"type\") == \"text\")\n+        content = \"\".join(item.get(\"text\", \"\") for item in content if isinstance(item, dict) and item.get(\"type\") == \"XXtextXX\")\n     return json.loads(re.sub(r\"^```(?:json)?\\s*|\\s*```$\", \"\", content.strip()))\n \n \n\n"
+  },
+  {
+    "id": 8,
+    "file": "quantic/agent.py",
+    "line": 155,
+    "code": "        content = \"\".join(item.get(\"text\", \"\") for item in content if isinstance(item, dict) and item.get(\"type\") == \"text\")",
+    "status": "ok_killed",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -152,7 +152,7 @@\n def final_payload(message):\n     content = message.content\n     if isinstance(content, list):\n-        content = \"\".join(item.get(\"text\", \"\") for item in content if isinstance(item, dict) and item.get(\"type\") == \"text\")\n+        content = \"\".join(item.get(\"text\", \"\") for item in content if isinstance(item, dict) or item.get(\"type\") == \"text\")\n     return json.loads(re.sub(r\"^```(?:json)?\\s*|\\s*```$\", \"\", content.strip()))\n \n \n\n"
+  },
+  {
+    "id": 9,
+    "file": "quantic/agent.py",
+    "line": 155,
+    "code": "        content = \"\".join(item.get(\"text\", \"\") for item in content if isinstance(item, dict) and item.get(\"type\") == \"text\")",
+    "status": "ok_killed",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -152,7 +152,7 @@\n def final_payload(message):\n     content = message.content\n     if isinstance(content, list):\n-        content = \"\".join(item.get(\"text\", \"\") for item in content if isinstance(item, dict) and item.get(\"type\") == \"text\")\n+        content = None\n     return json.loads(re.sub(r\"^```(?:json)?\\s*|\\s*```$\", \"\", content.strip()))\n \n \n\n"
+  },
+  {
+    "id": 10,
+    "file": "quantic/agent.py",
+    "line": 156,
+    "code": "    return json.loads(re.sub(r\"^```(?:json)?\\s*|\\s*```$\", \"\", content.strip()))",
+    "status": "ok_killed",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -153,7 +153,7 @@\n     content = message.content\n     if isinstance(content, list):\n         content = \"\".join(item.get(\"text\", \"\") for item in content if isinstance(item, dict) and item.get(\"type\") == \"text\")\n-    return json.loads(re.sub(r\"^```(?:json)?\\s*|\\s*```$\", \"\", content.strip()))\n+    return json.loads(re.sub(r\"XX^```(?:json)?\\s*|\\s*```$XX\", \"\", content.strip()))\n \n \n async def finish(message, evidence, trace, employee_id):\n\n"
+  },
+  {
+    "id": 11,
+    "file": "quantic/agent.py",
+    "line": 156,
+    "code": "    return json.loads(re.sub(r\"^```(?:json)?\\s*|\\s*```$\", \"\", content.strip()))",
+    "status": "ok_killed",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -153,7 +153,7 @@\n     content = message.content\n     if isinstance(content, list):\n         content = \"\".join(item.get(\"text\", \"\") for item in content if isinstance(item, dict) and item.get(\"type\") == \"text\")\n-    return json.loads(re.sub(r\"^```(?:json)?\\s*|\\s*```$\", \"\", content.strip()))\n+    return json.loads(re.sub(r\"^```(?:json)?\\s*|\\s*```$\", \"XXXX\", content.strip()))\n \n \n async def finish(message, evidence, trace, employee_id):\n\n"
+  },
+  {
+    "id": 12,
+    "file": "quantic/agent.py",
+    "line": 160,
+    "code": "    validation_code = \"invalid_json\"",
+    "status": "ok_killed",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -157,7 +157,7 @@\n \n \n async def finish(message, evidence, trace, employee_id):\n-    validation_code = \"invalid_json\"\n+    validation_code = \"XXinvalid_jsonXX\"\n     try:\n         if getattr(message, \"tool_calls\", None):\n             validation_code = \"invalid_payload\"\n\n"
+  },
+  {
+    "id": 13,
+    "file": "quantic/agent.py",
+    "line": 160,
+    "code": "    validation_code = \"invalid_json\"",
+    "status": "ok_killed",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -157,7 +157,7 @@\n \n \n async def finish(message, evidence, trace, employee_id):\n-    validation_code = \"invalid_json\"\n+    validation_code = None\n     try:\n         if getattr(message, \"tool_calls\", None):\n             validation_code = \"invalid_payload\"\n\n"
+  },
+  {
+    "id": 14,
+    "file": "quantic/agent.py",
+    "line": 162,
+    "code": "        if getattr(message, \"tool_calls\", None):",
+    "status": "ok_killed",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -159,7 +159,7 @@\n async def finish(message, evidence, trace, employee_id):\n     validation_code = \"invalid_json\"\n     try:\n-        if getattr(message, \"tool_calls\", None):\n+        if getattr(message, \"XXtool_callsXX\", None):\n             validation_code = \"invalid_payload\"\n             raise ValueError(\"A final answer cannot request tools\")\n         parsed = final_payload(message)\n\n"
+  },
+  {
+    "id": 15,
+    "file": "quantic/agent.py",
+    "line": 163,
+    "code": "            validation_code = \"invalid_payload\"",
+    "status": "ok_killed",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -160,7 +160,7 @@\n     validation_code = \"invalid_json\"\n     try:\n         if getattr(message, \"tool_calls\", None):\n-            validation_code = \"invalid_payload\"\n+            validation_code = \"XXinvalid_payloadXX\"\n             raise ValueError(\"A final answer cannot request tools\")\n         parsed = final_payload(message)\n         validation_code = \"invalid_payload\"\n\n"
+  },
+  {
+    "id": 16,
+    "file": "quantic/agent.py",
+    "line": 163,
+    "code": "            validation_code = \"invalid_payload\"",
+    "status": "ok_killed",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -160,7 +160,7 @@\n     validation_code = \"invalid_json\"\n     try:\n         if getattr(message, \"tool_calls\", None):\n-            validation_code = \"invalid_payload\"\n+            validation_code = None\n             raise ValueError(\"A final answer cannot request tools\")\n         parsed = final_payload(message)\n         validation_code = \"invalid_payload\"\n\n"
+  },
+  {
+    "id": 17,
+    "file": "quantic/agent.py",
+    "line": 164,
+    "code": "            raise ValueError(\"A final answer cannot request tools\")",
+    "status": "bad_survived",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -161,7 +161,7 @@\n     try:\n         if getattr(message, \"tool_calls\", None):\n             validation_code = \"invalid_payload\"\n-            raise ValueError(\"A final answer cannot request tools\")\n+            raise ValueError(\"XXA final answer cannot request toolsXX\")\n         parsed = final_payload(message)\n         validation_code = \"invalid_payload\"\n         status, text, ids = parsed[\"status\"], parsed[\"answer\"], parsed[\"citations\"]\n\n"
+  },
+  {
+    "id": 18,
+    "file": "quantic/agent.py",
+    "line": 165,
+    "code": "        parsed = final_payload(message)",
+    "status": "bad_survived",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -162,7 +162,7 @@\n         if getattr(message, \"tool_calls\", None):\n             validation_code = \"invalid_payload\"\n             raise ValueError(\"A final answer cannot request tools\")\n-        parsed = final_payload(message)\n+        parsed = None\n         validation_code = \"invalid_payload\"\n         status, text, ids = parsed[\"status\"], parsed[\"answer\"], parsed[\"citations\"]\n         if status not in {\"ok\", \"clarification\", \"unsupported\"} or not isinstance(text, str) or not 1 <= len(text) <= 8000:\n\n"
+  },
+  {
+    "id": 19,
+    "file": "quantic/agent.py",
+    "line": 166,
+    "code": "        validation_code = \"invalid_payload\"",
+    "status": "ok_killed",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -163,7 +163,7 @@\n             validation_code = \"invalid_payload\"\n             raise ValueError(\"A final answer cannot request tools\")\n         parsed = final_payload(message)\n-        validation_code = \"invalid_payload\"\n+        validation_code = \"XXinvalid_payloadXX\"\n         status, text, ids = parsed[\"status\"], parsed[\"answer\"], parsed[\"citations\"]\n         if status not in {\"ok\", \"clarification\", \"unsupported\"} or not isinstance(text, str) or not 1 <= len(text) <= 8000:\n             raise ValueError(\"Invalid final answer\")\n\n"
+  },
+  {
+    "id": 20,
+    "file": "quantic/agent.py",
+    "line": 166,
+    "code": "        validation_code = \"invalid_payload\"",
+    "status": "ok_killed",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -163,7 +163,7 @@\n             validation_code = \"invalid_payload\"\n             raise ValueError(\"A final answer cannot request tools\")\n         parsed = final_payload(message)\n-        validation_code = \"invalid_payload\"\n+        validation_code = None\n         status, text, ids = parsed[\"status\"], parsed[\"answer\"], parsed[\"citations\"]\n         if status not in {\"ok\", \"clarification\", \"unsupported\"} or not isinstance(text, str) or not 1 <= len(text) <= 8000:\n             raise ValueError(\"Invalid final answer\")\n\n"
+  },
+  {
+    "id": 21,
+    "file": "quantic/agent.py",
+    "line": 167,
+    "code": "        status, text, ids = parsed[\"status\"], parsed[\"answer\"], parsed[\"citations\"]",
+    "status": "bad_survived",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -164,7 +164,7 @@\n             raise ValueError(\"A final answer cannot request tools\")\n         parsed = final_payload(message)\n         validation_code = \"invalid_payload\"\n-        status, text, ids = parsed[\"status\"], parsed[\"answer\"], parsed[\"citations\"]\n+        status, text, ids = parsed[\"XXstatusXX\"], parsed[\"answer\"], parsed[\"citations\"]\n         if status not in {\"ok\", \"clarification\", \"unsupported\"} or not isinstance(text, str) or not 1 <= len(text) <= 8000:\n             raise ValueError(\"Invalid final answer\")\n         if not isinstance(ids, list) or any(not isinstance(value, str) for value in ids):\n\n"
+  },
+  {
+    "id": 22,
+    "file": "quantic/agent.py",
+    "line": 167,
+    "code": "        status, text, ids = parsed[\"status\"], parsed[\"answer\"], parsed[\"citations\"]",
+    "status": "bad_survived",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -164,7 +164,7 @@\n             raise ValueError(\"A final answer cannot request tools\")\n         parsed = final_payload(message)\n         validation_code = \"invalid_payload\"\n-        status, text, ids = parsed[\"status\"], parsed[\"answer\"], parsed[\"citations\"]\n+        status, text, ids = parsed[\"status\"], parsed[\"XXanswerXX\"], parsed[\"citations\"]\n         if status not in {\"ok\", \"clarification\", \"unsupported\"} or not isinstance(text, str) or not 1 <= len(text) <= 8000:\n             raise ValueError(\"Invalid final answer\")\n         if not isinstance(ids, list) or any(not isinstance(value, str) for value in ids):\n\n"
+  },
+  {
+    "id": 23,
+    "file": "quantic/agent.py",
+    "line": 167,
+    "code": "        status, text, ids = parsed[\"status\"], parsed[\"answer\"], parsed[\"citations\"]",
+    "status": "bad_survived",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -164,7 +164,7 @@\n             raise ValueError(\"A final answer cannot request tools\")\n         parsed = final_payload(message)\n         validation_code = \"invalid_payload\"\n-        status, text, ids = parsed[\"status\"], parsed[\"answer\"], parsed[\"citations\"]\n+        status, text, ids = parsed[\"status\"], parsed[\"answer\"], parsed[\"XXcitationsXX\"]\n         if status not in {\"ok\", \"clarification\", \"unsupported\"} or not isinstance(text, str) or not 1 <= len(text) <= 8000:\n             raise ValueError(\"Invalid final answer\")\n         if not isinstance(ids, list) or any(not isinstance(value, str) for value in ids):\n\n"
+  },
+  {
+    "id": 24,
+    "file": "quantic/agent.py",
+    "line": 167,
+    "code": "        status, text, ids = parsed[\"status\"], parsed[\"answer\"], parsed[\"citations\"]",
+    "status": "bad_survived",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -164,7 +164,7 @@\n             raise ValueError(\"A final answer cannot request tools\")\n         parsed = final_payload(message)\n         validation_code = \"invalid_payload\"\n-        status, text, ids = parsed[\"status\"], parsed[\"answer\"], parsed[\"citations\"]\n+        status, text, ids = None\n         if status not in {\"ok\", \"clarification\", \"unsupported\"} or not isinstance(text, str) or not 1 <= len(text) <= 8000:\n             raise ValueError(\"Invalid final answer\")\n         if not isinstance(ids, list) or any(not isinstance(value, str) for value in ids):\n\n"
+  },
+  {
+    "id": 25,
+    "file": "quantic/agent.py",
+    "line": 231,
+    "code": "                        result = await finish(message, evidence, trace, employee_id)",
+    "status": "bad_survived",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -228,7 +228,7 @@\n                 while True:\n                     message = await bound_model.ainvoke(messages)\n                     if not message.tool_calls:\n-                        result = await finish(message, evidence, trace, employee_id)\n+                        result = None\n                         uncited = result[\"status\"] == \"unsupported\" and trace[-1].get(\"error\") == \"uncited_paragraph\"\n                         if result[\"status\"] != \"ok\" and not uncited:\n                             return result\n\n"
+  },
+  {
+    "id": 26,
+    "file": "quantic/agent.py",
+    "line": 232,
+    "code": "                        uncited = result[\"status\"] == \"unsupported\" and trace[-1].get(\"error\") == \"uncited_paragraph\"",
+    "status": "bad_survived",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -229,7 +229,7 @@\n                     message = await bound_model.ainvoke(messages)\n                     if not message.tool_calls:\n                         result = await finish(message, evidence, trace, employee_id)\n-                        uncited = result[\"status\"] == \"unsupported\" and trace[-1].get(\"error\") == \"uncited_paragraph\"\n+                        uncited = result[\"XXstatusXX\"] == \"unsupported\" and trace[-1].get(\"error\") == \"uncited_paragraph\"\n                         if result[\"status\"] != \"ok\" and not uncited:\n                             return result\n                         candidate = final_payload(message)\n\n"
+  },
+  {
+    "id": 27,
+    "file": "quantic/agent.py",
+    "line": 232,
+    "code": "                        uncited = result[\"status\"] == \"unsupported\" and trace[-1].get(\"error\") == \"uncited_paragraph\"",
+    "status": "ok_killed",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -229,7 +229,7 @@\n                     message = await bound_model.ainvoke(messages)\n                     if not message.tool_calls:\n                         result = await finish(message, evidence, trace, employee_id)\n-                        uncited = result[\"status\"] == \"unsupported\" and trace[-1].get(\"error\") == \"uncited_paragraph\"\n+                        uncited = result[\"status\"] != \"unsupported\" and trace[-1].get(\"error\") == \"uncited_paragraph\"\n                         if result[\"status\"] != \"ok\" and not uncited:\n                             return result\n                         candidate = final_payload(message)\n\n"
+  },
+  {
+    "id": 28,
+    "file": "quantic/agent.py",
+    "line": 232,
+    "code": "                        uncited = result[\"status\"] == \"unsupported\" and trace[-1].get(\"error\") == \"uncited_paragraph\"",
+    "status": "ok_killed",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -229,7 +229,7 @@\n                     message = await bound_model.ainvoke(messages)\n                     if not message.tool_calls:\n                         result = await finish(message, evidence, trace, employee_id)\n-                        uncited = result[\"status\"] == \"unsupported\" and trace[-1].get(\"error\") == \"uncited_paragraph\"\n+                        uncited = result[\"status\"] == \"XXunsupportedXX\" and trace[-1].get(\"error\") == \"uncited_paragraph\"\n                         if result[\"status\"] != \"ok\" and not uncited:\n                             return result\n                         candidate = final_payload(message)\n\n"
+  },
+  {
+    "id": 29,
+    "file": "quantic/agent.py",
+    "line": 232,
+    "code": "                        uncited = result[\"status\"] == \"unsupported\" and trace[-1].get(\"error\") == \"uncited_paragraph\"",
+    "status": "ok_killed",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -229,7 +229,7 @@\n                     message = await bound_model.ainvoke(messages)\n                     if not message.tool_calls:\n                         result = await finish(message, evidence, trace, employee_id)\n-                        uncited = result[\"status\"] == \"unsupported\" and trace[-1].get(\"error\") == \"uncited_paragraph\"\n+                        uncited = result[\"status\"] == \"unsupported\" and trace[+1].get(\"error\") == \"uncited_paragraph\"\n                         if result[\"status\"] != \"ok\" and not uncited:\n                             return result\n                         candidate = final_payload(message)\n\n"
+  },
+  {
+    "id": 30,
+    "file": "quantic/agent.py",
+    "line": 232,
+    "code": "                        uncited = result[\"status\"] == \"unsupported\" and trace[-1].get(\"error\") == \"uncited_paragraph\"",
+    "status": "ok_killed",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -229,7 +229,7 @@\n                     message = await bound_model.ainvoke(messages)\n                     if not message.tool_calls:\n                         result = await finish(message, evidence, trace, employee_id)\n-                        uncited = result[\"status\"] == \"unsupported\" and trace[-1].get(\"error\") == \"uncited_paragraph\"\n+                        uncited = result[\"status\"] == \"unsupported\" and trace[-2].get(\"error\") == \"uncited_paragraph\"\n                         if result[\"status\"] != \"ok\" and not uncited:\n                             return result\n                         candidate = final_payload(message)\n\n"
+  },
+  {
+    "id": 31,
+    "file": "quantic/agent.py",
+    "line": 232,
+    "code": "                        uncited = result[\"status\"] == \"unsupported\" and trace[-1].get(\"error\") == \"uncited_paragraph\"",
+    "status": "ok_killed",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -229,7 +229,7 @@\n                     message = await bound_model.ainvoke(messages)\n                     if not message.tool_calls:\n                         result = await finish(message, evidence, trace, employee_id)\n-                        uncited = result[\"status\"] == \"unsupported\" and trace[-1].get(\"error\") == \"uncited_paragraph\"\n+                        uncited = result[\"status\"] == \"unsupported\" and trace[-1].get(\"XXerrorXX\") == \"uncited_paragraph\"\n                         if result[\"status\"] != \"ok\" and not uncited:\n                             return result\n                         candidate = final_payload(message)\n\n"
+  },
+  {
+    "id": 32,
+    "file": "quantic/agent.py",
+    "line": 232,
+    "code": "                        uncited = result[\"status\"] == \"unsupported\" and trace[-1].get(\"error\") == \"uncited_paragraph\"",
+    "status": "ok_killed",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -229,7 +229,7 @@\n                     message = await bound_model.ainvoke(messages)\n                     if not message.tool_calls:\n                         result = await finish(message, evidence, trace, employee_id)\n-                        uncited = result[\"status\"] == \"unsupported\" and trace[-1].get(\"error\") == \"uncited_paragraph\"\n+                        uncited = result[\"status\"] == \"unsupported\" and trace[-1].get(\"error\") != \"uncited_paragraph\"\n                         if result[\"status\"] != \"ok\" and not uncited:\n                             return result\n                         candidate = final_payload(message)\n\n"
+  },
+  {
+    "id": 33,
+    "file": "quantic/agent.py",
+    "line": 232,
+    "code": "                        uncited = result[\"status\"] == \"unsupported\" and trace[-1].get(\"error\") == \"uncited_paragraph\"",
+    "status": "ok_killed",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -229,7 +229,7 @@\n                     message = await bound_model.ainvoke(messages)\n                     if not message.tool_calls:\n                         result = await finish(message, evidence, trace, employee_id)\n-                        uncited = result[\"status\"] == \"unsupported\" and trace[-1].get(\"error\") == \"uncited_paragraph\"\n+                        uncited = result[\"status\"] == \"unsupported\" and trace[-1].get(\"error\") == \"XXuncited_paragraphXX\"\n                         if result[\"status\"] != \"ok\" and not uncited:\n                             return result\n                         candidate = final_payload(message)\n\n"
+  },
+  {
+    "id": 34,
+    "file": "quantic/agent.py",
+    "line": 232,
+    "code": "                        uncited = result[\"status\"] == \"unsupported\" and trace[-1].get(\"error\") == \"uncited_paragraph\"",
+    "status": "ok_killed",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -229,7 +229,7 @@\n                     message = await bound_model.ainvoke(messages)\n                     if not message.tool_calls:\n                         result = await finish(message, evidence, trace, employee_id)\n-                        uncited = result[\"status\"] == \"unsupported\" and trace[-1].get(\"error\") == \"uncited_paragraph\"\n+                        uncited = result[\"status\"] == \"unsupported\" or trace[-1].get(\"error\") == \"uncited_paragraph\"\n                         if result[\"status\"] != \"ok\" and not uncited:\n                             return result\n                         candidate = final_payload(message)\n\n"
+  },
+  {
+    "id": 35,
+    "file": "quantic/agent.py",
+    "line": 232,
+    "code": "                        uncited = result[\"status\"] == \"unsupported\" and trace[-1].get(\"error\") == \"uncited_paragraph\"",
+    "status": "ok_killed",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -229,7 +229,7 @@\n                     message = await bound_model.ainvoke(messages)\n                     if not message.tool_calls:\n                         result = await finish(message, evidence, trace, employee_id)\n-                        uncited = result[\"status\"] == \"unsupported\" and trace[-1].get(\"error\") == \"uncited_paragraph\"\n+                        uncited = None\n                         if result[\"status\"] != \"ok\" and not uncited:\n                             return result\n                         candidate = final_payload(message)\n\n"
+  },
+  {
+    "id": 36,
+    "file": "quantic/agent.py",
+    "line": 233,
+    "code": "                        if result[\"status\"] != \"ok\" and not uncited:",
+    "status": "bad_survived",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -230,7 +230,7 @@\n                     if not message.tool_calls:\n                         result = await finish(message, evidence, trace, employee_id)\n                         uncited = result[\"status\"] == \"unsupported\" and trace[-1].get(\"error\") == \"uncited_paragraph\"\n-                        if result[\"status\"] != \"ok\" and not uncited:\n+                        if result[\"XXstatusXX\"] != \"ok\" and not uncited:\n                             return result\n                         candidate = final_payload(message)\n                         if uncited and not await sources_current(candidate[\"citations\"]):\n\n"
+  },
+  {
+    "id": 37,
+    "file": "quantic/agent.py",
+    "line": 233,
+    "code": "                        if result[\"status\"] != \"ok\" and not uncited:",
+    "status": "bad_survived",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -230,7 +230,7 @@\n                     if not message.tool_calls:\n                         result = await finish(message, evidence, trace, employee_id)\n                         uncited = result[\"status\"] == \"unsupported\" and trace[-1].get(\"error\") == \"uncited_paragraph\"\n-                        if result[\"status\"] != \"ok\" and not uncited:\n+                        if result[\"status\"] == \"ok\" and not uncited:\n                             return result\n                         candidate = final_payload(message)\n                         if uncited and not await sources_current(candidate[\"citations\"]):\n\n"
+  },
+  {
+    "id": 38,
+    "file": "quantic/agent.py",
+    "line": 233,
+    "code": "                        if result[\"status\"] != \"ok\" and not uncited:",
+    "status": "bad_survived",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -230,7 +230,7 @@\n                     if not message.tool_calls:\n                         result = await finish(message, evidence, trace, employee_id)\n                         uncited = result[\"status\"] == \"unsupported\" and trace[-1].get(\"error\") == \"uncited_paragraph\"\n-                        if result[\"status\"] != \"ok\" and not uncited:\n+                        if result[\"status\"] != \"XXokXX\" and not uncited:\n                             return result\n                         candidate = final_payload(message)\n                         if uncited and not await sources_current(candidate[\"citations\"]):\n\n"
+  },
+  {
+    "id": 39,
+    "file": "quantic/agent.py",
+    "line": 233,
+    "code": "                        if result[\"status\"] != \"ok\" and not uncited:",
+    "status": "ok_killed",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -230,7 +230,7 @@\n                     if not message.tool_calls:\n                         result = await finish(message, evidence, trace, employee_id)\n                         uncited = result[\"status\"] == \"unsupported\" and trace[-1].get(\"error\") == \"uncited_paragraph\"\n-                        if result[\"status\"] != \"ok\" and not uncited:\n+                        if result[\"status\"] != \"ok\" and  uncited:\n                             return result\n                         candidate = final_payload(message)\n                         if uncited and not await sources_current(candidate[\"citations\"]):\n\n"
+  },
+  {
+    "id": 40,
+    "file": "quantic/agent.py",
+    "line": 233,
+    "code": "                        if result[\"status\"] != \"ok\" and not uncited:",
+    "status": "bad_survived",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -230,7 +230,7 @@\n                     if not message.tool_calls:\n                         result = await finish(message, evidence, trace, employee_id)\n                         uncited = result[\"status\"] == \"unsupported\" and trace[-1].get(\"error\") == \"uncited_paragraph\"\n-                        if result[\"status\"] != \"ok\" and not uncited:\n+                        if result[\"status\"] != \"ok\" or not uncited:\n                             return result\n                         candidate = final_payload(message)\n                         if uncited and not await sources_current(candidate[\"citations\"]):\n\n"
+  },
+  {
+    "id": 41,
+    "file": "quantic/agent.py",
+    "line": 235,
+    "code": "                        candidate = final_payload(message)",
+    "status": "bad_survived",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -232,7 +232,7 @@\n                         uncited = result[\"status\"] == \"unsupported\" and trace[-1].get(\"error\") == \"uncited_paragraph\"\n                         if result[\"status\"] != \"ok\" and not uncited:\n                             return result\n-                        candidate = final_payload(message)\n+                        candidate = None\n                         if uncited and not await sources_current(candidate[\"citations\"]):\n                             return response(\"unavailable\", STALE_ANSWER, trace)\n                         if result[\"status\"] == \"ok\":\n\n"
+  },
+  {
+    "id": 42,
+    "file": "quantic/agent.py",
+    "line": 236,
+    "code": "                        if uncited and not await sources_current(candidate[\"citations\"]):",
+    "status": "ok_killed",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -233,7 +233,7 @@\n                         if result[\"status\"] != \"ok\" and not uncited:\n                             return result\n                         candidate = final_payload(message)\n-                        if uncited and not await sources_current(candidate[\"citations\"]):\n+                        if uncited and  await sources_current(candidate[\"citations\"]):\n                             return response(\"unavailable\", STALE_ANSWER, trace)\n                         if result[\"status\"] == \"ok\":\n                             trace[-1][\"type\"] = \"draft_validation\"\n\n"
+  },
+  {
+    "id": 43,
+    "file": "quantic/agent.py",
+    "line": 236,
+    "code": "                        if uncited and not await sources_current(candidate[\"citations\"]):",
+    "status": "ok_killed",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -233,7 +233,7 @@\n                         if result[\"status\"] != \"ok\" and not uncited:\n                             return result\n                         candidate = final_payload(message)\n-                        if uncited and not await sources_current(candidate[\"citations\"]):\n+                        if uncited and not await sources_current(candidate[\"XXcitationsXX\"]):\n                             return response(\"unavailable\", STALE_ANSWER, trace)\n                         if result[\"status\"] == \"ok\":\n                             trace[-1][\"type\"] = \"draft_validation\"\n\n"
+  },
+  {
+    "id": 44,
+    "file": "quantic/agent.py",
+    "line": 236,
+    "code": "                        if uncited and not await sources_current(candidate[\"citations\"]):",
+    "status": "ok_killed",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -233,7 +233,7 @@\n                         if result[\"status\"] != \"ok\" and not uncited:\n                             return result\n                         candidate = final_payload(message)\n-                        if uncited and not await sources_current(candidate[\"citations\"]):\n+                        if uncited or not await sources_current(candidate[\"citations\"]):\n                             return response(\"unavailable\", STALE_ANSWER, trace)\n                         if result[\"status\"] == \"ok\":\n                             trace[-1][\"type\"] = \"draft_validation\"\n\n"
+  },
+  {
+    "id": 45,
+    "file": "quantic/agent.py",
+    "line": 237,
+    "code": "                            return response(\"unavailable\", STALE_ANSWER, trace)",
+    "status": "bad_survived",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -234,7 +234,7 @@\n                             return result\n                         candidate = final_payload(message)\n                         if uncited and not await sources_current(candidate[\"citations\"]):\n-                            return response(\"unavailable\", STALE_ANSWER, trace)\n+                            return response(\"XXunavailableXX\", STALE_ANSWER, trace)\n                         if result[\"status\"] == \"ok\":\n                             trace[-1][\"type\"] = \"draft_validation\"\n                         packet = {\n\n"
+  },
+  {
+    "id": 46,
+    "file": "quantic/agent.py",
+    "line": 238,
+    "code": "                        if result[\"status\"] == \"ok\":",
+    "status": "bad_survived",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -235,7 +235,7 @@\n                         candidate = final_payload(message)\n                         if uncited and not await sources_current(candidate[\"citations\"]):\n                             return response(\"unavailable\", STALE_ANSWER, trace)\n-                        if result[\"status\"] == \"ok\":\n+                        if result[\"XXstatusXX\"] == \"ok\":\n                             trace[-1][\"type\"] = \"draft_validation\"\n                         packet = {\n                             \"question\": question.strip(), \"selected_employee\": employee_id,\n\n"
+  },
+  {
+    "id": 47,
+    "file": "quantic/agent.py",
+    "line": 238,
+    "code": "                        if result[\"status\"] == \"ok\":",
+    "status": "ok_killed",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -235,7 +235,7 @@\n                         candidate = final_payload(message)\n                         if uncited and not await sources_current(candidate[\"citations\"]):\n                             return response(\"unavailable\", STALE_ANSWER, trace)\n-                        if result[\"status\"] == \"ok\":\n+                        if result[\"status\"] != \"ok\":\n                             trace[-1][\"type\"] = \"draft_validation\"\n                         packet = {\n                             \"question\": question.strip(), \"selected_employee\": employee_id,\n\n"
+  },
+  {
+    "id": 48,
+    "file": "quantic/agent.py",
+    "line": 238,
+    "code": "                        if result[\"status\"] == \"ok\":",
+    "status": "ok_killed",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -235,7 +235,7 @@\n                         candidate = final_payload(message)\n                         if uncited and not await sources_current(candidate[\"citations\"]):\n                             return response(\"unavailable\", STALE_ANSWER, trace)\n-                        if result[\"status\"] == \"ok\":\n+                        if result[\"status\"] == \"XXokXX\":\n                             trace[-1][\"type\"] = \"draft_validation\"\n                         packet = {\n                             \"question\": question.strip(), \"selected_employee\": employee_id,\n\n"
+  },
+  {
+    "id": 49,
+    "file": "quantic/agent.py",
+    "line": 239,
+    "code": "                            trace[-1][\"type\"] = \"draft_validation\"",
+    "status": "ok_killed",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -236,7 +236,7 @@\n                         if uncited and not await sources_current(candidate[\"citations\"]):\n                             return response(\"unavailable\", STALE_ANSWER, trace)\n                         if result[\"status\"] == \"ok\":\n-                            trace[-1][\"type\"] = \"draft_validation\"\n+                            trace[+1][\"type\"] = \"draft_validation\"\n                         packet = {\n                             \"question\": question.strip(), \"selected_employee\": employee_id,\n                             \"candidate\": {key: candidate[key] for key in (\"status\", \"answer\", \"citations\")},\n\n"
+  },
+  {
+    "id": 50,
+    "file": "quantic/agent.py",
+    "line": 239,
+    "code": "                            trace[-1][\"type\"] = \"draft_validation\"",
+    "status": "ok_killed",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -236,7 +236,7 @@\n                         if uncited and not await sources_current(candidate[\"citations\"]):\n                             return response(\"unavailable\", STALE_ANSWER, trace)\n                         if result[\"status\"] == \"ok\":\n-                            trace[-1][\"type\"] = \"draft_validation\"\n+                            trace[-2][\"type\"] = \"draft_validation\"\n                         packet = {\n                             \"question\": question.strip(), \"selected_employee\": employee_id,\n                             \"candidate\": {key: candidate[key] for key in (\"status\", \"answer\", \"citations\")},\n\n"
+  },
+  {
+    "id": 51,
+    "file": "quantic/agent.py",
+    "line": 239,
+    "code": "                            trace[-1][\"type\"] = \"draft_validation\"",
+    "status": "ok_killed",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -236,7 +236,7 @@\n                         if uncited and not await sources_current(candidate[\"citations\"]):\n                             return response(\"unavailable\", STALE_ANSWER, trace)\n                         if result[\"status\"] == \"ok\":\n-                            trace[-1][\"type\"] = \"draft_validation\"\n+                            trace[-1][\"XXtypeXX\"] = \"draft_validation\"\n                         packet = {\n                             \"question\": question.strip(), \"selected_employee\": employee_id,\n                             \"candidate\": {key: candidate[key] for key in (\"status\", \"answer\", \"citations\")},\n\n"
+  },
+  {
+    "id": 52,
+    "file": "quantic/agent.py",
+    "line": 239,
+    "code": "                            trace[-1][\"type\"] = \"draft_validation\"",
+    "status": "ok_killed",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -236,7 +236,7 @@\n                         if uncited and not await sources_current(candidate[\"citations\"]):\n                             return response(\"unavailable\", STALE_ANSWER, trace)\n                         if result[\"status\"] == \"ok\":\n-                            trace[-1][\"type\"] = \"draft_validation\"\n+                            trace[-1][\"type\"] = \"XXdraft_validationXX\"\n                         packet = {\n                             \"question\": question.strip(), \"selected_employee\": employee_id,\n                             \"candidate\": {key: candidate[key] for key in (\"status\", \"answer\", \"citations\")},\n\n"
+  },
+  {
+    "id": 53,
+    "file": "quantic/agent.py",
+    "line": 239,
+    "code": "                            trace[-1][\"type\"] = \"draft_validation\"",
+    "status": "ok_killed",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -236,7 +236,7 @@\n                         if uncited and not await sources_current(candidate[\"citations\"]):\n                             return response(\"unavailable\", STALE_ANSWER, trace)\n                         if result[\"status\"] == \"ok\":\n-                            trace[-1][\"type\"] = \"draft_validation\"\n+                            trace[-1][\"type\"] = None\n                         packet = {\n                             \"question\": question.strip(), \"selected_employee\": employee_id,\n                             \"candidate\": {key: candidate[key] for key in (\"status\", \"answer\", \"citations\")},\n\n"
+  },
+  {
+    "id": 54,
+    "file": "quantic/agent.py",
+    "line": 254,
+    "code": "                        checked_result = await finish(checked, evidence, trace, employee_id)",
+    "status": "ok_killed",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -251,7 +251,7 @@\n                         }\n                         checked = await chat.ainvoke([SystemMessage(content=CHECK_SYSTEM),\n                                                      HumanMessage(content=json.dumps(packet))])\n-                        checked_result = await finish(checked, evidence, trace, employee_id)\n+                        checked_result = None\n                         if getattr(checked, \"tool_calls\", None) and calls >= maximum:\n                             return response(\"limit\", TOOL_LIMIT_ANSWER, trace)\n                         return checked_result\n\n"
+  },
+  {
+    "id": 55,
+    "file": "quantic/agent.py",
+    "line": 255,
+    "code": "                        if getattr(checked, \"tool_calls\", None) and calls >= maximum:",
+    "status": "ok_killed",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -252,7 +252,7 @@\n                         checked = await chat.ainvoke([SystemMessage(content=CHECK_SYSTEM),\n                                                      HumanMessage(content=json.dumps(packet))])\n                         checked_result = await finish(checked, evidence, trace, employee_id)\n-                        if getattr(checked, \"tool_calls\", None) and calls >= maximum:\n+                        if getattr(checked, \"XXtool_callsXX\", None) and calls >= maximum:\n                             return response(\"limit\", TOOL_LIMIT_ANSWER, trace)\n                         return checked_result\n                     messages.append(message)\n\n"
+  },
+  {
+    "id": 56,
+    "file": "quantic/agent.py",
+    "line": 255,
+    "code": "                        if getattr(checked, \"tool_calls\", None) and calls >= maximum:",
+    "status": "ok_killed",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -252,7 +252,7 @@\n                         checked = await chat.ainvoke([SystemMessage(content=CHECK_SYSTEM),\n                                                      HumanMessage(content=json.dumps(packet))])\n                         checked_result = await finish(checked, evidence, trace, employee_id)\n-                        if getattr(checked, \"tool_calls\", None) and calls >= maximum:\n+                        if getattr(checked, \"tool_calls\", None) and calls > maximum:\n                             return response(\"limit\", TOOL_LIMIT_ANSWER, trace)\n                         return checked_result\n                     messages.append(message)\n\n"
+  },
+  {
+    "id": 57,
+    "file": "quantic/agent.py",
+    "line": 255,
+    "code": "                        if getattr(checked, \"tool_calls\", None) and calls >= maximum:",
+    "status": "ok_killed",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -252,7 +252,7 @@\n                         checked = await chat.ainvoke([SystemMessage(content=CHECK_SYSTEM),\n                                                      HumanMessage(content=json.dumps(packet))])\n                         checked_result = await finish(checked, evidence, trace, employee_id)\n-                        if getattr(checked, \"tool_calls\", None) and calls >= maximum:\n+                        if getattr(checked, \"tool_calls\", None) or calls >= maximum:\n                             return response(\"limit\", TOOL_LIMIT_ANSWER, trace)\n                         return checked_result\n                     messages.append(message)\n\n"
+  },
+  {
+    "id": 58,
+    "file": "quantic/agent.py",
+    "line": 256,
+    "code": "                            return response(\"limit\", TOOL_LIMIT_ANSWER, trace)",
+    "status": "ok_killed",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -253,7 +253,7 @@\n                                                      HumanMessage(content=json.dumps(packet))])\n                         checked_result = await finish(checked, evidence, trace, employee_id)\n                         if getattr(checked, \"tool_calls\", None) and calls >= maximum:\n-                            return response(\"limit\", TOOL_LIMIT_ANSWER, trace)\n+                            return response(\"XXlimitXX\", TOOL_LIMIT_ANSWER, trace)\n                         return checked_result\n                     messages.append(message)\n                     for call in message.tool_calls:\n\n"
+  }
+]

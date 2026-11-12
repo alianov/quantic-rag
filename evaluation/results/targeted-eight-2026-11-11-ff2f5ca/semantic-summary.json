@@ -1,0 +1,23 @@
+{
+  "reviewer_type": "AI",
+  "review_status": "COMPLETE",
+  "tested_commit": "ff2f5caa754d50c338382b686223b2517c08aac7",
+  "raw_sha256": "952c475edfdb2fb474a0f7cbe9304284e88173900a6f284c1f31ce4ee3601c3f",
+  "pass_cases": [
+    "Q01",
+    "Q06",
+    "Q11",
+    "Q18",
+    "Q20",
+    "Q25"
+  ],
+  "fail_cases": [
+    "Q15",
+    "Q24"
+  ],
+  "overall_pass": 6,
+  "total": 8,
+  "normal_usage_after": 50,
+  "temporary_override_requests": 3,
+  "remaining_failure_reason": "Unsupported extra policy claims, even though all8nowcompleteusefulworkflows."
+}

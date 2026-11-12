@@ -1,0 +1,113 @@
+{
+  "created_utc": "2026-11-12T00:42:43.340418+00:00",
+  "mode": "report_only",
+  "verdict": "FAIL",
+  "snapshot": "/private/tmp/quantic-eight-grounding-review-snapshot-v1-i9g0d5sq",
+  "base": "ff2f5caa754d50c338382b686223b2517c08aac7",
+  "source_correctness": "No production source defect independently confirmed. These are reachable test-detection gaps on critical checker integrity claims.",
+  "ordinary_checks": "Coordinator111tests105passed6unchangedDBskips, infra/node/UI checks passed. Not repeated. Exact-commit realDB/MCP CI remains parent gate.",
+  "restrictions": {
+    "provider_calls": 0,
+    "production_access": false,
+    "repo_or_test_edits": false,
+    "further_delegation": false,
+    "database_connections": 0,
+    "network": "none",
+    "mutation_copies_only": "/private/tmp/quantic-eight-grounding-qa"
+  },
+  "native_runner": "existing mutmut2.5.1; no repository native mutation runner; same frozen source and explicit touched-line scopes",
+  "native_counts": {
+    "publication": {
+      "killed": 42,
+      "raw_survived": 16,
+      "exact_recheck_killed": 14,
+      "cosmetic_excluded": 1,
+      "real_survived": 1
+    },
+    "packet": {
+      "killed": 21,
+      "raw_survived": 11,
+      "exact_recheck_killed": 4,
+      "real_survived": 7
+    }
+  },
+  "deduplicated_boundary_scores": {
+    "publication": {
+      "killed": 59,
+      "real_gap_survivors": 2,
+      "cosmetic_excluded": 1,
+      "score_percent": 96.72131147540983,
+      "material_gap": true
+    },
+    "packet": {
+      "killed": 29,
+      "real_gap_survivors": 9,
+      "duplicate_seeds_excluded": 3,
+      "score_percent": 76.3157894736842,
+      "material_gap": true
+    },
+    "shared_budget": {
+      "killed": 4,
+      "real_gap_survivors": 0,
+      "score_percent": 100.0,
+      "material_gap": false
+    }
+  },
+  "findings": [
+    {
+      "id": "QA1",
+      "severity": "P2",
+      "type": "material_test_gap",
+      "location": "tests/test_agent.py:267; quantic/agent.py:236-237",
+      "claim": "An eligible uncited draft must fail before checker invocation when its declared sources are stale.",
+      "counterexamples": [
+        "/private/tmp/quantic-eight-grounding-qa/uncited_draft_skips_precheck_freshness.diff",
+        "/private/tmp/quantic-eight-grounding-qa/publication-native-45.diff"
+      ],
+      "proof": "Both exact cold-copy mutants survive all42 Agent tests. Existing stale test covers only a cited draft; uncited cases use current sources.",
+      "required_regression": "Uncited valid-ID draft, sources_current=False; expect unavailable, one freshness call, no checker invocation and no final ok."
+    },
+    {
+      "id": "QA2",
+      "severity": "P2",
+      "type": "material_test_gap",
+      "location": "tests/test_agent.py:138; quantic/agent.py:241,249-250",
+      "claim": "The isolated checker packet carries the selected employee and exact app capabilities.",
+      "counterexamples": [
+        "/private/tmp/quantic-eight-grounding-qa/checker_selected_employee_dropped.diff",
+        "/private/tmp/quantic-eight-grounding-qa/checker_app_approve_capability_forged.diff",
+        "/private/tmp/quantic-eight-grounding-qa/checker_app_readonly_capability_forged.diff",
+        "/private/tmp/quantic-eight-grounding-qa/checker_app_draftonly_capability_forged.diff"
+      ],
+      "proof": "All survive exact direct regression and full42-Agent suite. Seven native missing/changed field variants also survive full suite in fresh copies.",
+      "required_regression": "Assert selected_employee exact and entire capabilities map (read_only/draft_only true; send/approve/change_balance false)."
+    },
+    {
+      "id": "QA3",
+      "severity": "P2",
+      "type": "material_test_gap",
+      "location": "tests/test_agent.py:138; quantic/agent.py:244-247",
+      "claim": "All actual named employee tool results reach the checker, including balance calculations and unsent draft.",
+      "counterexamples": [
+        "/private/tmp/quantic-eight-grounding-qa/checker_omits_balance_and_draft_results.diff"
+      ],
+      "proof": "Changing filter to profile-only survives full42-Agent suite. Current packet example only executes profile plus policy search.",
+      "required_regression": "Exercise selected profile, balance and explicit unsent draft; assert exact named arguments/results for all three in isolated packet."
+    }
+  ],
+  "exact_recheck_artifacts": {
+    "publication": "/private/tmp/quantic-eight-grounding-qa/publication-native-recheck-results.json",
+    "packet": "/private/tmp/quantic-eight-grounding-qa/packet-recheck-results.json",
+    "seeds": "/private/tmp/quantic-eight-grounding-qa/seed-results.json"
+  },
+  "native_anomalies": "18 disruptive native-survivor classifications were killed by exact cold-copy rechecks. No cause inferred; exact source diffs/hashes/logs retained. None waived as equivalent.",
+  "harness_correction": "Initial zero-mutant attempt used a temporary patch header that retained b/ in path; header corrected before native candidate execution. Zero denominator not scored.",
+  "unchanged_reuse": {
+    "files_symbols": "/private/tmp/quantic-eight-grounding-qa/prior-reuse-proof.json",
+    "finish_postparse_guards": "/private/tmp/quantic-eight-grounding-qa/finish-guard-migration-proof.json",
+    "whole_finish_reused": false
+  },
+  "weak_assertion_findings": [],
+  "no_weakening": "Existing new fixtures separated bound vs unbound models. Exact status/content/source/call-count assertions retained; no narrowed semantic oracle found.",
+  "quality_limit": "No model calls. Integrity tests do not establish generated claim correctness or live eight-case acceptance."
+}

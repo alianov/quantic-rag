@@ -1,0 +1,36 @@
+{
+  "usage": {
+    "date": "2026-11-11",
+    "used": 50,
+    "limit": 50
+  },
+  "health_http_status": 503,
+  "health": {
+    "status": "unavailable",
+    "database": true,
+    "mcp": false,
+    "indexed_documents": 16,
+    "tools": []
+  },
+  "configuration": {
+    "GENERATION_MODEL": "gemini-3.6-flash",
+    "EMBEDDING_MODEL": "gemini-embedding-001",
+    "AGENT_MAX_TOOL_CALLS": "8",
+    "AGENT_TIMEOUT_SECONDS": "60",
+    "MOCK_DATA_DIR": null,
+    "CORPUS_DIR": null,
+    "DEMO_AS_OF": null
+  },
+  "hashes": {
+    "evaluation/cases.json": "be689a32a48d5eb7d0b252d6443089f2e046257db6dd014a4725fd7e794a9494",
+    "quantic/agent.py": "bb4565c0b12d4a3e7a8e239550cc31e533c990580146d4a96bf1912b7958d726",
+    "quantic/retrieval.py": "2645fb0d1532443720967141481f21f1e77491444f0b0ce24e9a6ab068f823e9",
+    "quantic/mcp_server.py": "3bf8c58317681de18d2438eca808eb8bae64359446895a32e40027bb8d4b3d49",
+    "quantic/usage.py": "c152510d1623e8099f2339070f7f00d604884825aeaba78c88aad9d858554432",
+    "quantic/web.py": "cf29c420539bb6f8cd629891f72a22382618f890b607e3c068f0fd35feb9a66d",
+    "mock_data/employees.json": "c1f1ceb6763ed0b2eaee8aff247b227197bd0696af4e102a2fa50a5e84368e2b",
+    "mock_data/holidays.json": "6d5ba3544399bfc161fc21f4d333a5900a6efedf604ec8aa87c00541045ec953"
+  },
+  "release": "/opt/quantic-rag/releases/ff2f5caa754d50c338382b686223b2517c08aac7",
+  "image_health": "quantic-rag-app:ff2f5caa754d50c338382b686223b2517c08aac7 healthy"
+}

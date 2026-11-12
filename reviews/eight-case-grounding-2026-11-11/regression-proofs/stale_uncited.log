@@ -1,0 +1,16 @@
+test_forged_citation_or_stale_version_does_not_get_a_repair_turn (test_agent.AgentTests.test_forged_citation_or_stale_version_does_not_get_a_repair_turn) ... 
+  test_forged_citation_or_stale_version_does_not_get_a_repair_turn (test_agent.AgentTests.test_forged_citation_or_stale_version_does_not_get_a_repair_turn) (cited_id='c_aaaaaaaaaaaaaaaaaaaa', uncited=True) ... FAIL
+
+======================================================================
+FAIL: test_forged_citation_or_stale_version_does_not_get_a_repair_turn (test_agent.AgentTests.test_forged_citation_or_stale_version_does_not_get_a_repair_turn) (cited_id='c_aaaaaaaaaaaaaaaaaaaa', uncited=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/tests/test_agent.py", line 333, in test_forged_citation_or_stale_version_does_not_get_a_repair_turn
+    self.assertEqual(len(model.seen), 2)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: 3 != 2
+
+----------------------------------------------------------------------
+Ran 1 test in 0.004s
+
+FAILED (failures=1)

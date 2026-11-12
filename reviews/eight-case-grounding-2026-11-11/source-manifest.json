@@ -1,0 +1,28 @@
+{
+  "base": "ff2f5caa754d50c338382b686223b2517c08aac7",
+  "snapshot": "/private/tmp/quantic-eight-grounding-review-snapshot-v2-i9g0d5sq",
+  "refinement_round": 1,
+  "changed_file_hashes": {
+    "README.md": "108f9d2e54c76145c4be3929bdcf3420dc0dd57286e94ad1bba5d674eb52c75b",
+    "deployed.md": "2119467ce339c965258e0ffd6928077b48f670543ea905283e117e59dbae7119",
+    "design-and-evaluation.md": "1c7de48ec891dd2f16ab61bafcf8f65fd46e9bcca7daee39c670154310188e64",
+    "quantic/agent.py": "55a2191c881e8d5718f666d84d8ccac911928dd5d0c9fd11a0c7b5be89fdade6",
+    "tests/test_agent.py": "017e5b6b6a063b8f015c7132a1176c01bff244e42c89276f31361532ebaffb34"
+  },
+  "change_from_v1": "Only tests/test_agent.py strengthened; runtime/docs identical.",
+  "untracked_evidence_files": [
+    "evaluation/results/targeted-eight-2026-11-11-ff2f5ca/normal-cap-proof.json",
+    "evaluation/results/targeted-eight-2026-11-11-ff2f5ca/operator-script.sha256",
+    "evaluation/results/targeted-eight-2026-11-11-ff2f5ca/operator-wrapper.txt",
+    "evaluation/results/targeted-eight-2026-11-11-ff2f5ca/review-Q01-Q15.json",
+    "evaluation/results/targeted-eight-2026-11-11-ff2f5ca/review-Q18-Q25.json",
+    "evaluation/results/targeted-eight-2026-11-11-ff2f5ca/run-metadata.json",
+    "evaluation/results/targeted-eight-2026-11-11-ff2f5ca/runtime-after.json",
+    "evaluation/results/targeted-eight-2026-11-11-ff2f5ca/runtime-before.json",
+    "evaluation/results/targeted-eight-2026-11-11-ff2f5ca/semantic-summary.json",
+    "evaluation/results/targeted-eight-2026-11-11-ff2f5ca/sha256.json",
+    "evaluation/results/targeted-eight-2026-11-11-ff2f5ca/summary.md",
+    "evaluation/results/targeted-eight-2026-11-11-ff2f5ca/targeted-eight-raw.json",
+    "evaluation/results/targeted-eight-2026-11-11-ff2f5ca/usage-audit.json"
+  ]
+}

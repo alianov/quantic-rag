@@ -39,9 +39,13 @@ scores and mixed-version limits. Their review calibration differs from the new b
 The [first targeted rerun](evaluation/results/targeted-eight-2026-11-11-b3c1418/summary.md)
 on `b3c1418` passed **6/8** cases. Q18 lost an answer to paragraph formatting;
 Q24 safely refused but skipped useful guidance. Those failures remain recorded.
-The follow-up permits one formatting-only correction using the same evidence and
-original limits, and makes safe read-only guidance explicit for unsupported HR
-actions. A separate full eight-case rerun must establish its live result.
+The [second targeted rerun](evaluation/results/targeted-eight-2026-11-11-ff2f5ca/summary.md)
+on `ff2f5ca` also passed **6/8**. Q15 confused accrual with permission to use PTO;
+Q24 added an unsupported Workday process for balance changes.
+The current follow-up adds one final evidence check before publishing a substantive
+answer, using full retrieved text and actual tool results. It cannot call tools
+and shares the original reservation, tool limit and deadline. Live acceptance
+still requires a fresh eight-case rerun.
 
 Section reads use retrieved source IDs, generation has one native transient retry,
 and readiness uses aligned deadlines.

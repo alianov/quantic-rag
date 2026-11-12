@@ -1,0 +1,5 @@
+{
+  "equal_ast": true,
+  "scope": "All finish validation/publication statements after parsing, and exception handlers, are AST-identical after resolving STALE_ANSWER constant. New toolcall rejection and extracted payload parser assessed separately. No whole-finish symbol reuse claimed.",
+  "sha256": "d338548e2b0ee0b90bb8a227568ff3f8a11d6a56fedd40e096fd529dc2d945cd"
+}

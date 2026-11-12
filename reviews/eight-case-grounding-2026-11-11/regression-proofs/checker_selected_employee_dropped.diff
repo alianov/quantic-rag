@@ -1,0 +1,11 @@
+--- quantic/agent.py
++++ quantic/agent.py
+@@ -238,7 +238,7 @@
+                         if result["status"] == "ok":
+                             trace[-1]["type"] = "draft_validation"
+                         packet = {
+-                            "question": question.strip(), "selected_employee": employee_id,
++                            "question": question.strip(), "selected_employee": None,
+                             "candidate": {key: candidate[key] for key in ("status", "answer", "citations")},
+                             "sources": list(evidence.values()),
+                             "employee_tool_results": [
