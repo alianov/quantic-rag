@@ -1,0 +1,11 @@
+{
+  "source_before": "1694eacfe9699a38a44a1f5fc4dd2dfb868e871e",
+  "source_before_sha256": "e7a11cbe03d2ded2f5d07544244796f697fb2ab7088e05e1ee97a4e0f35eced7",
+  "source_after_sha256": "678bf011683e1cb110286272823d9df9d0ca3eee285904c1ac81e00ad59262bd",
+  "only_prompt_constants_changed": true,
+  "all_imports_functions_schema_and_other_constants_ast_identical": true,
+  "schema_mutation_score_reused": "8/8; exact native CHECK_SCHEMA and tests unchanged",
+  "renderer_mutation_score_reused": "11/11; exact renderer and tests unchanged",
+  "why_change": "Completed1694eac run Q17 retrieved device/VPN evidence but finalchecker dropped it; Q24 blanket real-action refusal path skipped supported safe workflow. Followup retains applicable international-security conditions and removes contradiction between refusing execution and providing supported read-only guidance.",
+  "acceptance": "New actual live results still required; structural reuse is not a semantic PASS."
+}

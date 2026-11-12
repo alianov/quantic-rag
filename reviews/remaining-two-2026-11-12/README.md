@@ -13,3 +13,9 @@ The public HTTP/MCP shapes, five tools, eight-call/60-second bounds, one final e
 - Offline suite:133 tests,127pass/6DB-gated skips; [log](offline-suite.log). Final four focused checks pass; [log](focused-tests.log). Exact-commitCI owns the real database, image, JavaScript and firewall gates.
 
 No production/provider calls were used by review lanes. Graph indexing was refused by the existing allow-root setting; direct source/caller/AST verification was used. No broad whole-app or semantic-proof guarantee is made.
+
+## Prompt-only follow-up after the1694eac live run
+
+The retained full25 run corrected Q09 and Q17's42-day calculation, but Q17 dropped already-retrieved security conditions and Q24 refused without the required useful read-only workflow. Both failures remain recorded. The follow-up removes the blanket real-action refusal conflict while still forbidding execution, and tells the final check to retain retrieved device/VPN conditions for international work even above the duration ceiling.
+
+[Independent follow-up review](followup-v3.md) is PASS for the narrow source scope. [AST/byte reuse proof](followup-reuse-proof.json) confirms that only SYSTEM/CHECK_SYSTEM strings changed; all code, schema, tests and dependencies are identical to the structurally validated version. The8/8 native and11/11 renderer mutation results therefore remain applicable to those unchanged boundaries. No structural gate is claimed to prove prompt semantics. The next deployed full25 run remains required.

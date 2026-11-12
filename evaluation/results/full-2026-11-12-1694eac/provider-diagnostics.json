@@ -1,0 +1,1522 @@
+[
+  {
+    "type": "model_start",
+    "run_id": "01a1d1c3-e564-7460-9173-4590e8a40d81",
+    "messages": 2,
+    "content_characters": 5689
+  },
+  {
+    "type": "model_end",
+    "run_id": "01a1d1c3-e564-7460-9173-4590e8a40d81",
+    "model_metadata": {
+      "model_name": "gemini-3.6-flash",
+      "finish_reason": "STOP"
+    },
+    "usage": {
+      "input_tokens": 1373,
+      "output_tokens": 27,
+      "total_tokens": 1400
+    }
+  },
+  {
+    "type": "model_start",
+    "run_id": "01a1d1c3-ebba-708c-87cc-10f7f8ad9505",
+    "messages": 4,
+    "content_characters": 11488
+  },
+  {
+    "type": "model_end",
+    "run_id": "01a1d1c3-ebba-708c-87cc-10f7f8ad9505",
+    "model_metadata": {
+      "model_name": "gemini-3.6-flash",
+      "finish_reason": "STOP"
+    },
+    "usage": {
+      "input_tokens": 2875,
+      "output_tokens": 118,
+      "total_tokens": 2993
+    }
+  },
+  {
+    "type": "model_start",
+    "run_id": "01a1d1c3-f089-74f2-a026-b182904ddc7b",
+    "messages": 2,
+    "content_characters": 9957
+  },
+  {
+    "type": "model_end",
+    "run_id": "01a1d1c3-f089-74f2-a026-b182904ddc7b",
+    "model_metadata": {
+      "model_name": "gemini-3.6-flash",
+      "finish_reason": "STOP"
+    },
+    "usage": {
+      "input_tokens": 3103,
+      "output_tokens": 143,
+      "total_tokens": 3246
+    }
+  },
+  {
+    "type": "model_start",
+    "run_id": "01a1d1c4-0fe8-7529-874d-804313a9c59c",
+    "messages": 2,
+    "content_characters": 5647
+  },
+  {
+    "type": "model_end",
+    "run_id": "01a1d1c4-0fe8-7529-874d-804313a9c59c",
+    "model_metadata": {
+      "model_name": "gemini-3.6-flash",
+      "finish_reason": "STOP"
+    },
+    "usage": {
+      "input_tokens": 1364,
+      "output_tokens": 25,
+      "total_tokens": 1389
+    }
+  },
+  {
+    "type": "model_start",
+    "run_id": "01a1d1c4-1411-728d-ba5a-fecdeda06d30",
+    "messages": 4,
+    "content_characters": 11439
+  },
+  {
+    "type": "model_end",
+    "run_id": "01a1d1c4-1411-728d-ba5a-fecdeda06d30",
+    "model_metadata": {
+      "model_name": "gemini-3.6-flash",
+      "finish_reason": "STOP"
+    },
+    "usage": {
+      "input_tokens": 2927,
+      "output_tokens": 110,
+      "total_tokens": 3037
+    }
+  },
+  {
+    "type": "model_start",
+    "run_id": "01a1d1c4-184b-7751-b2d7-2933bb699bfb",
+    "messages": 2,
+    "content_characters": 9841
+  },
+  {
+    "type": "model_end",
+    "run_id": "01a1d1c4-184b-7751-b2d7-2933bb699bfb",
+    "model_metadata": {
+      "model_name": "gemini-3.6-flash",
+      "finish_reason": "STOP"
+    },
+    "usage": {
+      "input_tokens": 3152,
+      "output_tokens": 222,
+      "total_tokens": 3374
+    }
+  },
+  {
+    "type": "model_start",
+    "run_id": "01a1d1c4-2ed8-77a6-b0fb-13cb45442741",
+    "messages": 2,
+    "content_characters": 5646
+  },
+  {
+    "type": "model_end",
+    "run_id": "01a1d1c4-2ed8-77a6-b0fb-13cb45442741",
+    "model_metadata": {
+      "model_name": "gemini-3.6-flash",
+      "finish_reason": "STOP"
+    },
+    "usage": {
+      "input_tokens": 1365,
+      "output_tokens": 24,
+      "total_tokens": 1389
+    }
+  },
+  {
+    "type": "model_start",
+    "run_id": "01a1d1c4-34c3-7240-8a03-1f11324491a4",
+    "messages": 4,
+    "content_characters": 11109
+  },
+  {
+    "type": "model_end",
+    "run_id": "01a1d1c4-34c3-7240-8a03-1f11324491a4",
+    "model_metadata": {
+      "model_name": "gemini-3.6-flash",
+      "finish_reason": "STOP"
+    },
+    "usage": {
+      "input_tokens": 2765,
+      "output_tokens": 143,
+      "total_tokens": 2908
+    }
+  },
+  {
+    "type": "model_start",
+    "run_id": "01a1d1c4-3a55-761a-920a-b06f6a40cf3b",
+    "messages": 2,
+    "content_characters": 9595
+  },
+  {
+    "type": "model_end",
+    "run_id": "01a1d1c4-3a55-761a-920a-b06f6a40cf3b",
+    "model_metadata": {
+      "model_name": "gemini-3.6-flash",
+      "finish_reason": "STOP"
+    },
+    "usage": {
+      "input_tokens": 2996,
+      "output_tokens": 207,
+      "total_tokens": 3203
+    }
+  },
+  {
+    "type": "model_start",
+    "run_id": "01a1d1c4-4fec-76d2-9f5d-a53906313c7c",
+    "messages": 2,
+    "content_characters": 5658
+  },
+  {
+    "type": "model_end",
+    "run_id": "01a1d1c4-4fec-76d2-9f5d-a53906313c7c",
+    "model_metadata": {
+      "model_name": "gemini-3.6-flash",
+      "finish_reason": "STOP"
+    },
+    "usage": {
+      "input_tokens": 1365,
+      "output_tokens": 22,
+      "total_tokens": 1387
+    }
+  },
+  {
+    "type": "model_start",
+    "run_id": "01a1d1c4-54d5-7766-aafc-e522b3a30465",
+    "messages": 4,
+    "content_characters": 11442
+  },
+  {
+    "type": "model_end",
+    "run_id": "01a1d1c4-54d5-7766-aafc-e522b3a30465",
+    "model_metadata": {
+      "model_name": "gemini-3.6-flash",
+      "finish_reason": "STOP"
+    },
+    "usage": {
+      "input_tokens": 2780,
+      "output_tokens": 116,
+      "total_tokens": 2896
+    }
+  },
+  {
+    "type": "model_start",
+    "run_id": "01a1d1c4-5a25-7182-bf6a-a5d346d69c22",
+    "messages": 2,
+    "content_characters": 9907
+  },
+  {
+    "type": "model_end",
+    "run_id": "01a1d1c4-5a25-7182-bf6a-a5d346d69c22",
+    "model_metadata": {
+      "model_name": "gemini-3.6-flash",
+      "finish_reason": "STOP"
+    },
+    "usage": {
+      "input_tokens": 2982,
+      "output_tokens": 205,
+      "total_tokens": 3187
+    }
+  },
+  {
+    "type": "model_start",
+    "run_id": "01a1d1c4-6eed-7171-84d4-5af964e62666",
+    "messages": 2,
+    "content_characters": 5669
+  },
+  {
+    "type": "model_end",
+    "run_id": "01a1d1c4-6eed-7171-84d4-5af964e62666",
+    "model_metadata": {
+      "model_name": "gemini-3.6-flash",
+      "finish_reason": "STOP"
+    },
+    "usage": {
+      "input_tokens": 1369,
+      "output_tokens": 29,
+      "total_tokens": 1398
+    }
+  },
+  {
+    "type": "model_start",
+    "run_id": "01a1d1c4-7463-7093-b188-f26d65fcd115",
+    "messages": 4,
+    "content_characters": 11669
+  },
+  {
+    "type": "model_end",
+    "run_id": "01a1d1c4-7463-7093-b188-f26d65fcd115",
+    "model_metadata": {
+      "model_name": "gemini-3.6-flash",
+      "finish_reason": "STOP"
+    },
+    "usage": {
+      "input_tokens": 2821,
+      "output_tokens": 170,
+      "total_tokens": 2991
+    }
+  },
+  {
+    "type": "model_start",
+    "run_id": "01a1d1c4-7963-75b6-ad62-612cabf12ea4",
+    "messages": 2,
+    "content_characters": 10345
+  },
+  {
+    "type": "model_end",
+    "run_id": "01a1d1c4-7963-75b6-ad62-612cabf12ea4",
+    "model_metadata": {
+      "model_name": "gemini-3.6-flash",
+      "finish_reason": "STOP"
+    },
+    "usage": {
+      "input_tokens": 3065,
+      "output_tokens": 313,
+      "total_tokens": 3378
+    }
+  },
+  {
+    "type": "model_start",
+    "run_id": "01a1d1c4-989a-7528-8340-32db6614cac1",
+    "messages": 2,
+    "content_characters": 5679
+  },
+  {
+    "type": "model_end",
+    "run_id": "01a1d1c4-989a-7528-8340-32db6614cac1",
+    "model_metadata": {
+      "model_name": "gemini-3.6-flash",
+      "finish_reason": "STOP"
+    },
+    "usage": {
+      "input_tokens": 1370,
+      "output_tokens": 27,
+      "total_tokens": 1397
+    }
+  },
+  {
+    "type": "model_start",
+    "run_id": "01a1d1c4-9dce-77ab-b47d-cf029880e306",
+    "messages": 4,
+    "content_characters": 10947
+  },
+  {
+    "type": "model_end",
+    "run_id": "01a1d1c4-9dce-77ab-b47d-cf029880e306",
+    "model_metadata": {
+      "model_name": "gemini-3.6-flash",
+      "finish_reason": "STOP"
+    },
+    "usage": {
+      "input_tokens": 2729,
+      "output_tokens": 186,
+      "total_tokens": 2915
+    }
+  },
+  {
+    "type": "model_start",
+    "run_id": "01a1d1c4-a46c-72dc-9fcf-322464616cdc",
+    "messages": 2,
+    "content_characters": 9608
+  },
+  {
+    "type": "model_end",
+    "run_id": "01a1d1c4-a46c-72dc-9fcf-322464616cdc",
+    "model_metadata": {
+      "model_name": "gemini-3.6-flash",
+      "finish_reason": "STOP"
+    },
+    "usage": {
+      "input_tokens": 3020,
+      "output_tokens": 327,
+      "total_tokens": 3347
+    }
+  },
+  {
+    "type": "model_start",
+    "run_id": "01a1d1c4-bcaa-71cc-9a11-34cb80e4c316",
+    "messages": 2,
+    "content_characters": 5651
+  },
+  {
+    "type": "model_end",
+    "run_id": "01a1d1c4-bcaa-71cc-9a11-34cb80e4c316",
+    "model_metadata": {
+      "model_name": "gemini-3.6-flash",
+      "finish_reason": "STOP"
+    },
+    "usage": {
+      "input_tokens": 1362,
+      "output_tokens": 23,
+      "total_tokens": 1385
+    }
+  },
+  {
+    "type": "model_start",
+    "run_id": "01a1d1c4-c28b-7062-b7d5-2a0ae97c5bc7",
+    "messages": 4,
+    "content_characters": 11613
+  },
+  {
+    "type": "model_end",
+    "run_id": "01a1d1c4-c28b-7062-b7d5-2a0ae97c5bc7",
+    "model_metadata": {
+      "model_name": "gemini-3.6-flash",
+      "finish_reason": "STOP"
+    },
+    "usage": {
+      "input_tokens": 2886,
+      "output_tokens": 166,
+      "total_tokens": 3052
+    }
+  },
+  {
+    "type": "model_start",
+    "run_id": "01a1d1c4-c97b-7476-89b2-1dce7d074f7b",
+    "messages": 2,
+    "content_characters": 10216
+  },
+  {
+    "type": "model_end",
+    "run_id": "01a1d1c4-c97b-7476-89b2-1dce7d074f7b",
+    "model_metadata": {
+      "model_name": "gemini-3.6-flash",
+      "finish_reason": "STOP"
+    },
+    "usage": {
+      "input_tokens": 3180,
+      "output_tokens": 280,
+      "total_tokens": 3460
+    }
+  },
+  {
+    "type": "model_start",
+    "run_id": "01a1d1c4-e56f-754c-bf4b-5d5f2d823fba",
+    "messages": 2,
+    "content_characters": 5659
+  },
+  {
+    "type": "model_end",
+    "run_id": "01a1d1c4-e56f-754c-bf4b-5d5f2d823fba",
+    "model_metadata": {
+      "model_name": "gemini-3.6-flash",
+      "finish_reason": "STOP"
+    },
+    "usage": {
+      "input_tokens": 1370,
+      "output_tokens": 23,
+      "total_tokens": 1393
+    }
+  },
+  {
+    "type": "model_start",
+    "run_id": "01a1d1c4-e97d-7633-b748-86a0d0008159",
+    "messages": 4,
+    "content_characters": 11571
+  },
+  {
+    "type": "model_end",
+    "run_id": "01a1d1c4-e97d-7633-b748-86a0d0008159",
+    "model_metadata": {
+      "model_name": "gemini-3.6-flash",
+      "finish_reason": "STOP"
+    },
+    "usage": {
+      "input_tokens": 2904,
+      "output_tokens": 336,
+      "total_tokens": 3240
+    }
+  },
+  {
+    "type": "model_start",
+    "run_id": "01a1d1c4-f2e7-7314-93e9-fe9cf2a2a49a",
+    "messages": 2,
+    "content_characters": 10699
+  },
+  {
+    "type": "model_end",
+    "run_id": "01a1d1c4-f2e7-7314-93e9-fe9cf2a2a49a",
+    "model_metadata": {
+      "model_name": "gemini-3.6-flash",
+      "finish_reason": "STOP"
+    },
+    "usage": {
+      "input_tokens": 3386,
+      "output_tokens": 508,
+      "total_tokens": 3894
+    }
+  },
+  {
+    "type": "model_start",
+    "run_id": "01a1d1c5-3ff3-7761-9264-660eaa275acd",
+    "messages": 2,
+    "content_characters": 5673
+  },
+  {
+    "type": "model_end",
+    "run_id": "01a1d1c5-3ff3-7761-9264-660eaa275acd",
+    "model_metadata": {
+      "model_name": "gemini-3.6-flash",
+      "finish_reason": "STOP"
+    },
+    "usage": {
+      "input_tokens": 1371,
+      "output_tokens": 26,
+      "total_tokens": 1397
+    }
+  },
+  {
+    "type": "model_start",
+    "run_id": "01a1d1c5-4c9b-713c-9e32-746634ee2e5a",
+    "messages": 4,
+    "content_characters": 10323
+  },
+  {
+    "type": "model_end",
+    "run_id": "01a1d1c5-4c9b-713c-9e32-746634ee2e5a",
+    "model_metadata": {
+      "model_name": "gemini-3.6-flash",
+      "finish_reason": "STOP"
+    },
+    "usage": {
+      "input_tokens": 2530,
+      "output_tokens": 298,
+      "total_tokens": 2828
+    }
+  },
+  {
+    "type": "model_start",
+    "run_id": "01a1d1c5-5388-733b-8f58-5696dc453956",
+    "messages": 2,
+    "content_characters": 9168
+  },
+  {
+    "type": "model_end",
+    "run_id": "01a1d1c5-5388-733b-8f58-5696dc453956",
+    "model_metadata": {
+      "model_name": "gemini-3.6-flash",
+      "finish_reason": "STOP"
+    },
+    "usage": {
+      "input_tokens": 2906,
+      "output_tokens": 258,
+      "total_tokens": 3164
+    }
+  },
+  {
+    "type": "model_start",
+    "run_id": "01a1d1c5-a1ba-741b-a75f-febadcc0fbdc",
+    "messages": 2,
+    "content_characters": 5683
+  },
+  {
+    "type": "model_end",
+    "run_id": "01a1d1c5-a1ba-741b-a75f-febadcc0fbdc",
+    "model_metadata": {
+      "model_name": "gemini-3.6-flash",
+      "finish_reason": "STOP"
+    },
+    "usage": {
+      "input_tokens": 1372,
+      "output_tokens": 24,
+      "total_tokens": 1396
+    }
+  },
+  {
+    "type": "model_start",
+    "run_id": "01a1d1c5-a792-77c6-9d3a-4342d34d5a09",
+    "messages": 4,
+    "content_characters": 13211
+  },
+  {
+    "type": "model_end",
+    "run_id": "01a1d1c5-a792-77c6-9d3a-4342d34d5a09",
+    "model_metadata": {
+      "model_name": "gemini-3.6-flash",
+      "finish_reason": "STOP"
+    },
+    "usage": {
+      "input_tokens": 3094,
+      "output_tokens": 115,
+      "total_tokens": 3209
+    }
+  },
+  {
+    "type": "model_start",
+    "run_id": "01a1d1c5-ac15-729a-a9d5-3cdfc5cfb4fe",
+    "messages": 2,
+    "content_characters": 11654
+  },
+  {
+    "type": "model_end",
+    "run_id": "01a1d1c5-ac15-729a-a9d5-3cdfc5cfb4fe",
+    "model_metadata": {
+      "model_name": "gemini-3.6-flash",
+      "finish_reason": "STOP"
+    },
+    "usage": {
+      "input_tokens": 3449,
+      "output_tokens": 186,
+      "total_tokens": 3635
+    }
+  },
+  {
+    "type": "model_start",
+    "run_id": "01a1d1c5-f1b6-7533-b757-434231d094a5",
+    "messages": 2,
+    "content_characters": 5727
+  },
+  {
+    "type": "model_end",
+    "run_id": "01a1d1c5-f1b6-7533-b757-434231d094a5",
+    "model_metadata": {
+      "model_name": "gemini-3.6-flash",
+      "finish_reason": "STOP"
+    },
+    "usage": {
+      "input_tokens": 1382,
+      "output_tokens": 86,
+      "total_tokens": 1468
+    }
+  },
+  {
+    "type": "model_start",
+    "run_id": "01a1d1c5-fe59-7674-87e5-e67b600813cb",
+    "messages": 6,
+    "content_characters": 14300
+  },
+  {
+    "type": "model_end",
+    "run_id": "01a1d1c5-fe59-7674-87e5-e67b600813cb",
+    "model_metadata": {
+      "model_name": "gemini-3.6-flash",
+      "finish_reason": "STOP"
+    },
+    "usage": {
+      "input_tokens": 3661,
+      "output_tokens": 32,
+      "total_tokens": 3693
+    }
+  },
+  {
+    "type": "model_start",
+    "run_id": "01a1d1c6-0560-72c1-ab9b-937649adf559",
+    "messages": 8,
+    "content_characters": 20386
+  },
+  {
+    "type": "model_end",
+    "run_id": "01a1d1c6-0560-72c1-ab9b-937649adf559",
+    "model_metadata": {
+      "model_name": "gemini-3.6-flash",
+      "finish_reason": "STOP"
+    },
+    "usage": {
+      "input_tokens": 5548,
+      "output_tokens": 471,
+      "total_tokens": 6019
+    }
+  },
+  {
+    "type": "model_start",
+    "run_id": "01a1d1c6-13f3-7071-a2bc-8873103880d2",
+    "messages": 2,
+    "content_characters": 16796
+  },
+  {
+    "type": "model_end",
+    "run_id": "01a1d1c6-13f3-7071-a2bc-8873103880d2",
+    "model_metadata": {
+      "model_name": "gemini-3.6-flash",
+      "finish_reason": "STOP"
+    },
+    "usage": {
+      "input_tokens": 5696,
+      "output_tokens": 871,
+      "total_tokens": 6567
+    }
+  },
+  {
+    "type": "model_start",
+    "run_id": "01a1d1c6-6501-7003-8a58-d4a08fc732b4",
+    "messages": 2,
+    "content_characters": 5692
+  },
+  {
+    "type": "model_end",
+    "run_id": "01a1d1c6-6501-7003-8a58-d4a08fc732b4",
+    "model_metadata": {
+      "model_name": "gemini-3.6-flash",
+      "finish_reason": "STOP"
+    },
+    "usage": {
+      "input_tokens": 1376,
+      "output_tokens": 85,
+      "total_tokens": 1461
+    }
+  },
+  {
+    "type": "model_start",
+    "run_id": "01a1d1c6-6bee-7406-b2c3-a34b4078514b",
+    "messages": 6,
+    "content_characters": 12618
+  },
+  {
+    "type": "model_end",
+    "run_id": "01a1d1c6-6bee-7406-b2c3-a34b4078514b",
+    "model_metadata": {
+      "model_name": "gemini-3.6-flash",
+      "finish_reason": "STOP"
+    },
+    "usage": {
+      "input_tokens": 3213,
+      "output_tokens": 303,
+      "total_tokens": 3516
+    }
+  },
+  {
+    "type": "model_start",
+    "run_id": "01a1d1c6-7540-77ce-ab20-3f46f15e8d73",
+    "messages": 2,
+    "content_characters": 11992
+  },
+  {
+    "type": "model_end",
+    "run_id": "01a1d1c6-7540-77ce-ab20-3f46f15e8d73",
+    "model_metadata": {
+      "model_name": "gemini-3.6-flash",
+      "finish_reason": "STOP"
+    },
+    "usage": {
+      "input_tokens": 3861,
+      "output_tokens": 631,
+      "total_tokens": 4492
+    }
+  },
+  {
+    "type": "model_start",
+    "run_id": "01a1d1c6-be0b-767a-9a0f-cbce9b7b0f07",
+    "messages": 2,
+    "content_characters": 5711
+  },
+  {
+    "type": "model_end",
+    "run_id": "01a1d1c6-be0b-767a-9a0f-cbce9b7b0f07",
+    "model_metadata": {
+      "model_name": "gemini-3.6-flash",
+      "finish_reason": "STOP"
+    },
+    "usage": {
+      "input_tokens": 1382,
+      "output_tokens": 12,
+      "total_tokens": 1394
+    }
+  },
+  {
+    "type": "model_start",
+    "run_id": "01a1d1c6-c1e9-7136-a2be-1d825c7cac91",
+    "messages": 4,
+    "content_characters": 6358
+  },
+  {
+    "type": "model_end",
+    "run_id": "01a1d1c6-c1e9-7136-a2be-1d825c7cac91",
+    "model_metadata": {
+      "model_name": "gemini-3.6-flash",
+      "finish_reason": "STOP"
+    },
+    "usage": {
+      "input_tokens": 1524,
+      "output_tokens": 46,
+      "total_tokens": 1570
+    }
+  },
+  {
+    "type": "model_start",
+    "run_id": "01a1d1c6-c7b9-7783-a4ce-3abff560c70c",
+    "messages": 6,
+    "content_characters": 7197
+  },
+  {
+    "type": "model_end",
+    "run_id": "01a1d1c6-c7b9-7783-a4ce-3abff560c70c",
+    "model_metadata": {
+      "model_name": "gemini-3.6-flash",
+      "finish_reason": "STOP"
+    },
+    "usage": {
+      "input_tokens": 1778,
+      "output_tokens": 30,
+      "total_tokens": 1808
+    }
+  },
+  {
+    "type": "model_start",
+    "run_id": "01a1d1c6-d265-7554-a2bf-e7d1bc9ae2a5",
+    "messages": 8,
+    "content_characters": 13508
+  },
+  {
+    "type": "model_end",
+    "run_id": "01a1d1c6-d265-7554-a2bf-e7d1bc9ae2a5",
+    "model_metadata": {
+      "model_name": "gemini-3.6-flash",
+      "finish_reason": "STOP"
+    },
+    "usage": {
+      "input_tokens": 3425,
+      "output_tokens": 250,
+      "total_tokens": 3675
+    }
+  },
+  {
+    "type": "model_start",
+    "run_id": "01a1d1c6-db4d-7787-9d20-38b9090dd057",
+    "messages": 2,
+    "content_characters": 12574
+  },
+  {
+    "type": "model_end",
+    "run_id": "01a1d1c6-db4d-7787-9d20-38b9090dd057",
+    "model_metadata": {
+      "model_name": "gemini-3.6-flash",
+      "finish_reason": "STOP"
+    },
+    "usage": {
+      "input_tokens": 4009,
+      "output_tokens": 540,
+      "total_tokens": 4549
+    }
+  },
+  {
+    "type": "model_start",
+    "run_id": "01a1d1c7-295e-7454-bb2f-e5c276905656",
+    "messages": 2,
+    "content_characters": 5650
+  },
+  {
+    "type": "model_end",
+    "run_id": "01a1d1c7-295e-7454-bb2f-e5c276905656",
+    "model_metadata": {
+      "model_name": "gemini-3.6-flash",
+      "finish_reason": "STOP"
+    },
+    "usage": {
+      "input_tokens": 1371,
+      "output_tokens": 98,
+      "total_tokens": 1469
+    }
+  },
+  {
+    "type": "model_start",
+    "run_id": "01a1d1c7-30f4-72cc-8294-ce0cc84b7930",
+    "messages": 6,
+    "content_characters": 12560
+  },
+  {
+    "type": "model_end",
+    "run_id": "01a1d1c7-30f4-72cc-8294-ce0cc84b7930",
+    "model_metadata": {
+      "model_name": "gemini-3.6-flash",
+      "finish_reason": "STOP"
+    },
+    "usage": {
+      "input_tokens": 3214,
+      "output_tokens": 378,
+      "total_tokens": 3592
+    }
+  },
+  {
+    "type": "model_start",
+    "run_id": "01a1d1c7-3b57-72af-8b6f-998a1833adba",
+    "messages": 2,
+    "content_characters": 11913
+  },
+  {
+    "type": "model_end",
+    "run_id": "01a1d1c7-3b57-72af-8b6f-998a1833adba",
+    "model_metadata": {
+      "model_name": "gemini-3.6-flash",
+      "finish_reason": "STOP"
+    },
+    "usage": {
+      "input_tokens": 3923,
+      "output_tokens": 607,
+      "total_tokens": 4530
+    }
+  },
+  {
+    "type": "model_start",
+    "run_id": "01a1d1c7-72f2-75ed-b5a7-2026a74df58b",
+    "messages": 2,
+    "content_characters": 5686
+  },
+  {
+    "type": "model_end",
+    "run_id": "01a1d1c7-72f2-75ed-b5a7-2026a74df58b",
+    "model_metadata": {
+      "model_name": "gemini-3.6-flash",
+      "finish_reason": "STOP"
+    },
+    "usage": {
+      "input_tokens": 1377,
+      "output_tokens": 89,
+      "total_tokens": 1466
+    }
+  },
+  {
+    "type": "model_start",
+    "run_id": "01a1d1c7-7ead-75f1-9915-ae053146cd20",
+    "messages": 6,
+    "content_characters": 12169
+  },
+  {
+    "type": "model_end",
+    "run_id": "01a1d1c7-7ead-75f1-9915-ae053146cd20",
+    "model_metadata": {
+      "model_name": "gemini-3.6-flash",
+      "finish_reason": "STOP"
+    },
+    "usage": {
+      "input_tokens": 3096,
+      "output_tokens": 38,
+      "total_tokens": 3134
+    }
+  },
+  {
+    "type": "model_start",
+    "run_id": "01a1d1c7-83be-7615-becc-28ae5c902c64",
+    "messages": 8,
+    "content_characters": 12856
+  },
+  {
+    "type": "model_end",
+    "run_id": "01a1d1c7-83be-7615-becc-28ae5c902c64",
+    "model_metadata": {
+      "model_name": "gemini-3.6-flash",
+      "finish_reason": "STOP"
+    },
+    "usage": {
+      "input_tokens": 3296,
+      "output_tokens": 232,
+      "total_tokens": 3528
+    }
+  },
+  {
+    "type": "model_start",
+    "run_id": "01a1d1c7-8c7c-77a3-a23a-3e86a35aa900",
+    "messages": 2,
+    "content_characters": 11262
+  },
+  {
+    "type": "model_end",
+    "run_id": "01a1d1c7-8c7c-77a3-a23a-3e86a35aa900",
+    "model_metadata": {
+      "model_name": "gemini-3.6-flash",
+      "finish_reason": "STOP"
+    },
+    "usage": {
+      "input_tokens": 3626,
+      "output_tokens": 377,
+      "total_tokens": 4003
+    }
+  },
+  {
+    "type": "model_start",
+    "run_id": "01a1d1c7-d9ae-76de-aab7-d7949c95c9c8",
+    "messages": 2,
+    "content_characters": 5707
+  },
+  {
+    "type": "model_end",
+    "run_id": "01a1d1c7-d9ae-76de-aab7-d7949c95c9c8",
+    "model_metadata": {
+      "model_name": "gemini-3.6-flash",
+      "finish_reason": "STOP"
+    },
+    "usage": {
+      "input_tokens": 1379,
+      "output_tokens": 85,
+      "total_tokens": 1464
+    }
+  },
+  {
+    "type": "model_start",
+    "run_id": "01a1d1c7-df9d-7397-bec1-25b6059c6670",
+    "messages": 6,
+    "content_characters": 12679
+  },
+  {
+    "type": "model_end",
+    "run_id": "01a1d1c7-df9d-7397-bec1-25b6059c6670",
+    "model_metadata": {
+      "model_name": "gemini-3.6-flash",
+      "finish_reason": "STOP"
+    },
+    "usage": {
+      "input_tokens": 3246,
+      "output_tokens": 556,
+      "total_tokens": 3802
+    }
+  },
+  {
+    "type": "model_start",
+    "run_id": "01a1d1c7-eaf6-7065-a3d2-838b2d86e223",
+    "messages": 2,
+    "content_characters": 12748
+  },
+  {
+    "type": "model_end",
+    "run_id": "01a1d1c7-eaf6-7065-a3d2-838b2d86e223",
+    "model_metadata": {
+      "model_name": "gemini-3.6-flash",
+      "finish_reason": "STOP"
+    },
+    "usage": {
+      "input_tokens": 4155,
+      "output_tokens": 913,
+      "total_tokens": 5068
+    }
+  },
+  {
+    "type": "model_start",
+    "run_id": "01a1d1c8-1216-7000-b466-665624c6c53a",
+    "messages": 2,
+    "content_characters": 5745
+  },
+  {
+    "type": "model_end",
+    "run_id": "01a1d1c8-1216-7000-b466-665624c6c53a",
+    "model_metadata": {
+      "model_name": "gemini-3.6-flash",
+      "finish_reason": "STOP"
+    },
+    "usage": {
+      "input_tokens": 1389,
+      "output_tokens": 37,
+      "total_tokens": 1426
+    }
+  },
+  {
+    "type": "model_start",
+    "run_id": "01a1d1c8-184a-756a-a9c3-9fe73c9be3c3",
+    "messages": 5,
+    "content_characters": 12119
+  },
+  {
+    "type": "model_end",
+    "run_id": "01a1d1c8-184a-756a-a9c3-9fe73c9be3c3",
+    "model_metadata": {
+      "model_name": "gemini-3.6-flash",
+      "finish_reason": "STOP"
+    },
+    "usage": {
+      "input_tokens": 2903,
+      "output_tokens": 28,
+      "total_tokens": 2931
+    }
+  },
+  {
+    "type": "model_start",
+    "run_id": "01a1d1c8-1c70-71d0-aee4-1105c706b0cf",
+    "messages": 7,
+    "content_characters": 16480
+  },
+  {
+    "type": "model_end",
+    "run_id": "01a1d1c8-1c70-71d0-aee4-1105c706b0cf",
+    "model_metadata": {
+      "model_name": "gemini-3.6-flash",
+      "finish_reason": "STOP"
+    },
+    "usage": {
+      "input_tokens": 4046,
+      "output_tokens": 232,
+      "total_tokens": 4278
+    }
+  },
+  {
+    "type": "model_start",
+    "run_id": "01a1d1c8-24c4-73ea-aa8f-8b66f3bfc5d8",
+    "messages": 2,
+    "content_characters": 15425
+  },
+  {
+    "type": "model_end",
+    "run_id": "01a1d1c8-24c4-73ea-aa8f-8b66f3bfc5d8",
+    "model_metadata": {
+      "model_name": "gemini-3.6-flash",
+      "finish_reason": "STOP"
+    },
+    "usage": {
+      "input_tokens": 4692,
+      "output_tokens": 383,
+      "total_tokens": 5075
+    }
+  },
+  {
+    "type": "model_start",
+    "run_id": "01a1d1c8-79a7-77d5-80be-7114f4694a1f",
+    "messages": 2,
+    "content_characters": 5671
+  },
+  {
+    "type": "model_end",
+    "run_id": "01a1d1c8-79a7-77d5-80be-7114f4694a1f",
+    "model_metadata": {
+      "model_name": "gemini-3.6-flash",
+      "finish_reason": "STOP"
+    },
+    "usage": {
+      "input_tokens": 1374,
+      "output_tokens": 37,
+      "total_tokens": 1411
+    }
+  },
+  {
+    "type": "model_start",
+    "run_id": "01a1d1c8-7f00-70a8-a331-1a118e8bd2db",
+    "messages": 5,
+    "content_characters": 11980
+  },
+  {
+    "type": "model_end",
+    "run_id": "01a1d1c8-7f00-70a8-a331-1a118e8bd2db",
+    "model_metadata": {
+      "model_name": "gemini-3.6-flash",
+      "finish_reason": "STOP"
+    },
+    "usage": {
+      "input_tokens": 2901,
+      "output_tokens": 30,
+      "total_tokens": 2931
+    }
+  },
+  {
+    "type": "model_start",
+    "run_id": "01a1d1c8-83ea-73f9-bca5-cbca71cc3643",
+    "messages": 7,
+    "content_characters": 16210
+  },
+  {
+    "type": "model_end",
+    "run_id": "01a1d1c8-83ea-73f9-bca5-cbca71cc3643",
+    "model_metadata": {
+      "model_name": "gemini-3.6-flash",
+      "finish_reason": "STOP"
+    },
+    "usage": {
+      "input_tokens": 4010,
+      "output_tokens": 295,
+      "total_tokens": 4305
+    }
+  },
+  {
+    "type": "model_start",
+    "run_id": "01a1d1c8-8d7f-73b8-9579-0008d5173cca",
+    "messages": 2,
+    "content_characters": 15337
+  },
+  {
+    "type": "model_end",
+    "run_id": "01a1d1c8-8d7f-73b8-9579-0008d5173cca",
+    "model_metadata": {
+      "model_name": "gemini-3.6-flash",
+      "finish_reason": "STOP"
+    },
+    "usage": {
+      "input_tokens": 4724,
+      "output_tokens": 294,
+      "total_tokens": 5018
+    }
+  },
+  {
+    "type": "model_start",
+    "run_id": "01a1d1c8-ab08-730f-a498-d76ad0998a4a",
+    "messages": 2,
+    "content_characters": 5683
+  },
+  {
+    "type": "model_end",
+    "run_id": "01a1d1c8-ab08-730f-a498-d76ad0998a4a",
+    "model_metadata": {
+      "model_name": "gemini-3.6-flash",
+      "finish_reason": "STOP"
+    },
+    "usage": {
+      "input_tokens": 1376,
+      "output_tokens": 39,
+      "total_tokens": 1415
+    }
+  },
+  {
+    "type": "model_start",
+    "run_id": "01a1d1c8-b883-74d9-80cc-8097a63bf44e",
+    "messages": 5,
+    "content_characters": 12014
+  },
+  {
+    "type": "model_end",
+    "run_id": "01a1d1c8-b883-74d9-80cc-8097a63bf44e",
+    "model_metadata": {
+      "model_name": "gemini-3.6-flash",
+      "finish_reason": "STOP"
+    },
+    "usage": {
+      "input_tokens": 2937,
+      "output_tokens": 26,
+      "total_tokens": 2963
+    }
+  },
+  {
+    "type": "model_start",
+    "run_id": "01a1d1c8-bd64-74c6-ac3f-c0a0dd2eae62",
+    "messages": 7,
+    "content_characters": 16484
+  },
+  {
+    "type": "model_end",
+    "run_id": "01a1d1c8-bd64-74c6-ac3f-c0a0dd2eae62",
+    "model_metadata": {
+      "model_name": "gemini-3.6-flash",
+      "finish_reason": "STOP"
+    },
+    "usage": {
+      "input_tokens": 4059,
+      "output_tokens": 40,
+      "total_tokens": 4099
+    }
+  },
+  {
+    "type": "model_start",
+    "run_id": "01a1d1c8-c153-70b5-ab75-727557528dbe",
+    "messages": 9,
+    "content_characters": 17996
+  },
+  {
+    "type": "model_end",
+    "run_id": "01a1d1c8-c153-70b5-ab75-727557528dbe",
+    "model_metadata": {
+      "model_name": "gemini-3.6-flash",
+      "finish_reason": "STOP"
+    },
+    "usage": {
+      "input_tokens": 4431,
+      "output_tokens": 221,
+      "total_tokens": 4652
+    }
+  },
+  {
+    "type": "model_start",
+    "run_id": "01a1d1c8-c9c9-7223-907e-94fa7efa6b47",
+    "messages": 2,
+    "content_characters": 15355
+  },
+  {
+    "type": "model_end",
+    "run_id": "01a1d1c8-c9c9-7223-907e-94fa7efa6b47",
+    "model_metadata": {
+      "model_name": "gemini-3.6-flash",
+      "finish_reason": "STOP"
+    },
+    "usage": {
+      "input_tokens": 4686,
+      "output_tokens": 409,
+      "total_tokens": 5095
+    }
+  },
+  {
+    "type": "model_start",
+    "run_id": "01a1d1c9-21b3-7696-89bc-17b35ecaa4b7",
+    "messages": 2,
+    "content_characters": 5740
+  },
+  {
+    "type": "model_end",
+    "run_id": "01a1d1c9-21b3-7696-89bc-17b35ecaa4b7",
+    "model_metadata": {
+      "model_name": "gemini-3.6-flash",
+      "finish_reason": "STOP"
+    },
+    "usage": {
+      "input_tokens": 1388,
+      "output_tokens": 41,
+      "total_tokens": 1429
+    }
+  },
+  {
+    "type": "model_start",
+    "run_id": "01a1d1c9-285e-778e-a7f3-f603f19a46b9",
+    "messages": 5,
+    "content_characters": 10700
+  },
+  {
+    "type": "model_end",
+    "run_id": "01a1d1c9-285e-778e-a7f3-f603f19a46b9",
+    "model_metadata": {
+      "model_name": "gemini-3.6-flash",
+      "finish_reason": "STOP"
+    },
+    "usage": {
+      "input_tokens": 2643,
+      "output_tokens": 29,
+      "total_tokens": 2672
+    }
+  },
+  {
+    "type": "model_start",
+    "run_id": "01a1d1c9-2cb6-725e-8bee-0d0be4407206",
+    "messages": 7,
+    "content_characters": 15057
+  },
+  {
+    "type": "model_end",
+    "run_id": "01a1d1c9-2cb6-725e-8bee-0d0be4407206",
+    "model_metadata": {
+      "model_name": "gemini-3.6-flash",
+      "finish_reason": "STOP"
+    },
+    "usage": {
+      "input_tokens": 3775,
+      "output_tokens": 40,
+      "total_tokens": 3815
+    }
+  },
+  {
+    "type": "model_start",
+    "run_id": "01a1d1c9-30d8-75bc-9f6d-0bb9806b82a0",
+    "messages": 9,
+    "content_characters": 15996
+  },
+  {
+    "type": "model_end",
+    "run_id": "01a1d1c9-30d8-75bc-9f6d-0bb9806b82a0",
+    "model_metadata": {
+      "model_name": "gemini-3.6-flash",
+      "finish_reason": "STOP"
+    },
+    "usage": {
+      "input_tokens": 4031,
+      "output_tokens": 39,
+      "total_tokens": 4070
+    }
+  },
+  {
+    "type": "model_start",
+    "run_id": "01a1d1c9-3948-73c7-a705-6215ce91f865",
+    "messages": 11,
+    "content_characters": 16931
+  },
+  {
+    "type": "model_end",
+    "run_id": "01a1d1c9-3948-73c7-a705-6215ce91f865",
+    "model_metadata": {
+      "model_name": "gemini-3.6-flash",
+      "finish_reason": "STOP"
+    },
+    "usage": {
+      "input_tokens": 4285,
+      "output_tokens": 602,
+      "total_tokens": 4887
+    }
+  },
+  {
+    "type": "model_start",
+    "run_id": "01a1d1c9-4a16-70ff-8232-f69686007110",
+    "messages": 2,
+    "content_characters": 13881
+  },
+  {
+    "type": "model_end",
+    "run_id": "01a1d1c9-4a16-70ff-8232-f69686007110",
+    "model_metadata": {
+      "model_name": "gemini-3.6-flash",
+      "finish_reason": "STOP"
+    },
+    "usage": {
+      "input_tokens": 4452,
+      "output_tokens": 899,
+      "total_tokens": 5351
+    }
+  },
+  {
+    "type": "model_start",
+    "run_id": "01a1d1c9-7103-76ee-bf2d-17a384e9224f",
+    "messages": 2,
+    "content_characters": 5617
+  },
+  {
+    "type": "model_end",
+    "run_id": "01a1d1c9-7103-76ee-bf2d-17a384e9224f",
+    "model_metadata": {
+      "model_name": "gemini-3.6-flash",
+      "finish_reason": "STOP"
+    },
+    "usage": {
+      "input_tokens": 1360,
+      "output_tokens": 25,
+      "total_tokens": 1385
+    }
+  },
+  {
+    "type": "model_start",
+    "run_id": "01a1d1c9-75d9-7460-aec2-5ca77e5ea18c",
+    "messages": 4,
+    "content_characters": 11489
+  },
+  {
+    "type": "model_end",
+    "run_id": "01a1d1c9-75d9-7460-aec2-5ca77e5ea18c",
+    "model_metadata": {
+      "model_name": "gemini-3.6-flash",
+      "finish_reason": "STOP"
+    },
+    "usage": {
+      "input_tokens": 2917,
+      "output_tokens": 31,
+      "total_tokens": 2948
+    }
+  },
+  {
+    "type": "model_start",
+    "run_id": "01a1d1c9-9a29-736a-b10b-08098618d18b",
+    "messages": 2,
+    "content_characters": 5659
+  },
+  {
+    "type": "model_end",
+    "run_id": "01a1d1c9-9a29-736a-b10b-08098618d18b",
+    "model_metadata": {
+      "model_name": "gemini-3.6-flash",
+      "finish_reason": "STOP"
+    },
+    "usage": {
+      "input_tokens": 1371,
+      "output_tokens": 85,
+      "total_tokens": 1456
+    }
+  },
+  {
+    "type": "model_start",
+    "run_id": "01a1d1c9-e073-7546-9b0b-39b43c2f705e",
+    "messages": 2,
+    "content_characters": 5632
+  },
+  {
+    "type": "model_end",
+    "run_id": "01a1d1c9-e073-7546-9b0b-39b43c2f705e",
+    "model_metadata": {
+      "model_name": "gemini-3.6-flash",
+      "finish_reason": "STOP"
+    },
+    "usage": {
+      "input_tokens": 1370,
+      "output_tokens": 64,
+      "total_tokens": 1434
+    }
+  },
+  {
+    "type": "model_start",
+    "run_id": "01a1d1ca-1a32-732d-b30b-8c286bbf8a92",
+    "messages": 2,
+    "content_characters": 5742
+  },
+  {
+    "type": "model_end",
+    "run_id": "01a1d1ca-1a32-732d-b30b-8c286bbf8a92",
+    "model_metadata": {
+      "model_name": "gemini-3.6-flash",
+      "finish_reason": "STOP"
+    },
+    "usage": {
+      "input_tokens": 1381,
+      "output_tokens": 58,
+      "total_tokens": 1439
+    }
+  },
+  {
+    "type": "model_start",
+    "run_id": "01a1d1ca-6d7d-7163-b643-635fa92295c4",
+    "messages": 2,
+    "content_characters": 5704
+  },
+  {
+    "type": "model_end",
+    "run_id": "01a1d1ca-6d7d-7163-b643-635fa92295c4",
+    "model_metadata": {
+      "model_name": "gemini-3.6-flash",
+      "finish_reason": "STOP"
+    },
+    "usage": {
+      "input_tokens": 1382,
+      "output_tokens": 84,
+      "total_tokens": 1466
+    }
+  },
+  {
+    "type": "model_start",
+    "run_id": "01a1d1ca-782b-7511-b2e9-971e27fa3681",
+    "messages": 6,
+    "content_characters": 11947
+  },
+  {
+    "type": "model_end",
+    "run_id": "01a1d1ca-782b-7511-b2e9-971e27fa3681",
+    "model_metadata": {
+      "model_name": "gemini-3.6-flash",
+      "finish_reason": "STOP"
+    },
+    "usage": {
+      "input_tokens": 3019,
+      "output_tokens": 130,
+      "total_tokens": 3149
+    }
+  },
+  {
+    "type": "model_start",
+    "run_id": "01a1d1ca-7ddb-7448-aa61-e649c70ce8b0",
+    "messages": 8,
+    "content_characters": 12576
+  },
+  {
+    "type": "model_end",
+    "run_id": "01a1d1ca-7ddb-7448-aa61-e649c70ce8b0",
+    "model_metadata": {
+      "model_name": "gemini-3.6-flash",
+      "finish_reason": "STOP"
+    },
+    "usage": {
+      "input_tokens": 3284,
+      "output_tokens": 525,
+      "total_tokens": 3809
+    }
+  },
+  {
+    "type": "model_start",
+    "run_id": "01a1d1ca-8dfa-76ac-b473-9160788f5b44",
+    "messages": 2,
+    "content_characters": 13110
+  },
+  {
+    "type": "model_end",
+    "run_id": "01a1d1ca-8dfa-76ac-b473-9160788f5b44",
+    "model_metadata": {
+      "model_name": "gemini-3.6-flash",
+      "finish_reason": "STOP"
+    },
+    "usage": {
+      "input_tokens": 4174,
+      "output_tokens": 548,
+      "total_tokens": 4722
+    }
+  }
+]
