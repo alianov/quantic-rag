@@ -29,13 +29,13 @@ Live app: [rag-quantic.druim.io](https://rag-quantic.druim.io/).
 Sign-in uses Cloudflare Access; the owner configured the reviewer email allowlist.
 Policy sources appear below each chat answer, and the tool-call trace remains expandable.
 
-The [latest targeted rerun](evaluation/results/targeted-eight-2026-11-11-351d8f0/summary.md)
-on `351d8f0` passes **7/8** cases in separate AI reviews. Q11 hit the 60-second
-deadline; its one isolated retry failed with Google 429. It still needs a
-successful current-release live check before submission. The seven returned
-answers have 75/75 supported material claims and 30/30 supported citation pairs.
-All 132 exact-commit CI tests passed, including real database and MCP checks.
-These results are not human certification or a new 25/25 evaluation.
+The [Q11 confirmation](evaluation/results/q11-confirmation-2026-11-11-f223b1c/summary.md) passed on `f223b1c` in **18.263 seconds**.
+All eight targeted case IDs now have passing AI reviews across separate live
+runs: seven from `351d8f0` and Q11 from `f223b1c`, with identical runtime files.
+The original eight-case batch remains **7/8**, and all timeout/429 failures are
+preserved. Q11's review confirms 16/16 supported material claims and 6/6 citation
+pairs. This is not a clean 8/8 batch or a new 25-case evaluation. All 132 CI
+checks passed on the evaluated source; the application code needed no change.
 
 The [11 November 25-case baseline](evaluation/results/rerun-2026-11-11-095a516/summary.md)
 ran on `095a516` and passed **17/25** cases in a separate AI semantic review.

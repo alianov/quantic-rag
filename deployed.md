@@ -1,23 +1,25 @@
 # Deployment and handoff
 
-**Coding, review and deployment are complete; one live case remains unverified.**
-Runtime source `351d8f0` passed all 132 exact-commit CI tests before deployment.
-The [latest targeted run](evaluation/results/targeted-eight-2026-11-11-351d8f0/summary.md)
-passes 7/8 cases in separate AI reviews. Q11 hit the 60-second deadline and its
-one isolated retry returned Google 429. Both failures remain recorded. Obtain
-a successful current-release Q11 result and review it before submission; the
-retained exception does not distinguish fixed quota from shared capacity.
+**Deployment is healthy; all eight targeted case IDs now have passing results.**
+The [Q11 confirmation](evaluation/results/q11-confirmation-2026-11-11-f223b1c/summary.md) passed on evaluated source `f223b1c` in
+18.263 seconds, after a separate failed 429 attempt. Its independent AI review
+confirms all 16 material claims and six citation pairs. Seven other cases passed
+on `351d8f0`; 64 runtime/dependency/test/CI files are identical across those
+commits. The original eight-case batch remains 7/8. These combined results are
+not a new clean eight-case batch, a new full 25-case run or human certification.
+All 132 CI checks passed on the evaluated source.
 
 Streaming sends safe progress followed by the verified answer and Sources.
-The tool-call trace stays available. The normal chat counter was 50/50 on 2026-11-11 (Los Angeles)
-with a 50/day cap; both evaluation-only override processes exited. No cap,
-counter or configuration was reset or refunded. The final evidence commit
-retains the same runtime bytes as the evaluated source.
+The tool-call trace stays available. The public limit remains 50 messages per
+day. The normal counter stayed 50/50 on 2026-11-11 (Los Angeles); both one-case
+evaluation override processes have exited. No cap/counter reset or refund
+occurred. Confirmation callbacks existed only in the diagnostic process; the
+final evidence commit retains the same application runtime bytes.
 
 The latest full [25-case baseline](evaluation/results/rerun-2026-11-11-095a516/summary.md)
-remains 17/25 on `095a516`; the other 17 cases were not rerun after these changes.
-Older targeted results and failures remain historical evidence. This is not
-human certification,8/8 acceptance or a new 25/25 result.
+remains 17/25 on older `095a516`. All original failures and retries are retained.
+The diagnostic pass does not explain earlier Google 429s or guarantee future
+provider availability.
 
 App: https://rag-quantic.druim.io/ · Health: https://rag-quantic.druim.io/health
 

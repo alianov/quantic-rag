@@ -1,0 +1,29 @@
+{
+  "tested_commit": "f223b1c22213646cde3dd1e747b25be1768128bb",
+  "case_ids": [
+    "Q11"
+  ],
+  "attempted_cases": 1,
+  "configured_model": "gemini-3.6-flash",
+  "served_model_version": "Not independently captured; configured alias only.",
+  "scope": "One user-authorized diagnostic Q11 attempt capturing only safe provider error/usage metadata; no prompts or credentials. Original source and limits unchanged. Real deployed Vertex/MCP/pgvector, unchanged question/source/timeout. HTTP/Cloudflare/widget outside evaluator.",
+  "before_usage": {
+    "date": "2026-11-11",
+    "used": 50,
+    "limit": 50
+  },
+  "after_usage": {
+    "date": "2026-11-11",
+    "used": 50,
+    "limit": 50
+  },
+  "temporary_override_authorized_by_owner": true,
+  "temporary_override_requests": 1,
+  "normal_requests": 0,
+  "public_daily_cap": 50,
+  "override_scope": "Only this user-authorized one-case confirmation process, normal reserve first, no DB counter/config reset or refund. Process ended.",
+  "raw_sha256": "bf920efcb1ec2e66638779101fb3676cb5460756d2dcf4c2fb769ea618a4d0e3",
+  "operator_sha256": "1119aa274481a51bd6a4761822d64c333a817f088bfdb6041c829788f71c5e0e",
+  "cases_unchanged": true,
+  "returncode": 0
+}

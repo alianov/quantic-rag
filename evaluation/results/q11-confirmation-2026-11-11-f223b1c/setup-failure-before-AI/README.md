@@ -1,0 +1,1 @@
+A filename NameError stopped this runner before constructing the evaluation wrapper or reserving/calling AI. The original script and log are retained. This is a setup failure, not an additional live Q11 attempt.

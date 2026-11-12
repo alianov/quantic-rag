@@ -1,0 +1,11 @@
+All cloud commands specified --project=funnelops-quantic-ai-20261101 --account=support@funnelops.cv --quiet.
+
+gcloud services list --enabled --filter=config.name:logging.googleapis.com --format=value(config.name)
+
+gcloud logging read filters, each with --order=asc --limit=100:
+1. timestamp>="2026-11-12T05:23:00Z" AND timestamp<"2026-11-12T05:27:00Z" AND (protoPayload.serviceName="aiplatform.googleapis.com" OR resource.type="aiplatform.googleapis.com/PublisherModel") AND (protoPayload.methodName:GenerateContent OR httpRequest.status=429 OR protoPayload.status.code=8 OR severity>=ERROR)
+2. timestamp>="2026-11-12T05:23:00Z" AND timestamp<"2026-11-12T05:27:00Z" AND (protoPayload.serviceName="aiplatform.googleapis.com" OR resource.type="aiplatform.googleapis.com/PublisherModel")
+3. timestamp>="2026-11-12T05:23:00Z" AND timestamp<"2026-11-12T05:27:00Z" AND (protoPayload.serviceName="aiplatform.googleapis.com" OR resource.type:"aiplatform" OR logName:"aiplatform")
+
+Projection 1: json(timestamp,insertId,logName,resource.type,protoPayload.serviceName,protoPayload.methodName,protoPayload.status,protoPayload.requestMetadata.requestId,protoPayload.metadata.requestId,httpRequest.status,trace,spanId)
+Projections 2 and 3: json(timestamp,insertId,logName,resource.type,protoPayload.serviceName,protoPayload.methodName,protoPayload.status.code,httpRequest.status)

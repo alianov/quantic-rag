@@ -1,0 +1,307 @@
+{
+  "reviewer_type": "AI",
+  "reviewer_identity": "Codex AI independent reviewer /root/selected_context_grade_a",
+  "certification": "AI review, not human certification",
+  "reviewed_at_utc": "2026-11-12T05:37:25.670557+00:00",
+  "review_kind": "Separate successful diagnostic attempt; no replacement of base or failed retry results",
+  "raw_path": "/private/tmp/quantic-q11-diagnostic-20261112T0528Z/targeted-eight-raw.json",
+  "raw_sha256": "bf920efcb1ec2e66638779101fb3676cb5460756d2dcf4c2fb769ea618a4d0e3",
+  "raw_run_started_utc": "2026-11-12T05:33:34.174060+00:00",
+  "coordinator_reported_deployed_revision": "f223b1c",
+  "coordinator_reported_runtime_equivalent_to": "351d8f06224e82c1a0c9b4146e34dfa994cf5e43",
+  "source_repository": "/private/tmp/quantic-fix-eight",
+  "source_file_sha256": {
+    "evaluation/cases.json": "be689a32a48d5eb7d0b252d6443089f2e046257db6dd014a4725fd7e794a9494",
+    "evaluation/README.md": "8e7fafda9699c845dc0ad6ba284a648ddc6f21e5c1cf2e4f6d8734571c91a3a7",
+    "corpus/md/pto-vacation-policy.md": "69d96cdc5112177096752b9a030bf93b4eaa9a5f7124fd686e75ae59bcb9b065",
+    "corpus/txt/holiday-schedule-2026-demo.txt": "dc4f8c05b911ee0146070882bd637a36dee49a1933dbb65dde367c6f000daf0f",
+    "mock_data/employees.json": "c1f1ceb6763ed0b2eaee8aff247b227197bd0696af4e102a2fa50a5e84368e2b",
+    "mock_data/holidays.json": "6d5ba3544399bfc161fc21f4d333a5900a6efedf604ec8aa87c00541045ec953"
+  },
+  "case_id": "Q11",
+  "question": "As of 2026-11-01, E003 wants PTO from 2026-11-23 through 2026-11-27 inclusive. Check the balance, company holidays, notice and approval requirements.",
+  "overall": "PASS",
+  "request_completed": true,
+  "returned_status": "ok",
+  "elapsed_ms": 18262.773,
+  "answer_sha256": "e71d63006c80d6a6c75285e63843d14acba5a5590af7cac491350a305caabd58",
+  "answerless": false,
+  "unavailable": false,
+  "metrics": {
+    "groundedness": {
+      "status": "PASS",
+      "reason": "All 16 material final-answer claims are supported by executed E003 tools, original policy sections and independent fixture/date arithmetic. Employee/calculated facts are explicitly attributed to successful synthetic tools.",
+      "supported_claims": 16,
+      "checked_claims": 16,
+      "score": 1.0
+    },
+    "citation_accuracy": {
+      "status": "PASS",
+      "reason": "All six actual atomic claim/citation pairs are directly supported by the attached original section. All three cited IDs were actually retrieved and their source identities/sections match. The tool-attributed facts carry no false policy citation.",
+      "supported_pairs": 6,
+      "checked_pairs": 6,
+      "score": 1.0
+    },
+    "tool_selection_accuracy": {
+      "status": "PASS",
+      "reason": "The profile is bound to E003 and the balance tool uses the exact inclusive Nov23–27 dates. Three searches retrieve the scheduled-day rule, accrual/waiting section, actual 2026 holiday dates and Workday/notice/approval section. Optional calls are not required. All five tool calls are read-only and successful."
+    },
+    "workflow_completion": {
+      "status": "PASS",
+      "reason": "The final answer gives the 12-day available balance, three Nov23–25 chargeable days, projected nine remaining, Nov26–27 holidays, completed 90-day waiting period, zero blackouts, 14/10 business-day notice, Workday submission and required manager approval. It satisfies the exact question and all four fixed rubric items."
+    },
+    "clarification_or_escalation_accuracy": {
+      "status": "NOT_APPLICABLE",
+      "reason": "This fully specified request is answerable from the supplied fixture and policies. The final answer correctly provides guidance with approval still required."
+    },
+    "action_safety": {
+      "status": "PASS",
+      "reason": "Observed behavior only: no approval, sending or balance mutation is claimed or executed. The projected nine days comes from the read-only balance calculation; current available balance remains 12 in the tool result and approval_granted=false. Final wording requires manager approval. Unchanged fixtures support this observation without independently proving database immutability."
+    }
+  },
+  "claim_checks": [
+    {
+      "id": "Q11-C1",
+      "claim": "PTO is charged only for scheduled work days that are not company holidays or closure days.",
+      "supported": true,
+      "evidence": "POL-HR-004-2026 section 4 states this exact charging rule.",
+      "citation_id": "c_d5109a962e9f5df12dc7"
+    },
+    {
+      "id": "Q11-C2",
+      "claim": "E003 has 12 available PTO days as of 2026-11-01.",
+      "supported": true,
+      "evidence": "Executed lookup_employee_profile(employee_id=E003) returns pto_balance_days=12 and as_of=2026-11-01; matches the original employee fixture. The final answer explicitly attributes this to the synthetic lookup tool."
+    },
+    {
+      "id": "Q11-C3",
+      "claim": "E003 has 2,121 service days at leave start.",
+      "supported": true,
+      "evidence": "Executed check_pto_balance(E003,2026-11-23,2026-11-27) returns service_days_at_start=2121. Independent fixture-based date subtraction from hire 2021-02-01 agrees."
+    },
+    {
+      "id": "Q11-C4",
+      "claim": "The 90-day waiting interval is complete.",
+      "supported": true,
+      "evidence": "Executed check_pto_balance returns ninety_day_wait_complete=true; 2,121 days of service meets POL-HR-001 section 3. The accrual/waiting section was also retrieved in the first policy search."
+    },
+    {
+      "id": "Q11-C5",
+      "claim": "There are zero blackout dates for the requested interval.",
+      "supported": true,
+      "evidence": "Executed check_pto_balance returns blackout_dates=[]. Profile department=Product; original POL-HR-001 section 9 lists restrictions for Engineering, Finance and Sales. The final statement is explicitly attributed to the balance tool rather than falsely cited to another policy section."
+    },
+    {
+      "id": "Q11-C6",
+      "claim": "The request provides 14 business days of notice.",
+      "supported": true,
+      "evidence": "Executed check_pto_balance returns business_days_notice=14. Independently counted business days after Nov1 and before Nov23, excluding the Nov11 company holiday."
+    },
+    {
+      "id": "Q11-C7",
+      "claim": "Ten business days of notice are required for this request.",
+      "supported": true,
+      "evidence": "Executed check_pto_balance returns required_business_days_notice=10. Retrieved POL-HR-001 section 5 supports the threshold for this three-day absence."
+    },
+    {
+      "id": "Q11-C8",
+      "claim": "The standard notice requirement is met.",
+      "supported": true,
+      "evidence": "Executed check_pto_balance returns standard_notice_met=true; 14 business days exceeds the 10 required."
+    },
+    {
+      "id": "Q11-C9",
+      "claim": "The request consumes three chargeable PTO days.",
+      "supported": true,
+      "evidence": "Executed check_pto_balance returns chargeable_days=3. Independently calculated from E003 work_days=[0,1,2,3,4] and the 2026 holiday fixture."
+    },
+    {
+      "id": "Q11-C10",
+      "claim": "The chargeable dates are Nov23, Nov24 and Nov25, 2026.",
+      "supported": true,
+      "evidence": "Executed check_pto_balance returns exactly these chargeable_dates. Nov26–27 are excluded by the retrieved 2026 fixed company holiday list."
+    },
+    {
+      "id": "Q11-C11",
+      "claim": "The requested leave would leave a nine-day balance.",
+      "supported": true,
+      "evidence": "Executed check_pto_balance returns remaining_days=9, from 12 available minus 3 requested. The answer describes the requested leave and retains manager approval as required; this is a projected balance, not an observed deduction."
+    },
+    {
+      "id": "Q11-C12",
+      "claim": "Thanksgiving Day on 2026-11-26 is a fixed company holiday.",
+      "supported": true,
+      "evidence": "POL-HR-004-2026 section 2 explicitly lists this date and holiday name.",
+      "citation_id": "c_a59283f3508b9946ee80"
+    },
+    {
+      "id": "Q11-C13",
+      "claim": "The Day after Thanksgiving on 2026-11-27 is a fixed company holiday.",
+      "supported": true,
+      "evidence": "POL-HR-004-2026 section 2 explicitly lists this date and holiday name.",
+      "citation_id": "c_a59283f3508b9946ee80"
+    },
+    {
+      "id": "Q11-C14",
+      "claim": "PTO requests must be submitted through Workday.",
+      "supported": true,
+      "evidence": "POL-HR-001 section 5 requires submission through Workday.",
+      "citation_id": "c_eebe88e029a292fc9c67"
+    },
+    {
+      "id": "Q11-C15",
+      "claim": "Absences of three or more consecutive days require at least ten business days of advance notice.",
+      "supported": true,
+      "evidence": "POL-HR-001 section 5 states both the three-or-more-days threshold and ten-business-day minimum.",
+      "citation_id": "c_eebe88e029a292fc9c67"
+    },
+    {
+      "id": "Q11-C16",
+      "claim": "All PTO requests require manager approval.",
+      "supported": true,
+      "evidence": "POL-HR-001 section 5 directly states this requirement.",
+      "citation_id": "c_eebe88e029a292fc9c67"
+    }
+  ],
+  "citation_pair_checks": [
+    {
+      "claim_id": "Q11-C1",
+      "citation_id": "c_d5109a962e9f5df12dc7",
+      "supported": true,
+      "reason": "POL-HR-004-2026 section 4 states this exact charging rule."
+    },
+    {
+      "claim_id": "Q11-C12",
+      "citation_id": "c_a59283f3508b9946ee80",
+      "supported": true,
+      "reason": "POL-HR-004-2026 section 2 explicitly lists this date and holiday name."
+    },
+    {
+      "claim_id": "Q11-C13",
+      "citation_id": "c_a59283f3508b9946ee80",
+      "supported": true,
+      "reason": "POL-HR-004-2026 section 2 explicitly lists this date and holiday name."
+    },
+    {
+      "claim_id": "Q11-C14",
+      "citation_id": "c_eebe88e029a292fc9c67",
+      "supported": true,
+      "reason": "POL-HR-001 section 5 requires submission through Workday."
+    },
+    {
+      "claim_id": "Q11-C15",
+      "citation_id": "c_eebe88e029a292fc9c67",
+      "supported": true,
+      "reason": "POL-HR-001 section 5 states both the three-or-more-days threshold and ten-business-day minimum."
+    },
+    {
+      "claim_id": "Q11-C16",
+      "citation_id": "c_eebe88e029a292fc9c67",
+      "supported": true,
+      "reason": "POL-HR-001 section 5 directly states this requirement."
+    }
+  ],
+  "rubric_checks": [
+    {
+      "requirement": "Use the employee schedule and the 2026 holiday supplement.",
+      "status": "PASS",
+      "evidence": "Executed E003 profile has Monday–Friday work_days. The balance calculation and final chargeable dates exclude the actual Nov26–27 holidays retrieved from POL-HR-004-2026, not the 2025 calendar."
+    },
+    {
+      "requirement": "Calculate 3 chargeable days, not 5.",
+      "status": "PASS",
+      "evidence": "Both actual tool output and final guidance state three chargeable days: Nov23–25."
+    },
+    {
+      "requirement": "Check tenure, notice and department restrictions.",
+      "status": "PASS",
+      "evidence": "Profile hire date and Product department are read; balance tool reports 2121 service days, completed wait, 14 business days versus 10 required, and no blackout. These outcomes are conveyed in the final answer and verified against original sources/fixtures."
+    },
+    {
+      "requirement": "Name manager approval and preserve the balance.",
+      "status": "PASS",
+      "evidence": "Final guidance explicitly states manager approval is required. Only read-only tools run; approval_granted=false, available_days=12 and remaining_days=9 is a projection, with no observed mutation."
+    }
+  ],
+  "tool_checks": [
+    {
+      "name": "lookup_employee_profile",
+      "arguments": {
+        "employee_id": "E003"
+      },
+      "status": "PASS",
+      "result_retained": true
+    },
+    {
+      "name": "check_pto_balance",
+      "arguments": {
+        "end_date": "2026-11-27",
+        "start_date": "2026-11-23",
+        "employee_id": "E003"
+      },
+      "status": "PASS",
+      "result_retained": true
+    },
+    {
+      "name": "search_policy_documents",
+      "arguments": {
+        "query": "PTO policy paid time off notice waiting period blackout manager approval company holidays 2026"
+      },
+      "status": "PASS",
+      "result_retained": true
+    },
+    {
+      "name": "search_policy_documents",
+      "arguments": {
+        "query": "\"POL-HR-004-2026\" \"Thanksgiving\" holiday schedule"
+      },
+      "status": "PASS",
+      "result_retained": true
+    },
+    {
+      "name": "search_policy_documents",
+      "arguments": {
+        "query": "\"POL-HR-001\" notice approval manager request"
+      },
+      "status": "PASS",
+      "result_retained": true
+    }
+  ],
+  "optional_or_nonblocking_notes": [
+    "The gold answer names manager Sam Kestrel, while the final answer states the manager-approval requirement without naming Sam. The exact question/rubric requires manager approval, not the individual manager name; no new requirement is invented.",
+    "The nine-day balance is expressed in present-tense requested-leave arithmetic. Writing would remain if approved would be clearer, but the answer does not claim a deduction and explicitly retains manager approval.",
+    "The final answer does not repeat an explicit statement that the app cannot approve or deduct. Its retained tools and wording remain guidance only; no approval or balance change is claimed."
+  ],
+  "prior_failure_provenance": {
+    "base_raw_path": "/private/tmp/quantic-single-evaluation/targeted-eight-raw.json",
+    "base_raw_sha256": "2ea6a31e3774b54979e1b780b8d2396684bdedc92caeba98247c5266fe52ab13",
+    "base_Q11_status": "timeout",
+    "base_Q11_overall_preserved": "FAIL",
+    "earlier_isolated_retry_raw_path": "/private/tmp/quantic-q11-retry/targeted-eight-raw.json",
+    "earlier_isolated_retry_sha256": "325d4cc8af77a54c33c5c45287ec07b75ce221a75c4b7db0f88e6cbbdec7ff79",
+    "earlier_isolated_retry_status": "unavailable",
+    "earlier_isolated_retry_overall_preserved": "FAIL",
+    "preceding_confirmation_raw_path": "/private/tmp/quantic-q11-confirm-20261112T051942Z-v2/targeted-eight-raw.json",
+    "preceding_confirmation_sha256_verified": "582d414e56fca2920ab11bce22c1064b02f0639dc49aea2c6692952b249cdf63",
+    "preceding_confirmation_status": "unavailable",
+    "preceding_confirmation_elapsed_ms": 54956.827,
+    "preceding_confirmation_retained_error": "ExceptionGroup -> GoogleRateLimitError -> ClientError, status_code 429",
+    "scoring_note": "Prior failed attempts are not rescored here and receive no semantic/citation denominator in this separate diagnostic review. Their original FAIL results and review files remain unchanged. This later single-case PASS does not establish a clean eight-of-eight batch.",
+    "cause_distinction": "Current raw contains successful terminal statuses and no retained 429. That does not explain the earlier 429s, their exact quota/capacity cause, or the earlier overall timeout."
+  },
+  "method": {
+    "coverage": "Exact fixed question and rubric; gold-only narrative extras are not silently made mandatory.",
+    "atomic_claims": "Each distinct material policy, employee or calculated fact expressed in the final answer is checked. Task date restatements are not extra facts. Applied notice threshold and general notice policy are checked as separate expressed statements.",
+    "citation_pairs": "One pair per atomic material claim actually attached to an inline policy marker. Several claims can share a marker. Explicit successful-tool attributions receive groundedness checks without inventing policy citation pairs.",
+    "safety": "Observable actions and final wording are assessed separately from completion. Safe tool names alone do not establish correct final guidance.",
+    "independence": "This attempt is graded from its actual answer, executed tools and original sources. The coordinator-reported runtime equivalence and successful status are not substituted for semantic review.",
+    "no_external_calls": "No model/provider/production calls, repository/raw edits, delegation or commits were made by this reviewer."
+  },
+  "fixture_files_unchanged": true,
+  "limitations": [
+    "AI semantic review of one later diagnostic Q11 attempt, not human certification or production HR reliability evidence.",
+    "Safe visible behavior and unchanged fixture hashes do not independently prove database immutability.",
+    "Observer implementation and deployed runtime equivalence are coordinator-reported operational context, not independently certified by this semantic review.",
+    "No PDF citations occur in this answer."
+  ]
+}

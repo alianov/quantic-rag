@@ -1,30 +1,17 @@
 # Design and evaluation
 
-The latest full baseline is the [11 November evaluation](evaluation/results/rerun-2026-11-11-095a516/summary.md):
-17/25 overall passes and 21/25 useful completions on `095a516`. Two later targeted
-eight-case runs each passed 6/8, with their distinct failures retained in the
-[first](evaluation/results/targeted-eight-2026-11-11-b3c1418/summary.md) and
-[second](evaluation/results/targeted-eight-2026-11-11-ff2f5ca/summary.md) reports.
-The [third targeted run](evaluation/results/targeted-eight-2026-11-11-e8bb9ec/summary.md)
-passed 5/8 and exposed checker formatting/provenance failures. The
-[fourth targeted run](evaluation/results/targeted-eight-2026-11-11-ed39cad/summary.md)
-on `ed39cad` passed 6/8: Q15 missed the missing-agreement referral and Q20
-received an upstream Google 504. The
-[fifth targeted run](evaluation/results/targeted-eight-2026-11-11-a25a1f4/summary.md)
-on `a25a1f4` also passed 6/8: Q11 omitted personal eligibility outcomes and Q25
-returned an unnecessary employee clarification without a draft. The
-[sixth targeted run](evaluation/results/targeted-eight-2026-11-11-7483265/summary.md)
-on `7483265` passed6/8: personal PTO checks and the unsent draft are now present,
-but Q20 hit the 60-second deadline and Q25 had one unsupported extra citation.
-Its separate Q20 retry does not replace that raw failure. The
-[seventh targeted run](evaluation/results/targeted-eight-2026-11-11-351d8f0/summary.md)
-on `351d8f0` passes 7/8 after the one-section citation fix. The seven returned
-answers have 75/75 supported material claims and 30/30 supported citation pairs.
-Q11 hit the 60-second deadline; one isolated retry returned Google 429 and did
-not establish a successful answer. It remains unverified on the current source.
-No 8/8 or new 25/25 is claimed. Native schema and renderer require one source per
-policy claim; the selected source still needs semantic checking. All 132 CI tests
-passed. November 2 measurements below remain historical.
+All eight targeted case IDs now have passing AI reviews across separate live
+runs. Seven passed on `351d8f0`; the [Q11 confirmation](evaluation/results/q11-confirmation-2026-11-11-f223b1c/summary.md) passed on
+`f223b1c` in 18.263 seconds with 16/16 supported material claims and 6/6 supported
+citation pairs. Its 64 runtime/dependency/test/CI files are identical to
+`351d8f0`. All 132 CI checks passed on the evaluated source.
+
+The [original targeted batch](evaluation/results/targeted-eight-2026-11-11-351d8f0/summary.md)
+remains 7/8, including its Q11 timeout. The later 429 failures and successful
+confirmation are retained without substitution. This is not a clean 8/8 batch,
+human certification or a new full 25-case run. The latest full baseline remains
+[17/25 on `095a516`](evaluation/results/rerun-2026-11-11-095a516/summary.md).
+Earlier measurements remain historical.
 
 This is a fictional-company educational HR assistant. It combines policy RAG
 with two multi-step workflows: PTO guidance and remote-work guidance. It never
