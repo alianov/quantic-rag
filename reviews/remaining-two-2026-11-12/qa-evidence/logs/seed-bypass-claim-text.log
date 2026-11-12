@@ -1,0 +1,20 @@
+test_request_date_comparison_survives_the_full_checked_answer_path (test_agent.AgentTests.test_request_date_comparison_survives_the_full_checked_answer_path) ... ok
+test_checked_claim_renderer_rejects_invalid_fields_markers_and_legacy_free_form (test_agent.AgentTests.test_checked_claim_renderer_rejects_invalid_fields_markers_and_legacy_free_form) ... 
+  test_checked_claim_renderer_rejects_invalid_fields_markers_and_legacy_free_form (test_agent.AgentTests.test_checked_claim_renderer_rejects_invalid_fields_markers_and_legacy_free_form) (payload="{'status': 'ok', 'policy_claims': [{'text': 'Manager approval is required.', 'source_ids':") ... FAIL
+
+======================================================================
+FAIL: test_checked_claim_renderer_rejects_invalid_fields_markers_and_legacy_free_form (test_agent.AgentTests.test_checked_claim_renderer_rejects_invalid_fields_markers_and_legacy_free_form) (payload="{'status': 'ok', 'policy_claims': [{'text': 'Manager approval is required.', 'source_ids':")
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/tests/test_agent.py", line 418, in test_checked_claim_renderer_rejects_invalid_fields_markers_and_legacy_free_form
+    self.assertEqual(result["status"], "unsupported")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ok' != 'unsupported'
+- ok
++ unsupported
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.004s
+
+FAILED (failures=1)

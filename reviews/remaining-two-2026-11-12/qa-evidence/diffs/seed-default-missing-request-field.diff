@@ -1,0 +1,11 @@
+--- quantic/agent.py
++++ quantic/agent.py
+@@ -222,7 +222,7 @@
+     try:
+         parsed = final_payload(message)
+         status, policies, records = parsed["status"], parsed["policy_claims"], parsed["record_claims"]
+-        requests = parsed["request_claims"]
++        requests = parsed.get("request_claims", [])
+         gaps = parsed["evidence_gaps"]
+         app_limits, answer_text = parsed["include_app_limits"], parsed["answer"]
+         if (status not in {"ok", "clarification", "unsupported"} or not isinstance(policies, list)

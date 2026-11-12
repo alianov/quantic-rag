@@ -1,0 +1,203 @@
+{
+  "mode": "READ_ONLY_QA",
+  "verdict": "PASS",
+  "scope": "Two evaluation fixes: governing BYOD+Information Security evidence instructions and private checked request-date arithmetic channel. Offline QA assesses schema/renderer integrity, not live LLM semantics.",
+  "source": {
+    "base": "cdc0674",
+    "frozen_v1": {
+      "path": "/private/tmp/quantic-last-two-v1/manifest.json",
+      "sha256": "7836fc066e723c44df5ca6c6f440ee597f30069ad1e8a9fa46f98c402214b468",
+      "files_verified": 938,
+      "runtime_sha256": "e7a11cbe03d2ded2f5d07544244796f697fb2ab7088e05e1ee97a4e0f35eced7",
+      "agent_tests_sha256": "1dea8c93e7f19cc774a0e21fee78e00d123d04f990c29616046d1b8a8309a6cb",
+      "vertex_tests_sha256": "8ec729a1c9f698444e521956cc23b46c7aa08026d3c50b8d23bfddf9551920b9"
+    },
+    "final_frozen_v2": {
+      "path": "/private/tmp/quantic-last-two-v2/manifest.json",
+      "sha256": "0be95684d7595296605ceb3d9a90159354d328f5998cb0d3c864055506fe7eba",
+      "files_verified": 938,
+      "runtime_sha256": "e7a11cbe03d2ded2f5d07544244796f697fb2ab7088e05e1ee97a4e0f35eced7",
+      "agent_tests_sha256": "31ac2f403981b2aea5cdd20a60cce8e5a234a773f865c814761bd368c904b888",
+      "vertex_tests_sha256": "88c1fae58606651893de44219700daa9b41d80c843b6c4fe6f785b949e97f0b5"
+    },
+    "runtime_unchanged_in_test_correction": true
+  },
+  "boundaries": {
+    "native_schema": {
+      "killed": 8,
+      "real_gap_survivors": 0,
+      "score_percent": 100.0,
+      "strictly_above80": true
+    },
+    "runtime_request_claims": {
+      "killed": 11,
+      "real_gap_survivors": 0,
+      "score_percent": 100.0,
+      "strictly_above80": true
+    }
+  },
+  "initial_v1": {
+    "verdict": "FAIL",
+    "boundaries": {
+      "native_schema": {
+        "killed": 0,
+        "real_gap_survivors": 8,
+        "score_percent": 0.0,
+        "strictly_above80": false
+      },
+      "runtime_request_claims": {
+        "killed": 9,
+        "real_gap_survivors": 2,
+        "score_percent": 81.81818181818181,
+        "strictly_above80": true
+      }
+    },
+    "findings": [
+      {
+        "id": "native-request-schema-oracle",
+        "location": "tests/test_vertex.py:107; quantic/agent.py:112,125",
+        "observation": "All8 native schema mutants survived. Whole-schema equality reflected the same mutated schema and did not independently require request_claims or its array/string-item structure.",
+        "correction": "Parent added independent required-membership and exact property-shape assertions on the actual installed SDK prepared request.",
+        "final_result": "All8 now killed."
+      },
+      {
+        "id": "multiple-request-claims",
+        "location": "tests/test_agent.py:368; quantic/agent.py:262",
+        "observation": "Truncating request_claims to its first item survived the single-item fixture and could drop a separate duration/limit conclusion.",
+        "correction": "Parent split the positive fixture into two complete request claims and retained exact full-answer assertion.",
+        "final_result": "Known truncation mutant now fails; both claims retained on cleanv2."
+      },
+      {
+        "id": "request-list-shape",
+        "location": "tests/test_agent.py:396; quantic/agent.py:229",
+        "observation": "Removing the request list guard survived because the prior wrong-type nonempty string included a blank character later rejected by claim_text. Empty object/empty string instead passed the mutant renderer.",
+        "correction": "Parent added empty object and empty string invalid-field cases without removing old cases.",
+        "final_result": "Known missing-list-guard mutant now fails; clean renderer rejects both."
+      }
+    ]
+  },
+  "totals_final": {
+    "native_generated": 10,
+    "directed_seeds": 9,
+    "unique_candidates": 19,
+    "killed": 19,
+    "real_gap_survivors": 0,
+    "invalid_excluded": 0,
+    "equivalent_excluded": 0,
+    "cosmetic_excluded": 0,
+    "cleanup_only_excluded": 0,
+    "duplicates": 0,
+    "harness_errors": 0,
+    "watchdogs": 0,
+    "control_passes": 2,
+    "test_correction_rounds": 1
+  },
+  "runner": {
+    "repository_native": "No runner or mutation configuration found in supplied repository; retained historical mutation reports are evidence, not a runnable repository gate.",
+    "fallback": "Existing /private/tmp/quantic-gap-stream-qa/venv mutmut2.5.1 native generator, then sequential isolated Docker tests; no installation or repo config changes.",
+    "image": "quantic-rag-app:review",
+    "image_id": "sha256:cb39a41a0cccc4d68011196dcdc05b7776b61503429da6fb8a5bdceef0e07df9",
+    "isolation": "Per-candidate disposable copies; source/root mounted read-only; network none; no credentials; cap-dropALL; no-new-privileges; ephemeral /tmp. Each container asserts its candidate SHA before running project assertions. All frozen manifest entries rechecked before/after.",
+    "execution": "Only exact changed schema keys/values and request-field access/list guard/rendering. No prompt-text mutation or whole-module broadening. SDK one-test control and renderer three-test control are intrinsic mutation controls, not repeated ordinary suite.",
+    "native_tests": [
+      "test_vertex.VertexSettingsTests.test_native_checker_schema_keeps_tools_off_and_original_generation_unchanged"
+    ],
+    "runtime_tests": [
+      "test_agent.AgentTests.test_request_date_comparison_survives_the_full_checked_answer_path",
+      "test_agent.AgentTests.test_checked_claim_renderer_rejects_invalid_fields_markers_and_legacy_free_form",
+      "test_agent.AgentTests.test_checked_claim_non_substantive_output_rejects_each_mixed_claim_kind"
+    ]
+  },
+  "weak_assertion_review": {
+    "remaining_findings": [],
+    "correction_review": "v1\u2192v2 changes only add exact independent native-field assertions, split one fixture into two semantically complete retained claims, and add malformed-field examples. No old assertion was deleted, loosened or narrowed. The exact full-answer and model-call-count assertions remain.",
+    "oracle_limit": "The scripted-model test proves preservation/provenance/format of request arithmetic; it does not prove a real model will calculate42 or retrieve/cite both governing policies."
+  },
+  "impossible_case_ledger": [
+    {
+      "case": "Missing/malformed request_claims despite native JSON schema",
+      "classification": "boundary_defense",
+      "normative": "Private CHECK_SCHEMA requires an array of strings and render_checked rejects wrong shape.",
+      "reachability": "External model/provider output is untrusted and may violate native schema or exhibit version skew; empty object and empty string are concrete JSON values.",
+      "removal_gate": "None; retain defensive validation."
+    },
+    {
+      "case": "Request claims mixed into clarification/unsupported output",
+      "classification": "boundary_defense",
+      "normative": "Non-substantive outputs carry only concise answer with empty claim arrays and no capability flag.",
+      "reachability": "External checker may emit contradictory status/fields.",
+      "proof": "Directed removal of requests from non-ok mixed-field guard is detected by actual project assertions."
+    },
+    {
+      "case": "Several separate request-derived statements",
+      "classification": "reachable_supported_state",
+      "normative": "request_claims is an array and all checked claims must be preserved; a date count and ceiling comparison can be separate items.",
+      "reachability": "Model output with two valid request strings; clean renderer preserves both.",
+      "proof": "Known first-item truncation loses second statement and is killed on v2."
+    },
+    {
+      "case": "Request-derived text could contain incorrect arithmetic or misclassified employee/action assertions",
+      "classification": "unproven_semantic_risk",
+      "normative": "CHECK_SYSTEM restricts request_claims to arithmetic from exact request dates and comparison to retrieved limits; it forbids employee records, approvals and app-capability prose.",
+      "reachability": "Models can misclassify semantic text even when structure passes.",
+      "limitation": "Renderer enforces plain text and citation-marker exclusion, not arithmetic/entailment. No deterministic semantic guarantee is claimed by this QA result; live independent evaluation remains required."
+    }
+  ],
+  "dependency_footprint": {
+    "operation": "Render one checked final answer and preserve the current one-checker bounded workflow.",
+    "new_imports": 0,
+    "new_dependencies": 0,
+    "new_clients": 0,
+    "new_model_calls_in_code": 0,
+    "new_database_calls": 0,
+    "new_secret_loads": 0,
+    "new_mcp_calls_in_code": 0,
+    "unchanged_agent_functions": [
+      "mcp_tools",
+      "model_client",
+      "model_tools",
+      "tool_result",
+      "response",
+      "exception_causes",
+      "final_payload",
+      "claim_text",
+      "finish",
+      "answer",
+      "health"
+    ],
+    "unchanged_files": {
+      "quantic/web.py": "dc7e8825d216f332cd1f00de7e7f3b83f4524208c350b98b4bd0c6f127f965c8",
+      "quantic/tools.py": "369301816dc173a241b9808dddc33c74711a2403b1646934ecb618cba3640e33",
+      "quantic/mcp_server.py": "3bf8c58317681de18d2438eca808eb8bae64359446895a32e40027bb8d4b3d49",
+      "quantic/auth.py": "44d35b4a9c1a2c3e482c8645df64c8c331aed432af11da68d2d6a0548d05c92e",
+      "quantic/usage.py": "c152510d1623e8099f2339070f7f00d604884825aeaba78c88aad9d858554432",
+      "quantic/config.py": "fb287bb622368ed5fead018b0ea5274ebfd04ecf87bfab596e36ea12989f4eb6",
+      "requirements.txt": "450047fbee0fd563ef427becb263595f4f9263787c09edd54c3392447aad1a9f",
+      "compose.yaml": "483daefb9e6f9ab993a4e7a590c251578951f6ea158f85e19f153adcf145e215"
+    },
+    "notes": "SYSTEM may lead the model to choose additional necessary policy searches. This is not a promise of unchanged token cost, generated call count or latency; all existing budgets stay unchanged. No removable dependency or duplicate outbound-load finding was confirmed."
+  },
+  "graph": "Parent graph indexing refused outside allowed roots; coverage returned project-not-indexed. Direct exact-source reads and AST/Git comparison support only this bounded scope; no graph completeness claim.",
+  "restrictions": {
+    "source_tests_docs_edited": false,
+    "dependencies_hooks_config_edited": false,
+    "live_cloud_provider_calls": 0,
+    "production_access": false,
+    "database_calls": 0,
+    "commits_deploys": 0,
+    "further_delegation": false
+  },
+  "remaining_findings": [],
+  "limitations": [
+    "Offline QA PASS does not establish deployed Q09/Q17 semantic PASS, full25PASS, browser/Cloudflare behavior, provider availability, arithmetic reliability or human certification.",
+    "Parent owns exact-commitCI/deployment and independent live25-case evaluation. Parent ordinary suites were not repeated.",
+    "No exhaustive whole-service impossible-state or package audit was performed."
+  ],
+  "artifacts": {
+    "final_matrix": "matrix-v2.json",
+    "initial_matrix": "matrix-v1.json",
+    "initial_gap_proofs": "gap-proofs.json",
+    "generator": "generate.py",
+    "runner": "run_matrix_v2.py"
+  }
+}

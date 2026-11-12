@@ -1,0 +1,27 @@
+test_request_date_comparison_survives_the_full_checked_answer_path (test_agent.AgentTests.test_request_date_comparison_survives_the_full_checked_answer_path) ... FAIL
+
+======================================================================
+FAIL: test_request_date_comparison_survives_the_full_checked_answer_path (test_agent.AgentTests.test_request_date_comparison_survives_the_full_checked_answer_path)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/asyncio/runners.py", line 119, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/local/lib/python3.13/asyncio/base_events.py", line 726, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "/workspace/tests/test_agent.py", line 377, in test_request_date_comparison_survives_the_full_checked_answer_path
+    self.assertEqual(result["answer"], f"{source['text']} [{CID}]\nBased on the requested dates: {calculation}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Inte[98 chars]aa]\nAccording to lookup_employee_profile (syn[159 chars]eks.' != 'Inte[98 chars]aa]\nBased on the requested dates: 2026-11-16 [134 chars]eks.'
+  International work is limited to 30 calendar days per year, subject to approval. [c_aaaaaaaaaaaaaaaaaaaa]
+- According to lookup_employee_profile (synthetic data): 2026-11-16 through 2026-12-27 inclusive is 42 calendar days, exceeding the 30-day ceiling by 12 days; the usual allowance cannot cover all six weeks.
+? ^^^ --- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^    ^^    ^^
++ Based on the requested dates: 2026-11-16 through 2026-12-27 inclusive is 42 calendar days, exceeding the 30-day ceiling by 12 days; the usual allowance cannot cover all six weeks.
+? ^^^^^^  ^   +++++++ ^^    ^^
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.004s
+
+FAILED (failures=1)

@@ -1,0 +1,27 @@
+test_request_date_comparison_survives_the_full_checked_answer_path (test_agent.AgentTests.test_request_date_comparison_survives_the_full_checked_answer_path) ... FAIL
+
+======================================================================
+FAIL: test_request_date_comparison_survives_the_full_checked_answer_path (test_agent.AgentTests.test_request_date_comparison_survives_the_full_checked_answer_path)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/asyncio/runners.py", line 119, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/local/lib/python3.13/asyncio/base_events.py", line 726, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "/workspace/tests/test_agent.py", line 380, in test_request_date_comparison_survives_the_full_checked_answer_path
+    self.assertEqual(result["answer"], f"{source['text']} [{CID}]\nBased on the requested dates: {calculations[0]}"
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     f"\nBased on the requested dates: {calculations[1]}")
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Inte[96 chars]aaaa]' != 'Inte[96 chars]aaaa]\nBased on the requested dates: 2026-11-1[173 chars]eks.'
+  International work is limited to 30 calendar days per year, subject to approval. [c_aaaaaaaaaaaaaaaaaaaa]
++ Based on the requested dates: 2026-11-16 through 2026-12-27 inclusive is 42 calendar days.
++ Based on the requested dates: 42 days exceeds the 30-day ceiling by 12 days; the usual allowance cannot cover all six weeks.
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.003s
+
+FAILED (failures=1)

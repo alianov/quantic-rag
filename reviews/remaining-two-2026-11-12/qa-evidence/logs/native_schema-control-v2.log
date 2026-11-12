@@ -1,0 +1,7 @@
+test_native_checker_schema_keeps_tools_off_and_original_generation_unchanged (test_vertex.VertexSettingsTests.test_native_checker_schema_keeps_tools_off_and_original_generation_unchanged) ... Both GOOGLE_API_KEY and GEMINI_API_KEY are set. Using GOOGLE_API_KEY.
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.032s
+
+OK

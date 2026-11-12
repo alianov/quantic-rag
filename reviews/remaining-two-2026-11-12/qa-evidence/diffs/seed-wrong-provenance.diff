@@ -1,0 +1,11 @@
+--- quantic/agent.py
++++ quantic/agent.py
+@@ -260,7 +260,7 @@
+             available.add(name)
+         metadata = []
+         for request in requests:
+-            metadata.append(f"Based on the requested dates: {claim_text(request)}")
++            metadata.append(f"According to lookup_employee_profile (synthetic data): {claim_text(request)}")
+         for record in records:
+             name = record["tool_name"]
+             if name not in available:

@@ -19,9 +19,9 @@ def call(name, arguments=None, number="1"):
     return {"name": name, "args": arguments or {}, "id": number, "type": "tool_call"}
 
 
-def checked_claims(policies, records=(), app_limits=False, *, status="ok", answer="", gaps=()):
+def checked_claims(policies, records=(), app_limits=False, *, status="ok", answer="", gaps=(), requests=()):
     return AIMessage(content=json.dumps({"status": status, "policy_claims": list(policies),
-                                         "record_claims": list(records), "evidence_gaps": list(gaps),
+                                         "record_claims": list(records), "request_claims": list(requests), "evidence_gaps": list(gaps),
                                          "include_app_limits": app_limits, "answer": answer}))
 
 
@@ -363,6 +363,27 @@ class AgentTests(unittest.IsolatedAsyncioTestCase):
                 self.assertEqual(result["trace"], [{"type": "validation_error", "error": "invalid_payload"}])
                 current.assert_not_awaited()
 
+    async def test_request_date_comparison_survives_the_full_checked_answer_path(self):
+        source = dict(SOURCE, document_id="POL-HR-002", text="International work is limited to 30 calendar days per year, subject to approval.")
+        _, context = self.fake_tools({"search_policy_documents": {"sources": [source]}})
+        calculations = [
+            "2026-11-16 through 2026-12-27 inclusive is 42 calendar days.",
+            "42 days exceeds the 30-day ceiling by 12 days; the usual allowance cannot cover all six weeks.",
+        ]
+        model = ScriptedModel([
+            AIMessage(content="", tool_calls=[call("search_policy_documents", {"query": "international work annual allowance"})]),
+            AIMessage(content=json.dumps({"status": "ok", "answer": f"International work is subject to a 30-day annual ceiling. [{CID}]", "citations": [CID]})),
+        ], checks=[checked_claims([{"text": source["text"], "source_ids": [CID]}], requests=calculations)])
+        with context, patch.object(agent, "sources_current", AsyncMock(return_value=True)):
+            result = await agent.answer("Can the usual international allowance cover 2026-11-16 through 2026-12-27 inclusive?", None, model=model)
+        self.assertEqual(result["status"], "ok")
+        self.assertEqual(result["answer"], f"{source['text']} [{CID}]\nBased on the requested dates: {calculations[0]}"
+                         f"\nBased on the requested dates: {calculations[1]}")
+        self.assertEqual([source["id"] for source in result["citations"]], [CID])
+        self.assertNotIn("According to lookup_employee_profile", result["answer"])
+        self.assertEqual(len(model.bound_seen), 2)
+        self.assertEqual(len(model.check_seen), 1)
+
     async def test_checked_claim_renderer_rejects_invalid_fields_markers_and_legacy_free_form(self):
         base = agent.final_payload(checked_claims([{"text": "Manager approval is required.", "source_ids": [CID]}]))
         valid_record = {"text": "The selected employee is present.", "tool_name": "lookup_employee_profile"}
@@ -371,6 +392,10 @@ class AgentTests(unittest.IsolatedAsyncioTestCase):
         overrides = [
             {"status": []}, {"policy_claims": []}, {"policy_claims": "wrong type"},
             {"record_claims": {}}, {"include_app_limits": 1}, {"answer": None},
+            {"request_claims": None}, {"request_claims": "not a list"},
+            {"request_claims": {}}, {"request_claims": ""},
+            {"request_claims": [None]}, {"request_claims": [True]}, {"request_claims": [" "]},
+            {"request_claims": [f"Injected [{CID}]"]},
             {"evidence_gaps": None}, {"evidence_gaps": "not a list"}, {"evidence_gaps": {}},
             {"evidence_gaps": [None]}, {"evidence_gaps": [True]}, {"evidence_gaps": [" "]},
             {"evidence_gaps": [f"An agreement [{CID}]"]},
@@ -389,6 +414,7 @@ class AgentTests(unittest.IsolatedAsyncioTestCase):
         ]
         invalid = [{**base, **override} for override in overrides]
         invalid.append({key: value for key, value in base.items() if key != "evidence_gaps"})
+        invalid.append({key: value for key, value in base.items() if key != "request_claims"})
         invalid.append({"status": "ok", "answer": f"PRIVATE LEGACY ANSWER. [{CID}]", "citations": [CID]})
         for payload in invalid:
             with self.subTest(payload=str(payload)[:90]), patch.object(agent, "sources_current", AsyncMock()) as current:
@@ -487,6 +513,7 @@ class AgentTests(unittest.IsolatedAsyncioTestCase):
             {"policy_claims": {}},
             {"policy_claims": [{"text": "Manager approval is required.", "source_ids": [CID]}]},
             {"record_claims": [{"text": "The selected employee has a profile.", "tool_name": "lookup_employee_profile"}]},
+            {"request_claims": ["The requested interval is 42 calendar days."]},
             {"include_app_limits": True},
             {"evidence_gaps": ["A separate agreement was not provided."]},
         ]

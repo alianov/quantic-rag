@@ -1,0 +1,11 @@
+--- quantic/agent.py
++++ quantic/agent.py
+@@ -230,7 +230,7 @@
+                 or not isinstance(answer_text, str) or "[c_" in answer_text):
+             raise ValueError("Invalid checked claims")
+         if status != "ok":
+-            if policies or records or requests or gaps or app_limits:
++            if policies or records or gaps or app_limits:
+                 raise ValueError("Only substantive answers may contain claims")
+             return AIMessage(content=json.dumps({"status": status, "answer": claim_text(answer_text), "citations": []}))
+         if not policies:

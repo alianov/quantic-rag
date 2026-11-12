@@ -1,0 +1,24 @@
+test_request_date_comparison_survives_the_full_checked_answer_path (test_agent.AgentTests.test_request_date_comparison_survives_the_full_checked_answer_path) ... FAIL
+
+======================================================================
+FAIL: test_request_date_comparison_survives_the_full_checked_answer_path (test_agent.AgentTests.test_request_date_comparison_survives_the_full_checked_answer_path)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/asyncio/runners.py", line 119, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/local/lib/python3.13/asyncio/base_events.py", line 726, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "/workspace/tests/test_agent.py", line 380, in test_request_date_comparison_survives_the_full_checked_answer_path
+    self.assertEqual(result["answer"], f"{source['text']} [{CID}]\nBased on the requested dates: {calculations[0]}"
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     f"\nBased on the requested dates: {calculations[1]}")
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Inte[98 chars]aa]\nAccording to lookup_employee_profile (syn[221 chars]eks.' != 'Inte[98 chars]aa]\nBased on the requested dates: 2026-11-16 [171 chars]eks.'
+Diff is 686 characters long. Set self.maxDiff to None to see it.
+
+----------------------------------------------------------------------
+Ran 1 test in 0.004s
+
+FAILED (failures=1)

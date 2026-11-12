@@ -1,0 +1,9 @@
+test_native_checker_schema_keeps_tools_off_and_original_generation_unchanged (test_vertex.VertexSettingsTests.test_native_checker_schema_keeps_tools_off_and_original_generation_unchanged) ... Both GOOGLE_API_KEY and GEMINI_API_KEY are set. Using GOOGLE_API_KEY.
+ok
+test_request_date_comparison_survives_the_full_checked_answer_path (test_agent.AgentTests.test_request_date_comparison_survives_the_full_checked_answer_path) ... ok
+test_checked_claim_renderer_rejects_invalid_fields_markers_and_legacy_free_form (test_agent.AgentTests.test_checked_claim_renderer_rejects_invalid_fields_markers_and_legacy_free_form) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.039s
+
+OK

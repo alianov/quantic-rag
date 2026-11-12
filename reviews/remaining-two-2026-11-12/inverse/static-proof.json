@@ -1,0 +1,39 @@
+{
+  "base": "cdc0674",
+  "source_manifest_sha256": "7836fc066e723c44df5ca6c6f440ee597f30069ad1e8a9fa46f98c402214b468",
+  "changed_functions": [
+    "render_checked"
+  ],
+  "unchanged_functions": [
+    "answer",
+    "claim_text",
+    "exception_causes",
+    "final_payload",
+    "finish",
+    "health",
+    "mcp_tools",
+    "model_client",
+    "model_tools",
+    "response",
+    "tool_result"
+  ],
+  "unchanged_boundaries": [
+    "requirements.txt",
+    "quantic/web.py",
+    "quantic/tools.py",
+    "quantic/mcp_server.py",
+    "quantic/usage.py",
+    "quantic/auth.py",
+    "static/chat.js"
+  ],
+  "graph": "Project not indexed; parent indexing refused allowed-root. Own exact-path coverage returned project not found. Direct source fallback only.",
+  "reuse_v2": {
+    "manifest_sha256": "0be95684d7595296605ceb3d9a90159354d328f5998cb0d3c864055506fe7eba",
+    "changed_inputs": [
+      "tests/test_agent.py",
+      "tests/test_vertex.py"
+    ],
+    "runtime_byte_identical_to_reviewed_v1": true,
+    "ordinary_or_mutation_tests_repeated": false
+  }
+}

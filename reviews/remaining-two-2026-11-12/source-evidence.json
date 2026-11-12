@@ -1,0 +1,19 @@
+{
+  "base_commit": "cdc0674d26c6112fef83aab0bf75731614e9fc4e",
+  "snapshot_manifest_sha256": "0be95684d7595296605ceb3d9a90159354d328f5998cb0d3c864055506fe7eba",
+  "files": {
+    "quantic/agent.py": "e7a11cbe03d2ded2f5d07544244796f697fb2ab7088e05e1ee97a4e0f35eced7",
+    "tests/test_agent.py": "31ac2f403981b2aea5cdd20a60cce8e5a234a773f865c814761bd368c904b888",
+    "tests/test_vertex.py": "88c1fae58606651893de44219700daa9b41d80c843b6c4fe6f785b949e97f0b5"
+  },
+  "runtime_v1_v2_identical": true,
+  "ordinary_offline_tests": {
+    "total": 133,
+    "passed": 127,
+    "db_gated_skipped": 6
+  },
+  "final_focused_checks_passed": 4,
+  "contract_classification": "Private checker schema only; actual Google SDK request and all renderer consumers tested. Public HTTP/MCP schemas, dependencies/versions, codes, auth and usage unchanged. No Allowly product contract or cross-repository consumer is changed, so Allowly-specific contract lint/release workflow is not applicable.",
+  "graph": "Indexing refused outside allowed root and exact coverage check project-not-indexed; direct full source/caller reads used without graph completeness claim.",
+  "live_acceptance": "Pending deployed full25 evaluation; offline/Ponytail/inverse source verdict is not a live-pass verdict."
+}

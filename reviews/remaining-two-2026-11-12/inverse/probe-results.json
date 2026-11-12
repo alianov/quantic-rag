@@ -1,0 +1,18 @@
+{
+  "exit_code": 0,
+  "invalid_request_payloads_rejected": 7,
+  "mixed_non_ok_rejected": 2,
+  "missing_required_field_rejected": true,
+  "wrong_selected_employee_still_rejected": true,
+  "full_path_preserves_request_math": true,
+  "bound_model_responses": 2,
+  "existing_unbound_checks": 1,
+  "tool_calls": 1,
+  "new_model_or_tool_calls_added_by_renderer": 0,
+  "native_request_schema_valid": true,
+  "source_modified": false,
+  "production_provider_cloud_calls": 0,
+  "normal_test_suite_repeated": false,
+  "command": "docker run --rm --read-only --network none --cap-drop ALL --security-opt no-new-privileges:true --tmpfs /tmp:mode=1777,size=128m,exec -e PYTHONPATH=/workspace:/workspace/tests -v /private/tmp/quantic-last-two-v1/source:/workspace:ro -v /private/tmp/quantic-last-two-inverse/probe.py:/proof/probe.py:ro -w /workspace quantic-rag-app:review python /proof/probe.py",
+  "observation": "Recorded exact successful probe output. Source manifest checked before and after; all938 files remained unchanged."
+}

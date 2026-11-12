@@ -104,6 +104,9 @@ class VertexSettingsTests(unittest.TestCase):
                 self.assertIs(checker.bound, chat)
                 self.assertEqual(native.response_mime_type, "application/json")
                 self.assertEqual(native.response_json_schema, agent.CHECK_SCHEMA)
+                self.assertIn("request_claims", native.response_json_schema["required"])
+                self.assertEqual(native.response_json_schema["properties"]["request_claims"],
+                                 {"type": "array", "items": {"type": "string"}})
                 self.assertIn("evidence_gaps", native.response_json_schema["required"])
                 self.assertEqual(native.response_json_schema["properties"]["evidence_gaps"],
                                  {"type": "array", "items": {"type": "string"}})
