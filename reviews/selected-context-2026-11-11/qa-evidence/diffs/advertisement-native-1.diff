@@ -1,0 +1,11 @@
+--- quantic/agent.py
++++ quantic/agent.py
+@@ -145,7 +145,7 @@
+ 
+ 
+ def model_tools(tools, employee_id):
+-    advertised = []
++    advertised = None
+     for tool in tools.values():
+         schema = deepcopy(tool.args_schema)
+         if employee_id is not None and tool.name in EMPLOYEE_TOOLS:

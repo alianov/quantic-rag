@@ -1,0 +1,20 @@
+test_every_employee_tool_requires_matching_selected_employee (test_agent.AgentTests.test_every_employee_tool_requires_matching_selected_employee) ... {"source_sha256": "de43c2f2e4577c65baa6524deb6dfb0ef9f1f3ca262790e8f62c53de691645bc", "test_ids": ["test_agent.AgentTests.test_every_employee_tool_requires_matching_selected_employee", "test_agent.AgentTests.test_request_draft_check_receives_profile_balance_and_unsent_draft_results", "test_agent.AgentTests.test_tool_employee_cannot_override_selected_employee"]}
+
+  test_every_employee_tool_requires_matching_selected_employee (test_agent.AgentTests.test_every_employee_tool_requires_matching_selected_employee) (tool='draft_hr_email', selected='E003', arguments={'employee_id': 'E004'}) ... FAIL
+
+======================================================================
+FAIL: test_every_employee_tool_requires_matching_selected_employee (test_agent.AgentTests.test_every_employee_tool_requires_matching_selected_employee) (tool='draft_hr_email', selected='E003', arguments={'employee_id': 'E004'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/tests/test_agent.py", line 948, in test_every_employee_tool_requires_matching_selected_employee
+    self.assertEqual(result["status"], "clarification")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'unavailable' != 'clarification'
+- unavailable
++ clarification
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.003s
+
+FAILED (failures=1)

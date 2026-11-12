@@ -1,0 +1,26 @@
+test_every_employee_tool_requires_matching_selected_employee (test_agent.AgentTests.test_every_employee_tool_requires_matching_selected_employee) ... {"source_sha256": "d8ccd2320fdc71bf9a85951cdbbc6ae928f98f75d938ed59e38db2b8aff408aa", "test_ids": ["test_agent.AgentTests.test_every_employee_tool_requires_matching_selected_employee", "test_agent.AgentTests.test_request_draft_check_receives_profile_balance_and_unsent_draft_results", "test_agent.AgentTests.test_tool_employee_cannot_override_selected_employee"]}
+ok
+test_request_draft_check_receives_profile_balance_and_unsent_draft_results (test_agent.AgentTests.test_request_draft_check_receives_profile_balance_and_unsent_draft_results) ... FAIL
+
+======================================================================
+FAIL: test_request_draft_check_receives_profile_balance_and_unsent_draft_results (test_agent.AgentTests.test_request_draft_check_receives_profile_balance_and_unsent_draft_results)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/asyncio/runners.py", line 119, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/local/lib/python3.13/asyncio/base_events.py", line 726, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "/workspace/tests/test_agent.py", line 266, in test_request_draft_check_receives_profile_balance_and_unsent_draft_results
+    self.assertEqual(result["status"], "ok")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'clarification' != 'ok'
+- clarification
++ ok
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.009s
+
+FAILED (failures=1)

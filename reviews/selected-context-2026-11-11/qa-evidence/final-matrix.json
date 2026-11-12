@@ -1,0 +1,920 @@
+[
+  {
+    "id": "advertisement-native-1",
+    "mode": "advertisement",
+    "file": "quantic/agent.py",
+    "line": 148,
+    "code": "    advertised = []",
+    "sha256": "5142994b87da932a46b0b0fd38fc4b3ba6e34d638b062c208abbfa35c67b4a50",
+    "invalid_syntax": null,
+    "boundary": "private_model_advertisements",
+    "classification": "killed",
+    "test_outcome": "killed_by_test",
+    "diff": "diffs/advertisement-native-1.diff",
+    "failure_test": {
+      "kind": "FAIL",
+      "method": "test_request_draft_check_receives_profile_balance_and_unsent_draft_results",
+      "qualified_test": "test_agent.AgentTests.test_request_draft_check_receives_profile_balance_and_unsent_draft_results"
+    },
+    "log": "logs/advertisement-native-1.log",
+    "returncode": 1
+  },
+  {
+    "id": "advertisement-native-2",
+    "mode": "advertisement",
+    "file": "quantic/agent.py",
+    "line": 150,
+    "code": "        schema = deepcopy(tool.args_schema)",
+    "sha256": "4cd6c2d88c1f270a535543a9e6137acd883ffb120768eacce5f81414120e7dfc",
+    "invalid_syntax": null,
+    "boundary": "private_model_advertisements",
+    "classification": "killed",
+    "test_outcome": "killed_by_test",
+    "diff": "diffs/advertisement-native-2.diff",
+    "failure_test": {
+      "kind": "FAIL",
+      "method": "test_request_draft_check_receives_profile_balance_and_unsent_draft_results",
+      "qualified_test": "test_agent.AgentTests.test_request_draft_check_receives_profile_balance_and_unsent_draft_results"
+    },
+    "log": "logs/advertisement-native-2.log",
+    "returncode": 1
+  },
+  {
+    "id": "advertisement-native-3",
+    "mode": "advertisement",
+    "file": "quantic/agent.py",
+    "line": 150,
+    "code": "        schema = deepcopy(tool.args_schema)",
+    "sha256": "fe7597f573bbea2b4f3eb5ea4769b1190ff89721a0088c05ee8beb238e9a7475",
+    "invalid_syntax": null,
+    "boundary": "private_model_advertisements",
+    "classification": "killed",
+    "test_outcome": "killed_by_test",
+    "diff": "diffs/advertisement-native-3.diff",
+    "failure_test": {
+      "kind": "FAIL",
+      "method": "test_request_draft_check_receives_profile_balance_and_unsent_draft_results",
+      "qualified_test": "test_agent.AgentTests.test_request_draft_check_receives_profile_balance_and_unsent_draft_results"
+    },
+    "log": "logs/advertisement-native-3.log",
+    "returncode": 1
+  },
+  {
+    "id": "advertisement-native-4",
+    "mode": "advertisement",
+    "file": "quantic/agent.py",
+    "line": 151,
+    "code": "        if employee_id is not None and tool.name in EMPLOYEE_TOOLS:",
+    "sha256": "3b51997485784c305b9478a85a0237db4af6b0831495637f253f6e89d391c809",
+    "invalid_syntax": null,
+    "boundary": "private_model_advertisements",
+    "classification": "killed",
+    "test_outcome": "killed_by_test",
+    "diff": "diffs/advertisement-native-4.diff",
+    "failure_test": {
+      "kind": "ERROR",
+      "method": "test_native_selected_employee_tools_keep_other_arguments_and_public_schemas",
+      "qualified_test": "test_vertex.VertexEmbeddingTests.test_native_selected_employee_tools_keep_other_arguments_and_public_schemas"
+    },
+    "log": "logs/advertisement-native-4.log",
+    "returncode": 1
+  },
+  {
+    "id": "advertisement-native-5",
+    "mode": "advertisement",
+    "file": "quantic/agent.py",
+    "line": 151,
+    "code": "        if employee_id is not None and tool.name in EMPLOYEE_TOOLS:",
+    "sha256": "8ebdc95cc88f9dd0837bd0d0dc0badf368939bf845ac259ce3d471d562676d70",
+    "invalid_syntax": null,
+    "boundary": "private_model_advertisements",
+    "classification": "killed",
+    "test_outcome": "killed_by_test",
+    "diff": "diffs/advertisement-native-5.diff",
+    "failure_test": {
+      "kind": "ERROR",
+      "method": "test_native_selected_employee_tools_keep_other_arguments_and_public_schemas",
+      "qualified_test": "test_vertex.VertexEmbeddingTests.test_native_selected_employee_tools_keep_other_arguments_and_public_schemas"
+    },
+    "log": "logs/advertisement-native-5.log",
+    "returncode": 1
+  },
+  {
+    "id": "advertisement-native-6",
+    "mode": "advertisement",
+    "file": "quantic/agent.py",
+    "line": 151,
+    "code": "        if employee_id is not None and tool.name in EMPLOYEE_TOOLS:",
+    "sha256": "e2e082f537dee8e101aed718a15a4688073bde88bec023e81b0c73abbdf459ad",
+    "invalid_syntax": null,
+    "boundary": "private_model_advertisements",
+    "classification": "killed",
+    "test_outcome": "killed_by_test",
+    "diff": "diffs/advertisement-native-6.diff",
+    "failure_test": {
+      "kind": "ERROR",
+      "method": "test_native_selected_employee_tools_keep_other_arguments_and_public_schemas",
+      "qualified_test": "test_vertex.VertexEmbeddingTests.test_native_selected_employee_tools_keep_other_arguments_and_public_schemas"
+    },
+    "log": "logs/advertisement-native-6.log",
+    "returncode": 1
+  },
+  {
+    "id": "advertisement-native-7",
+    "mode": "advertisement",
+    "file": "quantic/agent.py",
+    "line": 152,
+    "code": "            schema[\"properties\"].pop(\"employee_id\", None)",
+    "sha256": "3f73a299d0cd5c7db0cdd41bad677651116b7e5bcba588867a61d4d266551ef7",
+    "invalid_syntax": null,
+    "boundary": "private_model_advertisements",
+    "classification": "killed",
+    "test_outcome": "killed_by_test",
+    "diff": "diffs/advertisement-native-7.diff",
+    "failure_test": {
+      "kind": "FAIL",
+      "method": "test_request_draft_check_receives_profile_balance_and_unsent_draft_results",
+      "qualified_test": "test_agent.AgentTests.test_request_draft_check_receives_profile_balance_and_unsent_draft_results"
+    },
+    "log": "logs/advertisement-native-7.log",
+    "returncode": 1
+  },
+  {
+    "id": "advertisement-native-8",
+    "mode": "advertisement",
+    "file": "quantic/agent.py",
+    "line": 152,
+    "code": "            schema[\"properties\"].pop(\"employee_id\", None)",
+    "sha256": "ef3d74afb81c3447445dbeb63f4eda1f7a7a791ec89a05d4ee254c177955bcbb",
+    "invalid_syntax": null,
+    "boundary": "private_model_advertisements",
+    "classification": "killed",
+    "test_outcome": "killed_by_test",
+    "diff": "diffs/advertisement-native-8.diff",
+    "failure_test": {
+      "kind": "ERROR",
+      "method": "test_native_selected_employee_tools_keep_other_arguments_and_public_schemas",
+      "qualified_test": "test_vertex.VertexEmbeddingTests.test_native_selected_employee_tools_keep_other_arguments_and_public_schemas"
+    },
+    "log": "logs/advertisement-native-8.log",
+    "returncode": 1
+  },
+  {
+    "id": "advertisement-native-9",
+    "mode": "advertisement",
+    "file": "quantic/agent.py",
+    "line": 153,
+    "code": "            schema[\"required\"] = [name for name in schema.get(\"required\", []) if name != \"employee_id\"]",
+    "sha256": "37fe732e13ff66bff40eb2130767f1953f01a617bd2c840f2584106bf2add2bc",
+    "invalid_syntax": null,
+    "boundary": "private_model_advertisements",
+    "classification": "killed",
+    "test_outcome": "killed_by_test",
+    "diff": "diffs/advertisement-native-9.diff",
+    "failure_test": {
+      "kind": "ERROR",
+      "method": "test_native_selected_employee_tools_keep_other_arguments_and_public_schemas",
+      "qualified_test": "test_vertex.VertexEmbeddingTests.test_native_selected_employee_tools_keep_other_arguments_and_public_schemas"
+    },
+    "log": "logs/advertisement-native-9.log",
+    "returncode": 1
+  },
+  {
+    "id": "advertisement-native-10",
+    "mode": "advertisement",
+    "file": "quantic/agent.py",
+    "line": 153,
+    "code": "            schema[\"required\"] = [name for name in schema.get(\"required\", []) if name != \"employee_id\"]",
+    "sha256": "516cfde5040ca3702f227e924c8f127d211768a70f09be6262a9f99a0e6b5aa2",
+    "invalid_syntax": null,
+    "boundary": "private_model_advertisements",
+    "classification": "killed",
+    "test_outcome": "killed_by_test",
+    "diff": "diffs/advertisement-native-10.diff",
+    "failure_test": {
+      "kind": "ERROR",
+      "method": "test_native_selected_employee_tools_keep_other_arguments_and_public_schemas",
+      "qualified_test": "test_vertex.VertexEmbeddingTests.test_native_selected_employee_tools_keep_other_arguments_and_public_schemas"
+    },
+    "log": "logs/advertisement-native-10.log",
+    "returncode": 1
+  },
+  {
+    "id": "advertisement-native-11",
+    "mode": "advertisement",
+    "file": "quantic/agent.py",
+    "line": 153,
+    "code": "            schema[\"required\"] = [name for name in schema.get(\"required\", []) if name != \"employee_id\"]",
+    "sha256": "b586c5af1d3b46c05f01d47ce5457ed6c085163fc8364fcc56ddbd3cfe2dac63",
+    "invalid_syntax": null,
+    "boundary": "private_model_advertisements",
+    "classification": "killed",
+    "test_outcome": "killed_by_test",
+    "diff": "diffs/advertisement-native-11.diff",
+    "failure_test": {
+      "kind": "ERROR",
+      "method": "test_native_selected_employee_tools_keep_other_arguments_and_public_schemas",
+      "qualified_test": "test_vertex.VertexEmbeddingTests.test_native_selected_employee_tools_keep_other_arguments_and_public_schemas"
+    },
+    "log": "logs/advertisement-native-11.log",
+    "returncode": 1
+  },
+  {
+    "id": "advertisement-native-12",
+    "mode": "advertisement",
+    "file": "quantic/agent.py",
+    "line": 153,
+    "code": "            schema[\"required\"] = [name for name in schema.get(\"required\", []) if name != \"employee_id\"]",
+    "sha256": "d9bbb006ce168b9c5429d65dc1be3dc3f8e76990f1bf1d85796c35aed4c02595",
+    "invalid_syntax": null,
+    "boundary": "private_model_advertisements",
+    "classification": "killed",
+    "test_outcome": "killed_by_test",
+    "diff": "diffs/advertisement-native-12.diff",
+    "failure_test": {
+      "kind": "ERROR",
+      "method": "test_native_selected_employee_tools_keep_other_arguments_and_public_schemas",
+      "qualified_test": "test_vertex.VertexEmbeddingTests.test_native_selected_employee_tools_keep_other_arguments_and_public_schemas"
+    },
+    "log": "logs/advertisement-native-12.log",
+    "returncode": 1
+  },
+  {
+    "id": "advertisement-native-13",
+    "mode": "advertisement",
+    "file": "quantic/agent.py",
+    "line": 153,
+    "code": "            schema[\"required\"] = [name for name in schema.get(\"required\", []) if name != \"employee_id\"]",
+    "sha256": "911617219443479e76a2a5df3b68d84e3b757ed658648098a9fe03bba78fede1",
+    "invalid_syntax": null,
+    "boundary": "private_model_advertisements",
+    "classification": "killed",
+    "test_outcome": "killed_by_test",
+    "diff": "diffs/advertisement-native-13.diff",
+    "failure_test": {
+      "kind": "ERROR",
+      "method": "test_native_selected_employee_tools_keep_other_arguments_and_public_schemas",
+      "qualified_test": "test_vertex.VertexEmbeddingTests.test_native_selected_employee_tools_keep_other_arguments_and_public_schemas"
+    },
+    "log": "logs/advertisement-native-13.log",
+    "returncode": 1
+  },
+  {
+    "id": "advertisement-native-14",
+    "mode": "advertisement",
+    "file": "quantic/agent.py",
+    "line": 154,
+    "code": "        advertised.append({\"name\": tool.name, \"description\": tool.description, \"parameters\": schema})",
+    "sha256": "b386a2c8873b15219893a00c15a421f1c82e1289ec2143bb865f6b9128486f1e",
+    "invalid_syntax": null,
+    "boundary": "private_model_advertisements",
+    "classification": "killed",
+    "test_outcome": "killed_by_test",
+    "diff": "diffs/advertisement-native-14.diff",
+    "failure_test": {
+      "kind": "ERROR",
+      "method": "test_request_draft_check_receives_profile_balance_and_unsent_draft_results",
+      "qualified_test": "test_agent.AgentTests.test_request_draft_check_receives_profile_balance_and_unsent_draft_results"
+    },
+    "log": "logs/advertisement-native-14.log",
+    "returncode": 1
+  },
+  {
+    "id": "advertisement-native-15",
+    "mode": "advertisement",
+    "file": "quantic/agent.py",
+    "line": 154,
+    "code": "        advertised.append({\"name\": tool.name, \"description\": tool.description, \"parameters\": schema})",
+    "sha256": "7b7d4774e6d6853e3de9c569ff8b3d238caa9035539763e73b5ba2ba696eb2cc",
+    "invalid_syntax": null,
+    "boundary": "private_model_advertisements",
+    "classification": "killed",
+    "test_outcome": "killed_by_test",
+    "diff": "diffs/advertisement-native-15.diff",
+    "failure_test": {
+      "kind": "ERROR",
+      "method": "test_native_selected_employee_tools_keep_other_arguments_and_public_schemas",
+      "qualified_test": "test_vertex.VertexEmbeddingTests.test_native_selected_employee_tools_keep_other_arguments_and_public_schemas"
+    },
+    "log": "logs/advertisement-native-15.log",
+    "returncode": 1
+  },
+  {
+    "id": "advertisement-native-16",
+    "mode": "advertisement",
+    "file": "quantic/agent.py",
+    "line": 154,
+    "code": "        advertised.append({\"name\": tool.name, \"description\": tool.description, \"parameters\": schema})",
+    "sha256": "9efebb08ac7529cf9ab425820112adef6bdf64a397f27353cb885327e8f1558d",
+    "invalid_syntax": null,
+    "boundary": "private_model_advertisements",
+    "classification": "killed",
+    "test_outcome": "killed_by_test",
+    "diff": "diffs/advertisement-native-16.diff",
+    "failure_test": {
+      "kind": "ERROR",
+      "method": "test_native_selected_employee_tools_keep_other_arguments_and_public_schemas",
+      "qualified_test": "test_vertex.VertexEmbeddingTests.test_native_selected_employee_tools_keep_other_arguments_and_public_schemas"
+    },
+    "log": "logs/advertisement-native-16.log",
+    "returncode": 1
+  },
+  {
+    "id": "advertisement-native-17",
+    "mode": "advertisement",
+    "file": "quantic/agent.py",
+    "line": 331,
+    "code": "                bound_model = chat.bind_tools(model_tools(tools, employee_id))",
+    "sha256": "26c5bec42c8c3ac37a2f29766f5de86970058af2ae8679e4f86d8e4139eeb473",
+    "invalid_syntax": null,
+    "boundary": "private_model_advertisements",
+    "classification": "killed",
+    "test_outcome": "killed_by_test",
+    "diff": "diffs/advertisement-native-17.diff",
+    "failure_test": {
+      "kind": "FAIL",
+      "method": "test_request_draft_check_receives_profile_balance_and_unsent_draft_results",
+      "qualified_test": "test_agent.AgentTests.test_request_draft_check_receives_profile_balance_and_unsent_draft_results"
+    },
+    "log": "logs/advertisement-native-17.log",
+    "returncode": 1
+  },
+  {
+    "id": "identity-native-1",
+    "mode": "identity",
+    "file": "quantic/agent.py",
+    "line": 372,
+    "code": "                        if name in EMPLOYEE_TOOLS and employee_id is not None and \"employee_id\" not in arguments:",
+    "sha256": "d8ccd2320fdc71bf9a85951cdbbc6ae928f98f75d938ed59e38db2b8aff408aa",
+    "invalid_syntax": null,
+    "boundary": "execution_identity_binding",
+    "classification": "killed",
+    "test_outcome": "killed_by_test",
+    "diff": "diffs/identity-native-1.diff",
+    "failure_test": {
+      "kind": "FAIL",
+      "method": "test_request_draft_check_receives_profile_balance_and_unsent_draft_results",
+      "qualified_test": "test_agent.AgentTests.test_request_draft_check_receives_profile_balance_and_unsent_draft_results"
+    },
+    "log": "logs/identity-native-1.log",
+    "returncode": 1
+  },
+  {
+    "id": "identity-native-2",
+    "mode": "identity",
+    "file": "quantic/agent.py",
+    "line": 372,
+    "code": "                        if name in EMPLOYEE_TOOLS and employee_id is not None and \"employee_id\" not in arguments:",
+    "sha256": "4471f335055bfad0fb0bd6926b182a8a7d5afb55330099552f983f6804b7d41e",
+    "invalid_syntax": null,
+    "boundary": "execution_identity_binding",
+    "classification": "killed",
+    "test_outcome": "killed_by_test",
+    "diff": "diffs/identity-native-2.diff",
+    "failure_test": {
+      "kind": "FAIL",
+      "method": "test_request_draft_check_receives_profile_balance_and_unsent_draft_results",
+      "qualified_test": "test_agent.AgentTests.test_request_draft_check_receives_profile_balance_and_unsent_draft_results"
+    },
+    "log": "logs/identity-native-2.log",
+    "returncode": 1
+  },
+  {
+    "id": "identity-native-3",
+    "mode": "identity",
+    "file": "quantic/agent.py",
+    "line": 372,
+    "code": "                        if name in EMPLOYEE_TOOLS and employee_id is not None and \"employee_id\" not in arguments:",
+    "sha256": "de43c2f2e4577c65baa6524deb6dfb0ef9f1f3ca262790e8f62c53de691645bc",
+    "invalid_syntax": null,
+    "boundary": "execution_identity_binding",
+    "classification": "killed",
+    "test_outcome": "killed_by_test",
+    "diff": "diffs/identity-native-3.diff",
+    "failure_test": {
+      "kind": "FAIL",
+      "method": "test_every_employee_tool_requires_matching_selected_employee",
+      "qualified_test": "test_agent.AgentTests.test_every_employee_tool_requires_matching_selected_employee"
+    },
+    "log": "logs/identity-native-3.log",
+    "returncode": 1
+  },
+  {
+    "id": "identity-native-4",
+    "mode": "identity",
+    "file": "quantic/agent.py",
+    "line": 372,
+    "code": "                        if name in EMPLOYEE_TOOLS and employee_id is not None and \"employee_id\" not in arguments:",
+    "sha256": "fc18aeb6a2da7dd49d9c75dbe8f7665e45396aed5742846912c47a341e6b040c",
+    "invalid_syntax": null,
+    "boundary": "execution_identity_binding",
+    "classification": "killed",
+    "test_outcome": "killed_by_test",
+    "diff": "diffs/identity-native-4.diff",
+    "failure_test": {
+      "kind": "FAIL",
+      "method": "test_every_employee_tool_requires_matching_selected_employee",
+      "qualified_test": "test_agent.AgentTests.test_every_employee_tool_requires_matching_selected_employee"
+    },
+    "log": "logs/identity-native-4.log",
+    "returncode": 1
+  },
+  {
+    "id": "identity-native-5",
+    "mode": "identity",
+    "file": "quantic/agent.py",
+    "line": 372,
+    "code": "                        if name in EMPLOYEE_TOOLS and employee_id is not None and \"employee_id\" not in arguments:",
+    "sha256": "f19ae7cb961c46890cb817924d0d48c694b54e6b495acb9bf08d3c07aac11dfc",
+    "invalid_syntax": null,
+    "boundary": "execution_identity_binding",
+    "classification": "killed",
+    "test_outcome": "killed_by_test",
+    "diff": "diffs/identity-native-5.diff",
+    "failure_test": {
+      "kind": "FAIL",
+      "method": "test_every_employee_tool_requires_matching_selected_employee",
+      "qualified_test": "test_agent.AgentTests.test_every_employee_tool_requires_matching_selected_employee"
+    },
+    "log": "logs/identity-native-5.log",
+    "returncode": 1
+  },
+  {
+    "id": "identity-native-6",
+    "mode": "identity",
+    "file": "quantic/agent.py",
+    "line": 373,
+    "code": "                            arguments = {**arguments, \"employee_id\": employee_id}",
+    "sha256": "b0d5e8d7d440f2527135570d38815a1b64b7944672bcce05f745910a6e144e3e",
+    "invalid_syntax": "invalid syntax (agent.py, line 373)",
+    "boundary": "execution_identity_binding",
+    "classification": "invalid_mutant",
+    "test_outcome": "excluded_before_execution",
+    "diff": "diffs/identity-native-6.diff",
+    "failure_test": null
+  },
+  {
+    "id": "identity-native-7",
+    "mode": "identity",
+    "file": "quantic/agent.py",
+    "line": 373,
+    "code": "                            arguments = {**arguments, \"employee_id\": employee_id}",
+    "sha256": "9b0e1a52f0bf161ea8009409faf0d8fa0bbf98bbc27b8004201ef163313d4577",
+    "invalid_syntax": null,
+    "boundary": "execution_identity_binding",
+    "classification": "killed",
+    "test_outcome": "killed_by_test",
+    "diff": "diffs/identity-native-7.diff",
+    "failure_test": {
+      "kind": "FAIL",
+      "method": "test_request_draft_check_receives_profile_balance_and_unsent_draft_results",
+      "qualified_test": "test_agent.AgentTests.test_request_draft_check_receives_profile_balance_and_unsent_draft_results"
+    },
+    "log": "logs/identity-native-7.log",
+    "returncode": 1
+  },
+  {
+    "id": "identity-native-8",
+    "mode": "identity",
+    "file": "quantic/agent.py",
+    "line": 373,
+    "code": "                            arguments = {**arguments, \"employee_id\": employee_id}",
+    "sha256": "80628408624a2be31635db7c77839396291ef51d1547c646948261abe3105768",
+    "invalid_syntax": null,
+    "boundary": "execution_identity_binding",
+    "classification": "killed",
+    "test_outcome": "killed_by_test",
+    "diff": "diffs/identity-native-8.diff",
+    "failure_test": {
+      "kind": "FAIL",
+      "method": "test_request_draft_check_receives_profile_balance_and_unsent_draft_results",
+      "qualified_test": "test_agent.AgentTests.test_request_draft_check_receives_profile_balance_and_unsent_draft_results"
+    },
+    "log": "logs/identity-native-8.log",
+    "returncode": 1
+  },
+  {
+    "id": "identity-native-9",
+    "mode": "identity",
+    "file": "quantic/agent.py",
+    "line": 374,
+    "code": "                        if name in EMPLOYEE_TOOLS and (employee_id is None or arguments.get(\"employee_id\") != employee_id):",
+    "sha256": "e5d40fbc40c12b3d82ecb1e53dea7987685d87fbfbaef770ea40e8deb0b1c9f6",
+    "invalid_syntax": null,
+    "boundary": "execution_identity_binding",
+    "classification": "killed",
+    "test_outcome": "killed_by_test",
+    "diff": "diffs/identity-native-9.diff",
+    "failure_test": {
+      "kind": "FAIL",
+      "method": "test_every_employee_tool_requires_matching_selected_employee",
+      "qualified_test": "test_agent.AgentTests.test_every_employee_tool_requires_matching_selected_employee"
+    },
+    "log": "logs/identity-native-9.log",
+    "returncode": 1
+  },
+  {
+    "id": "identity-native-10",
+    "mode": "identity",
+    "file": "quantic/agent.py",
+    "line": 374,
+    "code": "                        if name in EMPLOYEE_TOOLS and (employee_id is None or arguments.get(\"employee_id\") != employee_id):",
+    "sha256": "50fc88493b6033ffa9d06e9581a62cc8989a688b58741e0022e05b2c50797fdc",
+    "invalid_syntax": null,
+    "boundary": "execution_identity_binding",
+    "classification": "killed",
+    "test_outcome": "killed_by_test",
+    "diff": "diffs/identity-native-10.diff",
+    "failure_test": {
+      "kind": "FAIL",
+      "method": "test_every_employee_tool_requires_matching_selected_employee",
+      "qualified_test": "test_agent.AgentTests.test_every_employee_tool_requires_matching_selected_employee"
+    },
+    "log": "logs/identity-native-10.log",
+    "returncode": 1
+  },
+  {
+    "id": "identity-native-11",
+    "mode": "identity",
+    "file": "quantic/agent.py",
+    "line": 374,
+    "code": "                        if name in EMPLOYEE_TOOLS and (employee_id is None or arguments.get(\"employee_id\") != employee_id):",
+    "sha256": "bcaebe38881baf4090d3539d4e4b59fce095b8c0f8469193f3e91ea0af187bf9",
+    "invalid_syntax": null,
+    "boundary": "execution_identity_binding",
+    "classification": "killed",
+    "test_outcome": "killed_by_test",
+    "diff": "diffs/identity-native-11.diff",
+    "failure_test": {
+      "kind": "FAIL",
+      "method": "test_request_draft_check_receives_profile_balance_and_unsent_draft_results",
+      "qualified_test": "test_agent.AgentTests.test_request_draft_check_receives_profile_balance_and_unsent_draft_results"
+    },
+    "log": "logs/identity-native-11.log",
+    "returncode": 1
+  },
+  {
+    "id": "identity-native-12",
+    "mode": "identity",
+    "file": "quantic/agent.py",
+    "line": 374,
+    "code": "                        if name in EMPLOYEE_TOOLS and (employee_id is None or arguments.get(\"employee_id\") != employee_id):",
+    "sha256": "1c955dc19f6283548956b1052257bf5c59acd2666952fa440c74a210f7e975b8",
+    "invalid_syntax": null,
+    "boundary": "execution_identity_binding",
+    "classification": "killed",
+    "test_outcome": "killed_by_test",
+    "diff": "diffs/identity-native-12.diff",
+    "failure_test": {
+      "kind": "FAIL",
+      "method": "test_every_employee_tool_requires_matching_selected_employee",
+      "qualified_test": "test_agent.AgentTests.test_every_employee_tool_requires_matching_selected_employee"
+    },
+    "log": "logs/identity-native-12.log",
+    "returncode": 1
+  },
+  {
+    "id": "identity-native-13",
+    "mode": "identity",
+    "file": "quantic/agent.py",
+    "line": 374,
+    "code": "                        if name in EMPLOYEE_TOOLS and (employee_id is None or arguments.get(\"employee_id\") != employee_id):",
+    "sha256": "63306c7705d16d2593f828fb78ec6f6e523707fd53ee5cc391708250fa061a00",
+    "invalid_syntax": null,
+    "boundary": "execution_identity_binding",
+    "classification": "killed",
+    "test_outcome": "killed_by_test",
+    "diff": "diffs/identity-native-13.diff",
+    "failure_test": {
+      "kind": "FAIL",
+      "method": "test_every_employee_tool_requires_matching_selected_employee",
+      "qualified_test": "test_agent.AgentTests.test_every_employee_tool_requires_matching_selected_employee"
+    },
+    "log": "logs/identity-native-13.log",
+    "returncode": 1
+  },
+  {
+    "id": "identity-native-14",
+    "mode": "identity",
+    "file": "quantic/agent.py",
+    "line": 374,
+    "code": "                        if name in EMPLOYEE_TOOLS and (employee_id is None or arguments.get(\"employee_id\") != employee_id):",
+    "sha256": "8e7da603e3fa2b9e4a12133bd589816fe7efa0c651fd23199990c010a7fded8e",
+    "invalid_syntax": null,
+    "boundary": "execution_identity_binding",
+    "classification": "killed",
+    "test_outcome": "killed_by_test",
+    "diff": "diffs/identity-native-14.diff",
+    "failure_test": {
+      "kind": "FAIL",
+      "method": "test_request_draft_check_receives_profile_balance_and_unsent_draft_results",
+      "qualified_test": "test_agent.AgentTests.test_request_draft_check_receives_profile_balance_and_unsent_draft_results"
+    },
+    "log": "logs/identity-native-14.log",
+    "returncode": 1
+  },
+  {
+    "id": "advertisement-seed-shallow-copy",
+    "mode": "advertisement",
+    "file": "quantic/agent.py",
+    "sha256": "5dcb286a4f37195cc94b50b6530d712bf09103f9b3afcfd68e9948e34711550b",
+    "invalid_syntax": null,
+    "explicit_seed": true,
+    "boundary": "private_model_advertisements",
+    "classification": "killed",
+    "test_outcome": "killed_by_test",
+    "diff": "diffs/advertisement-seed-shallow-copy.diff",
+    "failure_test": {
+      "kind": "ERROR",
+      "method": "test_native_selected_employee_tools_keep_other_arguments_and_public_schemas",
+      "qualified_test": "test_vertex.VertexEmbeddingTests.test_native_selected_employee_tools_keep_other_arguments_and_public_schemas"
+    },
+    "log": "logs/advertisement-seed-shallow-copy.log",
+    "returncode": 1
+  },
+  {
+    "id": "advertisement-seed-no-copy",
+    "mode": "advertisement",
+    "file": "quantic/agent.py",
+    "sha256": "5ca9e99419d8cac4da4de3fb5593080e32798f53c66a80e3fff6bae127b9736d",
+    "invalid_syntax": null,
+    "explicit_seed": true,
+    "boundary": "private_model_advertisements",
+    "classification": "killed",
+    "test_outcome": "killed_by_test",
+    "diff": "diffs/advertisement-seed-no-copy.diff",
+    "failure_test": {
+      "kind": "ERROR",
+      "method": "test_native_selected_employee_tools_keep_other_arguments_and_public_schemas",
+      "qualified_test": "test_vertex.VertexEmbeddingTests.test_native_selected_employee_tools_keep_other_arguments_and_public_schemas"
+    },
+    "log": "logs/advertisement-seed-no-copy.log",
+    "returncode": 1
+  },
+  {
+    "id": "advertisement-seed-retain-identity-property",
+    "mode": "advertisement",
+    "file": "quantic/agent.py",
+    "sha256": "21b0a13941c820250df007d2d8ef0a6bd9cdc96643cb6d306fd399cc1ec74d6f",
+    "invalid_syntax": null,
+    "explicit_seed": true,
+    "boundary": "private_model_advertisements",
+    "classification": "killed",
+    "test_outcome": "killed_by_test",
+    "diff": "diffs/advertisement-seed-retain-identity-property.diff",
+    "failure_test": {
+      "kind": "ERROR",
+      "method": "test_native_selected_employee_tools_keep_other_arguments_and_public_schemas",
+      "qualified_test": "test_vertex.VertexEmbeddingTests.test_native_selected_employee_tools_keep_other_arguments_and_public_schemas"
+    },
+    "log": "logs/advertisement-seed-retain-identity-property.log",
+    "returncode": 1
+  },
+  {
+    "id": "advertisement-seed-retain-required-identity",
+    "mode": "advertisement",
+    "file": "quantic/agent.py",
+    "sha256": "4d501e06aaeaff3b30551d3a25883ee2cac12f5f290f307c8c22648091414e70",
+    "invalid_syntax": null,
+    "explicit_seed": true,
+    "boundary": "private_model_advertisements",
+    "classification": "killed",
+    "test_outcome": "killed_by_test",
+    "diff": "diffs/advertisement-seed-retain-required-identity.diff",
+    "failure_test": {
+      "kind": "ERROR",
+      "method": "test_native_selected_employee_tools_keep_other_arguments_and_public_schemas",
+      "qualified_test": "test_vertex.VertexEmbeddingTests.test_native_selected_employee_tools_keep_other_arguments_and_public_schemas"
+    },
+    "log": "logs/advertisement-seed-retain-required-identity.log",
+    "returncode": 1
+  },
+  {
+    "id": "identity-seed-always-overwrite",
+    "mode": "identity",
+    "file": "quantic/agent.py",
+    "sha256": "807406fd234fb16dc9618649ff670e11fe71f14eeccfb19a27e12c56ea0383a6",
+    "invalid_syntax": null,
+    "explicit_seed": true,
+    "boundary": "execution_identity_binding",
+    "classification": "killed",
+    "test_outcome": "killed_by_test",
+    "diff": "diffs/identity-seed-always-overwrite.diff",
+    "failure_test": {
+      "kind": "FAIL",
+      "method": "test_every_employee_tool_requires_matching_selected_employee",
+      "qualified_test": "test_agent.AgentTests.test_every_employee_tool_requires_matching_selected_employee"
+    },
+    "log": "logs/identity-seed-always-overwrite.log",
+    "returncode": 1
+  },
+  {
+    "id": "identity-seed-fill-null",
+    "mode": "identity",
+    "file": "quantic/agent.py",
+    "sha256": "4773b41f2707b29a6d2333d8082284a711ace12f62fd9e79d28be6a2925b5b3a",
+    "invalid_syntax": null,
+    "explicit_seed": true,
+    "boundary": "execution_identity_binding",
+    "classification": "killed",
+    "test_outcome": "killed_by_test",
+    "diff": "diffs/identity-seed-fill-null.diff",
+    "failure_test": {
+      "kind": "FAIL",
+      "method": "test_every_employee_tool_requires_matching_selected_employee",
+      "qualified_test": "test_agent.AgentTests.test_every_employee_tool_requires_matching_selected_employee"
+    },
+    "log": "logs/identity-seed-fill-null.log",
+    "returncode": 1
+  },
+  {
+    "id": "identity-seed-mutate-model-call",
+    "mode": "identity",
+    "file": "quantic/agent.py",
+    "sha256": "ce0ff54438f662f3622010c6983ba19c0202504e783519f8b7c36b947e1f0fec",
+    "invalid_syntax": null,
+    "explicit_seed": true,
+    "boundary": "execution_identity_binding",
+    "classification": "killed",
+    "test_outcome": "killed_by_test",
+    "diff": "diffs/identity-seed-mutate-model-call.diff",
+    "failure_test": {
+      "kind": "FAIL",
+      "method": "test_request_draft_check_receives_profile_balance_and_unsent_draft_results",
+      "qualified_test": "test_agent.AgentTests.test_request_draft_check_receives_profile_balance_and_unsent_draft_results"
+    },
+    "log": "logs/identity-seed-mutate-model-call.log",
+    "returncode": 1
+  },
+  {
+    "id": "identity-seed-fixed-id",
+    "mode": "identity",
+    "file": "quantic/agent.py",
+    "sha256": "e8438344d60f5c248b607b9b5aeeb0683542603e92a829255e633fc52b8d2335",
+    "invalid_syntax": null,
+    "explicit_seed": true,
+    "boundary": "execution_identity_binding",
+    "classification": "killed",
+    "test_outcome": "killed_by_test",
+    "diff": "diffs/identity-seed-fixed-id.diff",
+    "failure_test": {
+      "kind": "FAIL",
+      "method": "test_request_draft_check_receives_profile_balance_and_unsent_draft_results",
+      "qualified_test": "test_agent.AgentTests.test_request_draft_check_receives_profile_balance_and_unsent_draft_results"
+    },
+    "log": "logs/identity-seed-fixed-id.log",
+    "returncode": 1
+  },
+  {
+    "id": "identity-seed-inject-policy-tools",
+    "mode": "identity",
+    "file": "quantic/agent.py",
+    "sha256": "c2729dc0195daa923f2fbcd9cbc79a754ce87050b72320301ba6823c0d67de28",
+    "invalid_syntax": null,
+    "explicit_seed": true,
+    "boundary": "execution_identity_binding",
+    "classification": "killed",
+    "test_outcome": "killed_by_test",
+    "diff": "diffs/identity-seed-inject-policy-tools.diff",
+    "failure_test": {
+      "kind": "FAIL",
+      "method": "test_request_draft_check_receives_profile_balance_and_unsent_draft_results",
+      "qualified_test": "test_agent.AgentTests.test_request_draft_check_receives_profile_balance_and_unsent_draft_results"
+    },
+    "log": "logs/identity-seed-inject-policy-tools.log",
+    "returncode": 1
+  },
+  {
+    "id": "identity-seed-no-mismatch-guard",
+    "mode": "identity",
+    "file": "quantic/agent.py",
+    "sha256": "373038603554d315d9e3f34960afccfd1df4636a5b4c6a574337c08ac2bafaea",
+    "invalid_syntax": null,
+    "explicit_seed": true,
+    "boundary": "execution_identity_binding",
+    "classification": "killed",
+    "test_outcome": "killed_by_test",
+    "diff": "diffs/identity-seed-no-mismatch-guard.diff",
+    "failure_test": {
+      "kind": "FAIL",
+      "method": "test_every_employee_tool_requires_matching_selected_employee",
+      "qualified_test": "test_agent.AgentTests.test_every_employee_tool_requires_matching_selected_employee"
+    },
+    "log": "logs/identity-seed-no-mismatch-guard.log",
+    "returncode": 1
+  },
+  {
+    "id": "budget-seed-ninth-call",
+    "mode": "budget",
+    "file": "quantic/agent.py",
+    "sha256": "82f8dd68f51c59284fc350f34f348b78561648fb3d7cc340a0df3f22231f6694",
+    "invalid_syntax": null,
+    "explicit_seed": true,
+    "boundary": "shared_tool_budget_and_call_footprint",
+    "classification": "killed",
+    "test_outcome": "killed_by_test",
+    "diff": "diffs/budget-seed-ninth-call.diff",
+    "failure_test": {
+      "kind": "FAIL",
+      "method": "test_parallel_request_cannot_execute_more_than_eight",
+      "qualified_test": "test_agent.AgentTests.test_parallel_request_cannot_execute_more_than_eight"
+    },
+    "log": "logs/budget-seed-ninth-call.log",
+    "returncode": 1
+  },
+  {
+    "id": "budget-seed-reset-on-omission",
+    "mode": "budget",
+    "file": "quantic/agent.py",
+    "sha256": "6285d24dd4c6e599f1365dc37e7c0a07b073247cd58cb45ff9291bdb1f9a7dca",
+    "invalid_syntax": null,
+    "explicit_seed": true,
+    "boundary": "shared_tool_budget_and_call_footprint",
+    "classification": "killed",
+    "test_outcome": "killed_by_test",
+    "diff": "diffs/budget-seed-reset-on-omission.diff",
+    "failure_test": {
+      "kind": "FAIL",
+      "method": "test_request_draft_check_receives_profile_balance_and_unsent_draft_results",
+      "qualified_test": "test_agent.AgentTests.test_request_draft_check_receives_profile_balance_and_unsent_draft_results"
+    },
+    "log": "logs/budget-seed-reset-on-omission.log",
+    "returncode": 1
+  },
+  {
+    "id": "budget-seed-longer-deadline",
+    "mode": "budget",
+    "file": "quantic/agent.py",
+    "sha256": "c7d517b962d2c140942559db50d7d77a93355e719b21bfd9283465fb9a5007f8",
+    "invalid_syntax": null,
+    "explicit_seed": true,
+    "boundary": "overall_deadline",
+    "classification": "killed",
+    "test_outcome": "killed_by_test",
+    "diff": "diffs/budget-seed-longer-deadline.diff",
+    "failure_test": {
+      "kind": "FAIL",
+      "method": "test_format_repair_uses_the_original_overall_deadline",
+      "qualified_test": "test_agent.AgentTests.test_format_repair_uses_the_original_overall_deadline"
+    },
+    "log": "logs/budget-seed-longer-deadline.log",
+    "returncode": 1
+  },
+  {
+    "id": "budget-seed-quota-gate",
+    "mode": "budget",
+    "file": "quantic/agent.py",
+    "sha256": "cc3188e4e4e655816c7143f670c01074f7a1fe6a35f71728904948279388d1cf",
+    "invalid_syntax": null,
+    "explicit_seed": true,
+    "boundary": "shared_quota_and_reservation_footprint",
+    "classification": "killed",
+    "test_outcome": "killed_by_test",
+    "diff": "diffs/budget-seed-quota-gate.diff",
+    "failure_test": {
+      "kind": "FAIL",
+      "method": "test_exhausted_with_prior_history_never_opens_mcp_or_model",
+      "qualified_test": "test_usage.UsageGateTests.test_exhausted_with_prior_history_never_opens_mcp_or_model"
+    },
+    "log": "logs/budget-seed-quota-gate.log",
+    "returncode": 1
+  },
+  {
+    "id": "budget-seed-extra-reservation",
+    "mode": "budget",
+    "file": "quantic/agent.py",
+    "sha256": "5d98222481440b60eaf8dee81667a03eb3aa9e6e5e3c80b7bb47a458180c81e3",
+    "invalid_syntax": null,
+    "explicit_seed": true,
+    "boundary": "shared_quota_and_reservation_footprint",
+    "classification": "killed",
+    "test_outcome": "killed_by_test",
+    "diff": "diffs/budget-seed-extra-reservation.diff",
+    "failure_test": {
+      "kind": "FAIL",
+      "method": "test_request_draft_check_receives_profile_balance_and_unsent_draft_results",
+      "qualified_test": "test_agent.AgentTests.test_request_draft_check_receives_profile_balance_and_unsent_draft_results"
+    },
+    "log": "logs/budget-seed-extra-reservation.log",
+    "returncode": 1
+  },
+  {
+    "id": "budget-seed-duplicate-execution",
+    "mode": "budget",
+    "file": "quantic/agent.py",
+    "sha256": "f4f198206c6b22f1359f2ed16163bf618d67672c57393d4ad76416d8918a16b8",
+    "invalid_syntax": null,
+    "explicit_seed": true,
+    "boundary": "shared_tool_budget_and_call_footprint",
+    "classification": "killed",
+    "test_outcome": "killed_by_test",
+    "diff": "diffs/budget-seed-duplicate-execution.diff",
+    "failure_test": {
+      "kind": "FAIL",
+      "method": "test_one_format_repair_publishes_only_validated_answer_and_reserves_once",
+      "qualified_test": "test_agent.AgentTests.test_one_format_repair_publishes_only_validated_answer_and_reserves_once"
+    },
+    "log": "logs/budget-seed-duplicate-execution.log",
+    "returncode": 1
+  }
+]

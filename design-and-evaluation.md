@@ -9,8 +9,13 @@ The [third targeted run](evaluation/results/targeted-eight-2026-11-11-e8bb9ec/su
 passed 5/8 and exposed checker formatting/provenance failures. The
 [fourth targeted run](evaluation/results/targeted-eight-2026-11-11-ed39cad/summary.md)
 on `ed39cad` passed 6/8: Q15 missed the missing-agreement referral and Q20
-received an upstream Google 504. The current missing-context and SSE follow-up
-requires a fresh live rerun. November 2 measurements below remain historical.
+received an upstream Google 504. The
+[fifth targeted run](evaluation/results/targeted-eight-2026-11-11-a25a1f4/summary.md)
+on `a25a1f4` also passed 6/8: Q11 omitted personal eligibility outcomes and Q25
+returned an unnecessary employee clarification without a draft. The next
+follow-up binds omitted tool identity to the trusted selection and retains PTO
+flag outcomes. It needs fresh live verification. November 2 measurements below
+remain historical.
 
 This is a fictional-company educational HR assistant. It combines policy RAG
 with two multi-step workflows: PTO guidance and remote-work guidance. It never
@@ -115,7 +120,13 @@ is needed for these two workflows.
 
 FastMCP runs as a real subprocess over stdio. It advertises JSON schemas derived
 from these typed Python functions, and the client discovers and invokes them
-through MCP rather than bypassing the protocol:
+through MCP rather than bypassing the protocol. For a known selected employee,
+private model declarations omit `employee_id`; the app supplies that trusted ID
+for omitted arguments before the existing identity guard. Explicit conflicting
+or null IDs still fail, and an absent selection still requires clarification.
+MCP's public tool schemas retain their employee argument. All other parameters
+remain model-selected and validated by MCP. The model schema copy does not
+mutate the discovered tool schema:
 
 | Tool | Arguments | Result |
 | --- | --- | --- |

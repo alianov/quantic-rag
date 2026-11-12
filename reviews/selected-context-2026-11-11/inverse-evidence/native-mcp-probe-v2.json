@@ -1,0 +1,110 @@
+{
+  "provider_calls": 0,
+  "real_mcp_discovery": true,
+  "native_schema": {
+    "selected": {
+      "search_policy_documents": {
+        "properties": [
+          "k",
+          "query"
+        ],
+        "required": [
+          "query"
+        ]
+      },
+      "get_policy_section": {
+        "properties": [
+          "source_id"
+        ],
+        "required": [
+          "source_id"
+        ]
+      },
+      "lookup_employee_profile": {
+        "properties": [],
+        "required": []
+      },
+      "check_pto_balance": {
+        "properties": [
+          "end_date",
+          "start_date"
+        ],
+        "required": [
+          "start_date",
+          "end_date"
+        ]
+      },
+      "draft_hr_email": {
+        "properties": [
+          "body",
+          "subject"
+        ],
+        "required": [
+          "subject",
+          "body"
+        ]
+      }
+    },
+    "unselected": {
+      "search_policy_documents": {
+        "properties": [
+          "k",
+          "query"
+        ],
+        "required": [
+          "query"
+        ]
+      },
+      "get_policy_section": {
+        "properties": [
+          "source_id"
+        ],
+        "required": [
+          "source_id"
+        ]
+      },
+      "lookup_employee_profile": {
+        "properties": [
+          "employee_id"
+        ],
+        "required": [
+          "employee_id"
+        ]
+      },
+      "check_pto_balance": {
+        "properties": [
+          "employee_id",
+          "end_date",
+          "start_date"
+        ],
+        "required": [
+          "employee_id",
+          "start_date",
+          "end_date"
+        ]
+      },
+      "draft_hr_email": {
+        "properties": [
+          "body",
+          "employee_id",
+          "subject"
+        ],
+        "required": [
+          "employee_id",
+          "subject",
+          "body"
+        ]
+      }
+    }
+  },
+  "native_nonidentity_parameters_unchanged": true,
+  "extra_key": {
+    "outcome": "rejected",
+    "error_class": "_MCPToolExecutionError"
+  },
+  "tool_count": 5,
+  "original_schemas_unchanged": true,
+  "selected_profile": "E003",
+  "unknown_profile": "unknown_employee",
+  "schemas_contain_refs": false
+}

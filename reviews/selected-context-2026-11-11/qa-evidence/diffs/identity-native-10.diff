@@ -1,0 +1,11 @@
+--- quantic/agent.py
++++ quantic/agent.py
+@@ -371,7 +371,7 @@
+                             return response("unavailable", "The requested operation is unavailable. Please rephrase your question.", trace)
+                         if name in EMPLOYEE_TOOLS and employee_id is not None and "employee_id" not in arguments:
+                             arguments = {**arguments, "employee_id": employee_id}
+-                        if name in EMPLOYEE_TOOLS and (employee_id is None or arguments.get("employee_id") != employee_id):
++                        if name in EMPLOYEE_TOOLS and (employee_id is not None or arguments.get("employee_id") != employee_id):
+                             return response("clarification", "Please select the employee this request concerns.", trace)
+                         calls += 1
+                         event = {"type": "tool_call", "number": calls, "name": name, "arguments": arguments}

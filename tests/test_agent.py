@@ -33,8 +33,10 @@ class ScriptedModel:
         self.bound_seen = []
         self.check_seen = []
         self.check_bindings = []
+        self.tool_bindings = []
 
     def bind_tools(self, tools):
+        self.tool_bindings.append(tools)
         return SimpleNamespace(ainvoke=self.bound_invoke)
 
     def bind(self, **kwargs):
@@ -56,7 +58,14 @@ class ScriptedModel:
 
 class AgentTests(unittest.IsolatedAsyncioTestCase):
     def fake_tools(self, values):
-        tools = {name: AsyncMock() for name in agent.TOOL_NAMES}
+        parameters = {"search_policy_documents": ("query",), "get_policy_section": ("source_id",),
+                      "lookup_employee_profile": ("employee_id",),
+                      "check_pto_balance": ("employee_id", "start_date", "end_date"),
+                      "draft_hr_email": ("employee_id", "subject", "body")}
+        tools = {name: SimpleNamespace(name=name, description=name, ainvoke=AsyncMock(), args_schema={
+            "type": "object", "properties": {key: {"type": "string"} for key in parameters[name]},
+            "required": list(parameters[name]),
+        }) for name in agent.TOOL_NAMES}
         for name, value in values.items():
             tools[name].ainvoke.return_value = value
 
@@ -216,8 +225,13 @@ class AgentTests(unittest.IsolatedAsyncioTestCase):
             draft = hr_tools.draft_hr_email(**draft_args)
         tools, context = self.fake_tools({"lookup_employee_profile": profile,
                                           "check_pto_balance": balance, "draft_hr_email": draft,
-                                          "search_policy_documents": {"sources": [SOURCE]}})
-        balance_text = f"{balance['chargeable_days']} chargeable days from {balance['available_days']} available."
+                                          "search_policy_documents": {"sources": [SOURCE]},
+                                          "get_policy_section": {"sources": [SOURCE]}})
+        balance_text = (f"{balance['chargeable_days']} chargeable days from {balance['available_days']} available; "
+                        f"{balance['service_days_at_start']} days of service, waiting period complete: {balance['ninety_day_wait_complete']}; "
+                        f"{balance['business_days_notice']} business days' notice against "
+                        f"{balance['required_business_days_notice']} required, notice met: {balance['standard_notice_met']}; "
+                        f"blackout dates: {balance['blackout_dates']}.")
         draft_text = f"An unsent approval request was drafted for {draft['recipient']}."
         candidate_text = f"check_pto_balance reports {balance_text} draft_hr_email reports {draft_text} Manager approval is required. [{CID}]"
         text = (f"Manager approval is required. [{CID}]\nAccording to check_pto_balance (synthetic data): {balance_text}"
@@ -239,10 +253,11 @@ class AgentTests(unittest.IsolatedAsyncioTestCase):
                                    {"text": draft_text, "tool_name": "draft_hr_email"}])
 
         model = ScriptedModel([
-            AIMessage(content="", tool_calls=[call("lookup_employee_profile", profile_args),
+            AIMessage(content="", tool_calls=[call("lookup_employee_profile", {}),
                                                call("search_policy_documents", {"query": "PTO manager approval"}, "2")]),
-            AIMessage(content="", tool_calls=[call("check_pto_balance", balance_args, "3")]),
-            AIMessage(content="", tool_calls=[call("draft_hr_email", draft_args, "4")]),
+            AIMessage(content="", tool_calls=[call("check_pto_balance", {key: value for key, value in balance_args.items() if key != "employee_id"}, "3"),
+                                               call("get_policy_section", {"source_id": CID}, "4")]),
+            AIMessage(content="", tool_calls=[call("draft_hr_email", {key: value for key, value in draft_args.items() if key != "employee_id"}, "5")]),
             AIMessage(content=json.dumps({"status": "ok", "answer": candidate_text, "citations": [CID]})),
         ], checks=[check])
         with context, patch.object(agent, "sources_current", AsyncMock(return_value=True)):
@@ -252,8 +267,14 @@ class AgentTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(result["answer"], text)
         self.assertEqual(len(model.bound_seen), 4)
         self.assertEqual(len(model.check_seen), 1)
+        self.assertEqual(set(item["name"] for item in model.tool_bindings[0]), agent.TOOL_NAMES)
+        self.assertEqual([event["arguments"]["employee_id"] for event in result["trace"]
+                          if event.get("name") in agent.EMPLOYEE_TOOLS], ["E003"] * 3)
+        self.assertEqual([event["number"] for event in result["trace"] if event["type"] == "tool_call"], list(range(1, 6)))
+        self.assertEqual(model.bound_seen[1][2].tool_calls[0]["args"], {})
         for name, arguments in (("lookup_employee_profile", profile_args), ("check_pto_balance", balance_args),
-                                ("draft_hr_email", draft_args), ("search_policy_documents", {"query": "PTO manager approval"})):
+                                ("draft_hr_email", draft_args), ("search_policy_documents", {"query": "PTO manager approval"}),
+                                ("get_policy_section", {"source_id": CID})):
             tools[name].ainvoke.assert_awaited_once_with(arguments)
 
     async def test_original_ok_is_never_published_when_evidence_check_fails(self):
@@ -918,7 +939,7 @@ class AgentTests(unittest.IsolatedAsyncioTestCase):
     async def test_every_employee_tool_requires_matching_selected_employee(self):
         for name in agent.EMPLOYEE_TOOLS:
             for selected, arguments in [(None, {"employee_id": "E003"}),
-                                        ("E003", {"employee_id": "E004"}), ("E003", {})]:
+                                        (None, {}), ("E003", {"employee_id": "E004"}), ("E003", {"employee_id": None})]:
                 with self.subTest(tool=name, selected=selected, arguments=arguments):
                     tools, context = self.fake_tools({})
                     model = ScriptedModel([AIMessage(content="", tool_calls=[call(name, arguments)])])

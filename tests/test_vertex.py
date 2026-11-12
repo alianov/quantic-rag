@@ -1,5 +1,6 @@
 import asyncio
 from contextlib import asynccontextmanager
+from copy import deepcopy
 import os
 from threading import Event
 from types import SimpleNamespace
@@ -119,6 +120,47 @@ class VertexSettingsTests(unittest.TestCase):
 
 
 class VertexEmbeddingTests(unittest.IsolatedAsyncioTestCase):
+    async def test_native_selected_employee_tools_keep_other_arguments_and_public_schemas(self):
+        async with agent.mcp_tools() as tools:
+            schemas = {name: deepcopy(tool.args_schema) for name, tool in tools.items()}
+            with patch.dict(os.environ, ENVIRONMENT, clear=True), \
+                    patch.object(config.google.auth, "default", return_value=(AnonymousCredentials(), None)):
+                chat = agent.model_client()
+                try:
+                    messages = [HumanMessage(content="Offline selected employee binding check")]
+                    original = chat.bind_tools(list(tools.values()))
+                    baseline = chat._prepare_request(messages, **original.kwargs)["config"]
+                    selected = agent.model_tools(tools, "E003")
+                    self.assertEqual({item["name"] for item in selected}, agent.TOOL_NAMES)
+                    for item in selected:
+                        expected = deepcopy(schemas[item["name"]])
+                        if item["name"] in agent.EMPLOYEE_TOOLS:
+                            del expected["properties"]["employee_id"]
+                            expected["required"].remove("employee_id")
+                        self.assertEqual(item["parameters"], expected)
+                        self.assertEqual(item["description"], tools[item["name"]].description)
+                    bound = chat.bind_tools(selected)
+                    native = chat._prepare_request(messages, **bound.kwargs)["config"]
+                    declarations = {item.name: item for tool in native.tools for item in tool.function_declarations}
+                    prior = {item.name: item for tool in baseline.tools for item in tool.function_declarations}
+                    self.assertEqual(set(declarations), agent.TOOL_NAMES)
+                    self.assertIsNone(declarations["lookup_employee_profile"].parameters)
+                    for name, fields in (("check_pto_balance", {"start_date", "end_date"}),
+                                         ("draft_hr_email", {"subject", "body"})):
+                        self.assertEqual(set(declarations[name].parameters.properties), fields)
+                        self.assertEqual(set(declarations[name].parameters.required), fields)
+                    for name in agent.TOOL_NAMES - agent.EMPLOYEE_TOOLS:
+                        self.assertEqual(declarations[name].model_dump(), prior[name].model_dump())
+                    unselected = chat.bind_tools(agent.model_tools(tools, None))
+                    self.assertEqual(chat._prepare_request(messages, **unselected.kwargs)["config"].tools, baseline.tools)
+                    checker = chat.bind(response_mime_type="application/json", response_json_schema=agent.CHECK_SCHEMA)
+                    self.assertIsNone(chat._prepare_request(messages, **checker.kwargs)["config"].tools)
+                    self.assertEqual({name: tool.args_schema for name, tool in tools.items()}, schemas)
+                    for name in agent.EMPLOYEE_TOOLS:
+                        self.assertIn("employee_id", tools[name].args_schema["required"])
+                finally:
+                    chat.client.close()
+
     def test_document_requests_are_single_text_in_order_on_one_client(self):
         opened = MagicMock()
         api = opened.__enter__.return_value

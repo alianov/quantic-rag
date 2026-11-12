@@ -3,13 +3,14 @@
 **Infrastructure is deployed; answer quality remains limited.** The latest full
 [25-case baseline](evaluation/results/rerun-2026-11-11-095a516/summary.md) ran on
 `095a516` on 11 November and passed 17/25 cases in a separate AI review, with
-21/25 useful completions. The later targeted eight-case runs passed 6/8, 6/8,
-5/8 and 6/8; raw results and each remaining error are retained in
-`evaluation/results/targeted-eight-2026-11-11-*`. The fourth run on `ed39cad`
-missed the missing-agreement referral in Q15 and received a Google 504 in Q20.
-The missing-context and streaming follow-up requires review, exact-commit CI,
-deployment and a fresh targeted rerun before live acceptance. Older trial
-records below remain historical evidence.
+21/25 useful completions. The later targeted runs passed 6/8, 6/8, 5/8, 6/8
+and 6/8. Raw results and each remaining error are retained in
+`evaluation/results/targeted-eight-2026-11-11-*`. The fifth run on `a25a1f4`
+passes the contractor-referral case, but Q11 omits personal eligibility outcomes
+and Q25 requests an employee despite a valid selection, without preparing a draft.
+That source is deployed with streaming feedback. The selected-context follow-up
+still requires review, exact-commit CI, deployment and a fresh live rerun.
+Older trial records below remain historical evidence.
 
 App: https://rag-quantic.druim.io/ · Health: https://rag-quantic.druim.io/health
 

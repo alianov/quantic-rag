@@ -1,0 +1,289 @@
+diff --git a/README.md b/README.md
+index 6efe5e1..e883019 100644
+--- a/README.md
++++ b/README.md
+@@ -48,10 +48,16 @@ returned an uncited paragraph in Q20 and attached a policy citation to an app
+ limitation in Q24. The [fourth targeted rerun](evaluation/results/targeted-eight-2026-11-11-ed39cad/summary.md)
+ on `ed39cad` passed **6/8**. Q15 omitted the missing contractor agreement and HR
+ referral; Q20 received an upstream Google 504. Its raw record remains unchanged.
+-The follow-up adds a separate missing-context field to the existing evidence
+-check, with a code-written People Operations referral. It does not add a model
+-call. Policy citations, named synthetic tool attribution and app-limits notes
+-still have separate rendering. A fresh eight-case rerun must establish acceptance.
++The [fifth targeted rerun](evaluation/results/targeted-eight-2026-11-11-a25a1f4/summary.md)
++on `a25a1f4` passed **6/8**. The missing-agreement referral now passes. Q11 omitted
++personal waiting-period and blackout outcomes; Q25 asked for an employee despite
++a valid selection and never prepared the draft. Both failures remain in the raw record.
++
++The follow-up binds omitted employee-tool identity to the trusted selection,
++while keeping explicit conflicting IDs blocked. It also asks the existing
++checker to retain the actual PTO flags in its guidance. The five MCP tools and
++public schemas, eight-call limit, 60-second deadline and single evidence check
++remain in place. A fresh targeted rerun must establish acceptance.
+ 
+ The widget uses server-sent events: a safe progress message appears as soon as
+ the request is validated and the conversation is locked. The verified answer and
+diff --git a/deployed.md b/deployed.md
+index 63a326a..4eea25c 100644
+--- a/deployed.md
++++ b/deployed.md
+@@ -3,13 +3,14 @@
+ **Infrastructure is deployed; answer quality remains limited.** The latest full
+ [25-case baseline](evaluation/results/rerun-2026-11-11-095a516/summary.md) ran on
+ `095a516` on 11 November and passed 17/25 cases in a separate AI review, with
+-21/25 useful completions. The later targeted eight-case runs passed 6/8, 6/8,
+-5/8 and 6/8; raw results and each remaining error are retained in
+-`evaluation/results/targeted-eight-2026-11-11-*`. The fourth run on `ed39cad`
+-missed the missing-agreement referral in Q15 and received a Google 504 in Q20.
+-The missing-context and streaming follow-up requires review, exact-commit CI,
+-deployment and a fresh targeted rerun before live acceptance. Older trial
+-records below remain historical evidence.
++21/25 useful completions. The later targeted runs passed 6/8, 6/8, 5/8, 6/8
++and 6/8. Raw results and each remaining error are retained in
++`evaluation/results/targeted-eight-2026-11-11-*`. The fifth run on `a25a1f4`
++passes the contractor-referral case, but Q11 omits personal eligibility outcomes
++and Q25 requests an employee despite a valid selection, without preparing a draft.
++That source is deployed with streaming feedback. The selected-context follow-up
++still requires review, exact-commit CI, deployment and a fresh live rerun.
++Older trial records below remain historical evidence.
+ 
+ App: https://rag-quantic.druim.io/ · Health: https://rag-quantic.druim.io/health
+ 
+diff --git a/design-and-evaluation.md b/design-and-evaluation.md
+index ef5eeb6..50fca6f 100644
+--- a/design-and-evaluation.md
++++ b/design-and-evaluation.md
+@@ -9,8 +9,13 @@ The [third targeted run](evaluation/results/targeted-eight-2026-11-11-e8bb9ec/su
+ passed 5/8 and exposed checker formatting/provenance failures. The
+ [fourth targeted run](evaluation/results/targeted-eight-2026-11-11-ed39cad/summary.md)
+ on `ed39cad` passed 6/8: Q15 missed the missing-agreement referral and Q20
+-received an upstream Google 504. The current missing-context and SSE follow-up
+-requires a fresh live rerun. November 2 measurements below remain historical.
++received an upstream Google 504. The
++[fifth targeted run](evaluation/results/targeted-eight-2026-11-11-a25a1f4/summary.md)
++on `a25a1f4` also passed 6/8: Q11 omitted personal eligibility outcomes and Q25
++returned an unnecessary employee clarification without a draft. The next
++follow-up binds omitted tool identity to the trusted selection and retains PTO
++flag outcomes. It needs fresh live verification. November 2 measurements below
++remain historical.
+ 
+ This is a fictional-company educational HR assistant. It combines policy RAG
+ with two multi-step workflows: PTO guidance and remote-work guidance. It never
+@@ -115,7 +120,13 @@ is needed for these two workflows.
+ 
+ FastMCP runs as a real subprocess over stdio. It advertises JSON schemas derived
+ from these typed Python functions, and the client discovers and invokes them
+-through MCP rather than bypassing the protocol:
++through MCP rather than bypassing the protocol. For a known selected employee,
++private model declarations omit `employee_id`; the app supplies that trusted ID
++for omitted arguments before the existing identity guard. Explicit conflicting
++or null IDs still fail, and an absent selection still requires clarification.
++MCP's public tool schemas retain their employee argument. All other parameters
++remain model-selected and validated by MCP. The model schema copy does not
++mutate the discovered tool schema:
+ 
+ | Tool | Arguments | Result |
+ | --- | --- | --- |
+diff --git a/quantic/agent.py b/quantic/agent.py
+index 34526a9..fe3b7c0 100644
+--- a/quantic/agent.py
++++ b/quantic/agent.py
+@@ -1,5 +1,6 @@
+ """One bounded LangChain function-calling loop, executing actual MCP tools."""
+ import asyncio
++from copy import deepcopy
+ from contextlib import asynccontextmanager
+ import json
+ import os
+@@ -86,6 +87,9 @@ Never put employee identity, status, balances, personal conclusions, missing con
+ capabilities in policy_claims. Put employee-specific facts/calculations in record_claims with the relevant
+ actually executed tool_name. Use only successful selected-employee results. Set include_app_limits when the
+ app's limits matter; do not write capability prose in any text field. The application writes that note itself.
++For PTO guidance, actively include relevant check_pto_balance outcomes for service_days_at_start, ninety_day_wait_complete,
++business_days_notice versus required_business_days_notice, standard_notice_met and blackout_dates in named
++record_claims. Chargeable days are leave usage, not advance notice; pending approval is not missing context.
+ Never write citation markers in text; the application attaches them only to policy claims. Use concise plain
+ text and preserve the necessary supported answer. For ok leave answer empty and provide at least one policy
+ claim. For clarification or unsupported, provide only answer, empty claim lists, empty evidence_gaps and include_app_limits=false.
+@@ -140,6 +144,17 @@ def model_client():
+     )
+ 
+ 
++def model_tools(tools, employee_id):
++    advertised = []
++    for tool in tools.values():
++        schema = deepcopy(tool.args_schema)
++        if employee_id is not None and tool.name in EMPLOYEE_TOOLS:
++            schema["properties"].pop("employee_id", None)
++            schema["required"] = [name for name in schema.get("required", []) if name != "employee_id"]
++        advertised.append({"name": tool.name, "description": tool.description, "parameters": schema})
++    return advertised
++
++
+ def tool_result(value):
+     if isinstance(value, ToolMessage):
+         value = value.content
+@@ -313,7 +328,7 @@ async def answer(question, employee_id, history=None, *, model=None):
+                         messages.append(cls(content=item["content"][:2000]))
+                 messages.append(HumanMessage(content=question.strip()))
+                 chat = model if model is not None else await asyncio.to_thread(model_client)
+-                bound_model = chat.bind_tools(list(tools.values()))
++                bound_model = chat.bind_tools(model_tools(tools, employee_id))
+                 calls = 0
+                 while True:
+                     message = await bound_model.ainvoke(messages)
+@@ -354,6 +369,8 @@ async def answer(question, employee_id, history=None, *, model=None):
+                         name, arguments = call["name"], call["args"]
+                         if name not in tools or not isinstance(arguments, dict):
+                             return response("unavailable", "The requested operation is unavailable. Please rephrase your question.", trace)
++                        if name in EMPLOYEE_TOOLS and employee_id is not None and "employee_id" not in arguments:
++                            arguments = {**arguments, "employee_id": employee_id}
+                         if name in EMPLOYEE_TOOLS and (employee_id is None or arguments.get("employee_id") != employee_id):
+                             return response("clarification", "Please select the employee this request concerns.", trace)
+                         calls += 1
+diff --git a/tests/test_agent.py b/tests/test_agent.py
+index a1cbcc1..6840a0f 100644
+--- a/tests/test_agent.py
++++ b/tests/test_agent.py
+@@ -33,8 +33,10 @@ class ScriptedModel:
+         self.bound_seen = []
+         self.check_seen = []
+         self.check_bindings = []
++        self.tool_bindings = []
+ 
+     def bind_tools(self, tools):
++        self.tool_bindings.append(tools)
+         return SimpleNamespace(ainvoke=self.bound_invoke)
+ 
+     def bind(self, **kwargs):
+@@ -56,7 +58,14 @@ class ScriptedModel:
+ 
+ class AgentTests(unittest.IsolatedAsyncioTestCase):
+     def fake_tools(self, values):
+-        tools = {name: AsyncMock() for name in agent.TOOL_NAMES}
++        parameters = {"search_policy_documents": ("query",), "get_policy_section": ("source_id",),
++                      "lookup_employee_profile": ("employee_id",),
++                      "check_pto_balance": ("employee_id", "start_date", "end_date"),
++                      "draft_hr_email": ("employee_id", "subject", "body")}
++        tools = {name: SimpleNamespace(name=name, description=name, ainvoke=AsyncMock(), args_schema={
++            "type": "object", "properties": {key: {"type": "string"} for key in parameters[name]},
++            "required": list(parameters[name]),
++        }) for name in agent.TOOL_NAMES}
+         for name, value in values.items():
+             tools[name].ainvoke.return_value = value
+ 
+@@ -216,8 +225,13 @@ class AgentTests(unittest.IsolatedAsyncioTestCase):
+             draft = hr_tools.draft_hr_email(**draft_args)
+         tools, context = self.fake_tools({"lookup_employee_profile": profile,
+                                           "check_pto_balance": balance, "draft_hr_email": draft,
+-                                          "search_policy_documents": {"sources": [SOURCE]}})
+-        balance_text = f"{balance['chargeable_days']} chargeable days from {balance['available_days']} available."
++                                          "search_policy_documents": {"sources": [SOURCE]},
++                                          "get_policy_section": {"sources": [SOURCE]}})
++        balance_text = (f"{balance['chargeable_days']} chargeable days from {balance['available_days']} available; "
++                        f"{balance['service_days_at_start']} days of service, waiting period complete: {balance['ninety_day_wait_complete']}; "
++                        f"{balance['business_days_notice']} business days' notice against "
++                        f"{balance['required_business_days_notice']} required, notice met: {balance['standard_notice_met']}; "
++                        f"blackout dates: {balance['blackout_dates']}.")
+         draft_text = f"An unsent approval request was drafted for {draft['recipient']}."
+         candidate_text = f"check_pto_balance reports {balance_text} draft_hr_email reports {draft_text} Manager approval is required. [{CID}]"
+         text = (f"Manager approval is required. [{CID}]\nAccording to check_pto_balance (synthetic data): {balance_text}"
+@@ -239,10 +253,11 @@ class AgentTests(unittest.IsolatedAsyncioTestCase):
+                                    {"text": draft_text, "tool_name": "draft_hr_email"}])
+ 
+         model = ScriptedModel([
+-            AIMessage(content="", tool_calls=[call("lookup_employee_profile", profile_args),
++            AIMessage(content="", tool_calls=[call("lookup_employee_profile", {}),
+                                                call("search_policy_documents", {"query": "PTO manager approval"}, "2")]),
+-            AIMessage(content="", tool_calls=[call("check_pto_balance", balance_args, "3")]),
+-            AIMessage(content="", tool_calls=[call("draft_hr_email", draft_args, "4")]),
++            AIMessage(content="", tool_calls=[call("check_pto_balance", {key: value for key, value in balance_args.items() if key != "employee_id"}, "3"),
++                                               call("get_policy_section", {"source_id": CID}, "4")]),
++            AIMessage(content="", tool_calls=[call("draft_hr_email", {key: value for key, value in draft_args.items() if key != "employee_id"}, "5")]),
+             AIMessage(content=json.dumps({"status": "ok", "answer": candidate_text, "citations": [CID]})),
+         ], checks=[check])
+         with context, patch.object(agent, "sources_current", AsyncMock(return_value=True)):
+@@ -252,8 +267,14 @@ class AgentTests(unittest.IsolatedAsyncioTestCase):
+         self.assertEqual(result["answer"], text)
+         self.assertEqual(len(model.bound_seen), 4)
+         self.assertEqual(len(model.check_seen), 1)
++        self.assertEqual(set(item["name"] for item in model.tool_bindings[0]), agent.TOOL_NAMES)
++        self.assertEqual([event["arguments"]["employee_id"] for event in result["trace"]
++                          if event.get("name") in agent.EMPLOYEE_TOOLS], ["E003"] * 3)
++        self.assertEqual([event["number"] for event in result["trace"] if event["type"] == "tool_call"], list(range(1, 6)))
++        self.assertEqual(model.bound_seen[1][2].tool_calls[0]["args"], {})
+         for name, arguments in (("lookup_employee_profile", profile_args), ("check_pto_balance", balance_args),
+-                                ("draft_hr_email", draft_args), ("search_policy_documents", {"query": "PTO manager approval"})):
++                                ("draft_hr_email", draft_args), ("search_policy_documents", {"query": "PTO manager approval"}),
++                                ("get_policy_section", {"source_id": CID})):
+             tools[name].ainvoke.assert_awaited_once_with(arguments)
+ 
+     async def test_original_ok_is_never_published_when_evidence_check_fails(self):
+@@ -918,7 +939,7 @@ class AgentTests(unittest.IsolatedAsyncioTestCase):
+     async def test_every_employee_tool_requires_matching_selected_employee(self):
+         for name in agent.EMPLOYEE_TOOLS:
+             for selected, arguments in [(None, {"employee_id": "E003"}),
+-                                        ("E003", {"employee_id": "E004"}), ("E003", {})]:
++                                        (None, {}), ("E003", {"employee_id": "E004"}), ("E003", {"employee_id": None})]:
+                 with self.subTest(tool=name, selected=selected, arguments=arguments):
+                     tools, context = self.fake_tools({})
+                     model = ScriptedModel([AIMessage(content="", tool_calls=[call(name, arguments)])])
+diff --git a/tests/test_vertex.py b/tests/test_vertex.py
+index 5a2b455..316f3c1 100644
+--- a/tests/test_vertex.py
++++ b/tests/test_vertex.py
+@@ -1,5 +1,6 @@
+ import asyncio
+ from contextlib import asynccontextmanager
++from copy import deepcopy
+ import os
+ from threading import Event
+ from types import SimpleNamespace
+@@ -119,6 +120,47 @@ class VertexSettingsTests(unittest.TestCase):
+ 
+ 
+ class VertexEmbeddingTests(unittest.IsolatedAsyncioTestCase):
++    async def test_native_selected_employee_tools_keep_other_arguments_and_public_schemas(self):
++        async with agent.mcp_tools() as tools:
++            schemas = {name: deepcopy(tool.args_schema) for name, tool in tools.items()}
++            with patch.dict(os.environ, ENVIRONMENT, clear=True), \
++                    patch.object(config.google.auth, "default", return_value=(AnonymousCredentials(), None)):
++                chat = agent.model_client()
++                try:
++                    messages = [HumanMessage(content="Offline selected employee binding check")]
++                    original = chat.bind_tools(list(tools.values()))
++                    baseline = chat._prepare_request(messages, **original.kwargs)["config"]
++                    selected = agent.model_tools(tools, "E003")
++                    self.assertEqual({item["name"] for item in selected}, agent.TOOL_NAMES)
++                    for item in selected:
++                        expected = deepcopy(schemas[item["name"]])
++                        if item["name"] in agent.EMPLOYEE_TOOLS:
++                            del expected["properties"]["employee_id"]
++                            expected["required"].remove("employee_id")
++                        self.assertEqual(item["parameters"], expected)
++                        self.assertEqual(item["description"], tools[item["name"]].description)
++                    bound = chat.bind_tools(selected)
++                    native = chat._prepare_request(messages, **bound.kwargs)["config"]
++                    declarations = {item.name: item for tool in native.tools for item in tool.function_declarations}
++                    prior = {item.name: item for tool in baseline.tools for item in tool.function_declarations}
++                    self.assertEqual(set(declarations), agent.TOOL_NAMES)
++                    self.assertIsNone(declarations["lookup_employee_profile"].parameters)
++                    for name, fields in (("check_pto_balance", {"start_date", "end_date"}),
++                                         ("draft_hr_email", {"subject", "body"})):
++                        self.assertEqual(set(declarations[name].parameters.properties), fields)
++                        self.assertEqual(set(declarations[name].parameters.required), fields)
++                    for name in agent.TOOL_NAMES - agent.EMPLOYEE_TOOLS:
++                        self.assertEqual(declarations[name].model_dump(), prior[name].model_dump())
++                    unselected = chat.bind_tools(agent.model_tools(tools, None))
++                    self.assertEqual(chat._prepare_request(messages, **unselected.kwargs)["config"].tools, baseline.tools)
++                    checker = chat.bind(response_mime_type="application/json", response_json_schema=agent.CHECK_SCHEMA)
++                    self.assertIsNone(chat._prepare_request(messages, **checker.kwargs)["config"].tools)
++                    self.assertEqual({name: tool.args_schema for name, tool in tools.items()}, schemas)
++                    for name in agent.EMPLOYEE_TOOLS:
++                        self.assertIn("employee_id", tools[name].args_schema["required"])
++                finally:
++                    chat.client.close()
++
+     def test_document_requests_are_single_text_in_order_on_one_client(self):
+         opened = MagicMock()
+         api = opened.__enter__.return_value

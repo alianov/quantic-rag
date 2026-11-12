@@ -1,0 +1,78 @@
+{
+  "provider_calls": 0,
+  "database_calls": 0,
+  "production_edits": 0,
+  "source_sha256": "ec5faba55fb011cda02d103eaf7f920257c827267106e5ab2fe40a321dba5c9a",
+  "records": [
+    {
+      "case": "advertisement",
+      "mode": "advertisement",
+      "returncode": 0,
+      "source_sha256": "ec5faba55fb011cda02d103eaf7f920257c827267106e5ab2fe40a321dba5c9a",
+      "outcome": "clean_tests_pass"
+    },
+    {
+      "case": "identity",
+      "mode": "identity",
+      "returncode": 0,
+      "source_sha256": "ec5faba55fb011cda02d103eaf7f920257c827267106e5ab2fe40a321dba5c9a",
+      "outcome": "clean_tests_pass"
+    },
+    {
+      "case": "budget",
+      "mode": "budget",
+      "returncode": 0,
+      "source_sha256": "ec5faba55fb011cda02d103eaf7f920257c827267106e5ab2fe40a321dba5c9a",
+      "outcome": "clean_tests_pass"
+    },
+    {
+      "case": "advertisement-seed-shallow-copy",
+      "mode": "advertisement",
+      "returncode": 1,
+      "source_sha256": "5dcb286a4f37195cc94b50b6530d712bf09103f9b3afcfd68e9948e34711550b",
+      "outcome": "project_tests_detect_mutation"
+    },
+    {
+      "case": "advertisement-native-17",
+      "mode": "advertisement",
+      "returncode": 1,
+      "source_sha256": "26c5bec42c8c3ac37a2f29766f5de86970058af2ae8679e4f86d8e4139eeb473",
+      "outcome": "project_tests_detect_mutation"
+    },
+    {
+      "case": "identity-seed-always-overwrite",
+      "mode": "identity",
+      "returncode": 1,
+      "source_sha256": "807406fd234fb16dc9618649ff670e11fe71f14eeccfb19a27e12c56ea0383a6",
+      "outcome": "project_tests_detect_mutation"
+    },
+    {
+      "case": "identity-seed-mutate-model-call",
+      "mode": "identity",
+      "returncode": 1,
+      "source_sha256": "ce0ff54438f662f3622010c6983ba19c0202504e783519f8b7c36b947e1f0fec",
+      "outcome": "project_tests_detect_mutation"
+    },
+    {
+      "case": "budget-seed-reset-on-omission",
+      "mode": "budget",
+      "returncode": 1,
+      "source_sha256": "6285d24dd4c6e599f1365dc37e7c0a07b073247cd58cb45ff9291bdb1f9a7dca",
+      "outcome": "project_tests_detect_mutation"
+    },
+    {
+      "case": "budget-seed-quota-gate",
+      "mode": "budget",
+      "returncode": 1,
+      "source_sha256": "cc3188e4e4e655816c7143f670c01074f7a1fe6a35f71728904948279388d1cf",
+      "outcome": "project_tests_detect_mutation"
+    },
+    {
+      "case": "budget-seed-longer-deadline",
+      "mode": "budget",
+      "returncode": 1,
+      "source_sha256": "c7d517b962d2c140942559db50d7d77a93355e719b21bfd9283465fb9a5007f8",
+      "outcome": "project_tests_detect_mutation"
+    }
+  ]
+}

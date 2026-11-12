@@ -1,0 +1,11 @@
+--- quantic/agent.py
++++ quantic/agent.py
+@@ -370,7 +370,7 @@
+                         if name not in tools or not isinstance(arguments, dict):
+                             return response("unavailable", "The requested operation is unavailable. Please rephrase your question.", trace)
+                         if name in EMPLOYEE_TOOLS and employee_id is not None and "employee_id" not in arguments:
+-                            arguments = {**arguments, "employee_id": employee_id}
++                            arguments = None
+                         if name in EMPLOYEE_TOOLS and (employee_id is None or arguments.get("employee_id") != employee_id):
+                             return response("clarification", "Please select the employee this request concerns.", trace)
+                         calls += 1

@@ -1,0 +1,11 @@
+--- quantic/agent.py
++++ quantic/agent.py
+@@ -151,7 +151,7 @@
+         if employee_id is not None and tool.name in EMPLOYEE_TOOLS:
+             schema["properties"].pop("employee_id", None)
+             schema["required"] = [name for name in schema.get("required", []) if name != "employee_id"]
+-        advertised.append({"name": tool.name, "description": tool.description, "parameters": schema})
++        advertised.append({"name": tool.name, "description": tool.description, "XXparametersXX": schema})
+     return advertised
+ 
+ 

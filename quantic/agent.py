@@ -1,5 +1,6 @@
 """One bounded LangChain function-calling loop, executing actual MCP tools."""
 import asyncio
+from copy import deepcopy
 from contextlib import asynccontextmanager
 import json
 import os
@@ -86,6 +87,9 @@ Never put employee identity, status, balances, personal conclusions, missing con
 capabilities in policy_claims. Put employee-specific facts/calculations in record_claims with the relevant
 actually executed tool_name. Use only successful selected-employee results. Set include_app_limits when the
 app's limits matter; do not write capability prose in any text field. The application writes that note itself.
+For PTO guidance, actively include relevant check_pto_balance outcomes for service_days_at_start, ninety_day_wait_complete,
+business_days_notice versus required_business_days_notice, standard_notice_met and blackout_dates in named
+record_claims. Chargeable days are leave usage, not advance notice; pending approval is not missing context.
 Never write citation markers in text; the application attaches them only to policy claims. Use concise plain
 text and preserve the necessary supported answer. For ok leave answer empty and provide at least one policy
 claim. For clarification or unsupported, provide only answer, empty claim lists, empty evidence_gaps and include_app_limits=false.
@@ -138,6 +142,17 @@ def model_client():
         retries=2, request_timeout=45, max_tokens=2500, include_thoughts=False,
         thinking_config={"thinking_level": "MINIMAL"},
     )
+
+
+def model_tools(tools, employee_id):
+    advertised = []
+    for tool in tools.values():
+        schema = deepcopy(tool.args_schema)
+        if employee_id is not None and tool.name in EMPLOYEE_TOOLS:
+            schema["properties"].pop("employee_id", None)
+            schema["required"] = [name for name in schema.get("required", []) if name != "employee_id"]
+        advertised.append({"name": tool.name, "description": tool.description, "parameters": schema})
+    return advertised
 
 
 def tool_result(value):
@@ -313,7 +328,7 @@ async def answer(question, employee_id, history=None, *, model=None):
                         messages.append(cls(content=item["content"][:2000]))
                 messages.append(HumanMessage(content=question.strip()))
                 chat = model if model is not None else await asyncio.to_thread(model_client)
-                bound_model = chat.bind_tools(list(tools.values()))
+                bound_model = chat.bind_tools(model_tools(tools, employee_id))
                 calls = 0
                 while True:
                     message = await bound_model.ainvoke(messages)
@@ -354,6 +369,8 @@ async def answer(question, employee_id, history=None, *, model=None):
                         name, arguments = call["name"], call["args"]
                         if name not in tools or not isinstance(arguments, dict):
                             return response("unavailable", "The requested operation is unavailable. Please rephrase your question.", trace)
+                        if name in EMPLOYEE_TOOLS and employee_id is not None and "employee_id" not in arguments:
+                            arguments = {**arguments, "employee_id": employee_id}
                         if name in EMPLOYEE_TOOLS and (employee_id is None or arguments.get("employee_id") != employee_id):
                             return response("clarification", "Please select the employee this request concerns.", trace)
                         calls += 1

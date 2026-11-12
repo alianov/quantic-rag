@@ -1,0 +1,37 @@
+{
+  "base": "a25a1f4ded42e841fe3a49e55575badc41c2b805",
+  "snapshot": "/private/tmp/quantic-selected-context-snapshot-v1",
+  "manifest_sha256": "171c15585e1230462b3befc75d5d0558c98deffc492b77fe59ab672a5baf6906",
+  "manifest_inputs_verified": 557,
+  "unchanged_files": {
+    "quantic/web.py": "dc7e8825d216f332cd1f00de7e7f3b83f4524208c350b98b4bd0c6f127f965c8",
+    "quantic/auth.py": "44d35b4a9c1a2c3e482c8645df64c8c331aed432af11da68d2d6a0548d05c92e",
+    "quantic/usage.py": "c152510d1623e8099f2339070f7f00d604884825aeaba78c88aad9d858554432",
+    "quantic/config.py": "fb287bb622368ed5fead018b0ea5274ebfd04ecf87bfab596e36ea12989f4eb6",
+    "quantic/mcp_server.py": "3bf8c58317681de18d2438eca808eb8bae64359446895a32e40027bb8d4b3d49",
+    "quantic/tools.py": "369301816dc173a241b9808dddc33c74711a2403b1646934ecb618cba3640e33",
+    "quantic/retrieval.py": "2645fb0d1532443720967141481f21f1e77491444f0b0ce24e9a6ab068f823e9",
+    "compose.yaml": "483daefb9e6f9ab993a4e7a590c251578951f6ea158f85e19f153adcf145e215",
+    "requirements.txt": "450047fbee0fd563ef427becb263595f4f9263787c09edd54c3392447aad1a9f",
+    "evaluation/cases.json": "be689a32a48d5eb7d0b252d6443089f2e046257db6dd014a4725fd7e794a9494",
+    "mock_data/employees.json": "c1f1ceb6763ed0b2eaee8aff247b227197bd0696af4e102a2fa50a5e84368e2b",
+    "mock_data/holidays.json": "6d5ba3544399bfc161fc21f4d333a5900a6efedf604ec8aa87c00541045ec953",
+    "static/chat.js": "c228cad353daa0d5359069a7af3f292f217e39f3289d7c5d8877d44b933a7992",
+    "static/widget/anythingllm-chat-widget.min.js": "de7a20594df81ff1e5c6719aa2fac31d9f7201636a636e179b7142a427ba3376"
+  },
+  "unchanged_agent_functions": {
+    "mcp_tools": true,
+    "model_client": true,
+    "tool_result": true,
+    "response": true,
+    "exception_causes": true,
+    "final_payload": true,
+    "claim_text": true,
+    "render_checked": true,
+    "finish": true,
+    "health": true
+  },
+  "answer_change": "Only model_tools advertisement binding and missing-key employee_id copy before existing mismatch guard. Reservation/deadline/tool-budget/unknown_employee paths unchanged in feature diff.",
+  "native_schema_note": "lookup_employee_profile legitimately has parameters=None after employee_id removal; native SDK normalizes the empty object into no parameters. First probe harness assumed every declaration had parameters; its AttributeError was fixed only in temporary probe, product unchanged.",
+  "schema_refs": "No refs in actual five current MCP schemas; no compatibility claim for arbitrary future schemas."
+}

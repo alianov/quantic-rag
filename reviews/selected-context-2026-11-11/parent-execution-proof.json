@@ -1,0 +1,152 @@
+{
+  "provider_calls": 0,
+  "cases": [
+    {
+      "case": "omitted_selected_all_tools",
+      "status": "unsupported",
+      "executions": [
+        {
+          "name": "lookup_employee_profile",
+          "args": {
+            "employee_id": "E003"
+          }
+        },
+        {
+          "name": "check_pto_balance",
+          "args": {
+            "start_date": "2026-11-23",
+            "end_date": "2026-11-27",
+            "employee_id": "E003"
+          }
+        },
+        {
+          "name": "draft_hr_email",
+          "args": {
+            "subject": "Request",
+            "body": "Please review this request; not approved or sent.",
+            "employee_id": "E003"
+          }
+        }
+      ],
+      "raw_model_arguments_unchanged": true
+    },
+    {
+      "case": "explicit_wrong",
+      "status": "clarification",
+      "executions": [],
+      "raw_model_arguments_unchanged": true
+    },
+    {
+      "case": "explicit_null",
+      "status": "clarification",
+      "executions": [],
+      "raw_model_arguments_unchanged": true
+    },
+    {
+      "case": "no_selected_omitted",
+      "status": "clarification",
+      "executions": [],
+      "raw_model_arguments_unchanged": true
+    },
+    {
+      "case": "no_selected_explicit",
+      "status": "clarification",
+      "executions": [],
+      "raw_model_arguments_unchanged": true
+    },
+    {
+      "case": "unknown_selected",
+      "status": "clarification",
+      "executions": [
+        {
+          "name": "lookup_employee_profile",
+          "args": {
+            "employee_id": "E999"
+          }
+        }
+      ],
+      "raw_model_arguments_unchanged": true
+    },
+    {
+      "case": "missing_balance_business_fields",
+      "status": "unavailable",
+      "executions": [
+        {
+          "name": "check_pto_balance",
+          "args": {
+            "employee_id": "E003"
+          }
+        }
+      ],
+      "raw_model_arguments_unchanged": true
+    },
+    {
+      "case": "missing_draft_business_fields",
+      "status": "unavailable",
+      "executions": [
+        {
+          "name": "draft_hr_email",
+          "args": {
+            "employee_id": "E003"
+          }
+        }
+      ],
+      "raw_model_arguments_unchanged": true
+    },
+    {
+      "case": "eight_call_cap",
+      "status": "limit",
+      "executions": [
+        {
+          "name": "lookup_employee_profile",
+          "args": {
+            "employee_id": "E003"
+          }
+        },
+        {
+          "name": "lookup_employee_profile",
+          "args": {
+            "employee_id": "E003"
+          }
+        },
+        {
+          "name": "lookup_employee_profile",
+          "args": {
+            "employee_id": "E003"
+          }
+        },
+        {
+          "name": "lookup_employee_profile",
+          "args": {
+            "employee_id": "E003"
+          }
+        },
+        {
+          "name": "lookup_employee_profile",
+          "args": {
+            "employee_id": "E003"
+          }
+        },
+        {
+          "name": "lookup_employee_profile",
+          "args": {
+            "employee_id": "E003"
+          }
+        },
+        {
+          "name": "lookup_employee_profile",
+          "args": {
+            "employee_id": "E003"
+          }
+        },
+        {
+          "name": "lookup_employee_profile",
+          "args": {
+            "employee_id": "E003"
+          }
+        }
+      ],
+      "raw_model_arguments_unchanged": true
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+[11/12/26 04:14:25] INFO     Starting MCP server 'Quantic HR'   transport.py:241
+                             with transport 'stdio'                             
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+  + Exception Group Traceback (most recent call last):
+  |   File "/probe/probe_native_mcp.py", line 63, in <module>
+  |     asyncio.run(main())
+  |     ~~~~~~~~~~~^^^^^^^^
+  |   File "/usr/local/lib/python3.13/asyncio/runners.py", line 196, in run
+  |     return runner.run(main)
+  |            ~~~~~~~~~~^^^^^^
+  |   File "/usr/local/lib/python3.13/asyncio/runners.py", line 119, in run
+  |     return self._loop.run_until_complete(task)
+  |            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  |   File "/usr/local/lib/python3.13/asyncio/base_events.py", line 726, in run_until_complete
+  |     return future.result()
+  |            ~~~~~~~~~~~~~^^
+  |   File "/probe/probe_native_mcp.py", line 9, in main
+  |     async with agent.mcp_tools() as tools:
+  |                ~~~~~~~~~~~~~~~^^
+  |   File "/usr/local/lib/python3.13/contextlib.py", line 235, in __aexit__
+  |     await self.gen.athrow(value)
+  |   File "/workspace/quantic/agent.py", line 131, in mcp_tools
+  |     async with client.session("hr") as session:
+  |                ~~~~~~~~~~~~~~^^^^^^
+  |   File "/usr/local/lib/python3.13/contextlib.py", line 235, in __aexit__
+  |     await self.gen.athrow(value)
+  |   File "/usr/local/lib/python3.13/site-packages/langchain_mcp_adapters/client.py", line 159, in session
+  |     async with create_session(
+  |                ~~~~~~~~~~~~~~^
+  |         self.connections[server_name], mcp_callbacks=mcp_callbacks
+  |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |     ) as session:
+  |     ^
+  |   File "/usr/local/lib/python3.13/contextlib.py", line 235, in __aexit__
+  |     await self.gen.athrow(value)
+  |   File "/usr/local/lib/python3.13/site-packages/langchain_mcp_adapters/sessions.py", line 464, in create_session
+  |     async with _create_stdio_session(**params) as session:
+  |                ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  |   File "/usr/local/lib/python3.13/contextlib.py", line 235, in __aexit__
+  |     await self.gen.athrow(value)
+  |   File "/usr/local/lib/python3.13/site-packages/langchain_mcp_adapters/sessions.py", line 268, in _create_stdio_session
+  |     stdio_client(server_params) as (read, write),
+  |     ~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  |   File "/usr/local/lib/python3.13/contextlib.py", line 235, in __aexit__
+  |     await self.gen.athrow(value)
+  |   File "/usr/local/lib/python3.13/site-packages/mcp/client/stdio/__init__.py", line 183, in stdio_client
+  |     anyio.create_task_group() as tg,
+  |     ~~~~~~~~~~~~~~~~~~~~~~~^^
+  |   File "/usr/local/lib/python3.13/site-packages/anyio/_backends/_asyncio.py", line 871, in __aexit__
+  |     raise BaseExceptionGroup(
+  |         "unhandled errors in a TaskGroup", self._exceptions
+  |     ) from None
+  | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+  +-+---------------- 1 ----------------
+    | Exception Group Traceback (most recent call last):
+    |   File "/usr/local/lib/python3.13/site-packages/mcp/client/stdio/__init__.py", line 189, in stdio_client
+    |     yield read_stream, write_stream
+    |   File "/usr/local/lib/python3.13/site-packages/langchain_mcp_adapters/sessions.py", line 269, in _create_stdio_session
+    |     ClientSession(read, write, **(session_kwargs or {})) as session,
+    |     ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/usr/local/lib/python3.13/site-packages/mcp/shared/session.py", line 238, in __aexit__
+    |     return await self._task_group.__aexit__(exc_type, exc_val, exc_tb)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/usr/local/lib/python3.13/site-packages/anyio/_backends/_asyncio.py", line 871, in __aexit__
+    |     raise BaseExceptionGroup(
+    |         "unhandled errors in a TaskGroup", self._exceptions
+    |     ) from None
+    | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+    +-+---------------- 1 ----------------
+      | Traceback (most recent call last):
+      |   File "/usr/local/lib/python3.13/site-packages/langchain_mcp_adapters/sessions.py", line 271, in _create_stdio_session
+      |     yield session
+      |   File "/usr/local/lib/python3.13/site-packages/langchain_mcp_adapters/sessions.py", line 465, in create_session
+      |     yield session
+      |   File "/usr/local/lib/python3.13/site-packages/langchain_mcp_adapters/client.py", line 164, in session
+      |     yield session
+      |   File "/workspace/quantic/agent.py", line 135, in mcp_tools
+      |     yield {tool.name: tool for tool in tools}
+      |   File "/probe/probe_native_mcp.py", line 33, in main
+      |     native_full[mode]={d.name:d.parameters.model_dump(mode='json',exclude_none=True) for d in declarations}
+      |                               ^^^^^^^^^^^^^^^^^^^^^^^
+      | AttributeError: 'NoneType' object has no attribute 'model_dump'
+      +------------------------------------

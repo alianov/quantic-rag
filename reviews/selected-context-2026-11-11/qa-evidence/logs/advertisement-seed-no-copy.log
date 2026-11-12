@@ -1,0 +1,122 @@
+{"source_sha256": "5ca9e99419d8cac4da4de3fb5593080e32798f53c66a80e3fff6bae127b9736d", "test_ids": ["test_agent.AgentTests.test_request_draft_check_receives_profile_balance_and_unsent_draft_results", "test_vertex.VertexEmbeddingTests.test_native_selected_employee_tools_keep_other_arguments_and_public_schemas"]}
+test_request_draft_check_receives_profile_balance_and_unsent_draft_results (test_agent.AgentTests.test_request_draft_check_receives_profile_balance_and_unsent_draft_results) ... ok
+test_native_selected_employee_tools_keep_other_arguments_and_public_schemas (test_vertex.VertexEmbeddingTests.test_native_selected_employee_tools_keep_other_arguments_and_public_schemas) ... [11/12/26 04:19:19] INFO     Starting MCP server 'Quantic HR'   transport.py:241
+                             with transport 'stdio'                             
+Both GOOGLE_API_KEY and GEMINI_API_KEY are set. Using GOOGLE_API_KEY.
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+ERROR
+
+======================================================================
+ERROR: test_native_selected_employee_tools_keep_other_arguments_and_public_schemas (test_vertex.VertexEmbeddingTests.test_native_selected_employee_tools_keep_other_arguments_and_public_schemas)
+----------------------------------------------------------------------
+  + Exception Group Traceback (most recent call last):
+  |   File "/usr/local/lib/python3.13/asyncio/runners.py", line 119, in run
+  |     return self._loop.run_until_complete(task)
+  |            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  |   File "/usr/local/lib/python3.13/asyncio/base_events.py", line 726, in run_until_complete
+  |     return future.result()
+  |            ~~~~~~~~~~~~~^^
+  |   File "/workspace/tests/test_vertex.py", line 124, in test_native_selected_employee_tools_keep_other_arguments_and_public_schemas
+  |     async with agent.mcp_tools() as tools:
+  |                ~~~~~~~~~~~~~~~^^
+  |   File "/usr/local/lib/python3.13/contextlib.py", line 235, in __aexit__
+  |     await self.gen.athrow(value)
+  |   File "/workspace/quantic/agent.py", line 131, in mcp_tools
+  |     async with client.session("hr") as session:
+  |                ~~~~~~~~~~~~~~^^^^^^
+  |   File "/usr/local/lib/python3.13/contextlib.py", line 235, in __aexit__
+  |     await self.gen.athrow(value)
+  |   File "/usr/local/lib/python3.13/site-packages/langchain_mcp_adapters/client.py", line 159, in session
+  |     async with create_session(
+  |                ~~~~~~~~~~~~~~^
+  |         self.connections[server_name], mcp_callbacks=mcp_callbacks
+  |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |     ) as session:
+  |     ^
+  |   File "/usr/local/lib/python3.13/contextlib.py", line 235, in __aexit__
+  |     await self.gen.athrow(value)
+  |   File "/usr/local/lib/python3.13/site-packages/langchain_mcp_adapters/sessions.py", line 464, in create_session
+  |     async with _create_stdio_session(**params) as session:
+  |                ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  |   File "/usr/local/lib/python3.13/contextlib.py", line 235, in __aexit__
+  |     await self.gen.athrow(value)
+  |   File "/usr/local/lib/python3.13/site-packages/langchain_mcp_adapters/sessions.py", line 268, in _create_stdio_session
+  |     stdio_client(server_params) as (read, write),
+  |     ~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  |   File "/usr/local/lib/python3.13/contextlib.py", line 235, in __aexit__
+  |     await self.gen.athrow(value)
+  |   File "/usr/local/lib/python3.13/site-packages/mcp/client/stdio/__init__.py", line 183, in stdio_client
+  |     anyio.create_task_group() as tg,
+  |     ~~~~~~~~~~~~~~~~~~~~~~~^^
+  |   File "/usr/local/lib/python3.13/site-packages/anyio/_backends/_asyncio.py", line 871, in __aexit__
+  |     raise BaseExceptionGroup(
+  |         "unhandled errors in a TaskGroup", self._exceptions
+  |     ) from None
+  | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+  +-+---------------- 1 ----------------
+    | Exception Group Traceback (most recent call last):
+    |   File "/usr/local/lib/python3.13/site-packages/mcp/client/stdio/__init__.py", line 189, in stdio_client
+    |     yield read_stream, write_stream
+    |   File "/usr/local/lib/python3.13/site-packages/langchain_mcp_adapters/sessions.py", line 269, in _create_stdio_session
+    |     ClientSession(read, write, **(session_kwargs or {})) as session,
+    |     ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/usr/local/lib/python3.13/site-packages/mcp/shared/session.py", line 238, in __aexit__
+    |     return await self._task_group.__aexit__(exc_type, exc_val, exc_tb)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/usr/local/lib/python3.13/site-packages/anyio/_backends/_asyncio.py", line 871, in __aexit__
+    |     raise BaseExceptionGroup(
+    |         "unhandled errors in a TaskGroup", self._exceptions
+    |     ) from None
+    | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+    +-+---------------- 1 ----------------
+      | Traceback (most recent call last):
+      |   File "/usr/local/lib/python3.13/site-packages/langchain_mcp_adapters/sessions.py", line 271, in _create_stdio_session
+      |     yield session
+      |   File "/usr/local/lib/python3.13/site-packages/langchain_mcp_adapters/sessions.py", line 465, in create_session
+      |     yield session
+      |   File "/usr/local/lib/python3.13/site-packages/langchain_mcp_adapters/client.py", line 164, in session
+      |     yield session
+      |   File "/workspace/quantic/agent.py", line 135, in mcp_tools
+      |     yield {tool.name: tool for tool in tools}
+      |   File "/workspace/tests/test_vertex.py", line 155, in test_native_selected_employee_tools_keep_other_arguments_and_public_schemas
+      |     self.assertEqual(chat._prepare_request(messages, **unselected.kwargs)["config"].tools, baseline.tools)
+      |     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      | AssertionError: Lists differ: [Tool[1141 chars]file'
+      |     ),
+      |     FunctionDeclaration(
+      |       de[1115 chars] ]
+      | )] != [Tool[1141 chars]file',
+      |       parameters=Schema(
+      |         proper[1583 chars] ]
+      | )]
+      | 
+      | First differing element 0:
+      | Tool([1140 chars]file'
+      |     ),
+      |     FunctionDeclaration(
+      |       de[1114 chars]  ]
+      | )
+      | Tool([1140 chars]file',
+      |       parameters=Schema(
+      |         proper[1582 chars]  ]
+      | )
+      | 
+      | Diff is 3061 characters long. Set self.maxDiff to None to see it.
+      +------------------------------------
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.945s
+
+FAILED (errors=1)

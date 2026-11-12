@@ -48,10 +48,16 @@ returned an uncited paragraph in Q20 and attached a policy citation to an app
 limitation in Q24. The [fourth targeted rerun](evaluation/results/targeted-eight-2026-11-11-ed39cad/summary.md)
 on `ed39cad` passed **6/8**. Q15 omitted the missing contractor agreement and HR
 referral; Q20 received an upstream Google 504. Its raw record remains unchanged.
-The follow-up adds a separate missing-context field to the existing evidence
-check, with a code-written People Operations referral. It does not add a model
-call. Policy citations, named synthetic tool attribution and app-limits notes
-still have separate rendering. A fresh eight-case rerun must establish acceptance.
+The [fifth targeted rerun](evaluation/results/targeted-eight-2026-11-11-a25a1f4/summary.md)
+on `a25a1f4` passed **6/8**. The missing-agreement referral now passes. Q11 omitted
+personal waiting-period and blackout outcomes; Q25 asked for an employee despite
+a valid selection and never prepared the draft. Both failures remain in the raw record.
+
+The follow-up binds omitted employee-tool identity to the trusted selection,
+while keeping explicit conflicting IDs blocked. It also asks the existing
+checker to retain the actual PTO flags in its guidance. The five MCP tools and
+public schemas, eight-call limit, 60-second deadline and single evidence check
+remain in place. A fresh targeted rerun must establish acceptance.
 
 The widget uses server-sent events: a safe progress message appears as soon as
 the request is validated and the conversation is locked. The verified answer and

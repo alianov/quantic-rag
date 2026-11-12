@@ -1,0 +1,44 @@
+[11/12/26 04:20:44] WARNING  Invalid arguments for tool           server.py:1403
+                             'check_pto_balance': [{'type':                     
+                             'missing_argument', 'loc':                         
+                             ('start_date',), 'msg': 'Missing                   
+                             required argument', 'input':                       
+                             {'employee_id': 'E003'}}, {'type':                 
+                             'missing_argument', 'loc':                         
+                             ('end_date',), 'msg': 'Missing                     
+                             required argument', 'input':                       
+                             {'employee_id': 'E003'}}]                          
+                    WARNING  Invalid arguments for tool           server.py:1403
+                             'draft_hr_email': [{'type':                        
+                             'missing_argument', 'loc':                         
+                             ('subject',), 'msg': 'Missing                      
+                             required argument', 'input':                       
+                             {'employee_id': 'E003'}}, {'type':                 
+                             'missing_argument', 'loc':                         
+                             ('body',), 'msg': 'Missing required                
+                             argument', 'input': {'employee_id':                
+                             'E003'}}]                                          
+{
+  "checks": [
+    {
+      "tool": "check_pto_balance",
+      "missing_parameters": [
+        "end_date",
+        "start_date"
+      ],
+      "rejected": true
+    },
+    {
+      "tool": "draft_hr_email",
+      "missing_parameters": [
+        "body",
+        "subject"
+      ],
+      "rejected": true
+    }
+  ],
+  "balance_body_calls": 0,
+  "draft_body_calls": 0,
+  "provider_calls": 0,
+  "database_calls": 0
+}

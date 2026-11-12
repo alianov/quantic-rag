@@ -1,0 +1,25 @@
+test_request_draft_check_receives_profile_balance_and_unsent_draft_results (test_agent.AgentTests.test_request_draft_check_receives_profile_balance_and_unsent_draft_results) ... {"source_sha256": "3f73a299d0cd5c7db0cdd41bad677651116b7e5bcba588867a61d4d266551ef7", "test_ids": ["test_agent.AgentTests.test_request_draft_check_receives_profile_balance_and_unsent_draft_results", "test_vertex.VertexEmbeddingTests.test_native_selected_employee_tools_keep_other_arguments_and_public_schemas"]}
+FAIL
+
+======================================================================
+FAIL: test_request_draft_check_receives_profile_balance_and_unsent_draft_results (test_agent.AgentTests.test_request_draft_check_receives_profile_balance_and_unsent_draft_results)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/asyncio/runners.py", line 119, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/local/lib/python3.13/asyncio/base_events.py", line 726, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "/workspace/tests/test_agent.py", line 266, in test_request_draft_check_receives_profile_balance_and_unsent_draft_results
+    self.assertEqual(result["status"], "ok")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'unavailable' != 'ok'
+- unavailable
++ ok
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.004s
+
+FAILED (failures=1)
