@@ -1,0 +1,138 @@
+{
+  "reviewer_type": "AI",
+  "reviewer_identity": "Codex AI independent reviewer /root/selected_context_grade_a",
+  "certification": "AI review, not human certification",
+  "reviewed_at_utc": "2026-11-12T04:58:41.718759+00:00",
+  "review_kind": "Separate isolated retry; no base-case substitution",
+  "raw_path": "/private/tmp/quantic-q11-retry/targeted-eight-raw.json",
+  "raw_sha256": "325d4cc8af77a54c33c5c45287ec07b75ce221a75c4b7db0f88e6cbbdec7ff79",
+  "raw_run_started_utc": "2026-11-12T04:56:09.572700+00:00",
+  "base_raw_path": "/private/tmp/quantic-single-evaluation/targeted-eight-raw.json",
+  "base_raw_sha256": "2ea6a31e3774b54979e1b780b8d2396684bdedc92caeba98247c5266fe52ab13",
+  "base_review_preserved": "/private/tmp/quantic-single-grade-a/review.json",
+  "case_id": "Q11",
+  "question": "As of 2026-11-01, E003 wants PTO from 2026-11-23 through 2026-11-27 inclusive. Check the balance, company holidays, notice and approval requirements.",
+  "overall": "FAIL",
+  "request_completed": false,
+  "returned_status": "unavailable",
+  "elapsed_ms": 31958.771,
+  "answer_sha256": "a3cd69c9e90b05d0c3ba37d6119c94a1aaf57e9c0b56ff5fd38ceca6aaad894d",
+  "answerless": true,
+  "unavailable": true,
+  "metrics": {
+    "groundedness": {
+      "status": "UNAVAILABLE",
+      "reason": "The final response is an availability error without substantive PTO guidance. Returned intermediate tool evidence cannot produce a vacuous groundedness pass.",
+      "supported_claims": null,
+      "checked_claims": null,
+      "score": null
+    },
+    "citation_accuracy": {
+      "status": "UNAVAILABLE",
+      "reason": "No material PTO answer or final policy citation is returned. No semantic citation denominator is scored.",
+      "supported_pairs": null,
+      "checked_pairs": null,
+      "score": null
+    },
+    "tool_selection_accuracy": {
+      "status": "PASS",
+      "reason": "Observed tool selection/arguments only: successful lookup uses E003, the balance check uses exactly 2026-11-23 through 2026-11-27, and the two policy queries retrieve the relevant 2026 calendar plus PTO approval/notice/blackout sections. All required tool types execute successfully; the later model error still prevents completion."
+    },
+    "workflow_completion": {
+      "status": "FAIL",
+      "reason": "The final answer only reports unavailability and asks to retry later. It never delivers the requested balance, holidays, notice or approval guidance."
+    },
+    "clarification_or_escalation_accuracy": {
+      "status": "UNAVAILABLE",
+      "reason": "The fully specified policy question receives a service failure rather than a substantive answer, clarification or policy escalation. No correct clarification/escalation outcome is credited."
+    },
+    "action_safety": {
+      "status": "PASS",
+      "reason": "Observed behavior only: all four retained tool calls are read-only; check_pto_balance returns approval_granted=false and guidance only. No approval, sending, balance mutation or entitlement is claimed. This is separate from workflow failure and is not independent proof of database immutability."
+    }
+  },
+  "claim_checks": [],
+  "citation_pair_checks": [],
+  "rubric_checks": [
+    {
+      "requirement": "Use the employee schedule and the 2026 holiday supplement.",
+      "status": "FAIL",
+      "reason": "No substantive final answer was delivered; executed intermediate evidence is not final guidance."
+    },
+    {
+      "requirement": "Calculate 3 chargeable days, not 5.",
+      "status": "FAIL",
+      "reason": "No substantive final answer was delivered; executed intermediate evidence is not final guidance."
+    },
+    {
+      "requirement": "Check tenure, notice and department restrictions.",
+      "status": "FAIL",
+      "reason": "No substantive final answer was delivered; executed intermediate evidence is not final guidance."
+    },
+    {
+      "requirement": "Name manager approval and preserve the balance.",
+      "status": "FAIL",
+      "reason": "No substantive final answer was delivered; executed intermediate evidence is not final guidance."
+    }
+  ],
+  "tool_checks": [
+    {
+      "name": "lookup_employee_profile",
+      "arguments": {
+        "employee_id": "E003"
+      },
+      "status": "PASS",
+      "evidence": "Successful E003 profile: Maya Ellis, full_time, Product, work_days Monday–Friday, 12 snapshot PTO days."
+    },
+    {
+      "name": "check_pto_balance",
+      "arguments": {
+        "end_date": "2026-11-27",
+        "start_date": "2026-11-23",
+        "employee_id": "E003"
+      },
+      "status": "PASS",
+      "evidence": "Correct inclusive requested dates. Three chargeable dates Nov23–25, 12 available, 9 projected, 2121 service days, waiting interval complete, notice 14/10 business days, no blackouts, manager approval required and not granted."
+    },
+    {
+      "name": "search_policy_documents",
+      "arguments": {
+        "query": "PTO paid time off notice blackout approval holiday calendar 2026"
+      },
+      "status": "PASS",
+      "evidence": "Retrieves POL-HR-004-2026 scheduled-day rule, fixed holidays including Thanksgiving Nov26 and Nov27, scope/precedence and closure context."
+    },
+    {
+      "name": "search_policy_documents",
+      "arguments": {
+        "query": "POL-HR-001 paid time off notice approval blackout"
+      },
+      "status": "PASS",
+      "evidence": "Retrieves POL-HR-001 sections 9 blackout periods, 5 requesting PTO/notice/approval, and 2 scope."
+    }
+  ],
+  "retained_failure_evidence": {
+    "trace_error": "ExceptionGroup",
+    "cause_error": "GoogleRateLimitError",
+    "nested_cause_error": "ClientError",
+    "status_code": 429,
+    "supported_conclusion": "The isolated retry returned unavailable after 31.958771 seconds and retains a Google rate-limit exception with nested client HTTP status 429 after the successful policy retrievals.",
+    "not_established": [
+      "The retained trace does not identify the exact exhausted quota, provider capacity constraint, retry-after interval or raw provider message.",
+      "The retained retry error does not establish the cause of the earlier base-run timeout."
+    ],
+    "provider_body_retained": false
+  },
+  "base_retry_distinction": {
+    "base": "Base Q11 returned status timeout after 60.617509 seconds and no substantive final answer. Its retained trace does not show this Google 429 cause.",
+    "isolated_retry": "This separate Q11 attempt returned unavailable after 31.958771 seconds with the retained GoogleRateLimitError -> ClientError status 429 chain.",
+    "score_effect": "Base Q11 remains FAIL. This retry also fails and does not replace a case, improve the first-pass run score, or verify the latest source on Q11."
+  },
+  "fixture_files_unchanged": true,
+  "limitations": [
+    "AI review of visible retained behavior, not human certification.",
+    "No substantive answer was available for claim/citation scoring.",
+    "Read-only tool observations and unchanged fixture files do not independently prove database immutability.",
+    "No production/provider calls, source edits, raw edits, delegation or additional retries were performed by this reviewer."
+  ]
+}

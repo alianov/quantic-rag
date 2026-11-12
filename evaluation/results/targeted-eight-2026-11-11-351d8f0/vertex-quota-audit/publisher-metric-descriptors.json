@@ -1,0 +1,373 @@
+{
+  "metricDescriptors": [
+    {
+      "labels": [
+        {
+          "key": "type",
+          "description": "Type of character (input/output)."
+        },
+        {
+          "key": "request_type",
+          "description": "Type of request (dedicated/shared)."
+        },
+        {
+          "key": "shared_request_type",
+          "description": "The breakdown of shared requests, such as priority/flex/standard."
+        },
+        {
+          "key": "accounting_resource",
+          "description": "The identifier of the GCP project/folder/org to which quota is accounted to. Available for Provisioned Throughput only."
+        },
+        {
+          "key": "modality",
+          "description": "Modality of the characters."
+        }
+      ],
+      "displayName": "Character count",
+      "type": "aiplatform.googleapis.com/publisher/online_serving/character_count",
+      "monitoredResourceTypes": [
+        "aiplatform.googleapis.com/PublisherModel"
+      ]
+    },
+    {
+      "labels": [
+        {
+          "key": "type",
+          "description": "Type of character (input/output)."
+        },
+        {
+          "key": "request_type",
+          "description": "Type of request (dedicated/shared)."
+        },
+        {
+          "key": "shared_request_type",
+          "description": "The breakdown of shared requests, such as priority/flex/standard."
+        },
+        {
+          "key": "accounting_resource",
+          "description": "The identifier of the GCP project/folder/org to which quota is accounted to. Available for Provisioned Throughput only."
+        },
+        {
+          "key": "modality",
+          "description": "Modality of the input/output characters."
+        }
+      ],
+      "displayName": "Characters",
+      "type": "aiplatform.googleapis.com/publisher/online_serving/characters",
+      "monitoredResourceTypes": [
+        "aiplatform.googleapis.com/PublisherModel"
+      ]
+    },
+    {
+      "labels": [
+        {
+          "key": "request_type",
+          "description": "Type of request (dedicated/shared)."
+        },
+        {
+          "key": "shared_request_type",
+          "description": "The breakdown of shared requests, such as priority/flex/standard."
+        },
+        {
+          "key": "accounting_resource",
+          "description": "The identifier of the GCP project/folder/org to which quota is accounted to. Available for Provisioned Throughput only."
+        },
+        {
+          "key": "modality",
+          "description": "Modality of the consumed characters."
+        }
+      ],
+      "displayName": "Character Throughput",
+      "type": "aiplatform.googleapis.com/publisher/online_serving/consumed_throughput",
+      "monitoredResourceTypes": [
+        "aiplatform.googleapis.com/PublisherModel"
+      ]
+    },
+    {
+      "labels": [
+        {
+          "key": "request_type",
+          "description": "Type of request (dedicated/shared)."
+        },
+        {
+          "key": "shared_request_type",
+          "description": "The breakdown of shared requests, such as priority/flex/standard."
+        },
+        {
+          "key": "accounting_resource",
+          "description": "The identifier of the GCP project/folder/org to which quota is accounted to. Available for Provisioned Throughput only."
+        },
+        {
+          "key": "modality",
+          "description": "Modality of the consumed tokens."
+        }
+      ],
+      "displayName": "Token Throughput",
+      "type": "aiplatform.googleapis.com/publisher/online_serving/consumed_token_throughput",
+      "monitoredResourceTypes": [
+        "aiplatform.googleapis.com/PublisherModel"
+      ]
+    },
+    {
+      "displayName": "Limit (characters per second)",
+      "type": "aiplatform.googleapis.com/publisher/online_serving/dedicated_character_limit",
+      "monitoredResourceTypes": [
+        "aiplatform.googleapis.com/PublisherModel"
+      ]
+    },
+    {
+      "labels": [
+        {
+          "key": "accounting_resource",
+          "description": "The identifier of the GCP project/folder/org to which quota is accounted to. Available for Provisioned Throughput only."
+        }
+      ],
+      "displayName": "Project Max Limit (characters per second)",
+      "type": "aiplatform.googleapis.com/publisher/online_serving/dedicated_character_project_max_limit",
+      "monitoredResourceTypes": [
+        "aiplatform.googleapis.com/PublisherModel"
+      ]
+    },
+    {
+      "displayName": "Limit (GSU)",
+      "type": "aiplatform.googleapis.com/publisher/online_serving/dedicated_gsu_limit",
+      "monitoredResourceTypes": [
+        "aiplatform.googleapis.com/PublisherModel"
+      ]
+    },
+    {
+      "labels": [
+        {
+          "key": "accounting_resource",
+          "description": "The identifier of the GCP project/folder/org to which quota is accounted to. Available for Provisioned Throughput only."
+        }
+      ],
+      "displayName": "Project Max Limit (GSU)",
+      "type": "aiplatform.googleapis.com/publisher/online_serving/dedicated_gsu_project_max_limit",
+      "monitoredResourceTypes": [
+        "aiplatform.googleapis.com/PublisherModel"
+      ]
+    },
+    {
+      "displayName": "Limit (tokens per second)",
+      "type": "aiplatform.googleapis.com/publisher/online_serving/dedicated_token_limit",
+      "monitoredResourceTypes": [
+        "aiplatform.googleapis.com/PublisherModel"
+      ]
+    },
+    {
+      "labels": [
+        {
+          "key": "accounting_resource",
+          "description": "The identifier of the GCP project/folder/org to which quota is accounted to. Available for Provisioned Throughput only."
+        }
+      ],
+      "displayName": "Project Max Limit (tokens per second)",
+      "type": "aiplatform.googleapis.com/publisher/online_serving/dedicated_token_project_max_limit",
+      "monitoredResourceTypes": [
+        "aiplatform.googleapis.com/PublisherModel"
+      ]
+    },
+    {
+      "labels": [
+        {
+          "key": "input_token_size",
+          "description": "The bucketized size of number of tokens in the prediction request."
+        },
+        {
+          "key": "output_token_size",
+          "description": "The bucketized size of number of tokens in the prediction response."
+        },
+        {
+          "key": "max_token_size",
+          "description": "The bucketized max size of number of tokens in the prediction request/response."
+        },
+        {
+          "key": "request_type",
+          "description": "The type of traffic of the request (dedicated/shared)."
+        },
+        {
+          "key": "shared_request_type",
+          "description": "The breakdown of shared requests, such as priority/flex/standard."
+        },
+        {
+          "key": "explicit_caching",
+          "description": "Whether the request uses explicit caching feature."
+        }
+      ],
+      "displayName": "First token latencies",
+      "type": "aiplatform.googleapis.com/publisher/online_serving/first_token_latencies",
+      "monitoredResourceTypes": [
+        "aiplatform.googleapis.com/PublisherModel"
+      ]
+    },
+    {
+      "labels": [
+        {
+          "key": "input_token_size",
+          "description": "The bucketized size of number of tokens in the prediction request."
+        },
+        {
+          "key": "output_token_size",
+          "description": "The bucketized size of number of tokens in the prediction response."
+        },
+        {
+          "key": "max_token_size",
+          "description": "The bucketized max size of number of tokens in the prediction request/response."
+        },
+        {
+          "key": "response_code",
+          "description": "Responce code of prediction request."
+        },
+        {
+          "key": "request_type",
+          "description": "The type of traffic of the request (dedicated/shared)."
+        },
+        {
+          "key": "shared_request_type",
+          "description": "The breakdown of shared requests, such as priority/flex/standard."
+        },
+        {
+          "key": "method",
+          "description": "The type of method of the request (RawPredict/StreamRawPredict/ChatCompletions/etc)."
+        },
+        {
+          "key": "error_category",
+          "description": "Response error category of the request (user/system/capacity)."
+        },
+        {
+          "key": "explicit_caching",
+          "description": "Whether the request uses explicit caching feature."
+        },
+        {
+          "key": "accounting_resource",
+          "description": "The identifier of the GCP project/folder/org to which quota is accounted to. Available for Provisioned Throughput only."
+        },
+        {
+          "key": "source",
+          "description": "The source/surface that the request is originated from. For global endpoint, this is 'global'; for us/eu multi-regional endpoint, this is 'us' or 'eu'; otherwise, this is the region where a request is served. The label can also have prefix, such as 'batch_', to indicate product breakdown."
+        }
+      ],
+      "displayName": "Model invocation count",
+      "type": "aiplatform.googleapis.com/publisher/online_serving/model_invocation_count",
+      "monitoredResourceTypes": [
+        "aiplatform.googleapis.com/PublisherModel"
+      ]
+    },
+    {
+      "labels": [
+        {
+          "key": "input_token_size",
+          "description": "The bucketized size of number of tokens in the prediction request."
+        },
+        {
+          "key": "output_token_size",
+          "description": "The bucketized size of number of tokens in the prediction response."
+        },
+        {
+          "key": "max_token_size",
+          "description": "The bucketized max size of number of tokens in the prediction request/response."
+        },
+        {
+          "key": "latency_type",
+          "description": "The type of latency for the prediction request (either model or overhead)."
+        },
+        {
+          "key": "request_type",
+          "description": "The type of traffic of the request (dedicated/shared)."
+        },
+        {
+          "key": "shared_request_type",
+          "description": "The breakdown of shared requests, such as priority/flex/standard."
+        },
+        {
+          "key": "explicit_caching",
+          "description": "Whether the request uses explicit caching feature."
+        },
+        {
+          "key": "source",
+          "description": "The source/surface that the request is originated from. For global endpoint, this is 'global'; for us/eu multi-regional endpoint, this is 'us' or 'eu'; otherwise, this is the region where a request is served. The label can also have prefix, such as 'batch_', to indicate product breakdown."
+        }
+      ],
+      "displayName": "Model invocation latencies",
+      "type": "aiplatform.googleapis.com/publisher/online_serving/model_invocation_latencies",
+      "monitoredResourceTypes": [
+        "aiplatform.googleapis.com/PublisherModel"
+      ]
+    },
+    {
+      "labels": [
+        {
+          "key": "max_token_size",
+          "description": "The bucketized max size of number of tokens in the prediction request/response."
+        },
+        {
+          "key": "type",
+          "description": "Type of token (input/output)."
+        },
+        {
+          "key": "request_type",
+          "description": "The type of traffic of the request (dedicated/shared)."
+        },
+        {
+          "key": "shared_request_type",
+          "description": "The breakdown of shared requests, such as priority/flex/standard."
+        },
+        {
+          "key": "explicit_caching",
+          "description": "Whether the request uses explicit caching feature."
+        },
+        {
+          "key": "accounting_resource",
+          "description": "The identifier of the GCP project/folder/org to which quota is accounted to. Available for Provisioned Throughput only."
+        },
+        {
+          "key": "modality",
+          "description": "Modality of the input/output tokens."
+        },
+        {
+          "key": "source",
+          "description": "The source/surface that the token consumption is originated from. For global endpoint, this is 'global'; for us/eu multi-regional endpoint, this is 'us' or 'eu'; otherwise, this is the region where a request is served. The label can also have prefix, such as 'batch_', to indicate product breakdown."
+        }
+      ],
+      "displayName": "Token count",
+      "type": "aiplatform.googleapis.com/publisher/online_serving/token_count",
+      "monitoredResourceTypes": [
+        "aiplatform.googleapis.com/PublisherModel"
+      ]
+    },
+    {
+      "labels": [
+        {
+          "key": "max_token_size",
+          "description": "The bucketized max size of number of tokens in the prediction request/response."
+        },
+        {
+          "key": "type",
+          "description": "Type of token (input/output)."
+        },
+        {
+          "key": "request_type",
+          "description": "The type of traffic of the request (dedicated/shared)."
+        },
+        {
+          "key": "shared_request_type",
+          "description": "The breakdown of shared requests, such as priority/flex/standard."
+        },
+        {
+          "key": "accounting_resource",
+          "description": "The identifier of the GCP project/folder/org to which quota is accounted to. Available for Provisioned Throughput only."
+        },
+        {
+          "key": "modality",
+          "description": "Modality of the input/output tokens."
+        }
+      ],
+      "displayName": "Tokens",
+      "type": "aiplatform.googleapis.com/publisher/online_serving/tokens",
+      "monitoredResourceTypes": [
+        "aiplatform.googleapis.com/PublisherModel"
+      ]
+    }
+  ]
+}

@@ -29,6 +29,14 @@ Live app: [rag-quantic.druim.io](https://rag-quantic.druim.io/).
 Sign-in uses Cloudflare Access; the owner configured the reviewer email allowlist.
 Policy sources appear below each chat answer, and the tool-call trace remains expandable.
 
+The [latest targeted rerun](evaluation/results/targeted-eight-2026-11-11-351d8f0/summary.md)
+on `351d8f0` passes **7/8** cases in separate AI reviews. Q11 hit the 60-second
+deadline; its one isolated retry failed with Google 429. It still needs a
+successful current-release live check before submission. The seven returned
+answers have 75/75 supported material claims and 30/30 supported citation pairs.
+All 132 exact-commit CI tests passed, including real database and MCP checks.
+These results are not human certification or a new 25/25 evaluation.
+
 The [11 November 25-case baseline](evaluation/results/rerun-2026-11-11-095a516/summary.md)
 ran on `095a516` and passed **17/25** cases in a separate AI semantic review.
 It completed **21/25** useful workflows; two requests were unavailable. These
@@ -59,13 +67,14 @@ the correct unsent draft, but Q20 hits the overall 60-second deadline and Q25
 adds a calendar citation that does not support its no-PTO-charge sentence.
 The separate one-case Q20 retry is retained alongside the complete run.
 
-Selected employee context is now supplied by the app when omitted from model
-arguments; explicit conflicting IDs remain blocked. The next follow-up requires
-one directly supporting section per checked policy claim, splitting claims across
-sections when needed. Native schema cardinality and a fail-closed renderer guard
-enforce the one-source shape. The five public MCP tools, eight-call limit,
-60-second deadline and single evidence check remain unchanged. Actual semantic
-support still requires a new live review; no8/8 or new25/25 is claimed.
+Selected employee context is supplied by the app when omitted from model
+arguments; explicit conflicting IDs remain blocked. Each checked policy claim
+requires one directly supporting section, with separate claims for different
+sections. Native schema cardinality and a fail-closed renderer enforce that
+shape; live semantic review checks whether the chosen section supports its text.
+The five public MCP tools, eight-call limit, 60-second deadline and single
+evidence check remain unchanged. Original failed runs and isolated retries
+remain available without substituting successful records.
 
 The widget uses server-sent events: a safe progress message appears as soon as
 the request is validated and the conversation is locked. The verified answer and

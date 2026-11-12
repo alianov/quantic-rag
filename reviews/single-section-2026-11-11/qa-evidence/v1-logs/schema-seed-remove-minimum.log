@@ -1,0 +1,23 @@
+test_native_checker_schema_keeps_tools_off_and_original_generation_unchanged (test_vertex.VertexSettingsTests.test_native_checker_schema_keeps_tools_off_and_original_generation_unchanged) ... {"source_sha256": "4bb9f96dbecba03cef4a4f0bbe89bed2b1a6b53816bbfd074769682817f8ce5e", "test_ids": ["test_vertex.VertexSettingsTests.test_native_checker_schema_keeps_tools_off_and_original_generation_unchanged"]}
+Both GOOGLE_API_KEY and GEMINI_API_KEY are set. Using GOOGLE_API_KEY.
+FAIL
+
+======================================================================
+FAIL: test_native_checker_schema_keeps_tools_off_and_original_generation_unchanged (test_vertex.VertexSettingsTests.test_native_checker_schema_keeps_tools_off_and_original_generation_unchanged)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/tests/test_vertex.py", line 111, in test_native_checker_schema_keeps_tools_off_and_original_generation_unchanged
+    self.assertEqual(source_ids, {"type": "array", "items": {"type": "string"},
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                  "minItems": 1, "maxItems": 1})
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'type': 'array', 'items': {'type': 'string'}, 'maxItems': 1} != {'type': 'array', 'items': {'type': 'string'}, 'minItems': 1, 'maxItems': 1}
+- {'items': {'type': 'string'}, 'maxItems': 1, 'type': 'array'}
++ {'items': {'type': 'string'}, 'maxItems': 1, 'minItems': 1, 'type': 'array'}
+?                                             +++++++++++++++
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.026s
+
+FAILED (failures=1)

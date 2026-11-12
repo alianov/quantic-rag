@@ -1,17 +1,23 @@
 # Deployment and handoff
 
-**Infrastructure is deployed; answer quality remains limited.** The latest full
-[25-case baseline](evaluation/results/rerun-2026-11-11-095a516/summary.md) ran on
-`095a516` on 11 November and passed 17/25 cases in a separate AI review, with
-21/25 useful completions. The later targeted runs passed 6/8, 6/8, 5/8, 6/8,
-6/8 and6/8. Raw results and each remaining error are retained in
-`evaluation/results/targeted-eight-2026-11-11-*`. The sixth run on `7483265`
-passes personal PTO eligibility and prepares a correct unsent draft, but Q20
-hits the 60-second deadline and Q25 adds one unsupported citation pair.
-The separate Q20 timeout retry is retained without replacing the failed record.
-That selected-context source is deployed with streaming feedback. The next
-single-section citation follow-up still needs review, exact-commit CI,
-deployment and a fresh live rerun. Older records remain historical evidence.
+**Coding, review and deployment are complete; one live case remains unverified.**
+Runtime source `351d8f0` passed all 132 exact-commit CI tests before deployment.
+The [latest targeted run](evaluation/results/targeted-eight-2026-11-11-351d8f0/summary.md)
+passes 7/8 cases in separate AI reviews. Q11 hit the 60-second deadline and its
+one isolated retry returned Google 429. Both failures remain recorded. Obtain
+a successful current-release Q11 result and review it before submission; the
+retained exception does not distinguish fixed quota from shared capacity.
+
+Streaming sends safe progress followed by the verified answer and Sources.
+The tool-call trace stays available. The normal chat counter was 50/50 on 2026-11-11 (Los Angeles)
+with a 50/day cap; both evaluation-only override processes exited. No cap,
+counter or configuration was reset or refunded. The final evidence commit
+retains the same runtime bytes as the evaluated source.
+
+The latest full [25-case baseline](evaluation/results/rerun-2026-11-11-095a516/summary.md)
+remains 17/25 on `095a516`; the other 17 cases were not rerun after these changes.
+Older targeted results and failures remain historical evidence. This is not
+human certification,8/8 acceptance or a new 25/25 result.
 
 App: https://rag-quantic.druim.io/ · Health: https://rag-quantic.druim.io/health
 

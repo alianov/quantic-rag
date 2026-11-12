@@ -1,0 +1,29 @@
+{
+  "tested_commit": "351d8f06224e82c1a0c9b4146e34dfa994cf5e43",
+  "case_ids": [
+    "Q11"
+  ],
+  "attempted_cases": 1,
+  "configured_model": "gemini-3.6-flash",
+  "served_model_version": "Not independently captured; configured alias only.",
+  "scope": "One isolated Q11 retry after the preserved 60-second deadline failure. Real deployed Vertex/MCP/pgvector, unchanged question/source/timeout. HTTP/Cloudflare/widget outside evaluator.",
+  "before_usage": {
+    "date": "2026-11-11",
+    "used": 50,
+    "limit": 50
+  },
+  "after_usage": {
+    "date": "2026-11-11",
+    "used": 50,
+    "limit": 50
+  },
+  "temporary_override_authorized_by_owner": true,
+  "temporary_override_requests": 1,
+  "normal_requests": 0,
+  "public_daily_cap": 50,
+  "override_scope": "Only this one-case timeout retry process, normal reserve first, no DB counter/config reset or refund. Process ended.",
+  "raw_sha256": "325d4cc8af77a54c33c5c45287ec07b75ce221a75c4b7db0f88e6cbbdec7ff79",
+  "operator_sha256": "88bd67d06812bcf5bbf21bbf463a8ffccab7f31145f028d371d8c71029b5f079",
+  "cases_unchanged": true,
+  "returncode": 0
+}

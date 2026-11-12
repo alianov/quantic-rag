@@ -1,0 +1,529 @@
+{
+  "timeSeries": [
+    {
+      "metric": {
+        "labels": {
+          "source": "global",
+          "shared_request_type": "standard",
+          "method": "GenerateContent",
+          "request_type": "shared",
+          "response_code": "429",
+          "output_token_size": "OUTPUT_TOKEN_BUCKETIZED_SIZE_0_TO_25",
+          "input_token_size": "INPUT_TOKEN_BUCKETIZED_SIZE_0_TO_100"
+        },
+        "type": "aiplatform.googleapis.com/publisher/online_serving/model_invocation_count"
+      },
+      "resource": {
+        "type": "aiplatform.googleapis.com/PublisherModel",
+        "labels": {
+          "project_id": "funnelops-quantic-ai-20261101",
+          "model_user_id": "gemini-3.6-flash",
+          "model_version_id": "",
+          "publisher": "google",
+          "location": "global"
+        }
+      },
+      "metricKind": "DELTA",
+      "valueType": "INT64",
+      "points": [
+        {
+          "interval": {
+            "startTime": "2026-11-12T04:56:31.001Z",
+            "endTime": "2026-11-12T04:57:31Z"
+          },
+          "value": {
+            "int64Value": "2"
+          }
+        }
+      ]
+    },
+    {
+      "metric": {
+        "labels": {
+          "output_token_size": "OUTPUT_TOKEN_BUCKETIZED_SIZE_0_TO_25",
+          "response_code": "200",
+          "input_token_size": "INPUT_TOKEN_BUCKETIZED_SIZE_1K_TO_2K",
+          "method": "GenerateContent",
+          "source": "global",
+          "request_type": "shared",
+          "shared_request_type": "standard"
+        },
+        "type": "aiplatform.googleapis.com/publisher/online_serving/model_invocation_count"
+      },
+      "resource": {
+        "type": "aiplatform.googleapis.com/PublisherModel",
+        "labels": {
+          "location": "global",
+          "publisher": "google",
+          "model_user_id": "gemini-3.6-flash",
+          "project_id": "funnelops-quantic-ai-20261101",
+          "model_version_id": ""
+        }
+      },
+      "metricKind": "DELTA",
+      "valueType": "INT64",
+      "points": [
+        {
+          "interval": {
+            "startTime": "2026-11-12T04:52:50.001Z",
+            "endTime": "2026-11-12T04:53:50Z"
+          },
+          "value": {
+            "int64Value": "1"
+          }
+        }
+      ]
+    },
+    {
+      "metric": {
+        "labels": {
+          "shared_request_type": "standard",
+          "response_code": "200",
+          "input_token_size": "INPUT_TOKEN_BUCKETIZED_SIZE_2K_TO_5K",
+          "source": "global",
+          "request_type": "shared",
+          "method": "GenerateContent",
+          "output_token_size": "OUTPUT_TOKEN_BUCKETIZED_SIZE_100_TO_200"
+        },
+        "type": "aiplatform.googleapis.com/publisher/online_serving/model_invocation_count"
+      },
+      "resource": {
+        "type": "aiplatform.googleapis.com/PublisherModel",
+        "labels": {
+          "location": "global",
+          "publisher": "google",
+          "model_version_id": "",
+          "project_id": "funnelops-quantic-ai-20261101",
+          "model_user_id": "gemini-3.6-flash"
+        }
+      },
+      "metricKind": "DELTA",
+      "valueType": "INT64",
+      "points": [
+        {
+          "interval": {
+            "startTime": "2026-11-12T04:53:17.001Z",
+            "endTime": "2026-11-12T04:54:17Z"
+          },
+          "value": {
+            "int64Value": "1"
+          }
+        },
+        {
+          "interval": {
+            "startTime": "2026-11-12T04:51:17.001Z",
+            "endTime": "2026-11-12T04:52:17Z"
+          },
+          "value": {
+            "int64Value": "3"
+          }
+        }
+      ]
+    },
+    {
+      "metric": {
+        "labels": {
+          "input_token_size": "INPUT_TOKEN_BUCKETIZED_SIZE_2K_TO_5K",
+          "request_type": "shared",
+          "output_token_size": "OUTPUT_TOKEN_BUCKETIZED_SIZE_200_TO_300",
+          "method": "GenerateContent",
+          "response_code": "200",
+          "shared_request_type": "standard",
+          "source": "global"
+        },
+        "type": "aiplatform.googleapis.com/publisher/online_serving/model_invocation_count"
+      },
+      "resource": {
+        "type": "aiplatform.googleapis.com/PublisherModel",
+        "labels": {
+          "model_user_id": "gemini-3.6-flash",
+          "model_version_id": "",
+          "publisher": "google",
+          "location": "global",
+          "project_id": "funnelops-quantic-ai-20261101"
+        }
+      },
+      "metricKind": "DELTA",
+      "valueType": "INT64",
+      "points": [
+        {
+          "interval": {
+            "startTime": "2026-11-12T04:52:33.001Z",
+            "endTime": "2026-11-12T04:53:33Z"
+          },
+          "value": {
+            "int64Value": "2"
+          }
+        },
+        {
+          "interval": {
+            "startTime": "2026-11-12T04:51:33.001Z",
+            "endTime": "2026-11-12T04:52:33Z"
+          },
+          "value": {
+            "int64Value": "1"
+          }
+        }
+      ]
+    },
+    {
+      "metric": {
+        "labels": {
+          "request_type": "shared",
+          "shared_request_type": "standard",
+          "method": "GenerateContent",
+          "source": "global",
+          "output_token_size": "OUTPUT_TOKEN_BUCKETIZED_SIZE_25_TO_50",
+          "response_code": "200",
+          "input_token_size": "INPUT_TOKEN_BUCKETIZED_SIZE_1K_TO_2K"
+        },
+        "type": "aiplatform.googleapis.com/publisher/online_serving/model_invocation_count"
+      },
+      "resource": {
+        "type": "aiplatform.googleapis.com/PublisherModel",
+        "labels": {
+          "model_version_id": "",
+          "location": "global",
+          "model_user_id": "gemini-3.6-flash",
+          "project_id": "funnelops-quantic-ai-20261101",
+          "publisher": "google"
+        }
+      },
+      "metricKind": "DELTA",
+      "valueType": "INT64",
+      "points": [
+        {
+          "interval": {
+            "startTime": "2026-11-12T04:53:01.001Z",
+            "endTime": "2026-11-12T04:54:01Z"
+          },
+          "value": {
+            "int64Value": "2"
+          }
+        },
+        {
+          "interval": {
+            "startTime": "2026-11-12T04:52:01.001Z",
+            "endTime": "2026-11-12T04:53:01Z"
+          },
+          "value": {
+            "int64Value": "1"
+          }
+        },
+        {
+          "interval": {
+            "startTime": "2026-11-12T04:51:01.001Z",
+            "endTime": "2026-11-12T04:52:01Z"
+          },
+          "value": {
+            "int64Value": "2"
+          }
+        }
+      ]
+    },
+    {
+      "metric": {
+        "labels": {
+          "response_code": "200",
+          "request_type": "shared",
+          "input_token_size": "INPUT_TOKEN_BUCKETIZED_SIZE_2K_TO_5K",
+          "output_token_size": "OUTPUT_TOKEN_BUCKETIZED_SIZE_25_TO_50",
+          "method": "GenerateContent",
+          "source": "global",
+          "shared_request_type": "standard"
+        },
+        "type": "aiplatform.googleapis.com/publisher/online_serving/model_invocation_count"
+      },
+      "resource": {
+        "type": "aiplatform.googleapis.com/PublisherModel",
+        "labels": {
+          "model_version_id": "",
+          "publisher": "google",
+          "project_id": "funnelops-quantic-ai-20261101",
+          "location": "global",
+          "model_user_id": "gemini-3.6-flash"
+        }
+      },
+      "metricKind": "DELTA",
+      "valueType": "INT64",
+      "points": [
+        {
+          "interval": {
+            "startTime": "2026-11-12T04:55:54.001Z",
+            "endTime": "2026-11-12T04:56:54Z"
+          },
+          "value": {
+            "int64Value": "1"
+          }
+        },
+        {
+          "interval": {
+            "startTime": "2026-11-12T04:52:54.001Z",
+            "endTime": "2026-11-12T04:53:54Z"
+          },
+          "value": {
+            "int64Value": "2"
+          }
+        },
+        {
+          "interval": {
+            "startTime": "2026-11-12T04:51:54.001Z",
+            "endTime": "2026-11-12T04:52:54Z"
+          },
+          "value": {
+            "int64Value": "3"
+          }
+        }
+      ]
+    },
+    {
+      "metric": {
+        "labels": {
+          "source": "global",
+          "method": "GenerateContent",
+          "response_code": "200",
+          "shared_request_type": "standard",
+          "request_type": "shared",
+          "input_token_size": "INPUT_TOKEN_BUCKETIZED_SIZE_2K_TO_5K",
+          "output_token_size": "OUTPUT_TOKEN_BUCKETIZED_SIZE_300_TO_500"
+        },
+        "type": "aiplatform.googleapis.com/publisher/online_serving/model_invocation_count"
+      },
+      "resource": {
+        "type": "aiplatform.googleapis.com/PublisherModel",
+        "labels": {
+          "publisher": "google",
+          "model_version_id": "",
+          "location": "global",
+          "model_user_id": "gemini-3.6-flash",
+          "project_id": "funnelops-quantic-ai-20261101"
+        }
+      },
+      "metricKind": "DELTA",
+      "valueType": "INT64",
+      "points": [
+        {
+          "interval": {
+            "startTime": "2026-11-12T04:53:10.001Z",
+            "endTime": "2026-11-12T04:54:10Z"
+          },
+          "value": {
+            "int64Value": "2"
+          }
+        },
+        {
+          "interval": {
+            "startTime": "2026-11-12T04:52:10.001Z",
+            "endTime": "2026-11-12T04:53:10Z"
+          },
+          "value": {
+            "int64Value": "4"
+          }
+        }
+      ]
+    },
+    {
+      "metric": {
+        "labels": {
+          "input_token_size": "INPUT_TOKEN_BUCKETIZED_SIZE_2K_TO_5K",
+          "shared_request_type": "standard",
+          "response_code": "200",
+          "output_token_size": "OUTPUT_TOKEN_BUCKETIZED_SIZE_500_TO_1K",
+          "request_type": "shared",
+          "method": "GenerateContent",
+          "source": "global"
+        },
+        "type": "aiplatform.googleapis.com/publisher/online_serving/model_invocation_count"
+      },
+      "resource": {
+        "type": "aiplatform.googleapis.com/PublisherModel",
+        "labels": {
+          "project_id": "funnelops-quantic-ai-20261101",
+          "model_version_id": "",
+          "model_user_id": "gemini-3.6-flash",
+          "location": "global",
+          "publisher": "google"
+        }
+      },
+      "metricKind": "DELTA",
+      "valueType": "INT64",
+      "points": [
+        {
+          "interval": {
+            "startTime": "2026-11-12T04:52:48.001Z",
+            "endTime": "2026-11-12T04:53:48Z"
+          },
+          "value": {
+            "int64Value": "2"
+          }
+        }
+      ]
+    },
+    {
+      "metric": {
+        "labels": {
+          "source": "global",
+          "method": "GenerateContent",
+          "input_token_size": "INPUT_TOKEN_BUCKETIZED_SIZE_5K_TO_10K",
+          "response_code": "200",
+          "request_type": "shared",
+          "output_token_size": "OUTPUT_TOKEN_BUCKETIZED_SIZE_500_TO_1K",
+          "shared_request_type": "standard"
+        },
+        "type": "aiplatform.googleapis.com/publisher/online_serving/model_invocation_count"
+      },
+      "resource": {
+        "type": "aiplatform.googleapis.com/PublisherModel",
+        "labels": {
+          "publisher": "google",
+          "model_version_id": "",
+          "model_user_id": "gemini-3.6-flash",
+          "location": "global",
+          "project_id": "funnelops-quantic-ai-20261101"
+        }
+      },
+      "metricKind": "DELTA",
+      "valueType": "INT64",
+      "points": [
+        {
+          "interval": {
+            "startTime": "2026-11-12T04:52:22.001Z",
+            "endTime": "2026-11-12T04:53:22Z"
+          },
+          "value": {
+            "int64Value": "1"
+          }
+        }
+      ]
+    },
+    {
+      "metric": {
+        "labels": {
+          "input_token_size": "INPUT_TOKEN_BUCKETIZED_SIZE_1K_TO_2K",
+          "shared_request_type": "standard",
+          "response_code": "200",
+          "output_token_size": "OUTPUT_TOKEN_BUCKETIZED_SIZE_50_TO_100",
+          "request_type": "shared",
+          "source": "global",
+          "method": "GenerateContent"
+        },
+        "type": "aiplatform.googleapis.com/publisher/online_serving/model_invocation_count"
+      },
+      "resource": {
+        "type": "aiplatform.googleapis.com/PublisherModel",
+        "labels": {
+          "project_id": "funnelops-quantic-ai-20261101",
+          "model_user_id": "gemini-3.6-flash",
+          "model_version_id": "",
+          "publisher": "google",
+          "location": "global"
+        }
+      },
+      "metricKind": "DELTA",
+      "valueType": "INT64",
+      "points": [
+        {
+          "interval": {
+            "startTime": "2026-11-12T04:56:07.001Z",
+            "endTime": "2026-11-12T04:57:07Z"
+          },
+          "value": {
+            "int64Value": "1"
+          }
+        },
+        {
+          "interval": {
+            "startTime": "2026-11-12T04:53:07.001Z",
+            "endTime": "2026-11-12T04:54:07Z"
+          },
+          "value": {
+            "int64Value": "1"
+          }
+        },
+        {
+          "interval": {
+            "startTime": "2026-11-12T04:52:07.001Z",
+            "endTime": "2026-11-12T04:53:07Z"
+          },
+          "value": {
+            "int64Value": "1"
+          }
+        },
+        {
+          "interval": {
+            "startTime": "2026-11-12T04:51:07.001Z",
+            "endTime": "2026-11-12T04:52:07Z"
+          },
+          "value": {
+            "int64Value": "1"
+          }
+        }
+      ]
+    },
+    {
+      "metric": {
+        "labels": {
+          "request_type": "shared",
+          "output_token_size": "OUTPUT_TOKEN_BUCKETIZED_SIZE_0_TO_25",
+          "method": "Predict",
+          "source": "us-central1",
+          "input_token_size": "INPUT_TOKEN_BUCKETIZED_SIZE_0_TO_100",
+          "shared_request_type": "standard",
+          "response_code": "200"
+        },
+        "type": "aiplatform.googleapis.com/publisher/online_serving/model_invocation_count"
+      },
+      "resource": {
+        "type": "aiplatform.googleapis.com/PublisherModel",
+        "labels": {
+          "location": "us-central1",
+          "model_version_id": "",
+          "project_id": "funnelops-quantic-ai-20261101",
+          "model_user_id": "gemini-embedding-001",
+          "publisher": "google"
+        }
+      },
+      "metricKind": "DELTA",
+      "valueType": "INT64",
+      "points": [
+        {
+          "interval": {
+            "startTime": "2026-11-12T04:56:17.001Z",
+            "endTime": "2026-11-12T04:57:17Z"
+          },
+          "value": {
+            "int64Value": "2"
+          }
+        },
+        {
+          "interval": {
+            "startTime": "2026-11-12T04:53:17.001Z",
+            "endTime": "2026-11-12T04:54:17Z"
+          },
+          "value": {
+            "int64Value": "2"
+          }
+        },
+        {
+          "interval": {
+            "startTime": "2026-11-12T04:52:17.001Z",
+            "endTime": "2026-11-12T04:53:17Z"
+          },
+          "value": {
+            "int64Value": "6"
+          }
+        },
+        {
+          "interval": {
+            "startTime": "2026-11-12T04:51:17.001Z",
+            "endTime": "2026-11-12T04:52:17Z"
+          },
+          "value": {
+            "int64Value": "3"
+          }
+        }
+      ]
+    }
+  ],
+  "unit": "1"
+}

@@ -16,10 +16,15 @@ returned an unnecessary employee clarification without a draft. The
 [sixth targeted run](evaluation/results/targeted-eight-2026-11-11-7483265/summary.md)
 on `7483265` passed6/8: personal PTO checks and the unsent draft are now present,
 but Q20 hit the 60-second deadline and Q25 had one unsupported extra citation.
-Its separate Q20 retry does not replace that raw failure. The next follow-up
-requires one directly supporting section per policy claim, with native schema
-and renderer cardinality checks. It needs fresh live semantic review. November2
-measurements below remain historical.
+Its separate Q20 retry does not replace that raw failure. The
+[seventh targeted run](evaluation/results/targeted-eight-2026-11-11-351d8f0/summary.md)
+on `351d8f0` passes 7/8 after the one-section citation fix. The seven returned
+answers have 75/75 supported material claims and 30/30 supported citation pairs.
+Q11 hit the 60-second deadline; one isolated retry returned Google 429 and did
+not establish a successful answer. It remains unverified on the current source.
+No 8/8 or new 25/25 is claimed. Native schema and renderer require one source per
+policy claim; the selected source still needs semantic checking. All 132 CI tests
+passed. November 2 measurements below remain historical.
 
 This is a fictional-company educational HR assistant. It combines policy RAG
 with two multi-step workflows: PTO guidance and remote-work guidance. It never
