@@ -29,21 +29,29 @@ Live app: [rag-quantic.druim.io](https://rag-quantic.druim.io/).
 Sign-in uses Cloudflare Access; the owner configured the reviewer email allowlist.
 Policy sources appear below each chat answer, and the tool-call trace remains expandable.
 
-The [12 November full evaluation](evaluation/results/full-2026-11-12-f223b1c/summary.md)
-passed **23/25** cases in separate AI reviews. All 25 requests returned; there
-were no timeouts or provider errors. Q09 gives safe advice but omits the BYOD
-restriction citation explicitly required by its rubric. Q17 states the 30-day
-international-work ceiling but omits the required 42-day calculation and direct
-conclusion that six weeks exceeds it. Both failures remain in the raw record.
+The two original failures are fixed: **Q09 cites both BYOD and Information
+Security; Q17 compares 42 inclusive days with the 30-day ceiling and retains
+the required company-device/VPN conditions.** The [latest full run](evaluation/results/full-2026-11-12-1ea4719/summary.md)
+on deployed `1ea4719` passes **23/25** cases in separate AI reviews. Q24 and Q25
+hit the 60-second deadline. A [separate two-case retry](evaluation/results/full-2026-11-12-1ea4719/retry-Q24-Q25/summary.md)
+passes **2/2** on the exact same source, in 16.084s and 13.874s.
 
-The run tested deployed `f223b1c`; all 44 application files checked against
-published `2de6b83` matched before and after the run. All 132 CI tests passed on
-that published source. The run used 25 normal messages, moving the daily counter
-from 0/50 to 25/50, without an override. The repository remains private until the
-final publication step. These are prototype measurements and AI judgments,
-not human certification or reliable HR advice.
+All 25 case IDs therefore have passing current-release results across those
+attempts. **This is not a clean 25/25 batch:** both timeout failures remain
+recorded. The retry returns useful safe PTO guidance and an actual unsent
+approval-request draft, with no approval, sending or balance-change claim.
+The original cases, corpus and fixtures were not changed.
 
-Historical results are preserved: the [Q11 confirmation](evaluation/results/q11-confirmation-2026-11-11-f223b1c/summary.md),
+All 44 checked application files matched the deployed source before and after
+both processes. CI passed all 133 tests on that source. The two processes used
+25 plus two owner-authorized evaluation-only overrides; the public counter
+remained 50/50, with no reset, refund or public-limit change. The repository
+remains private until the final publication step. These are prototype
+measurements and AI judgments, not human certification or reliable HR advice.
+
+Historical results are preserved: the [first 12 November run](evaluation/results/full-2026-11-12-f223b1c/summary.md),
+the [1694eac full run](evaluation/results/full-2026-11-12-1694eac/summary.md),
+the [Q11 confirmation](evaluation/results/q11-confirmation-2026-11-11-f223b1c/summary.md),
 the [7/8 targeted batch](evaluation/results/targeted-eight-2026-11-11-351d8f0/summary.md),
 the [17/25 full baseline on older source](evaluation/results/rerun-2026-11-11-095a516/summary.md),
 and the [2 November trials](evaluation/results/summary.md). No successful retry

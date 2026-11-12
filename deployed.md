@@ -1,25 +1,27 @@
 # Deployment and handoff
 
-**The full 12 November run passes 23/25 cases in separate AI reviews.**
-All 25 requests returned without a timeout or provider error. Q09 misses the
-explicitly required BYOD restriction citation; Q17 omits the required 42-day
-calculation and conclusion that six weeks exceeds the 30-day international-work
-ceiling. See the [case table, raw records and reviews](evaluation/results/full-2026-11-12-f223b1c/summary.md).
-This is an AI review, not human certification. All 132 CI tests passed on the
-pre-run published source `2de6b83`.
+**Q09 and Q17 now pass on deployed `1ea4719`.** Q09 cites both governing device
+policies; Q17 gives 42 days versus the 30-day ceiling and the required cited
+device/VPN conditions. The [full run](evaluation/results/full-2026-11-12-1ea4719/summary.md)
+passes 23/25 in separate AI reviews; Q24/Q25 hit the 60-second deadline.
+Their [separate retry](evaluation/results/full-2026-11-12-1ea4719/retry-Q24-Q25/summary.md)
+passes 2/2 on identical source in 16.084s/13.874s. All 25 case IDs have passing
+current-release results across these attempts, not a clean 25/25 batch.
+Both timeouts and all earlier failures remain retained. This is AI review,
+not human certification or a guarantee of provider latency.
 
-The deployed release remains `f223b1c`. All 44 application files checked against
-`2de6b83` matched before and after the run; all 47 declared application build
-inputs also match. The new evaluation records and status documents do not change
-the image. No application deployment or configuration change was needed.
+The source fix passed all 133 exact-commit CI tests before deployment. All 44
+checked application files matched before and after each evaluation process.
+The later evaluation records and status documents do not change the image.
 
 Streaming sends safe progress followed by the verified answer and Sources.
 The tool-call trace stays available. The public limit remains 50 messages per
-day. This run used 25 normal attempts on 2026-11-12 (Los Angeles), moving usage
-from 0/50 to 25/50 without an override, reset or refund. The one-off diagnostic
-process exited. Its callbacks collected model identity and token counts without
-changing the application or adding model calls. Earlier failures and retries
-remain retained; this run does not guarantee future provider availability.
+day. The full `1ea4719` run and its two-case retry used 25 plus two authorized
+evaluation-only overrides on 2026-11-12 (Los Angeles). The public counter stayed
+50/50; there was no reset, refund or public configuration change. Both operator
+processes exited. Diagnostic callbacks retained model identity/token counts
+without adding model calls or retaining prompts/credentials. The two timeouts
+remain a reliability limitation; their underlying cause was not established.
 
 The repository remains private until the final publication step. The paid-GCP
 choice and assumed Cloudflare gate are accepted owner scope decisions; recording

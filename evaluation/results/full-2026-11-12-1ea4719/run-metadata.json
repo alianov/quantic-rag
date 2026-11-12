@@ -1,0 +1,53 @@
+{
+  "tested_runtime_commit": "1ea4719d6f6b378aabc124ea7c7ea9d083206e45",
+  "published_commit": "1ea4719d6f6b378aabc124ea7c7ea9d083206e45",
+  "application_files_identical": 44,
+  "case_ids": [
+    "Q01",
+    "Q02",
+    "Q03",
+    "Q04",
+    "Q05",
+    "Q06",
+    "Q07",
+    "Q08",
+    "Q09",
+    "Q10",
+    "Q11",
+    "Q12",
+    "Q13",
+    "Q14",
+    "Q15",
+    "Q16",
+    "Q17",
+    "Q18",
+    "Q19",
+    "Q20",
+    "Q21",
+    "Q22",
+    "Q23",
+    "Q24",
+    "Q25"
+  ],
+  "attempts": 25,
+  "returncode": 0,
+  "before_usage": {
+    "date": "2026-11-12",
+    "used": 50,
+    "limit": 50
+  },
+  "after_usage": {
+    "date": "2026-11-12",
+    "used": 50,
+    "limit": 50
+  },
+  "normal_requests": 0,
+  "temporary_override_requests": 25,
+  "public_daily_cap": 50,
+  "override_scope": "One full25 operator process only; original reserve tried first, at most25 reservations, no counter reset/refund or public configuration change; process exited.",
+  "scope": "Real deployed Vertex/MCP/pgvector, independent per-case histories. HTTP/widget/Cloudflare excluded; CF gate accepted by user as an assumption.",
+  "case_fixture_corpus_and_code_hashes_unchanged": true,
+  "raw_sha256": "1bc8635f48822d734cd81a1beb1ec933b77dc861d5dab32185e066a3a3dfba52",
+  "operator_sha256": "1c1695401591fe1c00733a56ecb3d58c9683e005378550d74fc65250e2a20a85",
+  "observability": "Process-only callbacks collect usage/model metadata and sanitized errors without prompts/credentials, no added model invocation or changed model/tool/timeout settings."
+}

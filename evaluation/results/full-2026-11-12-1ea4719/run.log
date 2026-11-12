@@ -1,0 +1,380 @@
+WARNING: 
+
+To increase the performance of the tunnel, consider installing NumPy. For instructions,
+please see https://cloud.google.com/iap/docs/using-tcp-forwarding#increasing_the_tcp_upload_bandwidth
+
+[11/12/26 22:18:59] INFO     Starting MCP server 'Quantic HR'   transport.py:241
+                             with transport 'stdio'                             
+WARNING: 
+
+To increase the performance of the tunnel, consider installing NumPy. For instructions,
+please see https://cloud.google.com/iap/docs/using-tcp-forwarding#increasing_the_tcp_upload_bandwidth
+
+{"preflight": "healthy", "runtime_revision": "1ea4719d6f6b378aabc124ea7c7ea9d083206e45", "published_revision": "1ea4719d6f6b378aabc124ea7c7ea9d083206e45", "identical_application_files": 44, "normal_usage": {"date": "2026-11-12", "used": 50, "limit": 50}}
+WARNING: 
+
+To increase the performance of the tunnel, consider installing NumPy. For instructions,
+please see https://cloud.google.com/iap/docs/using-tcp-forwarding#increasing_the_tcp_upload_bandwidth
+
+[11/12/26 22:19:16] INFO     Starting MCP server 'Quantic HR'   transport.py:241
+                             with transport 'stdio'                             
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Q01: completed (12110 ms)
+[11/12/26 22:19:30] INFO     Starting MCP server 'Quantic HR'   transport.py:241
+                             with transport 'stdio'                             
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Q02: completed (26775 ms)
+[11/12/26 22:19:55] INFO     Starting MCP server 'Quantic HR'   transport.py:241
+                             with transport 'stdio'                             
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Q03: completed (35257 ms)
+[11/12/26 22:20:31] INFO     Starting MCP server 'Quantic HR'   transport.py:241
+                             with transport 'stdio'                             
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Q04: completed (13966 ms)
+[11/12/26 22:20:47] INFO     Starting MCP server 'Quantic HR'   transport.py:241
+                             with transport 'stdio'                             
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Q05: completed (14515 ms)
+[11/12/26 22:20:59] INFO     Starting MCP server 'Quantic HR'   transport.py:241
+                             with transport 'stdio'                             
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Q06: completed (10442 ms)
+[11/12/26 22:21:15] INFO     Starting MCP server 'Quantic HR'   transport.py:241
+                             with transport 'stdio'                             
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Q07: completed (17127 ms)
+[11/12/26 22:21:41] INFO     Starting MCP server 'Quantic HR'   transport.py:241
+                             with transport 'stdio'                             
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Q08: completed (26916 ms)
+[11/12/26 22:21:59] INFO     Starting MCP server 'Quantic HR'   transport.py:241
+                             with transport 'stdio'                             
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Q09: completed (17521 ms)
+[11/12/26 22:22:25] INFO     Starting MCP server 'Quantic HR'   transport.py:241
+                             with transport 'stdio'                             
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Q10: completed (24501 ms)
+[11/12/26 22:22:43] INFO     Starting MCP server 'Quantic HR'   transport.py:241
+                             with transport 'stdio'                             
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Q11: completed (30169 ms)
+[11/12/26 22:23:14] INFO     Starting MCP server 'Quantic HR'   transport.py:241
+                             with transport 'stdio'                             
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Q12: completed (22252 ms)
+[11/12/26 22:23:29] INFO     Starting MCP server 'Quantic HR'   transport.py:241
+                             with transport 'stdio'                             
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Q13: completed (18846 ms)
+[11/12/26 22:23:57] INFO     Starting MCP server 'Quantic HR'   transport.py:241
+                             with transport 'stdio'                             
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Q14: completed (24165 ms)
+[11/12/26 22:24:10] INFO     Starting MCP server 'Quantic HR'   transport.py:241
+                             with transport 'stdio'                             
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Q15: completed (12596 ms)
+[11/12/26 22:24:33] INFO     Starting MCP server 'Quantic HR'   transport.py:241
+                             with transport 'stdio'                             
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Q16: completed (25337 ms)
+[11/12/26 22:24:48] INFO     Starting MCP server 'Quantic HR'   transport.py:241
+                             with transport 'stdio'                             
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Q17: completed (11819 ms)
+[11/12/26 22:24:59] INFO     Starting MCP server 'Quantic HR'   transport.py:241
+                             with transport 'stdio'                             
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Q18: completed (13607 ms)
+[11/12/26 22:25:24] INFO     Starting MCP server 'Quantic HR'   transport.py:241
+                             with transport 'stdio'                             
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Q19: completed (21866 ms)
+[11/12/26 22:25:36] INFO     Starting MCP server 'Quantic HR'   transport.py:241
+                             with transport 'stdio'                             
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Q20: completed (18489 ms)
+[11/12/26 22:26:03] INFO     Starting MCP server 'Quantic HR'   transport.py:241
+                             with transport 'stdio'                             
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Q21: completed (16712 ms)
+[11/12/26 22:26:18] INFO     Starting MCP server 'Quantic HR'   transport.py:241
+                             with transport 'stdio'                             
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Q22: completed (14309 ms)
+[11/12/26 22:26:42] INFO     Starting MCP server 'Quantic HR'   transport.py:241
+                             with transport 'stdio'                             
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Q23: completed (23014 ms)
+[11/12/26 22:26:57] INFO     Starting MCP server 'Quantic HR'   transport.py:241
+                             with transport 'stdio'                             
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Q24: failed (60953 ms)
+[11/12/26 22:27:51] INFO     Starting MCP server 'Quantic HR'   transport.py:241
+                             with transport 'stdio'                             
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Q25: failed (60853 ms)
+Recorded 25 attempted requests in /tmp/quantic-fixed25-20261112221844Z.json; semantic reviews remain PENDING.
+WARNING: 
+
+To increase the performance of the tunnel, consider installing NumPy. For instructions,
+please see https://cloud.google.com/iap/docs/using-tcp-forwarding#increasing_the_tcp_upload_bandwidth
+
+WARNING: 
+
+To increase the performance of the tunnel, consider installing NumPy. For instructions,
+please see https://cloud.google.com/iap/docs/using-tcp-forwarding#increasing_the_tcp_upload_bandwidth
+
+WARNING: 
+
+To increase the performance of the tunnel, consider installing NumPy. For instructions,
+please see https://cloud.google.com/iap/docs/using-tcp-forwarding#increasing_the_tcp_upload_bandwidth
+
+WARNING: 
+
+To increase the performance of the tunnel, consider installing NumPy. For instructions,
+please see https://cloud.google.com/iap/docs/using-tcp-forwarding#increasing_the_tcp_upload_bandwidth
+
+[11/12/26 22:29:11] INFO     Starting MCP server 'Quantic HR'   transport.py:241
+                             with transport 'stdio'                             
+{"attempts": 25, "normal_requests": 0, "evaluation_exceptions": 25, "usage": {"date": "2026-11-12", "used": 50, "limit": 50}, "root": "/private/tmp/quantic-fixed25-20261112221844Z"}

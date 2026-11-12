@@ -1,18 +1,22 @@
 # Design and evaluation
 
-The [full 12 November evaluation](evaluation/results/full-2026-11-12-f223b1c/summary.md)
-passes **23/25** cases in separate AI reviews. All 25 requests returned without
-timeouts or provider errors. Q09 misses a rubric-required BYOD restriction
-citation; Q17 omits the required 42-day calculation and conclusion that the
-six-week request exceeds the 30-day international-work ceiling. These remain
-failures even though their returned claims are supported and their tools are safe.
+The two original failures now pass on deployed `1ea4719`: Q09 retrieves/cites
+both BYOD and Information Security restrictions; Q17 gives 42 inclusive days
+versus the 30-day ceiling and retains the retrieved device/VPN conditions.
+Request-derived arithmetic has its own checked claim field, separate from
+policy rules and employee-tool facts. The final check still runs once.
 
-The run used deployed `f223b1c`; 44 actual application files matched published
-`2de6b83` before and after the run. All 132 CI tests passed on that published
-source. Usage moved from 0/50 to 25/50 with no override. The raw output stays
-immutable and semantic judgments are separate sidecars. These are AI judgments,
-not human certification. Earlier runs and every failed retry remain historical,
-without substituting successful records.
+The [latest full run](evaluation/results/full-2026-11-12-1ea4719/summary.md) passes
+**23/25** in separate AI reviews: Q24/Q25 time out. Their [separate retry](evaluation/results/full-2026-11-12-1ea4719/retry-Q24-Q25/summary.md)
+passes **2/2** on identical source. All 25 case IDs have passing results across
+these attempts; this is not a clean 25/25 batch. Timeouts remain FAIL with
+unavailable semantic denominators, and successful retries never replace them.
+
+All 133 exact-commit CI tests passed before deployment. All 44 checked runtime
+files matched before/after both operator processes. They used 25 plus two
+authorized evaluation overrides without changing the public 50/day limit or
+counter. Raw output remains immutable; AI judgments are separate sidecars,
+not human certification. Provider/deadline reliability remains a limitation.
 
 This is a fictional-company educational HR assistant. It combines policy RAG
 with two multi-step workflows: PTO guidance and remote-work guidance. It never
