@@ -9,6 +9,7 @@ from uuid import uuid4
 
 from fastapi import HTTPException
 from fastapi.testclient import TestClient
+from starlette.requests import ClientDisconnect
 from quantic import web
 
 ROSTER = [{"employee_id": "E001", "name": "Example One"}, {"employee_id": "E002", "name": "Example Two"}]
@@ -41,10 +42,19 @@ class WebTests(unittest.TestCase):
         response = self.client.post("/api/chat/embed/quantic-chat/stream-chat", headers=self.headers,
                                     json={"message": "Can I take Friday off?", "sessionId": self.sid})
         self.assertEqual(response.status_code, 200)
-        event = json.loads(response.text.removeprefix("data: ").strip())
+        events = [json.loads(frame.removeprefix("data: ")) for frame in response.text.strip().split("\n\n")]
+        self.assertEqual(len(events), 2)
+        self.assertEqual(events[0], {"uuid": events[1]["uuid"], "type": "textResponseChunk",
+                                     "textResponse": "Checking your request…", "sources": [], "close": False})
+        event = events[1]
+        self.assertEqual(event["type"], "textResponse")
         self.assertEqual(event["textResponse"], DISPLAY)
         self.assertTrue(event["close"])
-        state = self.client.get("/api/chat/state/" + self.sid).json()
+        self.assertEqual(response.headers["cache-control"], "no-store, no-transform")
+        self.assertEqual(response.headers["x-accel-buffering"], "no")
+        state_response = self.client.get("/api/chat/state/" + self.sid)
+        self.assertEqual(state_response.headers["cache-control"], "no-store")
+        state = state_response.json()
         self.assertEqual(state["result"]["citations"], RESULT["citations"])
         self.assertEqual(state["result"]["trace"], RESULT["trace"])
         self.assertEqual(self.client.get("/api/chat/embed/quantic-chat/" + self.sid).json()["history"],
@@ -105,13 +115,14 @@ class WebTests(unittest.TestCase):
         self.assertEqual(invalid.status_code, 400)
 
     def test_cross_origin_malformed_and_oversized_messages_fail(self):
-        for origin in ("https://evil.invalid", "null", ""):
-            response = self.client.post("/api/chat", headers={"Origin": origin}, json={"message": "PTO?", "session_id": self.sid})
-            self.assertEqual(response.status_code, 403)
-        for message in ("", "x" * 4001, 123):
-            response = self.client.post("/api/chat", headers=self.headers, json={"message": message, "session_id": self.sid})
-            self.assertEqual(response.status_code, 400)
-        self.assertEqual(self.client.post("/api/chat", headers=self.headers, content="x" * 17000).status_code, 413)
+        for path, key in (("/api/chat", "session_id"), ("/api/chat/embed/quantic-chat/stream-chat", "sessionId")):
+            for origin in ("https://evil.invalid", "null", ""):
+                response = self.client.post(path, headers={"Origin": origin}, json={"message": "PTO?", key: self.sid})
+                self.assertEqual(response.status_code, 403)
+            for message in ("", "x" * 4001, 123):
+                response = self.client.post(path, headers=self.headers, json={"message": message, key: self.sid})
+                self.assertEqual(response.status_code, 400)
+            self.assertEqual(self.client.post(path, headers=self.headers, content="x" * 17000).status_code, 413)
         self.assertEqual(self.client.get("/api/chat/state/not-a-uuid").status_code, 400)
         self.assertEqual(self.answer_mock.call_count, 0)
 
@@ -152,6 +163,215 @@ class SessionTests(unittest.IsolatedAsyncioTestCase):
         web.sessions.clear()
         self.roster = patch.object(web, "employees", return_value=ROSTER)
         self.roster.start(); self.addCleanup(self.roster.stop)
+
+    def stream_request(self, sid, message="PTO?"):
+        async def receive():
+            return {"type": "http.request", "body": json.dumps({"sessionId": sid, "message": message}).encode(),
+                    "more_body": False}
+        return web.Request({"type": "http", "method": "POST", "path": "/api/chat/embed/quantic-chat/stream-chat",
+                            "headers": []}, receive)
+
+    async def test_stream_ack_precedes_verified_answer_and_only_final_enters_history(self):
+        sid, user = str(uuid4()), {"sub": "stream-user"}
+        finish = asyncio.Event()
+
+        async def delayed(*args, **kwargs):
+            await finish.wait()
+            return RESULT.copy()
+
+        with patch.object(web.agent, "answer", side_effect=delayed) as answer:
+            response = await asyncio.wait_for(web.widget_chat(self.stream_request(sid), user), 0.5)
+            try:
+                first = json.loads((await asyncio.wait_for(anext(response.body_iterator), 0.5)).removeprefix("data: "))
+                self.assertEqual(first, {"uuid": first["uuid"], "type": "textResponseChunk",
+                                         "textResponse": "Checking your request…", "sources": [], "close": False})
+                self.assertFalse(finish.is_set())
+                state = web.conversation(user, sid)
+                self.assertTrue(state.lock.locked())
+                self.assertEqual(state.history, [])
+                self.assertEqual(state.result, {})
+                answer.assert_awaited_once_with("PTO?", "E001", history=[])
+                finish.set()
+                final = json.loads((await asyncio.wait_for(anext(response.body_iterator), 0.5)).removeprefix("data: "))
+                self.assertEqual(final, {"uuid": first["uuid"], "type": "textResponse",
+                                         "textResponse": DISPLAY, "sources": [], "close": True})
+                with self.assertRaises(StopAsyncIteration):
+                    await anext(response.body_iterator)
+                self.assertEqual(state.history, [{"role": "user", "content": "PTO?"},
+                                                 {"role": "assistant", "content": RESULT["answer"],
+                                                  "citations": RESULT["citations"]}])
+                self.assertEqual(state.result, RESULT)
+            finally:
+                await response.body_iterator.aclose()
+
+    async def test_stream_disconnect_and_failed_initial_send_cancel_and_release_lock(self):
+        for disconnect in ("iterator", "send", "receive"):
+            with self.subTest(disconnect=disconnect):
+                sid, user, cancelled = str(uuid4()), {"sub": "stream-user"}, asyncio.Event()
+                before_tasks = asyncio.all_tasks()
+
+                async def delayed(*args, **kwargs):
+                    try:
+                        await asyncio.Future()
+                    finally:
+                        cancelled.set()
+
+                with patch.object(web.agent, "answer", side_effect=delayed) as answer:
+                    response = await asyncio.wait_for(web.widget_chat(self.stream_request(sid), user), 0.5)
+                    state = web.conversation(user, sid)
+                    self.assertTrue(state.lock.locked())
+                    if disconnect == "send":
+                        async def send(_):
+                            raise OSError("Disconnected before first frame")
+                        async def receive():
+                            raise AssertionError("ASGI 2.4 uses send failure for disconnects")
+                        with self.assertRaises(ClientDisconnect):
+                            await response({"type": "http", "asgi": {"spec_version": "2.4"}}, receive, send)
+                    elif disconnect == "receive":
+                        async def send(_):
+                            pass
+                        async def receive():
+                            return {"type": "http.disconnect"}
+                        await response({"type": "http", "asgi": {"spec_version": "2.0"}}, receive, send)
+                    else:
+                        first = await asyncio.wait_for(anext(response.body_iterator), 0.5)
+                        self.assertNotIn(RESULT["answer"], first)
+                        await response.body_iterator.aclose()
+                    self.assertTrue(cancelled.is_set())
+                    self.assertFalse(state.lock.locked())
+                    self.assertEqual(state.history, [])
+                    self.assertEqual(state.result, {})
+                    answer.assert_awaited_once()
+                    self.assertEqual(asyncio.all_tasks(), before_tasks)
+
+    async def test_stream_errors_stay_before_headers_and_leave_no_start_waiter(self):
+        user, sid = {"sub": "stream-user"}, str(uuid4())
+        before_tasks = asyncio.all_tasks()
+        with patch.object(web.agent, "answer", side_effect=fake_answer) as answer:
+            for invalid_sid, message in ((sid, ""), ("not-a-uuid", "PTO?")):
+                with self.subTest(session=invalid_sid, message=message), self.assertRaises(HTTPException) as caught:
+                    await web.widget_chat(self.stream_request(invalid_sid, message), user)
+                self.assertEqual(caught.exception.status_code, 400)
+            state = web.conversation(user, sid)
+            async with state.lock:
+                with self.assertRaises(HTTPException) as caught:
+                    await web.widget_chat(self.stream_request(sid), user)
+                self.assertEqual(caught.exception.status_code, 409)
+            answer.assert_not_awaited()
+        self.assertEqual(asyncio.all_tasks(), before_tasks)
+
+    async def test_cancel_before_stream_headers_cancels_answer_and_releases_session(self):
+        sid, user = str(uuid4()), {"sub": "cancel-before-headers"}
+        entered, cancelled = asyncio.Event(), asyncio.Event()
+        before_tasks = asyncio.all_tasks()
+
+        async def delayed(*args, **kwargs):
+            entered.set()
+            request_task.cancel()  # Cancel in the real scheduling window before the route returns.
+            try:
+                await asyncio.Future()
+            finally:
+                cancelled.set()
+
+        with patch.object(web.agent, "answer", side_effect=delayed):
+            request_task = asyncio.create_task(web.widget_chat(self.stream_request(sid), user))
+            try:
+                await asyncio.wait_for(entered.wait(), 0.5)
+                done, _ = await asyncio.wait({request_task}, timeout=0.1)
+                self.assertIn(request_task, done, "Cancelled request did not finish cleanup")
+                with self.assertRaises(asyncio.CancelledError):
+                    await request_task
+                state = web.conversation(user, sid)
+                self.assertTrue(cancelled.is_set())
+                self.assertFalse(state.lock.locked())
+                self.assertEqual(state.history, [])
+                self.assertEqual(state.result, {})
+                self.assertEqual(asyncio.all_tasks(), before_tasks)
+            finally:
+                pending = asyncio.all_tasks() - before_tasks
+                for task in pending:
+                    task.cancel()
+                await asyncio.gather(*pending, return_exceptions=True)
+
+    async def test_stream_context_change_replaces_stale_answer_without_history(self):
+        for change_employee in (False, True):
+            with self.subTest(change_employee=change_employee):
+                sid, user, finish = str(uuid4()), {"sub": "stream-user"}, asyncio.Event()
+
+                async def delayed(*args, **kwargs):
+                    await finish.wait()
+                    return {**RESULT, "answer": "PRIVATE STALE ANSWER"}
+
+                with patch.object(web.agent, "answer", side_effect=delayed):
+                    response = await web.widget_chat(self.stream_request(sid), user)
+                    try:
+                        await anext(response.body_iterator)
+                        state = web.conversation(user, sid)
+                        if change_employee:
+                            web.set_employee(state, "E002")
+                        else:
+                            await web.reset(sid, user)
+                        finish.set()
+                        final = json.loads((await asyncio.wait_for(anext(response.body_iterator), 0.5)).removeprefix("data: "))
+                        self.assertEqual(final["type"], "textResponse")
+                        self.assertTrue(final["close"])
+                        self.assertEqual(final["textResponse"], "The conversation changed while answering. Ask again for the selected employee.")
+                        self.assertNotIn("PRIVATE", final["textResponse"])
+                        self.assertEqual(state.history, [])
+                        self.assertEqual(state.result, {})
+                    finally:
+                        await response.body_iterator.aclose()
+
+    async def test_stream_late_failure_closes_without_publishing_exception_details(self):
+        sid, user, finish = str(uuid4()), {"sub": "stream-user"}, asyncio.Event()
+
+        async def delayed(*args, **kwargs):
+            await finish.wait()
+            raise RuntimeError("PRIVATE PROVIDER DETAIL")
+
+        with patch.object(web.agent, "answer", side_effect=delayed):
+            response = await web.widget_chat(self.stream_request(sid), user)
+            try:
+                await anext(response.body_iterator)
+                finish.set()
+                final = json.loads((await asyncio.wait_for(anext(response.body_iterator), 0.5)).removeprefix("data: "))
+                self.assertEqual(final["type"], "textResponse")
+                self.assertTrue(final["close"])
+                self.assertEqual(final["sources"], [])
+                self.assertEqual(final["textResponse"], "The service is temporarily unavailable. Please try again.")
+                self.assertEqual(web.conversation(user, sid).history, [])
+            finally:
+                await response.body_iterator.aclose()
+
+    async def test_stream_finished_answer_is_not_published_after_context_changes(self):
+        for change in ("reset", "employee", "expired_session", "later_reply"):
+            with self.subTest(change=change):
+                sid, user = str(uuid4()), {"sub": "stream-user"}
+                with patch.object(web.agent, "answer", side_effect=fake_answer):
+                    response = await web.widget_chat(self.stream_request(sid), user)
+                    try:
+                        await anext(response.body_iterator)
+                        state = web.conversation(user, sid)
+                        self.assertEqual(state.result, RESULT)
+                        self.assertFalse(state.lock.locked())
+                        if change == "reset":
+                            await web.reset(sid, user)
+                        elif change == "employee":
+                            web.set_employee(state, "E002")
+                        elif change == "expired_session":
+                            state.touched -= 3601
+                            self.assertIsNot(web.conversation(user, sid), state)
+                        else:
+                            await web.run_chat(user, sid, "Later question")
+                        final = json.loads((await anext(response.body_iterator)).removeprefix("data: "))
+                        self.assertEqual(final["type"], "textResponse")
+                        self.assertTrue(final["close"])
+                        self.assertEqual(final["sources"], [])
+                        self.assertEqual(final["textResponse"], "The conversation changed while answering. Ask again for the selected employee.")
+                        self.assertNotIn(RESULT["answer"], final["textResponse"])
+                        self.assertNotIn("Sources", final["textResponse"])
+                    finally:
+                        await response.body_iterator.aclose()
 
     async def test_identity_bound_history_and_reset_during_request(self):
         sid = str(uuid4())

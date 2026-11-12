@@ -1,0 +1,10 @@
+--- quantic/web.py
++++ quantic/web.py
+@@ -231,7 +231,6 @@
+             task.result()  # Keep validation failures as HTTP errors before stream headers.
+         state, revision = started.result()
+     except BaseException:
+-        await cancel_answer(task)
+         raise
+     finally:
+         started.cancel()

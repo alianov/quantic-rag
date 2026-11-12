@@ -45,11 +45,18 @@ Q24 added an unsupported Workday process for balance changes.
 The [third targeted rerun](evaluation/results/targeted-eight-2026-11-11-e8bb9ec/summary.md)
 on `e8bb9ec` passed **5/8**. Its checker lost employee-record attribution in Q11,
 returned an uncited paragraph in Q20 and attached a policy citation to an app
-limitation in Q24. The current follow-up requests separate policy and employee
-claims using Gemini's native JSON schema. Code renders the policy citations,
-named synthetic tool attribution and fixed app-limits note. The single checker
-still shares the original reservation, tool limit and deadline. A fresh eight-case
-rerun must establish live acceptance.
+limitation in Q24. The [fourth targeted rerun](evaluation/results/targeted-eight-2026-11-11-ed39cad/summary.md)
+on `ed39cad` passed **6/8**. Q15 omitted the missing contractor agreement and HR
+referral; Q20 received an upstream Google 504. Its raw record remains unchanged.
+The follow-up adds a separate missing-context field to the existing evidence
+check, with a code-written People Operations referral. It does not add a model
+call. Policy citations, named synthetic tool attribution and app-limits notes
+still have separate rendering. A fresh eight-case rerun must establish acceptance.
+
+The widget uses server-sent events: a safe progress message appears as soon as
+the request is validated and the conversation is locked. The verified answer and
+its Sources replace that message when ready. Unchecked model text is not
+streamed, and final-answer latency is unchanged by this transport change.
 
 Section reads use retrieved source IDs, generation has one native transient retry,
 and readiness uses aligned deadlines.

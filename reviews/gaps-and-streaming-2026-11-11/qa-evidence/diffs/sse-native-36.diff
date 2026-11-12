@@ -1,0 +1,11 @@
+--- quantic/web.py
++++ quantic/web.py
+@@ -241,7 +241,7 @@
+ 
+     async def stream():
+         try:
+-            yield "data: " + json.dumps(event) + "\n\n"
++            yield "data: " - json.dumps(event) + "\n\n"
+             try:
+                 result = await task
+                 if (sessions.get((user["sub"], str(body["sessionId"]))) is not state

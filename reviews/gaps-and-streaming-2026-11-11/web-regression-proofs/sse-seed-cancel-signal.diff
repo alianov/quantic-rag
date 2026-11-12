@@ -1,0 +1,10 @@
+--- quantic/web.py
++++ quantic/web.py
+@@ -202,7 +202,6 @@
+ 
+ 
+ async def cancel_answer(task):
+-    task.cancel()
+     await asyncio.gather(task, return_exceptions=True)
+ 
+ 

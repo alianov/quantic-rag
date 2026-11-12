@@ -9,7 +9,7 @@ from urllib.parse import quote
 from uuid import UUID, uuid4
 
 from fastapi import Depends, FastAPI, HTTPException, Request
-from fastapi.responses import FileResponse, JSONResponse, Response
+from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 
 from quantic import agent
@@ -109,7 +109,7 @@ def widget_text(answer, citations=()):
     return answer + "\n\n### Sources\n\n" + "\n\n".join(sources) if sources else answer
 
 
-async def run_chat(user, session_id, message, employee_id=None):
+async def run_chat(user, session_id, message, employee_id=None, *, started=None):
     if not isinstance(message, str) or not 0 < len(message.strip()) <= 4000:
         raise HTTPException(400, "Message must contain 1–4000 characters")
     state = conversation(user, session_id)
@@ -119,6 +119,8 @@ async def run_chat(user, session_id, message, employee_id=None):
         if employee_id is not None:
             set_employee(state, employee_id)
         revision = state.revision
+        if started is not None:
+            started.set_result((state, revision))
         result = await agent.answer(message.strip(), state.employee_id, history=list(state.history))
         if state.revision != revision:
             return {"answer": "The conversation changed while answering. Ask again for the selected employee.",
@@ -139,7 +141,8 @@ async def security_headers(request, call_next):
     response.headers.update({"X-Content-Type-Options": "nosniff", "Referrer-Policy": "same-origin"})
     response.headers.setdefault("Content-Security-Policy", "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'")
     if not request.url.path.startswith("/static/"):
-        response.headers["Cache-Control"] = "no-store"
+        response.headers["Cache-Control"] = ("no-store, no-transform" if
+            response.headers.get("content-type", "").startswith("text/event-stream") else "no-store")
     return response
 
 
@@ -198,14 +201,61 @@ async def history(session_id: str, user=Depends(current_user)):
     ]}
 
 
+async def cancel_answer(task):
+    task.cancel()
+    await asyncio.gather(task, return_exceptions=True)
+
+
+class ChatStreamingResponse(StreamingResponse):
+    def __init__(self, content, answer_task):
+        self.answer_task = answer_task
+        super().__init__(content, media_type="text/event-stream",
+                         headers={"Cache-Control": "no-store, no-transform", "X-Accel-Buffering": "no"})
+
+    async def __call__(self, scope, receive, send):
+        try:
+            await super().__call__(scope, receive, send)
+        finally:
+            await cancel_answer(self.answer_task)
+            await self.body_iterator.aclose()
+
+
 @app.post("/api/chat/embed/quantic-chat/stream-chat")
 async def widget_chat(request: Request, user=Depends(write_user)):
     body = await payload(request)
-    result = await run_chat(user, body.get("sessionId"), body.get("message"))
-    event = {"uuid": str(uuid4()), "type": "textResponse",
-             "textResponse": widget_text(result["answer"], result.get("citations", [])),
-             "sources": [], "close": True}
-    return Response("data: " + json.dumps(event) + "\n\n", media_type="text/event-stream")
+    started = asyncio.get_running_loop().create_future()
+    task = asyncio.create_task(run_chat(user, body.get("sessionId"), body.get("message"), started=started))
+    try:
+        await asyncio.wait({task, started}, return_when=asyncio.FIRST_COMPLETED)
+        if task.done():
+            task.result()  # Keep validation failures as HTTP errors before stream headers.
+        state, revision = started.result()
+    except BaseException:
+        await cancel_answer(task)
+        raise
+    finally:
+        started.cancel()
+
+    event = {"uuid": str(uuid4()), "type": "textResponseChunk", "textResponse": "Checking your request…",
+             "sources": [], "close": False}
+
+    async def stream():
+        try:
+            yield "data: " + json.dumps(event) + "\n\n"
+            try:
+                result = await task
+                if (sessions.get((user["sub"], str(body["sessionId"]))) is not state
+                        or state.revision != revision + 1 or state.result is not result):
+                    text = "The conversation changed while answering. Ask again for the selected employee."
+                else:
+                    text = widget_text(result["answer"], result.get("citations", []))
+            except Exception:
+                text = "The service is temporarily unavailable. Please try again."
+            yield "data: " + json.dumps({**event, "type": "textResponse", "textResponse": text, "close": True}) + "\n\n"
+        finally:
+            await cancel_answer(task)
+
+    return ChatStreamingResponse(stream(), task)
 
 
 @app.delete("/api/chat/embed/quantic-chat/{session_id}")

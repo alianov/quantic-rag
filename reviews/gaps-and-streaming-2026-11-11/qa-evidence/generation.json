@@ -1,0 +1,389 @@
+{
+  "count": 76,
+  "by_mode": {
+    "gap": 12,
+    "sse": 64
+  },
+  "candidates": [
+    {
+      "id": "gap-native-1",
+      "line": 96,
+      "code": "    \"type\": \"object\", \"required\": [\"status\", \"policy_claims\", \"record_claims\", \"evidence_gaps\", \"include_app_limits\", \"answer\"],"
+    },
+    {
+      "id": "gap-native-2",
+      "line": 107,
+      "code": "        \"evidence_gaps\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}},"
+    },
+    {
+      "id": "gap-native-3",
+      "line": 107,
+      "code": "        \"evidence_gaps\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}},"
+    },
+    {
+      "id": "gap-native-4",
+      "line": 107,
+      "code": "        \"evidence_gaps\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}},"
+    },
+    {
+      "id": "gap-native-5",
+      "line": 107,
+      "code": "        \"evidence_gaps\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}},"
+    },
+    {
+      "id": "gap-native-6",
+      "line": 107,
+      "code": "        \"evidence_gaps\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}},"
+    },
+    {
+      "id": "gap-native-7",
+      "line": 107,
+      "code": "        \"evidence_gaps\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}},"
+    },
+    {
+      "id": "gap-native-8",
+      "line": 195,
+      "code": "        gaps = parsed[\"evidence_gaps\"]"
+    },
+    {
+      "id": "gap-native-9",
+      "line": 195,
+      "code": "        gaps = parsed[\"evidence_gaps\"]"
+    },
+    {
+      "id": "gap-native-10",
+      "line": 198,
+      "code": "                or not isinstance(records, list) or not isinstance(gaps, list) or type(app_limits) is not bool"
+    },
+    {
+      "id": "gap-native-11",
+      "line": 202,
+      "code": "            if policies or records or gaps or app_limits:"
+    },
+    {
+      "id": "gap-native-12",
+      "line": 238,
+      "code": "            metadata.append(f\"Missing from the provided context: {claim_text(gap)} Please ask People Operations to confirm the applicable terms.\")"
+    },
+    {
+      "id": "sse-native-1",
+      "line": 122,
+      "code": "        if started is not None:"
+    },
+    {
+      "id": "sse-native-2",
+      "line": 143,
+      "code": "    if not request.url.path.startswith(\"/static/\"):"
+    },
+    {
+      "id": "sse-native-3",
+      "line": 143,
+      "code": "    if not request.url.path.startswith(\"/static/\"):"
+    },
+    {
+      "id": "sse-native-4",
+      "line": 144,
+      "code": "        response.headers[\"Cache-Control\"] = (\"no-store, no-transform\" if"
+    },
+    {
+      "id": "sse-native-5",
+      "line": 144,
+      "code": "        response.headers[\"Cache-Control\"] = (\"no-store, no-transform\" if"
+    },
+    {
+      "id": "sse-native-6",
+      "line": 145,
+      "code": "            response.headers.get(\"content-type\", \"\").startswith(\"text/event-stream\") else \"no-store\")"
+    },
+    {
+      "id": "sse-native-7",
+      "line": 145,
+      "code": "            response.headers.get(\"content-type\", \"\").startswith(\"text/event-stream\") else \"no-store\")"
+    },
+    {
+      "id": "sse-native-8",
+      "line": 145,
+      "code": "            response.headers.get(\"content-type\", \"\").startswith(\"text/event-stream\") else \"no-store\")"
+    },
+    {
+      "id": "sse-native-9",
+      "line": 145,
+      "code": "            response.headers.get(\"content-type\", \"\").startswith(\"text/event-stream\") else \"no-store\")"
+    },
+    {
+      "id": "sse-native-10",
+      "line": 145,
+      "code": "            response.headers.get(\"content-type\", \"\").startswith(\"text/event-stream\") else \"no-store\")"
+    },
+    {
+      "id": "sse-native-11",
+      "line": 206,
+      "code": "    await asyncio.gather(task, return_exceptions=True)"
+    },
+    {
+      "id": "sse-native-12",
+      "line": 211,
+      "code": "        self.answer_task = answer_task"
+    },
+    {
+      "id": "sse-native-13",
+      "line": 212,
+      "code": "        super().__init__(content, media_type=\"text/event-stream\","
+    },
+    {
+      "id": "sse-native-14",
+      "line": 213,
+      "code": "                         headers={\"Cache-Control\": \"no-store, no-transform\", \"X-Accel-Buffering\": \"no\"})"
+    },
+    {
+      "id": "sse-native-15",
+      "line": 213,
+      "code": "                         headers={\"Cache-Control\": \"no-store, no-transform\", \"X-Accel-Buffering\": \"no\"})"
+    },
+    {
+      "id": "sse-native-16",
+      "line": 213,
+      "code": "                         headers={\"Cache-Control\": \"no-store, no-transform\", \"X-Accel-Buffering\": \"no\"})"
+    },
+    {
+      "id": "sse-native-17",
+      "line": 213,
+      "code": "                         headers={\"Cache-Control\": \"no-store, no-transform\", \"X-Accel-Buffering\": \"no\"})"
+    },
+    {
+      "id": "sse-native-18",
+      "line": 223,
+      "code": "@app.post(\"/api/chat/embed/quantic-chat/stream-chat\")"
+    },
+    {
+      "id": "sse-native-19",
+      "line": 223,
+      "code": "@app.post(\"/api/chat/embed/quantic-chat/stream-chat\")"
+    },
+    {
+      "id": "sse-native-20",
+      "line": 225,
+      "code": "    body = await payload(request)"
+    },
+    {
+      "id": "sse-native-21",
+      "line": 226,
+      "code": "    started = asyncio.get_running_loop().create_future()"
+    },
+    {
+      "id": "sse-native-22",
+      "line": 227,
+      "code": "    task = asyncio.create_task(run_chat(user, body.get(\"sessionId\"), body.get(\"message\"), started=started))"
+    },
+    {
+      "id": "sse-native-23",
+      "line": 227,
+      "code": "    task = asyncio.create_task(run_chat(user, body.get(\"sessionId\"), body.get(\"message\"), started=started))"
+    },
+    {
+      "id": "sse-native-24",
+      "line": 227,
+      "code": "    task = asyncio.create_task(run_chat(user, body.get(\"sessionId\"), body.get(\"message\"), started=started))"
+    },
+    {
+      "id": "sse-native-25",
+      "line": 232,
+      "code": "        state, revision = started.result()"
+    },
+    {
+      "id": "sse-native-26",
+      "line": 239,
+      "code": "    event = {\"uuid\": str(uuid4()), \"type\": \"textResponseChunk\", \"textResponse\": \"Checking your request\u2026\","
+    },
+    {
+      "id": "sse-native-27",
+      "line": 239,
+      "code": "    event = {\"uuid\": str(uuid4()), \"type\": \"textResponseChunk\", \"textResponse\": \"Checking your request\u2026\","
+    },
+    {
+      "id": "sse-native-28",
+      "line": 239,
+      "code": "    event = {\"uuid\": str(uuid4()), \"type\": \"textResponseChunk\", \"textResponse\": \"Checking your request\u2026\","
+    },
+    {
+      "id": "sse-native-29",
+      "line": 239,
+      "code": "    event = {\"uuid\": str(uuid4()), \"type\": \"textResponseChunk\", \"textResponse\": \"Checking your request\u2026\","
+    },
+    {
+      "id": "sse-native-30",
+      "line": 239,
+      "code": "    event = {\"uuid\": str(uuid4()), \"type\": \"textResponseChunk\", \"textResponse\": \"Checking your request\u2026\","
+    },
+    {
+      "id": "sse-native-31",
+      "line": 240,
+      "code": "             \"sources\": [], \"close\": False}"
+    },
+    {
+      "id": "sse-native-32",
+      "line": 240,
+      "code": "             \"sources\": [], \"close\": False}"
+    },
+    {
+      "id": "sse-native-33",
+      "line": 240,
+      "code": "             \"sources\": [], \"close\": False}"
+    },
+    {
+      "id": "sse-native-34",
+      "line": 240,
+      "code": "             \"sources\": [], \"close\": False}"
+    },
+    {
+      "id": "sse-native-35",
+      "line": 244,
+      "code": "            yield \"data: \" + json.dumps(event) + \"\\n\\n\""
+    },
+    {
+      "id": "sse-native-36",
+      "line": 244,
+      "code": "            yield \"data: \" + json.dumps(event) + \"\\n\\n\""
+    },
+    {
+      "id": "sse-native-37",
+      "line": 244,
+      "code": "            yield \"data: \" + json.dumps(event) + \"\\n\\n\""
+    },
+    {
+      "id": "sse-native-38",
+      "line": 244,
+      "code": "            yield \"data: \" + json.dumps(event) + \"\\n\\n\""
+    },
+    {
+      "id": "sse-native-39",
+      "line": 246,
+      "code": "                result = await task"
+    },
+    {
+      "id": "sse-native-40",
+      "line": 247,
+      "code": "                if (sessions.get((user[\"sub\"], str(body[\"sessionId\"]))) is not state"
+    },
+    {
+      "id": "sse-native-41",
+      "line": 247,
+      "code": "                if (sessions.get((user[\"sub\"], str(body[\"sessionId\"]))) is not state"
+    },
+    {
+      "id": "sse-native-42",
+      "line": 247,
+      "code": "                if (sessions.get((user[\"sub\"], str(body[\"sessionId\"]))) is not state"
+    },
+    {
+      "id": "sse-native-43",
+      "line": 248,
+      "code": "                        or state.revision != revision + 1 or state.result is not result):"
+    },
+    {
+      "id": "sse-native-44",
+      "line": 248,
+      "code": "                        or state.revision != revision + 1 or state.result is not result):"
+    },
+    {
+      "id": "sse-native-45",
+      "line": 248,
+      "code": "                        or state.revision != revision + 1 or state.result is not result):"
+    },
+    {
+      "id": "sse-native-46",
+      "line": 248,
+      "code": "                        or state.revision != revision + 1 or state.result is not result):"
+    },
+    {
+      "id": "sse-native-47",
+      "line": 248,
+      "code": "                        or state.revision != revision + 1 or state.result is not result):"
+    },
+    {
+      "id": "sse-native-48",
+      "line": 249,
+      "code": "                    text = \"The conversation changed while answering. Ask again for the selected employee.\""
+    },
+    {
+      "id": "sse-native-49",
+      "line": 249,
+      "code": "                    text = \"The conversation changed while answering. Ask again for the selected employee.\""
+    },
+    {
+      "id": "sse-native-50",
+      "line": 251,
+      "code": "                    text = widget_text(result[\"answer\"], result.get(\"citations\", []))"
+    },
+    {
+      "id": "sse-native-51",
+      "line": 251,
+      "code": "                    text = widget_text(result[\"answer\"], result.get(\"citations\", []))"
+    },
+    {
+      "id": "sse-native-52",
+      "line": 251,
+      "code": "                    text = widget_text(result[\"answer\"], result.get(\"citations\", []))"
+    },
+    {
+      "id": "sse-native-53",
+      "line": 253,
+      "code": "                text = \"The service is temporarily unavailable. Please try again.\""
+    },
+    {
+      "id": "sse-native-54",
+      "line": 253,
+      "code": "                text = \"The service is temporarily unavailable. Please try again.\""
+    },
+    {
+      "id": "sse-native-55",
+      "line": 254,
+      "code": "            yield \"data: \" + json.dumps({**event, \"type\": \"textResponse\", \"textResponse\": text, \"close\": True}) + \"\\n\\n\""
+    },
+    {
+      "id": "sse-native-56",
+      "line": 254,
+      "code": "            yield \"data: \" + json.dumps({**event, \"type\": \"textResponse\", \"textResponse\": text, \"close\": True}) + \"\\n\\n\""
+    },
+    {
+      "id": "sse-native-57",
+      "line": 254,
+      "code": "            yield \"data: \" + json.dumps({**event, \"type\": \"textResponse\", \"textResponse\": text, \"close\": True}) + \"\\n\\n\""
+    },
+    {
+      "id": "sse-native-58",
+      "line": 254,
+      "code": "            yield \"data: \" + json.dumps({**event, \"type\": \"textResponse\", \"textResponse\": text, \"close\": True}) + \"\\n\\n\""
+    },
+    {
+      "id": "sse-native-59",
+      "line": 254,
+      "code": "            yield \"data: \" + json.dumps({**event, \"type\": \"textResponse\", \"textResponse\": text, \"close\": True}) + \"\\n\\n\""
+    },
+    {
+      "id": "sse-native-60",
+      "line": 254,
+      "code": "            yield \"data: \" + json.dumps({**event, \"type\": \"textResponse\", \"textResponse\": text, \"close\": True}) + \"\\n\\n\""
+    },
+    {
+      "id": "sse-native-61",
+      "line": 254,
+      "code": "            yield \"data: \" + json.dumps({**event, \"type\": \"textResponse\", \"textResponse\": text, \"close\": True}) + \"\\n\\n\""
+    },
+    {
+      "id": "sse-native-62",
+      "line": 254,
+      "code": "            yield \"data: \" + json.dumps({**event, \"type\": \"textResponse\", \"textResponse\": text, \"close\": True}) + \"\\n\\n\""
+    },
+    {
+      "id": "sse-native-63",
+      "line": 254,
+      "code": "            yield \"data: \" + json.dumps({**event, \"type\": \"textResponse\", \"textResponse\": text, \"close\": True}) + \"\\n\\n\""
+    },
+    {
+      "id": "sse-native-64",
+      "line": 254,
+      "code": "            yield \"data: \" + json.dumps({**event, \"type\": \"textResponse\", \"textResponse\": text, \"close\": True}) + \"\\n\\n\""
+    }
+  ]
+}

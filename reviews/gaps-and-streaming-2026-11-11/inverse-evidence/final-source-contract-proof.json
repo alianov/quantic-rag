@@ -1,0 +1,62 @@
+{
+  "snapshot": "/private/tmp/quantic-gap-stream-snapshot-v1",
+  "base": "ed39cad2bf95507652a2de0a37e8102b6b05e1ea",
+  "manifest_input_count": 273,
+  "manifest_verified": true,
+  "unchanged_files": {
+    "quantic/auth.py": {
+      "equal_to_base": true,
+      "sha256": "44d35b4a9c1a2c3e482c8645df64c8c331aed432af11da68d2d6a0548d05c92e"
+    },
+    "quantic/usage.py": {
+      "equal_to_base": true,
+      "sha256": "c152510d1623e8099f2339070f7f00d604884825aeaba78c88aad9d858554432"
+    },
+    "quantic/config.py": {
+      "equal_to_base": true,
+      "sha256": "fb287bb622368ed5fead018b0ea5274ebfd04ecf87bfab596e36ea12989f4eb6"
+    },
+    "quantic/mcp_server.py": {
+      "equal_to_base": true,
+      "sha256": "3bf8c58317681de18d2438eca808eb8bae64359446895a32e40027bb8d4b3d49"
+    },
+    "quantic/tools.py": {
+      "equal_to_base": true,
+      "sha256": "369301816dc173a241b9808dddc33c74711a2403b1646934ecb618cba3640e33"
+    },
+    "quantic/retrieval.py": {
+      "equal_to_base": true,
+      "sha256": "2645fb0d1532443720967141481f21f1e77491444f0b0ce24e9a6ab068f823e9"
+    },
+    "compose.yaml": {
+      "equal_to_base": true,
+      "sha256": "483daefb9e6f9ab993a4e7a590c251578951f6ea158f85e19f153adcf145e215"
+    },
+    "requirements.txt": {
+      "equal_to_base": true,
+      "sha256": "450047fbee0fd563ef427becb263595f4f9263787c09edd54c3392447aad1a9f"
+    },
+    "evaluation/cases.json": {
+      "equal_to_base": true,
+      "sha256": "be689a32a48d5eb7d0b252d6443089f2e046257db6dd014a4725fd7e794a9494"
+    },
+    "static/chat.js": {
+      "equal_to_base": true,
+      "sha256": "c228cad353daa0d5359069a7af3f292f217e39f3289d7c5d8877d44b933a7992"
+    },
+    "static/widget/anythingllm-chat-widget.min.js": {
+      "equal_to_base": true,
+      "sha256": "de7a20594df81ff1e5c6719aa2fac31d9f7201636a636e179b7142a427ba3376"
+    }
+  },
+  "unchanged_agent_functions": {
+    "answer": true,
+    "finish": true,
+    "mcp_tools": true,
+    "model_client": true,
+    "claim_text": true,
+    "final_payload": true,
+    "response": true,
+    "exception_causes": true
+  }
+}

@@ -1,0 +1,11 @@
+--- quantic/agent.py
++++ quantic/agent.py
+@@ -234,7 +234,7 @@
+             if name not in available:
+                 raise ValueError("A record claim requires an executed selected-employee tool")
+             metadata.append(f"According to {name} (synthetic data): {claim_text(record['text'])}")
+-        for gap in gaps:
++        for gap in []:
+             metadata.append(f"Missing from the provided context: {claim_text(gap)} Please ask People Operations to confirm the applicable terms.")
+         if app_limits:
+             metadata.append(APP_LIMITS)

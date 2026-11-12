@@ -78,19 +78,22 @@ conditions, missing-agreement referral and any actual unsent-draft fact. Answer 
 Distinguish accrual, eligibility and permission to use a benefit; do not transfer one stage's timing to another.
 Do not assign one action's procedure to a different action without explicit evidence.
 Return ONLY the requested JSON claim fields, without reasoning or tool calls. For ok, policy_claims contain
-general company rules only, with supporting bare source_ids. A necessary missing-evidence/referral clause may
-accompany its governing scope rule. Never put employee identity, status, balances, personal conclusions or app
+general company rules only, with supporting bare source_ids. Actively check whether a governing agreement,
+document or context needed to establish applicability is absent, even if the candidate omitted that gap.
+Put those specific gaps in evidence_gaps; the application labels them as missing context and adds an HR referral.
+Routine pending manager approval is not a missing agreement or document; explain the known approval rule normally.
+Never put employee identity, status, balances, personal conclusions, missing context or app
 capabilities in policy_claims. Put employee-specific facts/calculations in record_claims with the relevant
 actually executed tool_name. Use only successful selected-employee results. Set include_app_limits when the
 app's limits matter; do not write capability prose in any text field. The application writes that note itself.
 Never write citation markers in text; the application attaches them only to policy claims. Use concise plain
 text and preserve the necessary supported answer. For ok leave answer empty and provide at least one policy
-claim. For clarification or unsupported, provide only answer, empty claim lists and include_app_limits=false.
+claim. For clarification or unsupported, provide only answer, empty claim lists, empty evidence_gaps and include_app_limits=false.
 Use ok for supported negative guidance or an HR referral. Never invent facts, source IDs, approvals, sending
 or balance changes. An unverified answer must not be published.
 """
 CHECK_SCHEMA = {
-    "type": "object", "required": ["status", "policy_claims", "record_claims", "include_app_limits", "answer"],
+    "type": "object", "required": ["status", "policy_claims", "record_claims", "evidence_gaps", "include_app_limits", "answer"],
     "properties": {
         "status": {"type": "string", "enum": ["ok", "clarification", "unsupported"]},
         "policy_claims": {"type": "array", "items": {
@@ -101,6 +104,7 @@ CHECK_SCHEMA = {
             "type": "object", "required": ["text", "tool_name"],
             "properties": {"text": {"type": "string"}, "tool_name": {"type": "string", "enum": sorted(EMPLOYEE_TOOLS)}},
         }},
+        "evidence_gaps": {"type": "array", "items": {"type": "string"}},
         "include_app_limits": {"type": "boolean"}, "answer": {"type": "string"},
     },
 }
@@ -188,13 +192,14 @@ def render_checked(message, trace, employee_id):
     try:
         parsed = final_payload(message)
         status, policies, records = parsed["status"], parsed["policy_claims"], parsed["record_claims"]
+        gaps = parsed["evidence_gaps"]
         app_limits, answer_text = parsed["include_app_limits"], parsed["answer"]
         if (status not in {"ok", "clarification", "unsupported"} or not isinstance(policies, list)
-                or not isinstance(records, list) or type(app_limits) is not bool
+                or not isinstance(records, list) or not isinstance(gaps, list) or type(app_limits) is not bool
                 or not isinstance(answer_text, str) or "[c_" in answer_text):
             raise ValueError("Invalid checked claims")
         if status != "ok":
-            if policies or records or app_limits:
+            if policies or records or gaps or app_limits:
                 raise ValueError("Only substantive answers may contain claims")
             return AIMessage(content=json.dumps({"status": status, "answer": claim_text(answer_text), "citations": []}))
         if not policies:
@@ -229,6 +234,8 @@ def render_checked(message, trace, employee_id):
             if name not in available:
                 raise ValueError("A record claim requires an executed selected-employee tool")
             metadata.append(f"According to {name} (synthetic data): {claim_text(record['text'])}")
+        for gap in gaps:
+            metadata.append(f"Missing from the provided context: {claim_text(gap)} Please ask People Operations to confirm the applicable terms.")
         if app_limits:
             metadata.append(APP_LIMITS)
         if metadata:

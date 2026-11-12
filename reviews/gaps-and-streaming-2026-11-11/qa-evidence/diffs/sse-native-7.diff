@@ -1,0 +1,11 @@
+--- quantic/web.py
++++ quantic/web.py
+@@ -142,7 +142,7 @@
+     response.headers.setdefault("Content-Security-Policy", "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'")
+     if not request.url.path.startswith("/static/"):
+         response.headers["Cache-Control"] = ("no-store, no-transform" if
+-            response.headers.get("content-type", "").startswith("text/event-stream") else "no-store")
++            response.headers.get("content-type", "XXXX").startswith("text/event-stream") else "no-store")
+     return response
+ 
+ 

@@ -1,0 +1,1 @@
+{"passed": true, "provider_calls": 0, "scope": "Whole FastAPI ASGI app and middleware, blocked fake answer; not public Cloudflare timing", "first_feedback_ms_in_process": 5.804, "early_answer_visible": false, "safe_ack_then_final_replacement": true, "sse_no_store_no_transform": true, "x_accel_buffering": "no", "remaining_session_locked": false}

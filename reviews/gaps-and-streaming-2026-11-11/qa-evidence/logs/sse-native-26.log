@@ -1,0 +1,23 @@
+test_identity_bound_history_and_reset_during_request (test_web.SessionTests.test_identity_bound_history_and_reset_during_request) ... {"source_sha256": "aa0343eebb26e87bb20d18d20d578ce87fa2413b410e4e4634d4f464fb829d82", "test_ids": ["test_web.SessionTests.test_identity_bound_history_and_reset_during_request", "test_web.SessionTests.test_stream_ack_precedes_verified_answer_and_only_final_enters_history", "test_web.SessionTests.test_stream_context_change_replaces_stale_answer_without_history", "test_web.SessionTests.test_stream_disconnect_and_failed_initial_send_cancel_and_release_lock", "test_web.SessionTests.test_stream_errors_stay_before_headers_and_leave_no_start_waiter", "test_web.SessionTests.test_stream_finished_answer_is_not_published_after_context_changes", "test_web.SessionTests.test_stream_late_failure_closes_without_publishing_exception_details", "test_web.WebTests.test_app_starts_and_widget_adapter_returns_answer_and_evidence", "test_web.WebTests.test_cross_origin_malformed_and_oversized_messages_fail", "test_web.WebTests.test_employee_change_clears_history_and_invalid_ids_are_rejected", "test_web.WebTests.test_health_exposes_connectivity_without_model_calls", "test_web.WebTests.test_source_display_escapes_untrusted_markdown_and_uses_internal_links", "test_web.WebTests.test_source_html_is_plain_text_and_sandboxed", "test_web.WebTests.test_sources_stay_with_each_reply_and_out_of_model_history"]}
+ok
+test_stream_ack_precedes_verified_answer_and_only_final_enters_history (test_web.SessionTests.test_stream_ack_precedes_verified_answer_and_only_final_enters_history) ... ERROR
+
+======================================================================
+ERROR: test_stream_ack_precedes_verified_answer_and_only_final_enters_history (test_web.SessionTests.test_stream_ack_precedes_verified_answer_and_only_final_enters_history)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/asyncio/runners.py", line 119, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/local/lib/python3.13/asyncio/base_events.py", line 726, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "/workspace/tests/test_web.py", line 184, in test_stream_ack_precedes_verified_answer_and_only_final_enters_history
+    self.assertEqual(first, {"uuid": first["uuid"], "type": "textResponseChunk",
+                                     ~~~~~^^^^^^^^
+KeyError: 'uuid'
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.005s
+
+FAILED (errors=1)

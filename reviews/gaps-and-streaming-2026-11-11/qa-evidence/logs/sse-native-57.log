@@ -1,0 +1,25 @@
+test_web (unittest.loader._FailedTest.test_web) ... {"source_sha256": "223ecdeb8fccf06e0b9679a0431a40d2616a8de56aa961c63b12004307c85ac8", "test_ids": ["unittest.loader._FailedTest.test_web"]}
+ERROR
+
+======================================================================
+ERROR: test_web (unittest.loader._FailedTest.test_web)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_web
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 403, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/workspace/tests/test_web.py", line 13, in <module>
+    from quantic import web
+  File "/workspace/quantic/web.py", line 254
+    yield "data: " + json.dumps({*event, "type": "textResponse", "textResponse": text, "close": True}) + "\n\n"
+                                               ^
+SyntaxError: invalid syntax
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)

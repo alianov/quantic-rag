@@ -1,0 +1,19 @@
+{
+  "first_event": {
+    "uuid": "379013cf-ddc6-4fdf-bfdd-d2517404ced0",
+    "type": "textResponseChunk",
+    "textResponse": "Checking your request\u2026",
+    "sources": [],
+    "close": false
+  },
+  "final_event": {
+    "uuid": "379013cf-ddc6-4fdf-bfdd-d2517404ced0",
+    "type": "textResponse",
+    "textResponse": "The service is temporarily unavailable. Please try again.",
+    "sources": [],
+    "close": true
+  },
+  "history_after_reset": [],
+  "result_after_reset": {},
+  "stale_answer_published": false
+}

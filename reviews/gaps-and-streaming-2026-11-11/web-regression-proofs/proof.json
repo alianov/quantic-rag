@@ -1,0 +1,52 @@
+{
+  "passed": true,
+  "scope": "Parent proof: finalwebregressions pass clean and fail four known-broken variants in separate copies, no providers",
+  "records": [
+    {
+      "id": "clean",
+      "returncode": 0,
+      "web_sha256": "dc7e8825d216f332cd1f00de7e7f3b83f4524208c350b98b4bd0c6f127f965c8",
+      "test_sha256": "164ddf36a70f3b91cfa4e2ff5d4b1d8351de4c052a680fc174c3655e7ad0f244",
+      "selectors": [
+        "test_web.SessionTests.test_cancel_before_stream_headers_cancels_answer_and_releases_session",
+        "test_web.WebTests.test_app_starts_and_widget_adapter_returns_answer_and_evidence"
+      ]
+    },
+    {
+      "id": "sse-seed-early-cancel",
+      "returncode": 1,
+      "web_sha256": "cb0a46d85facd3597f69fe29cc1193e15f1f21c89dce75efdfc0ab7338b52e76",
+      "test_sha256": "164ddf36a70f3b91cfa4e2ff5d4b1d8351de4c052a680fc174c3655e7ad0f244",
+      "selectors": [
+        "test_web.SessionTests.test_cancel_before_stream_headers_cancels_answer_and_releases_session"
+      ]
+    },
+    {
+      "id": "sse-seed-cancel-signal",
+      "returncode": 1,
+      "web_sha256": "a7011e022c77df4ec72538f159aa51b7a9e5675a0373921d7ffbdf5d603ccb34",
+      "test_sha256": "164ddf36a70f3b91cfa4e2ff5d4b1d8351de4c052a680fc174c3655e7ad0f244",
+      "selectors": [
+        "test_web.SessionTests.test_cancel_before_stream_headers_cancels_answer_and_releases_session"
+      ]
+    },
+    {
+      "id": "sse-native-4",
+      "returncode": 1,
+      "web_sha256": "1ace6e2930198413dbebe911b62411afff85203cc419bb216ad33bcd3b5dedaa",
+      "test_sha256": "164ddf36a70f3b91cfa4e2ff5d4b1d8351de4c052a680fc174c3655e7ad0f244",
+      "selectors": [
+        "test_web.WebTests.test_app_starts_and_widget_adapter_returns_answer_and_evidence"
+      ]
+    },
+    {
+      "id": "sse-native-9",
+      "returncode": 1,
+      "web_sha256": "53cf07c9ddbc3834b7364fefbdf63d670daed2e1c3c4ea536706cbd39c6c3c46",
+      "test_sha256": "164ddf36a70f3b91cfa4e2ff5d4b1d8351de4c052a680fc174c3655e7ad0f244",
+      "selectors": [
+        "test_web.WebTests.test_app_starts_and_widget_adapter_returns_answer_and_evidence"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+--- quantic/agent.py
++++ quantic/agent.py
+@@ -195,7 +195,7 @@
+         gaps = parsed["evidence_gaps"]
+         app_limits, answer_text = parsed["include_app_limits"], parsed["answer"]
+         if (status not in {"ok", "clarification", "unsupported"} or not isinstance(policies, list)
+-                or not isinstance(records, list) or not isinstance(gaps, list) or type(app_limits) is not bool
++                or not isinstance(records, list) or  isinstance(gaps, list) or type(app_limits) is not bool
+                 or not isinstance(answer_text, str) or "[c_" in answer_text):
+             raise ValueError("Invalid checked claims")
+         if status != "ok":

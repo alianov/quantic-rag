@@ -1,0 +1,11 @@
+--- quantic/web.py
++++ quantic/web.py
+@@ -221,7 +221,7 @@
+ 
+ 
+ @app.post("/api/chat/embed/quantic-chat/stream-chat")
+-async def widget_chat(request: Request, user=Depends(write_user)):
++async def widget_chat(request: Request, user=Depends(current_user)):
+     body = await payload(request)
+     started = asyncio.get_running_loop().create_future()
+     task = asyncio.create_task(run_chat(user, body.get("sessionId"), body.get("message"), started=started))

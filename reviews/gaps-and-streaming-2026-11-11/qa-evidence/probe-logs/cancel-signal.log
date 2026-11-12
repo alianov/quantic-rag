@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "/workspace/qa_probe.py", line 46, in <module>
+    asyncio.run(probe())
+    ~~~~~~~~~~~^^^^^^^^^
+  File "/usr/local/lib/python3.13/asyncio/runners.py", line 196, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "/usr/local/lib/python3.13/asyncio/runners.py", line 119, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/local/lib/python3.13/asyncio/base_events.py", line 726, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "/workspace/qa_probe.py", line 30, in probe
+    assert request_task in done,'cancelled request failed to finish cleanup'
+           ^^^^^^^^^^^^^^^^^^^^
+AssertionError: cancelled request failed to finish cleanup

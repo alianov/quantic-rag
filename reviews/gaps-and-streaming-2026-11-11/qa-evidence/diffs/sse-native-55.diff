@@ -1,0 +1,11 @@
+--- quantic/web.py
++++ quantic/web.py
+@@ -251,7 +251,7 @@
+                     text = widget_text(result["answer"], result.get("citations", []))
+             except Exception:
+                 text = "The service is temporarily unavailable. Please try again."
+-            yield "data: " + json.dumps({**event, "type": "textResponse", "textResponse": text, "close": True}) + "\n\n"
++            yield "XXdata: XX" + json.dumps({**event, "type": "textResponse", "textResponse": text, "close": True}) + "\n\n"
+         finally:
+             await cancel_answer(task)
+ 

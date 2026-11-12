@@ -1,0 +1,10 @@
+--- quantic/web.py
++++ quantic/web.py
+@@ -216,7 +216,6 @@
+         try:
+             await super().__call__(scope, receive, send)
+         finally:
+-            await cancel_answer(self.answer_task)
+             await self.body_iterator.aclose()
+ 
+ 

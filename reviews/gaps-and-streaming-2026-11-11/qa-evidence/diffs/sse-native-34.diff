@@ -1,0 +1,12 @@
+--- quantic/web.py
++++ quantic/web.py
+@@ -236,8 +236,7 @@
+     finally:
+         started.cancel()
+ 
+-    event = {"uuid": str(uuid4()), "type": "textResponseChunk", "textResponse": "Checking your request…",
+-             "sources": [], "close": False}
++    event = None
+ 
+     async def stream():
+         try:

@@ -1,0 +1,19 @@
+{
+  "first_event": {
+    "uuid": "75f12473-32cf-469d-92a0-a43930bf54b4",
+    "type": "textResponseChunk",
+    "textResponse": "Checking your request\u2026",
+    "sources": [],
+    "close": false
+  },
+  "final_event": {
+    "uuid": "75f12473-32cf-469d-92a0-a43930bf54b4",
+    "type": "textResponse",
+    "textResponse": "OLD EMPLOYEE ANSWER",
+    "sources": [],
+    "close": true
+  },
+  "history_after_reset": [],
+  "result_after_reset": {},
+  "stale_answer_published": true
+}

@@ -1,0 +1,33 @@
+test_identity_bound_history_and_reset_during_request (test_web.SessionTests.test_identity_bound_history_and_reset_during_request) ... {"source_sha256": "9f212b4c6e666b74313b08dedfeec8515e70f010ad2433293358fe909adef264", "test_ids": ["test_web.SessionTests.test_identity_bound_history_and_reset_during_request", "test_web.SessionTests.test_stream_ack_precedes_verified_answer_and_only_final_enters_history", "test_web.SessionTests.test_stream_context_change_replaces_stale_answer_without_history", "test_web.SessionTests.test_stream_disconnect_and_failed_initial_send_cancel_and_release_lock", "test_web.SessionTests.test_stream_errors_stay_before_headers_and_leave_no_start_waiter", "test_web.SessionTests.test_stream_finished_answer_is_not_published_after_context_changes", "test_web.SessionTests.test_stream_late_failure_closes_without_publishing_exception_details", "test_web.WebTests.test_app_starts_and_widget_adapter_returns_answer_and_evidence", "test_web.WebTests.test_cross_origin_malformed_and_oversized_messages_fail", "test_web.WebTests.test_employee_change_clears_history_and_invalid_ids_are_rejected", "test_web.WebTests.test_health_exposes_connectivity_without_model_calls", "test_web.WebTests.test_source_display_escapes_untrusted_markdown_and_uses_internal_links", "test_web.WebTests.test_source_html_is_plain_text_and_sandboxed", "test_web.WebTests.test_sources_stay_with_each_reply_and_out_of_model_history"]}
+ok
+test_stream_ack_precedes_verified_answer_and_only_final_enters_history (test_web.SessionTests.test_stream_ack_precedes_verified_answer_and_only_final_enters_history) ... ERROR
+
+======================================================================
+ERROR: test_stream_ack_precedes_verified_answer_and_only_final_enters_history (test_web.SessionTests.test_stream_ack_precedes_verified_answer_and_only_final_enters_history)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/asyncio/runners.py", line 119, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/local/lib/python3.13/asyncio/base_events.py", line 726, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "/workspace/tests/test_web.py", line 181, in test_stream_ack_precedes_verified_answer_and_only_final_enters_history
+    response = await asyncio.wait_for(web.widget_chat(self.stream_request(sid), user), 0.5)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/asyncio/tasks.py", line 514, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "/workspace/quantic/web.py", line 231, in widget_chat
+    task.result()  # Keep validation failures as HTTP errors before stream headers.
+    ~~~~~~~~~~~^^
+  File "/workspace/quantic/web.py", line 115, in run_chat
+    state = conversation(user, session_id)
+  File "/workspace/quantic/web.py", line 47, in conversation
+    raise HTTPException(400, "A canonical session UUID is required") from None
+fastapi.exceptions.HTTPException: 400: A canonical session UUID is required
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.004s
+
+FAILED (errors=1)

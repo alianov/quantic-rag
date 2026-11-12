@@ -1,0 +1,11 @@
+--- quantic/web.py
++++ quantic/web.py
+@@ -224,7 +224,7 @@
+ async def widget_chat(request: Request, user=Depends(write_user)):
+     body = await payload(request)
+     started = asyncio.get_running_loop().create_future()
+-    task = asyncio.create_task(run_chat(user, body.get("sessionId"), body.get("message"), started=started))
++    task = asyncio.create_task(run_chat(user, body.get("XXsessionIdXX"), body.get("message"), started=started))
+     try:
+         await asyncio.wait({task, started}, return_when=asyncio.FIRST_COMPLETED)
+         if task.done():

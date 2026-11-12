@@ -1,0 +1,11 @@
+--- quantic/web.py
++++ quantic/web.py
+@@ -210,7 +210,7 @@
+     def __init__(self, content, answer_task):
+         self.answer_task = answer_task
+         super().__init__(content, media_type="text/event-stream",
+-                         headers={"Cache-Control": "no-store, no-transform", "X-Accel-Buffering": "no"})
++                         headers={"Cache-Control": "XXno-store, no-transformXX", "X-Accel-Buffering": "no"})
+ 
+     async def __call__(self, scope, receive, send):
+         try:

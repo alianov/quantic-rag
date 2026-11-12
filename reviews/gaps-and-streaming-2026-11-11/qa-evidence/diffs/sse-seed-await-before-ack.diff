@@ -1,0 +1,10 @@
+--- quantic/web.py
++++ quantic/web.py
+@@ -241,6 +241,7 @@
+ 
+     async def stream():
+         try:
++            await task
+             yield "data: " + json.dumps(event) + "\n\n"
+             try:
+                 result = await task

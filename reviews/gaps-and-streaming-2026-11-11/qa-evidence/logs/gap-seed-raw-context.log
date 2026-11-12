@@ -1,0 +1,25 @@
+test_checked_claim_error_result_does_not_hide_later_successful_records (test_agent.AgentTests.test_checked_claim_error_result_does_not_hide_later_successful_records) ... {"source_sha256": "4d0af8724ee09f14f8a6b20c3ec3b3cf1ef3d72d79f1d500629c777543edd2d6", "test_ids": ["test_agent.AgentTests.test_checked_claim_error_result_does_not_hide_later_successful_records", "test_agent.AgentTests.test_checked_claim_failed_balance_cannot_be_attributed_in_answer_integration", "test_agent.AgentTests.test_checked_claim_missing_context_is_retained_with_uncited_hr_referral", "test_agent.AgentTests.test_checked_claim_non_substantive_output_keeps_existing_status_behavior", "test_agent.AgentTests.test_checked_claim_non_substantive_output_rejects_each_mixed_claim_kind", "test_agent.AgentTests.test_checked_claim_raw_tool_call_is_rejected_before_rendering_valid_claim_json", "test_agent.AgentTests.test_checked_claim_record_attribution_requires_successful_selected_employee_result", "test_agent.AgentTests.test_checked_claim_renderer_keeps_citations_on_policy_and_attributes_every_record", "test_agent.AgentTests.test_checked_claim_renderer_rejects_invalid_fields_markers_and_legacy_free_form", "test_agent.AgentTests.test_missing_context_survives_the_full_answer_path_without_an_extra_call", "test_vertex.VertexSettingsTests.test_native_checker_schema_keeps_tools_off_and_original_generation_unchanged"]}
+ok
+test_checked_claim_failed_balance_cannot_be_attributed_in_answer_integration (test_agent.AgentTests.test_checked_claim_failed_balance_cannot_be_attributed_in_answer_integration) ... ok
+test_checked_claim_missing_context_is_retained_with_uncited_hr_referral (test_agent.AgentTests.test_checked_claim_missing_context_is_retained_with_uncited_hr_referral) ... FAIL
+
+======================================================================
+FAIL: test_checked_claim_missing_context_is_retained_with_uncited_hr_referral (test_agent.AgentTests.test_checked_claim_missing_context_is_retained_with_uncited_hr_referral)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/asyncio/runners.py", line 119, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/local/lib/python3.13/asyncio/base_events.py", line 726, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "/workspace/tests/test_agent.py", line 372, in test_checked_claim_missing_context_is_retained_with_uncited_hr_referral
+    self.assertEqual(agent.final_payload(rendered), {"status": "ok", "answer": expected, "citations": [CID]})
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'sta[119 chars]ext:  The contractor\n\nagreement was not prov[106 chars]aa']} != {'sta[119 chars]ext: The contractor agreement was not provided[101 chars]aa']}
+Diff is 836 characters long. Set self.maxDiff to None to see it.
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.005s
+
+FAILED (failures=1)

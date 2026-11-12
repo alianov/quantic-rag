@@ -6,9 +6,11 @@ eight-case runs each passed 6/8, with their distinct failures retained in the
 [first](evaluation/results/targeted-eight-2026-11-11-b3c1418/summary.md) and
 [second](evaluation/results/targeted-eight-2026-11-11-ff2f5ca/summary.md) reports.
 The [third targeted run](evaluation/results/targeted-eight-2026-11-11-e8bb9ec/summary.md)
-passed 5/8 and exposed checker formatting/provenance failures. The current
-deterministic-rendering change requires its own live rerun. November 2
-measurements below are historical and unchanged.
+passed 5/8 and exposed checker formatting/provenance failures. The
+[fourth targeted run](evaluation/results/targeted-eight-2026-11-11-ed39cad/summary.md)
+on `ed39cad` passed 6/8: Q15 missed the missing-agreement referral and Q20
+received an upstream Google 504. The current missing-context and SSE follow-up
+requires a fresh live rerun. November 2 measurements below remain historical.
 
 This is a fictional-company educational HR assistant. It combines policy RAG
 with two multi-step workflows: PTO guidance and remote-work guidance. It never
@@ -96,6 +98,10 @@ general policy claims with source IDs from employee claims with a named tool.
 Code attaches citation markers to policy text and names the actual successful
 synthetic tool for each employee statement. A boolean can select a fixed app
 capability note; the model does not write that note or give it a policy citation.
+A separate `evidence_gaps` list preserves absent governing agreements or other
+required context. Code labels each gap as missing provided context and adds a
+People Operations referral without a policy citation. Pending routine approval
+is handled by the governing approval rule, rather than treated as a missing document.
 An eligible uncited-paragraph draft also gets this check after source identity
 and freshness validation. Other invalid or stale drafts fail closed. The rendered
 answer must pass the same citation-set, paragraph and freshness checks; failure
@@ -150,6 +156,15 @@ Chat state is scoped to the verified user subject and a canonical session UUID.
 Changing synthetic employees resets active history and evidence. Reset or employee
 change during an answer prevents the old-context answer from being published.
 History is process-local, bounded and expires; one application worker is used.
+
+The widget endpoint streams an initial safe progress event after validation and
+lock acquisition, followed by a final replacement event containing only the
+verified result and Sources. Progress is not added to model history. Disconnects
+cancel the answer task and release the lock; validation and busy errors remain
+HTTP errors before stream headers. SSE responses send `no-store, no-transform`
+and `X-Accel-Buffering: no` headers. Whole-app offline checks confirm early frame
+delivery; public Cloudflare/browser timing has not been measured. This improves
+time to visible feedback, not model latency.
 
 Database passwords are named file mounts outside Git and build context.
 The app/ingestion process receives only the runtime database password.

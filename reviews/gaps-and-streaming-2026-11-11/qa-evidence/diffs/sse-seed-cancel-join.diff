@@ -1,0 +1,11 @@
+--- quantic/web.py
++++ quantic/web.py
+@@ -203,7 +203,7 @@
+ 
+ async def cancel_answer(task):
+     task.cancel()
+-    await asyncio.gather(task, return_exceptions=True)
++    return
+ 
+ 
+ class ChatStreamingResponse(StreamingResponse):

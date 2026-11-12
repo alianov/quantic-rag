@@ -1,0 +1,20 @@
+test_stream_ack_precedes_verified_answer_and_only_final_enters_history (test_web.SessionTests.test_stream_ack_precedes_verified_answer_and_only_final_enters_history) ... {"source_sha256": "b4378d10bd9351faa5790315992a3f9e7b91526cd40108cbaefa31e223088c8c", "test_ids": ["test_web.SessionTests.test_stream_ack_precedes_verified_answer_and_only_final_enters_history", "test_web.SessionTests.test_stream_errors_stay_before_headers_and_leave_no_start_waiter", "test_web.SessionTests.test_stream_context_change_replaces_stale_answer_without_history", "test_web.SessionTests.test_stream_disconnect_and_failed_initial_send_cancel_and_release_lock", "test_web.SessionTests.test_stream_finished_answer_is_not_published_after_context_changes", "test_web.SessionTests.test_stream_late_failure_closes_without_publishing_exception_details", "test_web.WebTests.test_app_starts_and_widget_adapter_returns_answer_and_evidence", "test_web.WebTests.test_cross_origin_malformed_and_oversized_messages_fail", "test_web.WebTests.test_employee_change_clears_history_and_invalid_ids_are_rejected", "test_web.WebTests.test_health_exposes_connectivity_without_model_calls", "test_web.WebTests.test_source_display_escapes_untrusted_markdown_and_uses_internal_links", "test_web.WebTests.test_source_html_is_plain_text_and_sandboxed", "test_web.WebTests.test_sources_stay_with_each_reply_and_out_of_model_history", "test_web.SessionTests.test_identity_bound_history_and_reset_during_request"]}
+ok
+test_stream_errors_stay_before_headers_and_leave_no_start_waiter (test_web.SessionTests.test_stream_errors_stay_before_headers_and_leave_no_start_waiter) ... ok
+test_stream_context_change_replaces_stale_answer_without_history (test_web.SessionTests.test_stream_context_change_replaces_stale_answer_without_history) ... ok
+test_stream_disconnect_and_failed_initial_send_cancel_and_release_lock (test_web.SessionTests.test_stream_disconnect_and_failed_initial_send_cancel_and_release_lock) ... 
+  test_stream_disconnect_and_failed_initial_send_cancel_and_release_lock (test_web.SessionTests.test_stream_disconnect_and_failed_initial_send_cancel_and_release_lock) (disconnect='iterator') ... FAIL
+
+======================================================================
+FAIL: test_stream_disconnect_and_failed_initial_send_cancel_and_release_lock (test_web.SessionTests.test_stream_disconnect_and_failed_initial_send_cancel_and_release_lock) (disconnect='iterator')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/tests/test_web.py", line 238, in test_stream_disconnect_and_failed_initial_send_cancel_and_release_lock
+    self.assertTrue(cancelled.is_set())
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.007s
+
+FAILED (failures=1)

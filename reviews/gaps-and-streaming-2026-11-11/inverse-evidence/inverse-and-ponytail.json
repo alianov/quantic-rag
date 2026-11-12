@@ -1,0 +1,151 @@
+{
+  "verdict": "PASS",
+  "scope": "Read-only inverse and Ponytail review of missing-context field and SSE transport. Source integrity verdict only; not live semantic acceptance.",
+  "base": "ed39cad2bf95507652a2de0a37e8102b6b05e1ea",
+  "snapshot": "/private/tmp/quantic-gap-stream-snapshot-v1",
+  "manifest": "/private/tmp/quantic-gap-stream-manifest-v1.json",
+  "manifest_sha256": "11b275d21f30daf43785b4844d4131c2dfd4401b750e3c09721c885bceb83300",
+  "codebase_graph": "Parent attempted canonical index; refused outside allowed root and coverage project not found. Exact-source/rg fallback used; no graph completeness claim or configuration expansion.",
+  "claims_disproved": [],
+  "withdrawn_findings": [
+    {
+      "candidate": "An old answer can reappear after reset while its initial SSE frame is delayed.",
+      "confirmed_preliminary_variant": "First answer completes, second same-user/session request completes and replaces state.result, reset clears current state, original stream emits first answer.",
+      "strongest_counterevidence": "A simple reset without a second request already cleared the same result dict and sent a safe unavailable response. This withdrew the initially stronger simple-reset hypothesis, but did not defeat the two-request reproduction.",
+      "old_proof": "pre-publication-two-request-probe.json",
+      "correction": "Final emission checks current session object, exact starting revision + 1, and result identity (quantic/web.py:247).",
+      "final_proof": "final-publication-two-request-probe.json",
+      "final_observation": "Same reproduction returns changed-context clarification, no old answer; history/result stay empty. Finding withdrawn on frozen v1."
+    }
+  ],
+  "rejected_premises": [
+    {
+      "premise": "Streaming exposes model tokens or shortens model completion time.",
+      "active_source": "README.md:56, design-and-evaluation.md:160",
+      "counterevidence": "Code emits one fixed safe progress string, waits for the final verified task result, then sends one replacement event. Docs distinguish visible feedback from model latency."
+    },
+    {
+      "premise": "The new schema proves factual correctness or fixes all eight live cases.",
+      "active_source": "README.md:54; design-and-evaluation.md:109",
+      "counterevidence": "Active docs require a fresh live rerun and independent semantic review; gap selection/classification still uses the model."
+    }
+  ],
+  "claims_that_survived": [
+    {
+      "claim": "Only safe progress is published before the checked answer.",
+      "evidence": [
+        "quantic/web.py:239",
+        "quantic/web.py:246",
+        "quantic/agent.py:answer unchanged",
+        "static/widget/anythingllm-chat-widget.min.js native protocol inspected"
+      ],
+      "reason": "The first event contains a fixed string and empty sources. Final content comes only from awaited answer result and widget_text; no draft/model chunks are streamed."
+    },
+    {
+      "claim": "Sources and the tool trace remain available with proper result/history handling.",
+      "evidence": [
+        "quantic/web.py:128",
+        "quantic/web.py:251",
+        "quantic/web.py:state endpoint unchanged",
+        "static/chat.js byte-identical"
+      ],
+      "reason": "The final replacement includes widget_text Sources; state.result retains operational trace, progress never enters history."
+    },
+    {
+      "claim": "Existing auth, validation and busy errors remain before stream headers.",
+      "evidence": [
+        "quantic/auth.py byte-identical",
+        "quantic/web.py:224",
+        "quantic/web.py:229",
+        "quantic/web.py:113"
+      ],
+      "reason": "Dependencies validate identity/origin before handler. Handshake completes only under validated session lock; any early task exception is re-raised before constructing response."
+    },
+    {
+      "claim": "Disconnect cancels work and releases lock.",
+      "evidence": [
+        "final-asgi23-disconnect-probe.json",
+        "quantic/web.py:215",
+        "quantic/web.py:255",
+        "installed-starlette-streaming-call.txt"
+      ],
+      "reason": "ASGI2.3 probe observes cancelled task, done task, released lock, empty history/result. Generator and response lifecycle finally cover direct close and send failure; installed ASGI2.4 Starlette raises before background callback, justifying the small response override."
+    },
+    {
+      "claim": "Missing-context notes carry HR referral and no policy CID without adding model calls.",
+      "evidence": [
+        "quantic/agent.py:95",
+        "quantic/agent.py:195",
+        "quantic/agent.py:237",
+        "final-source-contract-proof.json"
+      ],
+      "reason": "Required array validated as list, elements use existing plain-text guard, non-ok mixed gaps fail closed. Code-owned label/referral carries no CID; existing policy paragraphs/citation-set/length/freshness validator still run. answer AST unchanged."
+    },
+    {
+      "claim": "Public50/day,8tool executions,60s deadline and employee binding persist.",
+      "evidence": [
+        "final-source-contract-proof.json"
+      ],
+      "reason": "Usage/config/auth/MCP/tools/retrieval/compose identical to base; answer, finish, model_client and related helpers AST-identical. No new external call or dependency introduced."
+    }
+  ],
+  "ponytail": {
+    "retained": "Existing widget protocol, stdlib Future/task, native StreamingResponse; one tiny lifecycle override required by installed send-failure path; no vendor fork, callback framework or dependency.",
+    "cleanup_findings": []
+  },
+  "contracts": {
+    "public_JSON": "Same status/answer/citations/snippets/trace shape. Optional private run_chat handshake parameter leaves existing direct caller unchanged.",
+    "SSE": "Initial native textResponseChunk plus final native textResponse with same uuid are supported by unchanged pinned widget. Final event replaces placeholder and closes sending state.",
+    "private_checker": "CHECK_SCHEMA, CHECK_SYSTEM and renderer agree on evidence_gaps.",
+    "Allowly": "No Allowly registry/engine/receipt/SDK/package consumers changed; Allowly workspace lint not applicable to Quantic."
+  },
+  "unknowns": [
+    "Cloudflare/public-browser first-byte timing was not measured by this lane. Headers request no caching/transformation/buffering; they are not an end-to-end timing proof.",
+    "Real Vertex availability and semantic outcome for all eight cases require the pending authorized live run. Q20 historical504 is preserved.",
+    "This lane did not repeat parent ordinary full-suite/CI or QA mutation gates; their separate evidence is required for overall Allowly Review."
+  ],
+  "provider_calls": 0,
+  "source_edits": 0,
+  "further_delegation": false,
+  "probes": [
+    "probe_publication_race.py",
+    "probe_publication_race_two_requests.py",
+    "probe_asgi23_disconnect.py"
+  ],
+  "source_proof": "final-source-contract-proof.json",
+  "applicability_to_v2": {
+    "snapshot": "/private/tmp/quantic-gap-stream-snapshot-v2",
+    "manifest": "/private/tmp/quantic-gap-stream-manifest-v2.json",
+    "manifest_sha256": "0efd33af83788e84616703b1d4793650499eceb4c31af342c870798e53a5e2f5",
+    "manifest_inputs_verified": 273,
+    "only_changed_file": "design-and-evaluation.md",
+    "documentation_change": "Clarifies buffering headers and in-process fake-answer timing scope; public Cloudflare/browser timing unmeasured. No stronger runtime/semantic promise introduced.",
+    "runtime_tests_dependencies_unchanged": true,
+    "reused_proofs": "Exact v1 runtime and test bytes retained; two-request/reset and ASGI2.3 probes remain applicable.",
+    "verdict": "PASS"
+  },
+  "applicability_to_v3": {
+    "snapshot": "/private/tmp/quantic-gap-stream-snapshot-v3",
+    "manifest": "/private/tmp/quantic-gap-stream-manifest-v3.json",
+    "manifest_sha256": "624814dbf70a8f18abcd719a202aa72b6a9f2755f07fcaf5ef4de7e078d96d3c",
+    "manifest_inputs_verified": 273,
+    "only_changed_file": "tests/test_vertex.py",
+    "test_change": "Adds literal assertion that the actual native SDK request requires evidence_gaps and defines it as an array of strings. Existing assertions retained unchanged.",
+    "runtime_and_other_inputs_unchanged_from_v2": true,
+    "reused_proofs": "All runtime, docs and existing behavior proof inputs byte-identical to v2; no runtime probe repeat required.",
+    "verdict": "PASS"
+  },
+  "applicability_to_v4": {
+    "snapshot": "/private/tmp/quantic-gap-stream-snapshot-v4",
+    "manifest": "/private/tmp/quantic-gap-stream-manifest-v4.json",
+    "manifest_sha256": "b4e8d47dba008e177b654e7244847e3377d97a053e74672007c8f7d38a76006a",
+    "manifest_inputs_verified": 273,
+    "only_changed_file": "tests/test_web.py",
+    "test_change": "Adds deterministic cancellation before route/header return and asserts request completion, answer cancellation, released lock, empty history/result and no orphan tasks. Also adds exact ordinary-state API no-store assertion. Existing assertions retained unchanged.",
+    "test_review": "Cancellation is injected in the real route scheduling window; assertions run before finally drains failed-test leftovers, so cleanup cannot hide an orphan survivor. Request-task handle is assigned before the event loop starts the fake answer. No assertion weakened.",
+    "runtime_and_other_inputs_unchanged_from_v3": true,
+    "reused_proofs": "Runtime bytes remain identical to v1; doc qualification retained from v2. Previously discriminating two-request/reset and ASGI2.3 disconnect probes remain applicable.",
+    "verdict": "PASS for independent inverse/Ponytail lane",
+    "overall_review_gate": "Separate corrected QA mutation results remain the coordinator's required gate; this receipt does not infer them."
+  }
+}

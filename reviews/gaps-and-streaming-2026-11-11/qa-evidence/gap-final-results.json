@@ -1,0 +1,11 @@
+[
+  {
+    "id": "gap-final-control",
+    "mode": "gap",
+    "file": "quantic/agent.py",
+    "returncode": 0,
+    "elapsed_seconds": 1.269,
+    "log": "/private/tmp/quantic-gap-stream-qa/logs/gap-final-control/wrapper.log",
+    "outcome": "control_pass"
+  }
+]

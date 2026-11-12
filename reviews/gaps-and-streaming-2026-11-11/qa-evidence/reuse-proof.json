@@ -1,0 +1,507 @@
+{
+  "runtime_hashes": {
+    "quantic/agent.py": {
+      "hashes": {
+        "v1": "1204f73ca21e0466a45b98314f794ac426281ee32a8dfc364c9216dda138d107",
+        "v3": "1204f73ca21e0466a45b98314f794ac426281ee32a8dfc364c9216dda138d107",
+        "v4": "1204f73ca21e0466a45b98314f794ac426281ee32a8dfc364c9216dda138d107"
+      },
+      "identical": true
+    },
+    "quantic/web.py": {
+      "hashes": {
+        "v1": "dc7e8825d216f332cd1f00de7e7f3b83f4524208c350b98b4bd0c6f127f965c8",
+        "v3": "dc7e8825d216f332cd1f00de7e7f3b83f4524208c350b98b4bd0c6f127f965c8",
+        "v4": "dc7e8825d216f332cd1f00de7e7f3b83f4524208c350b98b4bd0c6f127f965c8"
+      },
+      "identical": true
+    }
+  },
+  "test_changes": {
+    "tests/test_web.py": {
+      "changed": [
+        {
+          "method": "WebTests.test_app_starts_and_widget_adapter_returns_answer_and_evidence",
+          "all_original_assertions_retained": true,
+          "old_assertions": 13,
+          "new_assertions": 14
+        }
+      ],
+      "added": [
+        "SessionTests.test_cancel_before_stream_headers_cancels_answer_and_releases_session"
+      ]
+    },
+    "tests/test_agent.py": {
+      "changed": [],
+      "added": []
+    },
+    "tests/test_vertex.py": {
+      "changed": [
+        {
+          "method": "VertexSettingsTests.test_native_checker_schema_keeps_tools_off_and_original_generation_unchanged",
+          "all_original_assertions_retained": true,
+          "old_assertions": 11,
+          "new_assertions": 13
+        }
+      ],
+      "added": []
+    }
+  },
+  "gap_selected_input_reuse_v3_to_v4": {
+    "tests/test_agent.py": {
+      "equal": true,
+      "sha256": "8578d03047ded25b9467eb72d9c2116e210a11f20a6a3806df76dadb737f6cc6"
+    },
+    "tests/test_vertex.py": {
+      "equal": true,
+      "sha256": "be6fa182cd1dc9b10a499a598312c355fc8ffaecbfb4abcea926b58a9c223608"
+    }
+  },
+  "first_failure_tests": {
+    "gap-results:gap-native-8": [
+      "FAIL",
+      "test_checked_claim_error_result_does_not_hide_later_successful_records",
+      "test_agent.AgentTests.test_checked_claim_error_result_does_not_hide_later_successful_records"
+    ],
+    "gap-results:gap-native-9": [
+      "FAIL",
+      "test_checked_claim_error_result_does_not_hide_later_successful_records",
+      "test_agent.AgentTests.test_checked_claim_error_result_does_not_hide_later_successful_records"
+    ],
+    "gap-results:gap-native-10": [
+      "FAIL",
+      "test_checked_claim_error_result_does_not_hide_later_successful_records",
+      "test_agent.AgentTests.test_checked_claim_error_result_does_not_hide_later_successful_records"
+    ],
+    "gap-results:gap-native-11": [
+      "FAIL",
+      "test_checked_claim_non_substantive_output_rejects_each_mixed_claim_kind",
+      "test_agent.AgentTests.test_checked_claim_non_substantive_output_rejects_each_mixed_claim_kind"
+    ],
+    "gap-results:gap-native-12": [
+      "FAIL",
+      "test_checked_claim_missing_context_is_retained_with_uncited_hr_referral",
+      "test_agent.AgentTests.test_checked_claim_missing_context_is_retained_with_uncited_hr_referral"
+    ],
+    "gap-final2-results:gap-native-1": [
+      "FAIL",
+      "test_native_checker_schema_keeps_tools_off_and_original_generation_unchanged",
+      "test_vertex.VertexSettingsTests.test_native_checker_schema_keeps_tools_off_and_original_generation_unchanged"
+    ],
+    "gap-final2-results:gap-native-2": [
+      "ERROR",
+      "test_native_checker_schema_keeps_tools_off_and_original_generation_unchanged",
+      "test_vertex.VertexSettingsTests.test_native_checker_schema_keeps_tools_off_and_original_generation_unchanged"
+    ],
+    "gap-final2-results:gap-native-3": [
+      "FAIL",
+      "test_native_checker_schema_keeps_tools_off_and_original_generation_unchanged",
+      "test_vertex.VertexSettingsTests.test_native_checker_schema_keeps_tools_off_and_original_generation_unchanged"
+    ],
+    "gap-final2-results:gap-native-4": [
+      "FAIL",
+      "test_native_checker_schema_keeps_tools_off_and_original_generation_unchanged",
+      "test_vertex.VertexSettingsTests.test_native_checker_schema_keeps_tools_off_and_original_generation_unchanged"
+    ],
+    "gap-final2-results:gap-native-5": [
+      "FAIL",
+      "test_native_checker_schema_keeps_tools_off_and_original_generation_unchanged",
+      "test_vertex.VertexSettingsTests.test_native_checker_schema_keeps_tools_off_and_original_generation_unchanged"
+    ],
+    "gap-final2-results:gap-native-6": [
+      "FAIL",
+      "test_native_checker_schema_keeps_tools_off_and_original_generation_unchanged",
+      "test_vertex.VertexSettingsTests.test_native_checker_schema_keeps_tools_off_and_original_generation_unchanged"
+    ],
+    "gap-final2-results:gap-native-7": [
+      "FAIL",
+      "test_native_checker_schema_keeps_tools_off_and_original_generation_unchanged",
+      "test_vertex.VertexSettingsTests.test_native_checker_schema_keeps_tools_off_and_original_generation_unchanged"
+    ],
+    "gap-final2-results:gap-native-8": [
+      "FAIL",
+      "test_checked_claim_error_result_does_not_hide_later_successful_records",
+      "test_agent.AgentTests.test_checked_claim_error_result_does_not_hide_later_successful_records"
+    ],
+    "gap-final2-results:gap-native-9": [
+      "FAIL",
+      "test_checked_claim_error_result_does_not_hide_later_successful_records",
+      "test_agent.AgentTests.test_checked_claim_error_result_does_not_hide_later_successful_records"
+    ],
+    "gap-final2-results:gap-native-10": [
+      "FAIL",
+      "test_checked_claim_error_result_does_not_hide_later_successful_records",
+      "test_agent.AgentTests.test_checked_claim_error_result_does_not_hide_later_successful_records"
+    ],
+    "gap-final2-results:gap-native-12": [
+      "FAIL",
+      "test_checked_claim_missing_context_is_retained_with_uncited_hr_referral",
+      "test_agent.AgentTests.test_checked_claim_missing_context_is_retained_with_uncited_hr_referral"
+    ],
+    "gap-seed-results:gap-seed-list-guard": [
+      "FAIL",
+      "test_checked_claim_renderer_rejects_invalid_fields_markers_and_legacy_free_form",
+      "test_agent.AgentTests.test_checked_claim_renderer_rejects_invalid_fields_markers_and_legacy_free_form"
+    ],
+    "gap-seed-results:gap-seed-nonok-guard": [
+      "FAIL",
+      "test_checked_claim_non_substantive_output_rejects_each_mixed_claim_kind",
+      "test_agent.AgentTests.test_checked_claim_non_substantive_output_rejects_each_mixed_claim_kind"
+    ],
+    "gap-seed-results:gap-seed-drop-context": [
+      "FAIL",
+      "test_checked_claim_missing_context_is_retained_with_uncited_hr_referral",
+      "test_agent.AgentTests.test_checked_claim_missing_context_is_retained_with_uncited_hr_referral"
+    ],
+    "gap-seed-results:gap-seed-raw-context": [
+      "FAIL",
+      "test_checked_claim_missing_context_is_retained_with_uncited_hr_referral",
+      "test_agent.AgentTests.test_checked_claim_missing_context_is_retained_with_uncited_hr_referral"
+    ],
+    "gap-seed-results:gap-seed-remove-referral": [
+      "FAIL",
+      "test_checked_claim_missing_context_is_retained_with_uncited_hr_referral",
+      "test_agent.AgentTests.test_checked_claim_missing_context_is_retained_with_uncited_hr_referral"
+    ],
+    "gap-seed-results:gap-seed-wrong-citation": [
+      "FAIL",
+      "test_checked_claim_missing_context_is_retained_with_uncited_hr_referral",
+      "test_agent.AgentTests.test_checked_claim_missing_context_is_retained_with_uncited_hr_referral"
+    ],
+    "sse-native-results:sse-native-5": [
+      "FAIL",
+      "test_app_starts_and_widget_adapter_returns_answer_and_evidence",
+      "test_web.WebTests.test_app_starts_and_widget_adapter_returns_answer_and_evidence"
+    ],
+    "sse-native-results:sse-native-6": [
+      "FAIL",
+      "test_app_starts_and_widget_adapter_returns_answer_and_evidence",
+      "test_web.WebTests.test_app_starts_and_widget_adapter_returns_answer_and_evidence"
+    ],
+    "sse-native-results:sse-native-8": [
+      "FAIL",
+      "test_app_starts_and_widget_adapter_returns_answer_and_evidence",
+      "test_web.WebTests.test_app_starts_and_widget_adapter_returns_answer_and_evidence"
+    ],
+    "sse-native-results:sse-native-10": [
+      "ERROR",
+      "test_app_starts_and_widget_adapter_returns_answer_and_evidence",
+      "test_web.WebTests.test_app_starts_and_widget_adapter_returns_answer_and_evidence"
+    ],
+    "sse-native-results:sse-native-11": [
+      "ERROR",
+      "test_stream_disconnect_and_failed_initial_send_cancel_and_release_lock",
+      "test_web.SessionTests.test_stream_disconnect_and_failed_initial_send_cancel_and_release_lock"
+    ],
+    "sse-native-results:sse-native-12": [
+      "ERROR",
+      "test_stream_disconnect_and_failed_initial_send_cancel_and_release_lock",
+      "test_web.SessionTests.test_stream_disconnect_and_failed_initial_send_cancel_and_release_lock"
+    ],
+    "sse-native-results:sse-native-13": [
+      "FAIL",
+      "test_app_starts_and_widget_adapter_returns_answer_and_evidence",
+      "test_web.WebTests.test_app_starts_and_widget_adapter_returns_answer_and_evidence"
+    ],
+    "sse-native-results:sse-native-16": [
+      "ERROR",
+      "test_app_starts_and_widget_adapter_returns_answer_and_evidence",
+      "test_web.WebTests.test_app_starts_and_widget_adapter_returns_answer_and_evidence"
+    ],
+    "sse-native-results:sse-native-17": [
+      "FAIL",
+      "test_app_starts_and_widget_adapter_returns_answer_and_evidence",
+      "test_web.WebTests.test_app_starts_and_widget_adapter_returns_answer_and_evidence"
+    ],
+    "sse-native-results:sse-native-21": [
+      "ERROR",
+      "test_stream_ack_precedes_verified_answer_and_only_final_enters_history",
+      "test_web.SessionTests.test_stream_ack_precedes_verified_answer_and_only_final_enters_history"
+    ],
+    "sse-native-results:sse-native-22": [
+      "ERROR",
+      "test_stream_ack_precedes_verified_answer_and_only_final_enters_history",
+      "test_web.SessionTests.test_stream_ack_precedes_verified_answer_and_only_final_enters_history"
+    ],
+    "sse-native-results:sse-native-23": [
+      "ERROR",
+      "test_stream_ack_precedes_verified_answer_and_only_final_enters_history",
+      "test_web.SessionTests.test_stream_ack_precedes_verified_answer_and_only_final_enters_history"
+    ],
+    "sse-native-results:sse-native-24": [
+      "ERROR",
+      "test_stream_ack_precedes_verified_answer_and_only_final_enters_history",
+      "test_web.SessionTests.test_stream_ack_precedes_verified_answer_and_only_final_enters_history"
+    ],
+    "sse-native-results:sse-native-25": [
+      "ERROR",
+      "test_stream_ack_precedes_verified_answer_and_only_final_enters_history",
+      "test_web.SessionTests.test_stream_ack_precedes_verified_answer_and_only_final_enters_history"
+    ],
+    "sse-native-results:sse-native-26": [
+      "ERROR",
+      "test_stream_ack_precedes_verified_answer_and_only_final_enters_history",
+      "test_web.SessionTests.test_stream_ack_precedes_verified_answer_and_only_final_enters_history"
+    ],
+    "sse-native-results:sse-native-27": [
+      "FAIL",
+      "test_stream_ack_precedes_verified_answer_and_only_final_enters_history",
+      "test_web.SessionTests.test_stream_ack_precedes_verified_answer_and_only_final_enters_history"
+    ],
+    "sse-native-results:sse-native-28": [
+      "FAIL",
+      "test_stream_ack_precedes_verified_answer_and_only_final_enters_history",
+      "test_web.SessionTests.test_stream_ack_precedes_verified_answer_and_only_final_enters_history"
+    ],
+    "sse-native-results:sse-native-29": [
+      "FAIL",
+      "test_stream_ack_precedes_verified_answer_and_only_final_enters_history",
+      "test_web.SessionTests.test_stream_ack_precedes_verified_answer_and_only_final_enters_history"
+    ],
+    "sse-native-results:sse-native-30": [
+      "FAIL",
+      "test_stream_ack_precedes_verified_answer_and_only_final_enters_history",
+      "test_web.SessionTests.test_stream_ack_precedes_verified_answer_and_only_final_enters_history"
+    ],
+    "sse-native-results:sse-native-31": [
+      "FAIL",
+      "test_stream_ack_precedes_verified_answer_and_only_final_enters_history",
+      "test_web.SessionTests.test_stream_ack_precedes_verified_answer_and_only_final_enters_history"
+    ],
+    "sse-native-results:sse-native-32": [
+      "FAIL",
+      "test_stream_ack_precedes_verified_answer_and_only_final_enters_history",
+      "test_web.SessionTests.test_stream_ack_precedes_verified_answer_and_only_final_enters_history"
+    ],
+    "sse-native-results:sse-native-33": [
+      "FAIL",
+      "test_stream_ack_precedes_verified_answer_and_only_final_enters_history",
+      "test_web.SessionTests.test_stream_ack_precedes_verified_answer_and_only_final_enters_history"
+    ],
+    "sse-native-results:sse-native-34": [
+      "ERROR",
+      "test_stream_ack_precedes_verified_answer_and_only_final_enters_history",
+      "test_web.SessionTests.test_stream_ack_precedes_verified_answer_and_only_final_enters_history"
+    ],
+    "sse-native-results:sse-native-35": [
+      "ERROR",
+      "test_stream_ack_precedes_verified_answer_and_only_final_enters_history",
+      "test_web.SessionTests.test_stream_ack_precedes_verified_answer_and_only_final_enters_history"
+    ],
+    "sse-native-results:sse-native-36": [
+      "ERROR",
+      "test_stream_ack_precedes_verified_answer_and_only_final_enters_history",
+      "test_web.SessionTests.test_stream_ack_precedes_verified_answer_and_only_final_enters_history"
+    ],
+    "sse-native-results:sse-native-37": [
+      "ERROR",
+      "test_stream_ack_precedes_verified_answer_and_only_final_enters_history",
+      "test_web.SessionTests.test_stream_ack_precedes_verified_answer_and_only_final_enters_history"
+    ],
+    "sse-native-results:sse-native-38": [
+      "ERROR",
+      "test_stream_ack_precedes_verified_answer_and_only_final_enters_history",
+      "test_web.SessionTests.test_stream_ack_precedes_verified_answer_and_only_final_enters_history"
+    ],
+    "sse-native-results:sse-native-39": [
+      "FAIL",
+      "test_stream_ack_precedes_verified_answer_and_only_final_enters_history",
+      "test_web.SessionTests.test_stream_ack_precedes_verified_answer_and_only_final_enters_history"
+    ],
+    "sse-native-results:sse-native-40": [
+      "FAIL",
+      "test_stream_ack_precedes_verified_answer_and_only_final_enters_history",
+      "test_web.SessionTests.test_stream_ack_precedes_verified_answer_and_only_final_enters_history"
+    ],
+    "sse-native-results:sse-native-41": [
+      "FAIL",
+      "test_stream_ack_precedes_verified_answer_and_only_final_enters_history",
+      "test_web.SessionTests.test_stream_ack_precedes_verified_answer_and_only_final_enters_history"
+    ],
+    "sse-native-results:sse-native-42": [
+      "FAIL",
+      "test_stream_ack_precedes_verified_answer_and_only_final_enters_history",
+      "test_web.SessionTests.test_stream_ack_precedes_verified_answer_and_only_final_enters_history"
+    ],
+    "sse-native-results:sse-native-43": [
+      "FAIL",
+      "test_stream_ack_precedes_verified_answer_and_only_final_enters_history",
+      "test_web.SessionTests.test_stream_ack_precedes_verified_answer_and_only_final_enters_history"
+    ],
+    "sse-native-results:sse-native-44": [
+      "FAIL",
+      "test_stream_ack_precedes_verified_answer_and_only_final_enters_history",
+      "test_web.SessionTests.test_stream_ack_precedes_verified_answer_and_only_final_enters_history"
+    ],
+    "sse-native-results:sse-native-45": [
+      "FAIL",
+      "test_stream_ack_precedes_verified_answer_and_only_final_enters_history",
+      "test_web.SessionTests.test_stream_ack_precedes_verified_answer_and_only_final_enters_history"
+    ],
+    "sse-native-results:sse-native-46": [
+      "FAIL",
+      "test_stream_ack_precedes_verified_answer_and_only_final_enters_history",
+      "test_web.SessionTests.test_stream_ack_precedes_verified_answer_and_only_final_enters_history"
+    ],
+    "sse-native-results:sse-native-47": [
+      "FAIL",
+      "test_stream_finished_answer_is_not_published_after_context_changes",
+      "test_web.SessionTests.test_stream_finished_answer_is_not_published_after_context_changes"
+    ],
+    "sse-native-results:sse-native-48": [
+      "FAIL",
+      "test_stream_context_change_replaces_stale_answer_without_history",
+      "test_web.SessionTests.test_stream_context_change_replaces_stale_answer_without_history"
+    ],
+    "sse-native-results:sse-native-49": [
+      "FAIL",
+      "test_stream_context_change_replaces_stale_answer_without_history",
+      "test_web.SessionTests.test_stream_context_change_replaces_stale_answer_without_history"
+    ],
+    "sse-native-results:sse-native-50": [
+      "FAIL",
+      "test_stream_ack_precedes_verified_answer_and_only_final_enters_history",
+      "test_web.SessionTests.test_stream_ack_precedes_verified_answer_and_only_final_enters_history"
+    ],
+    "sse-native-results:sse-native-51": [
+      "FAIL",
+      "test_stream_ack_precedes_verified_answer_and_only_final_enters_history",
+      "test_web.SessionTests.test_stream_ack_precedes_verified_answer_and_only_final_enters_history"
+    ],
+    "sse-native-results:sse-native-52": [
+      "FAIL",
+      "test_stream_ack_precedes_verified_answer_and_only_final_enters_history",
+      "test_web.SessionTests.test_stream_ack_precedes_verified_answer_and_only_final_enters_history"
+    ],
+    "sse-native-results:sse-native-53": [
+      "FAIL",
+      "test_stream_late_failure_closes_without_publishing_exception_details",
+      "test_web.SessionTests.test_stream_late_failure_closes_without_publishing_exception_details"
+    ],
+    "sse-native-results:sse-native-54": [
+      "FAIL",
+      "test_stream_late_failure_closes_without_publishing_exception_details",
+      "test_web.SessionTests.test_stream_late_failure_closes_without_publishing_exception_details"
+    ],
+    "sse-native-results:sse-native-55": [
+      "ERROR",
+      "test_stream_ack_precedes_verified_answer_and_only_final_enters_history",
+      "test_web.SessionTests.test_stream_ack_precedes_verified_answer_and_only_final_enters_history"
+    ],
+    "sse-native-results:sse-native-56": [
+      "ERROR",
+      "test_stream_ack_precedes_verified_answer_and_only_final_enters_history",
+      "test_web.SessionTests.test_stream_ack_precedes_verified_answer_and_only_final_enters_history"
+    ],
+    "sse-native-results:sse-native-57": [
+      "ERROR",
+      "test_web",
+      "unittest.loader._FailedTest.test_web"
+    ],
+    "sse-native-results:sse-native-58": [
+      "FAIL",
+      "test_stream_ack_precedes_verified_answer_and_only_final_enters_history",
+      "test_web.SessionTests.test_stream_ack_precedes_verified_answer_and_only_final_enters_history"
+    ],
+    "sse-native-results:sse-native-59": [
+      "FAIL",
+      "test_stream_ack_precedes_verified_answer_and_only_final_enters_history",
+      "test_web.SessionTests.test_stream_ack_precedes_verified_answer_and_only_final_enters_history"
+    ],
+    "sse-native-results:sse-native-60": [
+      "FAIL",
+      "test_stream_ack_precedes_verified_answer_and_only_final_enters_history",
+      "test_web.SessionTests.test_stream_ack_precedes_verified_answer_and_only_final_enters_history"
+    ],
+    "sse-native-results:sse-native-61": [
+      "FAIL",
+      "test_stream_ack_precedes_verified_answer_and_only_final_enters_history",
+      "test_web.SessionTests.test_stream_ack_precedes_verified_answer_and_only_final_enters_history"
+    ],
+    "sse-native-results:sse-native-62": [
+      "FAIL",
+      "test_stream_ack_precedes_verified_answer_and_only_final_enters_history",
+      "test_web.SessionTests.test_stream_ack_precedes_verified_answer_and_only_final_enters_history"
+    ],
+    "sse-native-results:sse-native-63": [
+      "ERROR",
+      "test_stream_ack_precedes_verified_answer_and_only_final_enters_history",
+      "test_web.SessionTests.test_stream_ack_precedes_verified_answer_and_only_final_enters_history"
+    ],
+    "sse-native-results:sse-native-64": [
+      "ERROR",
+      "test_stream_ack_precedes_verified_answer_and_only_final_enters_history",
+      "test_web.SessionTests.test_stream_ack_precedes_verified_answer_and_only_final_enters_history"
+    ],
+    "sse-seed-results:sse-seed-class-cancel": [
+      "FAIL",
+      "test_stream_disconnect_and_failed_initial_send_cancel_and_release_lock",
+      "test_web.SessionTests.test_stream_disconnect_and_failed_initial_send_cancel_and_release_lock"
+    ],
+    "sse-seed-results:sse-seed-generator-cancel": [
+      "FAIL",
+      "test_stream_disconnect_and_failed_initial_send_cancel_and_release_lock",
+      "test_web.SessionTests.test_stream_disconnect_and_failed_initial_send_cancel_and_release_lock"
+    ],
+    "sse-seed-results:sse-seed-cancel-join": [
+      "FAIL",
+      "test_stream_disconnect_and_failed_initial_send_cancel_and_release_lock",
+      "test_web.SessionTests.test_stream_disconnect_and_failed_initial_send_cancel_and_release_lock"
+    ],
+    "sse-seed-results:sse-seed-preheader-result": [
+      "ERROR",
+      "test_stream_errors_stay_before_headers_and_leave_no_start_waiter",
+      "test_web.SessionTests.test_stream_errors_stay_before_headers_and_leave_no_start_waiter"
+    ],
+    "sse-seed-results:sse-seed-await-before-ack": [
+      "ERROR",
+      "test_stream_ack_precedes_verified_answer_and_only_final_enters_history",
+      "test_web.SessionTests.test_stream_ack_precedes_verified_answer_and_only_final_enters_history"
+    ],
+    "sse-seed-results:sse-seed-session-identity": [
+      "FAIL",
+      "test_stream_finished_answer_is_not_published_after_context_changes",
+      "test_web.SessionTests.test_stream_finished_answer_is_not_published_after_context_changes"
+    ],
+    "sse-seed-results:sse-seed-revision": [
+      "FAIL",
+      "test_stream_finished_answer_is_not_published_after_context_changes",
+      "test_web.SessionTests.test_stream_finished_answer_is_not_published_after_context_changes"
+    ],
+    "sse-seed-results:sse-seed-validation-signal": [
+      "ERROR",
+      "test_stream_ack_precedes_verified_answer_and_only_final_enters_history",
+      "test_web.SessionTests.test_stream_ack_precedes_verified_answer_and_only_final_enters_history"
+    ],
+    "sse-seed-results:sse-seed-write-identity": [
+      "FAIL",
+      "test_cross_origin_malformed_and_oversized_messages_fail",
+      "test_web.WebTests.test_cross_origin_malformed_and_oversized_messages_fail"
+    ],
+    "sse-recheck-results:sse-native-1": [
+      "ERROR",
+      "test_stream_ack_precedes_verified_answer_and_only_final_enters_history",
+      "test_web.SessionTests.test_stream_ack_precedes_verified_answer_and_only_final_enters_history"
+    ],
+    "sse-recheck-results:sse-native-4": [
+      "ERROR",
+      "test_app_starts_and_widget_adapter_returns_answer_and_evidence",
+      "test_web.WebTests.test_app_starts_and_widget_adapter_returns_answer_and_evidence"
+    ],
+    "sse-recheck-results:sse-native-9": [
+      "FAIL",
+      "test_app_starts_and_widget_adapter_returns_answer_and_evidence",
+      "test_web.WebTests.test_app_starts_and_widget_adapter_returns_answer_and_evidence"
+    ],
+    "sse-recheck-results:sse-seed-early-cancel": [
+      "FAIL",
+      "test_cancel_before_stream_headers_cancels_answer_and_releases_session",
+      "test_web.SessionTests.test_cancel_before_stream_headers_cancels_answer_and_releases_session"
+    ],
+    "sse-recheck-results:sse-seed-cancel-signal": [
+      "FAIL",
+      "test_cancel_before_stream_headers_cancels_answer_and_releases_session",
+      "test_web.SessionTests.test_cancel_before_stream_headers_cancels_answer_and_releases_session"
+    ]
+  }
+}

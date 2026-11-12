@@ -1,0 +1,11 @@
+--- quantic/web.py
++++ quantic/web.py
+@@ -253,7 +253,7 @@
+                 text = "The service is temporarily unavailable. Please try again."
+             yield "data: " + json.dumps({**event, "type": "textResponse", "textResponse": text, "close": True}) + "\n\n"
+         finally:
+-            await cancel_answer(task)
++            pass
+ 
+     return ChatStreamingResponse(stream(), task)
+ 

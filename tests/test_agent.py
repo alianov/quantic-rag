@@ -19,9 +19,10 @@ def call(name, arguments=None, number="1"):
     return {"name": name, "args": arguments or {}, "id": number, "type": "tool_call"}
 
 
-def checked_claims(policies, records=(), app_limits=False, *, status="ok", answer=""):
+def checked_claims(policies, records=(), app_limits=False, *, status="ok", answer="", gaps=()):
     return AIMessage(content=json.dumps({"status": status, "policy_claims": list(policies),
-                                         "record_claims": list(records), "include_app_limits": app_limits, "answer": answer}))
+                                         "record_claims": list(records), "evidence_gaps": list(gaps),
+                                         "include_app_limits": app_limits, "answer": answer}))
 
 
 class ScriptedModel:
@@ -333,6 +334,9 @@ class AgentTests(unittest.IsolatedAsyncioTestCase):
         overrides = [
             {"status": []}, {"policy_claims": []}, {"policy_claims": "wrong type"},
             {"record_claims": {}}, {"include_app_limits": 1}, {"answer": None},
+            {"evidence_gaps": None}, {"evidence_gaps": "not a list"}, {"evidence_gaps": {}},
+            {"evidence_gaps": [None]}, {"evidence_gaps": [True]}, {"evidence_gaps": [" "]},
+            {"evidence_gaps": [f"An agreement [{CID}]"]},
             {"answer": f"[{CID}]"},
             {"policy_claims": [{"text": "", "source_ids": [CID]}]},
             {"policy_claims": [{"text": f"Injected [{CID}]", "source_ids": [CID]}]},
@@ -347,6 +351,7 @@ class AgentTests(unittest.IsolatedAsyncioTestCase):
             {"policy_claims": [{"text": "x" * 8001, "source_ids": [CID]}]},
         ]
         invalid = [{**base, **override} for override in overrides]
+        invalid.append({key: value for key, value in base.items() if key != "evidence_gaps"})
         invalid.append({"status": "ok", "answer": f"PRIVATE LEGACY ANSWER. [{CID}]", "citations": [CID]})
         for payload in invalid:
             with self.subTest(payload=str(payload)[:90]), patch.object(agent, "sources_current", AsyncMock()) as current:
@@ -356,6 +361,38 @@ class AgentTests(unittest.IsolatedAsyncioTestCase):
                 self.assertEqual(result["citations"], [])
                 self.assertNotIn("PRIVATE LEGACY", result["answer"])
                 current.assert_not_awaited()
+
+    async def test_checked_claim_missing_context_is_retained_with_uncited_hr_referral(self):
+        message = checked_claims([{"text": "Separate agreements govern contractors.", "source_ids": [CID]}],
+                                 gaps=[" The contractor\n\nagreement was not provided. "])
+        rendered = agent.render_checked(message, [], "E003")
+        expected = (f"Separate agreements govern contractors. [{CID}]\n"
+                    "Missing from the provided context: The contractor agreement was not provided. "
+                    "Please ask People Operations to confirm the applicable terms.")
+        self.assertEqual(agent.final_payload(rendered), {"status": "ok", "answer": expected, "citations": [CID]})
+        self.assertNotIn("[c_", expected.splitlines()[1])
+        with patch.object(agent, "sources_current", AsyncMock(return_value=True)) as current:
+            result = await agent.finish(rendered, {CID: SOURCE}, [], "E003")
+        self.assertEqual(result["answer"], expected)
+        self.assertEqual(result["status"], "ok")
+        current.assert_awaited_once_with([CID])
+
+    async def test_missing_context_survives_the_full_answer_path_without_an_extra_call(self):
+        tools, context = self.fake_tools({"search_policy_documents": {"sources": [SOURCE]}})
+        model = ScriptedModel([
+            AIMessage(content="", tool_calls=[call("search_policy_documents", {"query": "scope"})]),
+            AIMessage(content=json.dumps({"status": "ok", "answer": f"A rule. [{CID}]", "citations": [CID]})),
+        ], checks=[checked_claims([{"text": "Separate agreements govern contractors.", "source_ids": [CID]}],
+                                 gaps=["The contractor agreement is unavailable."])])
+        with context, patch.object(agent, "sources_current", AsyncMock(return_value=True)):
+            result = await agent.answer("What governs contractors?", None, model=model)
+        self.assertEqual(result["status"], "ok")
+        self.assertEqual(result["answer"], f"Separate agreements govern contractors. [{CID}]\n"
+                         "Missing from the provided context: The contractor agreement is unavailable. "
+                         "Please ask People Operations to confirm the applicable terms.")
+        self.assertEqual(len(model.bound_seen), 2)
+        self.assertEqual(len(model.check_seen), 1)
+        tools["search_policy_documents"].ainvoke.assert_awaited_once_with({"query": "scope"})
 
     async def test_checked_claim_record_attribution_requires_successful_selected_employee_result(self):
         cases = [
@@ -414,6 +451,7 @@ class AgentTests(unittest.IsolatedAsyncioTestCase):
             {"policy_claims": [{"text": "Manager approval is required.", "source_ids": [CID]}]},
             {"record_claims": [{"text": "The selected employee has a profile.", "tool_name": "lookup_employee_profile"}]},
             {"include_app_limits": True},
+            {"evidence_gaps": ["A separate agreement was not provided."]},
         ]
         trace = [{"type": "tool_call", "name": "lookup_employee_profile", "arguments": {"employee_id": "E003"},
                   "result": {"employee": {"employee_id": "E003"}}}]

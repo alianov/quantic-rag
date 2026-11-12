@@ -1,0 +1,108 @@
+{
+  "verdict": "PASS",
+  "scope": "Final frozen source integrity, missing-context completion and SSE transport delta; live semantic acceptance remains the next real run.",
+  "base": "ed39cad2bf95507652a2de0a37e8102b6b05e1ea",
+  "manifest": "source-manifest.json",
+  "codebase": "Index refused outside configured roots; exact-source fallback, no graph completeness claim.",
+  "corrections": "Two test-only rounds: independent native gap-schema assertion; preheader cancellation + private API cache assertions. Runtime unchanged from frozenv1-v4. Preliminary two-request stale-publication race corrected beforefreeze.",
+  "ordinary_checks": {
+    "full_v1": "129 checks,123pass,6unchangedDB-gatedskips",
+    "final_affected": "Strengthened actualSDK test and Web cancellation/cache tests pass onfinalsource.",
+    "CI": "Exactcommittedrevision fullDB/MCP/infra/node/image CI required beforedeploy."
+  },
+  "qa_boundaries": {
+    "gap_schema_contract": {
+      "killed": 7,
+      "real_gap_survivors": 0,
+      "score_percent": 100.0,
+      "strictly_above_80": true,
+      "cosmetic_excluded": 0,
+      "equivalent_excluded": 0,
+      "cleanup_only_excluded": 0,
+      "invalid_mutant_excluded": 0,
+      "candidate_count": 7
+    },
+    "gap_validation_and_publication": {
+      "killed": 9,
+      "real_gap_survivors": 0,
+      "score_percent": 100.0,
+      "strictly_above_80": true,
+      "cosmetic_excluded": 1,
+      "equivalent_excluded": 0,
+      "cleanup_only_excluded": 0,
+      "invalid_mutant_excluded": 0,
+      "candidate_count": 10
+    },
+    "sse_cancellation_and_cleanup": {
+      "killed": 7,
+      "real_gap_survivors": 0,
+      "score_percent": 100.0,
+      "strictly_above_80": true,
+      "cosmetic_excluded": 0,
+      "equivalent_excluded": 0,
+      "cleanup_only_excluded": 1,
+      "invalid_mutant_excluded": 0,
+      "candidate_count": 8
+    },
+    "sse_preheader_identity_and_input": {
+      "killed": 4,
+      "real_gap_survivors": 0,
+      "score_percent": 100.0,
+      "strictly_above_80": true,
+      "cosmetic_excluded": 0,
+      "equivalent_excluded": 0,
+      "cleanup_only_excluded": 0,
+      "invalid_mutant_excluded": 0,
+      "candidate_count": 4
+    },
+    "sse_publication_privacy_and_context": {
+      "killed": 46,
+      "real_gap_survivors": 0,
+      "score_percent": 100.0,
+      "strictly_above_80": true,
+      "cosmetic_excluded": 3,
+      "equivalent_excluded": 4,
+      "cleanup_only_excluded": 0,
+      "invalid_mutant_excluded": 1,
+      "candidate_count": 54
+    },
+    "sse_start_handshake_and_feedback": {
+      "killed": 6,
+      "real_gap_survivors": 0,
+      "score_percent": 100.0,
+      "strictly_above_80": true,
+      "cosmetic_excluded": 0,
+      "equivalent_excluded": 0,
+      "cleanup_only_excluded": 0,
+      "invalid_mutant_excluded": 0,
+      "candidate_count": 6
+    }
+  },
+  "qa_counts": {
+    "native_generated_and_directed_entries": 95,
+    "out_of_scope_unchanged_leaf_or_line": 6,
+    "assessed_unique_candidates": 89,
+    "behavioral_killed": 79,
+    "real_gap_survivors": 0,
+    "cosmetic_excluded": 4,
+    "equivalent_excluded": 4,
+    "cleanup_only_excluded": 1,
+    "invalid_syntax_excluded": 1,
+    "duplicates": 0,
+    "raw_watchdog_outcomes": 2,
+    "unresolved_watchdogs": 0,
+    "watchdog_only_kills_counted": 0,
+    "untriaged_harness_errors": 0
+  },
+  "parent_proofs": {
+    "schema": "schema-regression-proofs/proof.json",
+    "web": "web-regression-proofs/proof.json",
+    "statement": "Clean source passes and all11representative known-broken variants fail linked project tests in separate copies,0providers."
+  },
+  "inverse_and_ponytail": "PASS: concrete old two-request/reset reproduction nowreturns clarification; ASGI disconnect cancels and unlocks; no retainedruntimefinding.",
+  "whole_app_stream": "Safe ack reaches fullFastAPI ASGI send beforefakeanswerreleased; no unchecked text; verifiedfinalreplacement protocol. PublicCloudflare timing notmeasured.",
+  "contracts": "Private checker/schema + pinned widget two-event consumer synchronized; unchangedpublicJSON/MCP/storage/quotas/credentials. No Allowly contracts touched; workspace linter notapplicable.",
+  "limits": "The model still selects/grades facts and gaps. SourcePASS does not establish live8/8, full25/25, human certification, or provideravailability.",
+  "review_lanes_skipped": "No required lane skipped. Prior137mutationresults retainedhistorically, notcountedagain.",
+  "QA_artifact_note": "One invalid Python generator artifact excluded before publication; import failure is not behavioral detection."
+}
