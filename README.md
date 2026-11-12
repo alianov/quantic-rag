@@ -29,20 +29,25 @@ Live app: [rag-quantic.druim.io](https://rag-quantic.druim.io/).
 Sign-in uses Cloudflare Access; the owner configured the reviewer email allowlist.
 Policy sources appear below each chat answer, and the tool-call trace remains expandable.
 
-The [Q11 confirmation](evaluation/results/q11-confirmation-2026-11-11-f223b1c/summary.md) passed on `f223b1c` in **18.263 seconds**.
-All eight targeted case IDs now have passing AI reviews across separate live
-runs: seven from `351d8f0` and Q11 from `f223b1c`, with identical runtime files.
-The original eight-case batch remains **7/8**, and all timeout/429 failures are
-preserved. Q11's review confirms 16/16 supported material claims and 6/6 citation
-pairs. This is not a clean 8/8 batch or a new 25-case evaluation. All 132 CI
-checks passed on the evaluated source; the application code needed no change.
+The [12 November full evaluation](evaluation/results/full-2026-11-12-f223b1c/summary.md)
+passed **23/25** cases in separate AI reviews. All 25 requests returned; there
+were no timeouts or provider errors. Q09 gives safe advice but omits the BYOD
+restriction citation explicitly required by its rubric. Q17 states the 30-day
+international-work ceiling but omits the required 42-day calculation and direct
+conclusion that six weeks exceeds it. Both failures remain in the raw record.
 
-The [11 November 25-case baseline](evaluation/results/rerun-2026-11-11-095a516/summary.md)
-ran on `095a516` and passed **17/25** cases in a separate AI semantic review.
-It completed **21/25** useful workflows; two requests were unavailable. These
-are prototype measurements, not human certification or reliable HR advice.
-The older [2 November trials](evaluation/results/summary.md) retain their original
-scores and mixed-version limits. Their review calibration differs from the new baseline.
+The run tested deployed `f223b1c`; all 44 application files checked against
+published `2de6b83` matched before and after the run. All 132 CI tests passed on
+that published source. The run used 25 normal messages, moving the daily counter
+from 0/50 to 25/50, without an override. The repository remains private until the
+final publication step. These are prototype measurements and AI judgments,
+not human certification or reliable HR advice.
+
+Historical results are preserved: the [Q11 confirmation](evaluation/results/q11-confirmation-2026-11-11-f223b1c/summary.md),
+the [7/8 targeted batch](evaluation/results/targeted-eight-2026-11-11-351d8f0/summary.md),
+the [17/25 full baseline on older source](evaluation/results/rerun-2026-11-11-095a516/summary.md),
+and the [2 November trials](evaluation/results/summary.md). No successful retry
+replaces a failed record.
 
 The [first targeted rerun](evaluation/results/targeted-eight-2026-11-11-b3c1418/summary.md)
 on `b3c1418` passed **6/8** cases. Q18 lost an answer to paragraph formatting;

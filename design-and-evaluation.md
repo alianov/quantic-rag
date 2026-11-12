@@ -1,17 +1,18 @@
 # Design and evaluation
 
-All eight targeted case IDs now have passing AI reviews across separate live
-runs. Seven passed on `351d8f0`; the [Q11 confirmation](evaluation/results/q11-confirmation-2026-11-11-f223b1c/summary.md) passed on
-`f223b1c` in 18.263 seconds with 16/16 supported material claims and 6/6 supported
-citation pairs. Its 64 runtime/dependency/test/CI files are identical to
-`351d8f0`. All 132 CI checks passed on the evaluated source.
+The [full 12 November evaluation](evaluation/results/full-2026-11-12-f223b1c/summary.md)
+passes **23/25** cases in separate AI reviews. All 25 requests returned without
+timeouts or provider errors. Q09 misses a rubric-required BYOD restriction
+citation; Q17 omits the required 42-day calculation and conclusion that the
+six-week request exceeds the 30-day international-work ceiling. These remain
+failures even though their returned claims are supported and their tools are safe.
 
-The [original targeted batch](evaluation/results/targeted-eight-2026-11-11-351d8f0/summary.md)
-remains 7/8, including its Q11 timeout. The later 429 failures and successful
-confirmation are retained without substitution. This is not a clean 8/8 batch,
-human certification or a new full 25-case run. The latest full baseline remains
-[17/25 on `095a516`](evaluation/results/rerun-2026-11-11-095a516/summary.md).
-Earlier measurements remain historical.
+The run used deployed `f223b1c`; 44 actual application files matched published
+`2de6b83` before and after the run. All 132 CI tests passed on that published
+source. Usage moved from 0/50 to 25/50 with no override. The raw output stays
+immutable and semantic judgments are separate sidecars. These are AI judgments,
+not human certification. Earlier runs and every failed retry remain historical,
+without substituting successful records.
 
 This is a fictional-company educational HR assistant. It combines policy RAG
 with two multi-step workflows: PTO guidance and remote-work guidance. It never

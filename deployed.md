@@ -1,25 +1,29 @@
 # Deployment and handoff
 
-**Deployment is healthy; all eight targeted case IDs now have passing results.**
-The [Q11 confirmation](evaluation/results/q11-confirmation-2026-11-11-f223b1c/summary.md) passed on evaluated source `f223b1c` in
-18.263 seconds, after a separate failed 429 attempt. Its independent AI review
-confirms all 16 material claims and six citation pairs. Seven other cases passed
-on `351d8f0`; 64 runtime/dependency/test/CI files are identical across those
-commits. The original eight-case batch remains 7/8. These combined results are
-not a new clean eight-case batch, a new full 25-case run or human certification.
-All 132 CI checks passed on the evaluated source.
+**The full 12 November run passes 23/25 cases in separate AI reviews.**
+All 25 requests returned without a timeout or provider error. Q09 misses the
+explicitly required BYOD restriction citation; Q17 omits the required 42-day
+calculation and conclusion that six weeks exceeds the 30-day international-work
+ceiling. See the [case table, raw records and reviews](evaluation/results/full-2026-11-12-f223b1c/summary.md).
+This is an AI review, not human certification. All 132 CI tests passed on the
+pre-run published source `2de6b83`.
+
+The deployed release remains `f223b1c`. All 44 application files checked against
+`2de6b83` matched before and after the run; all 47 declared application build
+inputs also match. The new evaluation records and status documents do not change
+the image. No application deployment or configuration change was needed.
 
 Streaming sends safe progress followed by the verified answer and Sources.
 The tool-call trace stays available. The public limit remains 50 messages per
-day. The normal counter stayed 50/50 on 2026-11-11 (Los Angeles); both one-case
-evaluation override processes have exited. No cap/counter reset or refund
-occurred. Confirmation callbacks existed only in the diagnostic process; the
-final evidence commit retains the same application runtime bytes.
+day. This run used 25 normal attempts on 2026-11-12 (Los Angeles), moving usage
+from 0/50 to 25/50 without an override, reset or refund. The one-off diagnostic
+process exited. Its callbacks collected model identity and token counts without
+changing the application or adding model calls. Earlier failures and retries
+remain retained; this run does not guarantee future provider availability.
 
-The latest full [25-case baseline](evaluation/results/rerun-2026-11-11-095a516/summary.md)
-remains 17/25 on older `095a516`. All original failures and retries are retained.
-The diagnostic pass does not explain earlier Google 429s or guarantee future
-provider availability.
+The repository remains private until the final publication step. The paid-GCP
+choice and assumed Cloudflare gate are accepted owner scope decisions; recording
+is excluded from this check.
 
 App: https://rag-quantic.druim.io/ · Health: https://rag-quantic.druim.io/health
 
