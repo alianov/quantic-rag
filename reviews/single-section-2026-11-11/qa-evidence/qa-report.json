@@ -1,0 +1,135 @@
+{
+  "created_utc": "2026-11-12T04:46:12.182547+00:00",
+  "mode": "report_only",
+  "verdict": "PASS",
+  "scope": "Private checker source_ids cardinality: native one-source schema, raw per-policy-claim renderer validation, preservation of multiple separate claims and cross-claim source reuse. Semantic entailment remains separate.",
+  "source": {
+    "base": "7483265e74477948d177e2025077e2bf47002494",
+    "final_snapshot": "/private/tmp/quantic-single-section-snapshot-v2",
+    "final_manifest": "/private/tmp/quantic-single-section-manifest-v2.json",
+    "final_manifest_sha256": "8787479c9b594be71d08394614289e63cc5f29ad0fb1e848636dfc7833b869a2",
+    "inputs_verified_before_and_after": 714,
+    "runtime_sha256": "6e04f27714b0f545f04d37c750e6865ebf46667f7993f2b86d73064ada83fd39",
+    "agent_test_sha256": "6b876f704e6504bfea081e2f8caaa92c85b72582d363521841edd202a866a27d",
+    "vertex_test_sha256": "8ec729a1c9f698444e521956cc23b46c7aa08026d3c50b8d23bfddf9551920b9",
+    "v1_v2_runtime_identical": true
+  },
+  "boundaries": {
+    "native_schema_cardinality": {
+      "killed": 6,
+      "real_gap_survivors": 0,
+      "score_percent": 100.0,
+      "strictly_above_80": true
+    },
+    "runtime_raw_cardinality_and_claim_source_reuse": {
+      "killed": 8,
+      "real_gap_survivors": 0,
+      "score_percent": 100.0,
+      "strictly_above_80": true
+    }
+  },
+  "totals": {
+    "native_candidates": 6,
+    "directed_seeds": 8,
+    "unique_candidates": 14,
+    "behavioral_killed": 14,
+    "real_gap_survivors": 0,
+    "invalid_excluded": 0,
+    "equivalent_excluded": 0,
+    "cosmetic_excluded": 0,
+    "cleanup_only_excluded": 0,
+    "duplicates": 0,
+    "watchdogs": 0,
+    "harness_errors": 0,
+    "correction_rounds": 1
+  },
+  "remaining_findings": [],
+  "initial_findings": [
+    {
+      "id": "runtime-seed-remove-global-dedup",
+      "v1": "Survived linked tests. New A,B positive fixture dropped previous valid cross-claim repetition. Removing global final-ID dedup would reject valid A,B,A answers at mandatory final validation.",
+      "classification": "Real test gap, despite v1 runtime detection6/7 being above80.",
+      "parent_correction": "Positive fixture now has A,B,A; exact three paragraphs, unique final IDs[A,B], actual final status and freshness checks.",
+      "v2": "Known mutant now fails the direct payload assertion."
+    },
+    {
+      "id": "runtime-seed-allow-empty",
+      "v1": "Publication-equivalent: empty IDs inside renderer still failed closed at mandatory final validator.",
+      "parent_refinement": "Negative matrix now directly checks the private renderer minimum-one contract with []; both duplicate and distinct two-ID cases remain.",
+      "v2": "Now fails the precise raw-cardinality assertion and is counted as detected under the explicit private contract. No claim of an earlier unsafe-publication vulnerability."
+    }
+  ],
+  "ordinary_gates": "Parent frozen v1 and v2 each passed132 checks126pass6 DB-gated skips. Final focused tests and independent known-mutant proofs pass clean/fail broken. QA did not repeat ordinary full gates. Exact-commit CI with real DB/MCP remains parent-owned.",
+  "parent_proofs": [
+    "/private/tmp/quantic-single-section-parent-proofs/proof.json",
+    "/private/tmp/quantic-single-section-parent-proofs-v2/proof.json"
+  ],
+  "weak_assertion_review": {
+    "findings": [],
+    "intentional_contract_change": "Former positive per-claim duplicate/multiple IDs are invalid under the new private schema and moved to explicit negative cases. Valid multiple-claim/source behavior remains positive. Test-only correction restored source reuse across claims rather than loosening assertions.",
+    "independent_oracles": "Actual installed SDK request checks exact minItems/maxItems1. Runtime tests demand raw invalid output {}, unsupported final status, no citations/freshness call, and exact valid rendered paragraphs/global unique IDs.",
+    "semantic_limit": "These structural assertions do not prove that the chosen source entails a model-written claim."
+  },
+  "impossible_case_ledger": [
+    {
+      "case": "Model emits zero or multiple IDs despite native schema",
+      "classification": "boundary_defense",
+      "normative": "Private renderer accepts exactly one raw source per policy claim and fails closed before publication.",
+      "reachability": "External model/SDK response remains untrusted, including malformed/out-of-schema content.",
+      "guard": "Native min/max plus len(ids)!=1; duplicates are not repaired and multiple sources are not truncated."
+    },
+    {
+      "case": "Several valid one-source claims reuse a source ID",
+      "classification": "reachable supported state",
+      "normative": "Multiple policy claims and sources remain supported; final declared IDs must be unique.",
+      "reachability": "External checker can split several facts from the same retrieved section, e.g. A,B,A.",
+      "guard": "Per-claim length guard and global final dedup remain distinct. Positive and known-mutant tests now protect both."
+    },
+    {
+      "case": "One source ID but unrelated/partly supporting text",
+      "classification": "live semantic risk, not solved by cardinality",
+      "reachability": "A model may still assign an incorrect single CID or combine unsupported facts in a claim.",
+      "guard": "Existing evidence check/prompt and independent live grading; schema/renderer do not prove semantic support."
+    },
+    {
+      "case": "Unused per-claim dedup implementation",
+      "classification": "redundant under new raw cardinality contract",
+      "proof": "The validated list has exactly one element, so per-claim duplicate removal cannot change it. Global cross-claim dedup remains required and is retained."
+    },
+    {
+      "case": "Proven-impossible product state or new invariant leak",
+      "classification": "none confirmed"
+    }
+  ],
+  "dependency_footprint": {
+    "operation": "One existing final evidence check and render",
+    "new_model_calls": 0,
+    "new_mcp_calls": 0,
+    "new_quota_reservations": 0,
+    "new_clients": 0,
+    "new_dependencies": 0,
+    "runtime_change": "Two native cardinality fields and one raw list-length check; remove redundant per-claim dedup. Existing global dedup, evidence freshness, limits/auth/SSE/tools stay intact.",
+    "cleanup_findings": []
+  },
+  "reuse": "reuse-proof.json confirms11 unchanged agent functions including answer/model_tools/finish,16 exact unchanged files and renderer unchanged after normalizing only the length guard and removed per-claim dedup. No historical79/46/137 score is counted again.",
+  "runner": {
+    "repository_native": "None found",
+    "fallback": "Existing temporary mutmut2.5.1 native generator with sequential exact-copy offline Docker runs and eight directed seeds.",
+    "scope": "Only minItems/maxItems keys/values and changed raw-cardinality guard; necessary dedup/truncation/bypass/global-reuse seeds. No full-module or prompt mutation.",
+    "isolation": "Pinned quantic-rag-app:review; network none, read-only source/root, dropped capabilities, no-new-privileges, ephemeral /tmp.",
+    "integrity": "All frozen manifest inputs checked before/after; each candidate source hash verified inside its test container and syntax checked before execution/scoring. No invalid candidate or watchdog in this matrix."
+  },
+  "graph": "Parent graph indexing was refused outside allowed roots; exact-source/rg fallback used for bounded caller/guard claims. No graph completeness claim.",
+  "restrictions": {
+    "working_source_tests_docs_edited": false,
+    "repo_dependencies_hooks_config_edited": false,
+    "provider_calls": 0,
+    "production_access": false,
+    "database_calls": 0,
+    "secrets_mounted": false,
+    "further_delegation": false
+  },
+  "limitations": "Offline PASS confirms detection of cardinality/format regressions, not live groundedness, provider timing, Q20/Q25 completion, human grading or submission readiness. The requested deployed live rerun remains required.",
+  "matrix": "final-matrix.json",
+  "parent_plan": "parent-proof-plan.json"
+}

@@ -1,0 +1,30 @@
+{
+  "provider_calls": 0,
+  "database_calls": 0,
+  "source_edits": 0,
+  "tests": [
+    "test_agent.AgentTests.test_checked_claim_renderer_keeps_citations_on_policy_and_attributes_every_record",
+    "test_agent.AgentTests.test_checked_claim_requires_one_source_before_deduplication_or_truncation",
+    "test_vertex.VertexSettingsTests.test_native_checker_schema_keeps_tools_off_and_original_generation_unchanged"
+  ],
+  "cases": [
+    {
+      "case": "clean",
+      "source_sha256": "6e04f27714b0f545f04d37c750e6865ebf46667f7993f2b86d73064ada83fd39",
+      "returncode": 0,
+      "outcome": "clean_pass"
+    },
+    {
+      "case": "allow-empty",
+      "source_sha256": "f01459a157e40bc0e6b7ffd1036f61bce9df3371401943ca08ac011d0635a2fb",
+      "returncode": 1,
+      "outcome": "project_assertion_detected"
+    },
+    {
+      "case": "remove-cross-claim-dedup",
+      "source_sha256": "83e40dc721d9d41fb76add77407f3d78b5b4443d9cee5007931272b1f8d92b24",
+      "returncode": 1,
+      "outcome": "project_assertion_detected"
+    }
+  ]
+}

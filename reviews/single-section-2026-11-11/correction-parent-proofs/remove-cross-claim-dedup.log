@@ -1,0 +1,25 @@
+test_checked_claim_renderer_keeps_citations_on_policy_and_attributes_every_record (test_agent.AgentTests.test_checked_claim_renderer_keeps_citations_on_policy_and_attributes_every_record) ... FAIL
+test_checked_claim_requires_one_source_before_deduplication_or_truncation (test_agent.AgentTests.test_checked_claim_requires_one_source_before_deduplication_or_truncation) ... ok
+test_native_checker_schema_keeps_tools_off_and_original_generation_unchanged (test_vertex.VertexSettingsTests.test_native_checker_schema_keeps_tools_off_and_original_generation_unchanged) ... Both GOOGLE_API_KEY and GEMINI_API_KEY are set. Using GOOGLE_API_KEY.
+ok
+
+======================================================================
+FAIL: test_checked_claim_renderer_keeps_citations_on_policy_and_attributes_every_record (test_agent.AgentTests.test_checked_claim_renderer_keeps_citations_on_policy_and_attributes_every_record)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/asyncio/runners.py", line 119, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/local/lib/python3.13/asyncio/base_events.py", line 726, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "/workspace/tests/test_agent.py", line 341, in test_checked_claim_renderer_keeps_citations_on_policy_and_attributes_every_record
+    self.assertEqual(payload, {"status": "ok", "answer": expected, "citations": [CID, second]})
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'sta[405 chars]aaaaaaaa', 'c_bbbbbbbbbbbbbbbbbbbb', 'c_aaaaaaaaaaaaaaaaaaaa']} != {'sta[405 chars]aaaaaaaa', 'c_bbbbbbbbbbbbbbbbbbbb']}
+Diff is 714 characters long. Set self.maxDiff to None to see it.
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.029s
+
+FAILED (failures=1)

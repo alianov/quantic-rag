@@ -1,0 +1,76 @@
+{
+  "snapshot": "/private/tmp/quantic-single-section-snapshot-v2",
+  "clean_tests": [
+    "test_vertex.VertexSettingsTests.test_native_checker_schema_keeps_tools_off_and_original_generation_unchanged",
+    "test_agent.AgentTests.test_checked_claim_renderer_keeps_citations_on_policy_and_attributes_every_record",
+    "test_agent.AgentTests.test_checked_claim_requires_one_source_before_deduplication_or_truncation"
+  ],
+  "mutants": [
+    {
+      "id": "schema-seed-remove-minimum",
+      "patch": "/private/tmp/quantic-single-section-qa/retained-evidence/diffs/schema-seed-remove-minimum.diff",
+      "target_test": "test_vertex.VertexSettingsTests.test_native_checker_schema_keeps_tools_off_and_original_generation_unchanged"
+    },
+    {
+      "id": "schema-seed-remove-maximum",
+      "patch": "/private/tmp/quantic-single-section-qa/retained-evidence/diffs/schema-seed-remove-maximum.diff",
+      "target_test": "test_vertex.VertexSettingsTests.test_native_checker_schema_keeps_tools_off_and_original_generation_unchanged"
+    },
+    {
+      "id": "runtime-seed-remove-cardinality",
+      "patch": "/private/tmp/quantic-single-section-qa/retained-evidence/diffs/runtime-seed-remove-cardinality.diff",
+      "target_test": "test_agent.AgentTests.test_checked_claim_requires_one_source_before_deduplication_or_truncation"
+    },
+    {
+      "id": "runtime-seed-dedup-before-check",
+      "patch": "/private/tmp/quantic-single-section-qa/retained-evidence/diffs/runtime-seed-dedup-before-check.diff",
+      "target_test": "test_agent.AgentTests.test_checked_claim_requires_one_source_before_deduplication_or_truncation"
+    },
+    {
+      "id": "runtime-seed-truncate-before-check",
+      "patch": "/private/tmp/quantic-single-section-qa/retained-evidence/diffs/runtime-seed-truncate-before-check.diff",
+      "target_test": "test_agent.AgentTests.test_checked_claim_requires_one_source_before_deduplication_or_truncation"
+    },
+    {
+      "id": "runtime-seed-allow-empty",
+      "patch": "/private/tmp/quantic-single-section-qa/retained-evidence/diffs/runtime-seed-allow-empty.diff",
+      "target_test": "test_agent.AgentTests.test_checked_claim_requires_one_source_before_deduplication_or_truncation"
+    },
+    {
+      "id": "runtime-seed-remove-global-dedup",
+      "patch": "/private/tmp/quantic-single-section-qa/retained-evidence/diffs/runtime-seed-remove-global-dedup.diff",
+      "target_test": "test_agent.AgentTests.test_checked_claim_renderer_keeps_citations_on_policy_and_attributes_every_record"
+    },
+    {
+      "id": "runtime-seed-global-answer-cap",
+      "patch": "/private/tmp/quantic-single-section-qa/retained-evidence/diffs/runtime-seed-global-answer-cap.diff",
+      "target_test": "test_agent.AgentTests.test_checked_claim_renderer_keeps_citations_on_policy_and_attributes_every_record"
+    }
+  ],
+  "docker_command_argv": [
+    "docker",
+    "run",
+    "--rm",
+    "--read-only",
+    "--network",
+    "none",
+    "--cap-drop",
+    "ALL",
+    "--security-opt",
+    "no-new-privileges:true",
+    "--tmpfs",
+    "/tmp:mode=1777,size=128m,exec",
+    "-e",
+    "PYTHONPATH=/workspace:/workspace/tests",
+    "-v",
+    "COPY_DIRECTORY:/workspace:ro",
+    "-w",
+    "/workspace",
+    "quantic-rag-app:review",
+    "python",
+    "-m",
+    "unittest",
+    "-v"
+  ],
+  "instructions": "Use a unique disposable copy for clean and every mutant. In each mutant copy apply patch -p0 from the exact patch file. Replace COPY_DIRECTORY, append clean_tests once or the corresponding target_test. Clean must exit0; each known mutant must exit1 from the stated assertion. Never patch the working source."
+}

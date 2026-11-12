@@ -1,0 +1,63 @@
+{
+  "verdict": "PASS for independent inverse/Ponytail/source-contract lane",
+  "snapshot": "/private/tmp/quantic-single-section-snapshot-v1",
+  "base": "7483265e74477948d177e2025077e2bf47002494",
+  "manifest": "/private/tmp/quantic-single-section-manifest-v1.json",
+  "manifest_sha256": "316d4a9edb19d8345df9d6743ac6a5d0f8abd82cf602f663b4372eb19d239ed2",
+  "claims_disproved": [],
+  "rejected_premises": [
+    {
+      "premise": "One-source cardinality proves that the chosen source semantically supports the text.",
+      "counterevidence": "README and design explicitly require new live semantic review; code guarantees one source ID shape, existing identity/freshness checks, and fail-closed publication, not factual entailment."
+    },
+    {
+      "premise": "The Q20 retry replaces the full-run timeout or establishes8/8.",
+      "counterevidence": "The original complete raw retains timeout, the one-case retry is separate, and active docs preserve6/8 while describing extra citation-pair errors."
+    }
+  ],
+  "claims_that_survived": [
+    {
+      "claim": "Checked policy claims accept exactly one source ID without silently dropping extras.",
+      "source": "quantic/agent.py:228",
+      "test": "cardinality-probe.json rejects duplicate[A,A],distinct[A,B],threeIDs,emptyarray and nonlist before any freshness query. Invalid payload produces unsupported with empty citations. No slicing/dedupe occurs before length validation."
+    },
+    {
+      "claim": "Multiple supporting sections remain expressible through separate policy claims.",
+      "source": "quantic/agent.py:82;quantic/agent.py:225",
+      "test": "Three separate claims with[A],[B],[A] render all three exact paragraphs and publish through unchanged finish. The final declared citation list remains[A,B]; cross-claim dedup does not remove inline evidence."
+    },
+    {
+      "claim": "Native schema and runtime renderer share the stricter private contract.",
+      "source": "quantic/agent.py:106;tests/test_vertex.py native checker assertion",
+      "test": "Installed SDK _prepare_request retains exact source_ids array minItems=1,maxItems=1, no tools/tool_config, native two attempts and45000ms. Zero provider calls; a forged singleID is still rejected by unchanged final citation membership guard."
+    },
+    {
+      "claim": "Selection, MCP/public API, quota, eight calls, overall deadline and SSE remain unchanged.",
+      "source": "source-contract-proof.json",
+      "test": "15 critical files byte-identical and11 agent helpers including full answer/model_tools/finish AST-identical to7483265. Only checker prompt/schema and policy-loop cardinality/dedupe change. Evaluation pair metric/gold/fixtures unchanged."
+    }
+  ],
+  "pair_metric_fit": "evaluation/README.md scores every claim-citation pair against the cited section. Q25 dates-only section did not establish the no-charge rule; Q20 Cisco-qualified sentence had sources without that qualifier. Generic one-ID policy claims remove one avenue for redundant extra references while still requiring AI semantic selection and independent review.",
+  "test_review": "Existing positive renderer case now uses oneID per claim under the new intentional private contract. New negative checks retain duplicate and distinct multi-ID rejection before freshness; native SDK assertion checks literal cardinality. Existing attribution, app-limit, final membership and freshness assertions remain. This is a tighter accepted shape, not a loosened oracle.",
+  "ponytail": {
+    "finding": "No retained complexity or footprint issue.",
+    "reason": "Single length guard plus native cardinality; deletion of redundant per-claim dedupe; existing final cross-claim dedupe reused. No provider call, repair loop, dependency, schema abstraction or public tool change added."
+  },
+  "contracts": {
+    "private_checker": "Narrower source_ids array; CHECK_SCHEMA, CHECK_SYSTEM, renderer, native SDK assertion and rendering tests agree.",
+    "public_API_MCP": "Same five typed MCP schemas/catalogue and status/answer/citations/snippets/trace response. Multiple final citations still supported across claims.",
+    "Allowly": "No Allowly engine/registry/receipt/SDK/package consumer change; workspace contract lint not applicable."
+  },
+  "unknowns": [
+    "Model can still choose one unrelated source or fail to split a compound claim; only live semantic review can establish the next run outcome.",
+    "No latency improvement or provider timeout fix inferred; the shared60s deadline remains.",
+    "Parent ordinary suite/CI and separate QA mutation lane are independent overall gates; this receipt does not replace them."
+  ],
+  "graph": "Parent-supplied index refusal/coverage unavailable; exact-source/rg fallback used within supplied feature scope without widening configuration.",
+  "provider_calls": 0,
+  "database_calls": 0,
+  "source_edits": 0,
+  "further_delegation": false,
+  "probe": "probe_cardinality.py -> cardinality-probe.json",
+  "source_proof": "source-contract-proof.json"
+}

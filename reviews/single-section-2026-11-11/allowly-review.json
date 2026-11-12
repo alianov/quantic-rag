@@ -1,0 +1,33 @@
+{
+  "verdict": "PASS for frozen source delta; live acceptance pending",
+  "base": "7483265e74477948d177e2025077e2bf47002494",
+  "verified_input_files": 714,
+  "runtime_sha256": "6e04f27714b0f545f04d37c750e6865ebf46667f7993f2b86d73064ada83fd39",
+  "correction_rounds": 1,
+  "runtime_changed_in_correction": false,
+  "correction": "Restore cross-claim repetition A,B,A in the positive fixture; enforce exact private minimum via [] negative. Previously surviving dedup-removal and empty-ID variants now fail direct assertions. No old required assertion loosened.",
+  "self_refinement": "Pair-by-pair review showed topical extra sources falsely attached to fully qualified policy statements. One-source claims plus split claims are the minimal coherent private contract; semantic support still needs real grading. No repair loop or added model call.",
+  "contract": "Native CHECK_SCHEMA minItems/maxItems, CHECK_SYSTEM, renderer validation and native consumer tests agree. Same public API shape and five MCP tools; multiple sources across claims still supported. No Allowly consumer changed; workspace lint not applicable.",
+  "qa": {
+    "schema_killed": 6,
+    "runtime_killed": 8,
+    "material_survivors": 0,
+    "invalid_candidates": 0,
+    "watchdogs": 0,
+    "harness_errors": 0
+  },
+  "parent_proofs": "Clean selected tests pass and eight known broken variants fail, including both corrected gaps. Independent real native SDK/direct rendering/final validation probes pass.",
+  "offline_gate": {
+    "checks": 132,
+    "passed": 126,
+    "DB_skips": 6
+  },
+  "unchanged_boundaries": "Selection binding, all answer/model/finish code, public MCP, usage SQL/cap, timeout, tool limit, auth and SSE byte/AST reuse proven. Prior mutation scores not counted anew.",
+  "limits": [
+    "One source does not prove semantic entailment.",
+    "Q20 deadline and the separate failed-citation retry remain preserved.",
+    "Latest full25 baseline is17/25, not a new25/25.",
+    "Exact-commit CI with real DB/MCP required before deployment.",
+    "Public browser timing/sign-in unmeasured; unauthenticated HEAD403 only."
+  ]
+}

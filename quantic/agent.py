@@ -79,7 +79,8 @@ conditions, missing-agreement referral and any actual unsent-draft fact. Answer 
 Distinguish accrual, eligibility and permission to use a benefit; do not transfer one stage's timing to another.
 Do not assign one action's procedure to a different action without explicit evidence.
 Return ONLY the requested JSON claim fields, without reasoning or tool calls. For ok, policy_claims contain
-general company rules only, with supporting bare source_ids. Actively check whether a governing agreement,
+general company rules only, each fully supported by exactly one section in source_ids. Split claims across
+sections when needed; omit citations that provide only a related topic or context. Actively check whether a governing agreement,
 document or context needed to establish applicability is absent, even if the candidate omitted that gap.
 Put those specific gaps in evidence_gaps; the application labels them as missing context and adds an HR referral.
 Routine pending manager approval is not a missing agreement or document; explain the known approval rule normally.
@@ -102,7 +103,9 @@ CHECK_SCHEMA = {
         "status": {"type": "string", "enum": ["ok", "clarification", "unsupported"]},
         "policy_claims": {"type": "array", "items": {
             "type": "object", "required": ["text", "source_ids"],
-            "properties": {"text": {"type": "string"}, "source_ids": {"type": "array", "items": {"type": "string"}}},
+            "properties": {"text": {"type": "string"}, "source_ids": {
+                "type": "array", "items": {"type": "string"}, "minItems": 1, "maxItems": 1,
+            }},
         }},
         "record_claims": {"type": "array", "items": {
             "type": "object", "required": ["text", "tool_name"],
@@ -222,10 +225,9 @@ def render_checked(message, trace, employee_id):
         paragraphs, citations = [], []
         for policy in policies:
             text, ids = claim_text(policy["text"]), policy["source_ids"]
-            if (not isinstance(ids, list) or not ids
+            if (not isinstance(ids, list) or len(ids) != 1
                     or any(not isinstance(value, str) or not re.fullmatch(r"c_[a-f0-9]{20}", value) for value in ids)):
                 raise ValueError("Policy claims require source IDs")
-            ids = list(dict.fromkeys(ids))
             citations.extend(ids)
             paragraphs.append(text + " " + " ".join(f"[{value}]" for value in ids))
         available = set()

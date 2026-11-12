@@ -1,0 +1,11 @@
+--- quantic/agent.py
++++ quantic/agent.py
+@@ -258,7 +258,7 @@
+         if metadata:
+             paragraphs[0] += "\n" + "\n".join(metadata)
+         return AIMessage(content=json.dumps({"status": "ok", "answer": "\n\n".join(paragraphs),
+-                                             "citations": list(dict.fromkeys(citations))}))
++                                             "citations": list(citations)}))
+     except (KeyError, TypeError, ValueError, json.JSONDecodeError):
+         return AIMessage(content="{}")
+ 

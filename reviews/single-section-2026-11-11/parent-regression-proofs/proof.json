@@ -1,0 +1,54 @@
+{
+  "provider_calls": 0,
+  "database_calls": 0,
+  "source_edits": 0,
+  "tests": [
+    "test_agent.AgentTests.test_checked_claim_renderer_keeps_citations_on_policy_and_attributes_every_record",
+    "test_agent.AgentTests.test_checked_claim_requires_one_source_before_deduplication_or_truncation",
+    "test_vertex.VertexSettingsTests.test_native_checker_schema_keeps_tools_off_and_original_generation_unchanged"
+  ],
+  "cases": [
+    {
+      "case": "clean",
+      "source_sha256": "6e04f27714b0f545f04d37c750e6865ebf46667f7993f2b86d73064ada83fd39",
+      "returncode": 0,
+      "outcome": "clean_pass"
+    },
+    {
+      "case": "accept-multiple",
+      "source_sha256": "3d1434a155643349959b8a2a7be11da8ce32a4e92d794b491d0cf751cc843c57",
+      "returncode": 1,
+      "outcome": "project_assertion_detected"
+    },
+    {
+      "case": "truncate-before-guard",
+      "source_sha256": "71f96b2a030cff2c92f22ccaf5d095efef05e28b020c55e05a026f60397ee5cb",
+      "returncode": 1,
+      "outcome": "project_assertion_detected"
+    },
+    {
+      "case": "dedupe-before-guard",
+      "source_sha256": "6b0a726e4940ef19d973658999c1a8cb5c44afd60ec16d8c0d07b05711ccdc58",
+      "returncode": 1,
+      "outcome": "project_assertion_detected"
+    },
+    {
+      "case": "wrong-single-count",
+      "source_sha256": "572547e457f9429f09423b907f9588315d936ebeca2bc6af43ce8e9263cffb75",
+      "returncode": 1,
+      "outcome": "project_assertion_detected"
+    },
+    {
+      "case": "schema-empty-allowed",
+      "source_sha256": "420040387bedcf7fadda2b1491fc32aa4e0f346bad0ea2d3cc1b8862e4f82f9d",
+      "returncode": 1,
+      "outcome": "project_assertion_detected"
+    },
+    {
+      "case": "schema-multiple-allowed",
+      "source_sha256": "aa7d2d57d228bd5e0f1dde277ca5a284693b095bd43b753171e4fb59cb2b2b9c",
+      "returncode": 1,
+      "outcome": "project_assertion_detected"
+    }
+  ]
+}

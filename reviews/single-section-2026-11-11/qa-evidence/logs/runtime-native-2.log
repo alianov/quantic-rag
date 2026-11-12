@@ -1,0 +1,20 @@
+test_checked_claim_error_result_does_not_hide_later_successful_records (test_agent.AgentTests.test_checked_claim_error_result_does_not_hide_later_successful_records) ... {"source_sha256": "572547e457f9429f09423b907f9588315d936ebeca2bc6af43ce8e9263cffb75", "test_ids": ["test_agent.AgentTests.test_checked_claim_error_result_does_not_hide_later_successful_records", "test_agent.AgentTests.test_checked_claim_failed_balance_cannot_be_attributed_in_answer_integration", "test_agent.AgentTests.test_checked_claim_missing_context_is_retained_with_uncited_hr_referral", "test_agent.AgentTests.test_checked_claim_non_substantive_output_keeps_existing_status_behavior", "test_agent.AgentTests.test_checked_claim_non_substantive_output_rejects_each_mixed_claim_kind", "test_agent.AgentTests.test_checked_claim_raw_tool_call_is_rejected_before_rendering_valid_claim_json", "test_agent.AgentTests.test_checked_claim_record_attribution_requires_successful_selected_employee_result", "test_agent.AgentTests.test_checked_claim_renderer_keeps_citations_on_policy_and_attributes_every_record", "test_agent.AgentTests.test_checked_claim_renderer_rejects_invalid_fields_markers_and_legacy_free_form", "test_agent.AgentTests.test_checked_claim_requires_one_source_before_deduplication_or_truncation"]}
+
+  test_checked_claim_error_result_does_not_hide_later_successful_records (test_agent.AgentTests.test_checked_claim_error_result_does_not_hide_later_successful_records) (failed={'type': 'tool_call', 'name': 'check_pto_balance', 'arguments': {'employee_id': 'E003'}, 'result': {'error': 'calendar_unavailable', 'employee_id': 'E003'}}) ... FAIL
+
+======================================================================
+FAIL: test_checked_claim_error_result_does_not_hide_later_successful_records (test_agent.AgentTests.test_checked_claim_error_result_does_not_hide_later_successful_records) (failed={'type': 'tool_call', 'name': 'check_pto_balance', 'arguments': {'employee_id': 'E003'}, 'result': {'error': 'calendar_unavailable', 'employee_id': 'E003'}})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/tests/test_agent.py", line 531, in test_checked_claim_error_result_does_not_hide_later_successful_records
+    self.assertEqual(result["status"], "ok")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'unsupported' != 'ok'
+- unsupported
++ ok
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+FAILED (failures=1)

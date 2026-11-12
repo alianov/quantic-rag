@@ -1,0 +1,163 @@
+test_agent_invokes_real_mcp_with_injected_chat_model (test_agent.AgentTests.test_agent_invokes_real_mcp_with_injected_chat_model) ... [11/12/26 04:43:28] INFO     Starting MCP server 'Quantic HR'   transport.py:241
+                             with transport 'stdio'                             
+ok
+test_checked_claim_error_result_does_not_hide_later_successful_records (test_agent.AgentTests.test_checked_claim_error_result_does_not_hide_later_successful_records) ... ok
+test_checked_claim_failed_balance_cannot_be_attributed_in_answer_integration (test_agent.AgentTests.test_checked_claim_failed_balance_cannot_be_attributed_in_answer_integration) ... ok
+test_checked_claim_missing_context_is_retained_with_uncited_hr_referral (test_agent.AgentTests.test_checked_claim_missing_context_is_retained_with_uncited_hr_referral) ... ok
+test_checked_claim_non_substantive_output_keeps_existing_status_behavior (test_agent.AgentTests.test_checked_claim_non_substantive_output_keeps_existing_status_behavior) ... ok
+test_checked_claim_non_substantive_output_rejects_each_mixed_claim_kind (test_agent.AgentTests.test_checked_claim_non_substantive_output_rejects_each_mixed_claim_kind) ... ok
+test_checked_claim_raw_tool_call_is_rejected_before_rendering_valid_claim_json (test_agent.AgentTests.test_checked_claim_raw_tool_call_is_rejected_before_rendering_valid_claim_json) ... ok
+test_checked_claim_record_attribution_requires_successful_selected_employee_result (test_agent.AgentTests.test_checked_claim_record_attribution_requires_successful_selected_employee_result) ... ok
+test_checked_claim_renderer_keeps_citations_on_policy_and_attributes_every_record (test_agent.AgentTests.test_checked_claim_renderer_keeps_citations_on_policy_and_attributes_every_record) ... ok
+test_checked_claim_renderer_rejects_invalid_fields_markers_and_legacy_free_form (test_agent.AgentTests.test_checked_claim_renderer_rejects_invalid_fields_markers_and_legacy_free_form) ... ok
+test_checked_claim_requires_one_source_before_deduplication_or_truncation (test_agent.AgentTests.test_checked_claim_requires_one_source_before_deduplication_or_truncation) ... ok
+test_checker_output_still_requires_retrieved_and_current_citations (test_agent.AgentTests.test_checker_output_still_requires_retrieved_and_current_citations) ... ok
+test_cited_answer_uses_only_current_retrieved_sources (test_agent.AgentTests.test_cited_answer_uses_only_current_retrieved_sources) ... ok
+test_clarification_and_out_of_scope_refusal_skip_the_evidence_check (test_agent.AgentTests.test_clarification_and_out_of_scope_refusal_skip_the_evidence_check) ... ok
+test_clarification_content_length_accepts_exact_limits (test_agent.AgentTests.test_clarification_content_length_accepts_exact_limits) ... ok
+test_clarification_removes_single_and_grouped_orphan_citations (test_agent.AgentTests.test_clarification_removes_single_and_grouped_orphan_citations) ... ok
+test_every_employee_tool_requires_matching_selected_employee (test_agent.AgentTests.test_every_employee_tool_requires_matching_selected_employee) ... ok
+test_exception_diagnostics_accept_only_valid_integer_http_status_codes (test_agent.AgentTests.test_exception_diagnostics_accept_only_valid_integer_http_status_codes) ... ok
+test_explicit_unsupported_answer_records_escalation (test_agent.AgentTests.test_explicit_unsupported_answer_records_escalation) ... ok
+test_external_cancellation_during_evidence_check_propagates (test_agent.AgentTests.test_external_cancellation_during_evidence_check_propagates) ... ok
+test_external_cancellation_propagates_instead_of_returning_an_answer (test_agent.AgentTests.test_external_cancellation_propagates_instead_of_returning_an_answer) ... ok
+test_forged_citation_or_stale_version_does_not_get_a_repair_turn (test_agent.AgentTests.test_forged_citation_or_stale_version_does_not_get_a_repair_turn) ... ok
+test_format_repair_cannot_execute_an_unrequested_draft_or_start_another_turn (test_agent.AgentTests.test_format_repair_cannot_execute_an_unrequested_draft_or_start_another_turn) ... ok
+test_format_repair_does_not_reset_the_eight_tool_counter (test_agent.AgentTests.test_format_repair_does_not_reset_the_eight_tool_counter) ... ok
+test_format_repair_uses_the_original_overall_deadline (test_agent.AgentTests.test_format_repair_uses_the_original_overall_deadline) ... ok
+test_grouped_citations_keep_both_sources_and_reject_unknown_or_undeclared_ids (test_agent.AgentTests.test_grouped_citations_keep_both_sources_and_reject_unknown_or_undeclared_ids) ... ok
+test_history_is_bounded_and_keeps_user_assistant_roles (test_agent.AgentTests.test_history_is_bounded_and_keeps_user_assistant_roles) ... ok
+test_invalid_citation_sets_and_uncited_paragraphs_fail_closed (test_agent.AgentTests.test_invalid_citation_sets_and_uncited_paragraphs_fail_closed) ... ok
+test_invalid_final_payloads_do_not_publish_policy_content (test_agent.AgentTests.test_invalid_final_payloads_do_not_publish_policy_content) ... ok
+test_invalid_user_input_never_opens_mcp_or_calls_model (test_agent.AgentTests.test_invalid_user_input_never_opens_mcp_or_calls_model) ... ok
+test_invented_or_uncited_answer_fails_closed (test_agent.AgentTests.test_invented_or_uncited_answer_fails_closed) ... ok
+test_marker_only_clarification_is_not_published_as_empty_question (test_agent.AgentTests.test_marker_only_clarification_is_not_published_as_empty_question) ... ok
+test_missing_context_survives_the_full_answer_path_without_an_extra_call (test_agent.AgentTests.test_missing_context_survives_the_full_answer_path_without_an_extra_call) ... ok
+test_nested_exception_diagnostics_keep_types_and_status_without_private_messages (test_agent.AgentTests.test_nested_exception_diagnostics_keep_types_and_status_without_private_messages) ... ok
+test_one_format_repair_publishes_only_validated_answer_and_reserves_once (test_agent.AgentTests.test_one_format_repair_publishes_only_validated_answer_and_reserves_once) ... ok
+test_original_ok_is_never_published_when_evidence_check_fails (test_agent.AgentTests.test_original_ok_is_never_published_when_evidence_check_fails) ... ok
+test_parallel_request_cannot_execute_more_than_eight (test_agent.AgentTests.test_parallel_request_cannot_execute_more_than_eight) ... ok
+test_provider_and_tool_errors_fail_without_followup_or_secret_details (test_agent.AgentTests.test_provider_and_tool_errors_fail_without_followup_or_secret_details) ... ok
+test_public_json_text_blocks_can_split_inside_string_and_escape (test_agent.AgentTests.test_public_json_text_blocks_can_split_inside_string_and_escape) ... ok
+test_real_mcp_discovery_and_structured_lookup (test_agent.AgentTests.test_real_mcp_discovery_and_structured_lookup) ... [11/12/26 04:43:30] INFO     Starting MCP server 'Quantic HR'   transport.py:241
+                             with transport 'stdio'                             
+ok
+test_repeated_round_trips_share_the_total_tool_limit (test_agent.AgentTests.test_repeated_round_trips_share_the_total_tool_limit) ... ok
+test_request_draft_check_receives_profile_balance_and_unsent_draft_results (test_agent.AgentTests.test_request_draft_check_receives_profile_balance_and_unsent_draft_results) ... ok
+test_second_invalid_paragraph_response_still_fails_closed (test_agent.AgentTests.test_second_invalid_paragraph_response_still_fails_closed) ... ok
+test_stale_source_version_cannot_be_published (test_agent.AgentTests.test_stale_source_version_cannot_be_published) ... ok
+test_structured_tool_results_reach_model_as_evidence (test_agent.AgentTests.test_structured_tool_results_reach_model_as_evidence) ... ok
+test_timeout_cancels_tool_and_does_not_start_followup (test_agent.AgentTests.test_timeout_cancels_tool_and_does_not_start_followup) ... ok
+test_tool_employee_cannot_override_selected_employee (test_agent.AgentTests.test_tool_employee_cannot_override_selected_employee) ... ok
+test_tool_errors_stop_except_explicit_recoverable_errors (test_agent.AgentTests.test_tool_errors_stop_except_explicit_recoverable_errors) ... ok
+test_unbound_check_uses_full_evidence_and_filtered_candidate_to_correct_extra_claim (test_agent.AgentTests.test_unbound_check_uses_full_evidence_and_filtered_candidate_to_correct_extra_claim) ... ok
+test_unknown_employee_stops_followup_tools (test_agent.AgentTests.test_unknown_employee_stops_followup_tools) ... ok
+test_unknown_tool_or_malformed_arguments_never_execute (test_agent.AgentTests.test_unknown_tool_or_malformed_arguments_never_execute) ... ok
+test_valid_question_and_employee_boundaries_reach_model (test_agent.AgentTests.test_valid_question_and_employee_boundaries_reach_model) ... ok
+test_valid_text_blocks_and_fenced_json_preserve_evidence (test_agent.AgentTests.test_valid_text_blocks_and_fenced_json_preserve_evidence) ... ok
+test_validation_trace_codes_explain_rejection_without_model_content (test_agent.AgentTests.test_validation_trace_codes_explain_rejection_without_model_content) ... ok
+test_cross_origin_write_rejected (test_auth.AccessTests.test_cross_origin_write_rejected) ... ok
+test_local_mode_requires_socket_and_hostname_loopback (test_auth.AccessTests.test_local_mode_requires_socket_and_hostname_loopback) ... ok
+test_missing_config_is_closed (test_auth.AccessTests.test_missing_config_is_closed) ... ok
+test_normalized_team_and_provider_failure (test_auth.AccessTests.test_normalized_team_and_provider_failure) ... ok
+test_oversized_token_is_rejected_before_key_lookup (test_auth.AccessTests.test_oversized_token_is_rejected_before_key_lookup) ... ok
+test_rejects_wrong_signature_and_unsigned_identity_headers (test_auth.AccessTests.test_rejects_wrong_signature_and_unsigned_identity_headers) ... ok
+test_signed_token_requires_each_identity_and_time_claim (test_auth.AccessTests.test_signed_token_requires_each_identity_and_time_claim) ... ok
+test_verified_identity_and_invalid_claims (test_auth.AccessTests.test_verified_identity_and_invalid_claims) ... ok
+test_requires_completed_success_for_exact_commit (test_deploy.DeploymentGateTests.test_requires_completed_success_for_exact_commit) ... ok
+test_nested_error_diagnostics_exclude_private_provider_details (test_evaluation.EvaluationStatusTests.test_nested_error_diagnostics_exclude_private_provider_details) ... ok
+test_returned_failure_statuses_are_failed_attempts (test_evaluation.EvaluationStatusTests.test_returned_failure_statuses_are_failed_attempts) ... ok
+test_selected_cases_run_once_in_fixed_order (test_evaluation.EvaluationStatusTests.test_selected_cases_run_once_in_fixed_order) ... ok
+test_successful_retrieval_only_attempt_is_completed (test_evaluation.EvaluationStatusTests.test_successful_retrieval_only_attempt_is_completed) ... ok
+test_unknown_case_id_starts_no_agent_work (test_evaluation.EvaluationStatusTests.test_unknown_case_id_starts_no_agent_work) ... ok
+test_evaluation_has_real_sources_and_required_edge_cases (test_hr_data.HRDataTests.test_evaluation_has_real_sources_and_required_edge_cases) ... ok
+test_holiday_fixture_matches_cited_synthetic_calendar (test_hr_data.HRDataTests.test_holiday_fixture_matches_cited_synthetic_calendar) ... ok
+test_profiles_have_valid_schedules_and_manager_links (test_hr_data.HRDataTests.test_profiles_have_valid_schedules_and_manager_links) ... ok
+test_disabled_ipv6_skips_guard_but_enabled_or_unknown_ipv6_failure_is_fatal (test_metadata_firewall.MetadataFirewallTests.test_disabled_ipv6_skips_guard_but_enabled_or_unknown_ipv6_failure_is_fatal) ... ok
+test_failed_restore_preserves_rules_and_service_is_required_before_docker (test_metadata_firewall.MetadataFirewallTests.test_failed_restore_preserves_rules_and_service_is_required_before_docker) ... ok
+test_first_install_precreates_chain_and_only_model_bridge_can_reach_metadata (test_metadata_firewall.MetadataFirewallTests.test_first_install_precreates_chain_and_only_model_bridge_can_reach_metadata) ... ok
+test_host_root_allowed_nonroot_http_denied_other_traffic_unchanged (test_metadata_firewall.MetadataFirewallTests.test_host_root_allowed_nonroot_http_denied_other_traffic_unchanged) ... ok
+test_repeat_moves_jump_before_accept_without_duplicates_or_losing_other_rules (test_metadata_firewall.MetadataFirewallTests.test_repeat_moves_jump_before_accept_without_duplicates_or_losing_other_rules) ... ok
+test_exact_retrieval_and_stale_citation_rejection (test_retrieval.DatabaseTests.test_exact_retrieval_and_stale_citation_rejection) ... skipped 'Needs disposable provisioned PostgreSQL'
+test_publication_is_idempotent_and_failed_replacement_preserves_prior (test_retrieval.DatabaseTests.test_publication_is_idempotent_and_failed_replacement_preserves_prior) ... skipped 'Needs disposable provisioned PostgreSQL'
+test_section_expands_source_identity_without_crossing_version_or_heading (test_retrieval.DatabaseTests.test_section_expands_source_identity_without_crossing_version_or_heading) ... skipped 'Needs disposable provisioned PostgreSQL'
+test_chunks_cover_end_and_overlap (test_retrieval.IngestionTests.test_chunks_cover_end_and_overlap) ... ok
+test_pdf_sections_continue_across_physical_pages (test_retrieval.IngestionTests.test_pdf_sections_continue_across_physical_pages) ... ok
+test_real_corpus_formats_ids_and_physical_pdf_pages (test_retrieval.IngestionTests.test_real_corpus_formats_ids_and_physical_pdf_pages) ... ok
+test_vectors_normalize_extreme_finite_magnitudes (test_retrieval.IngestionTests.test_vectors_normalize_extreme_finite_magnitudes) ... ok
+test_vectors_reject_bad_values_and_normalize (test_retrieval.IngestionTests.test_vectors_reject_bad_values_and_normalize) ... ok
+test_invalid_source_ids_fail_before_database_access (test_retrieval.SectionLookupTests.test_invalid_source_ids_fail_before_database_access) ... ok
+test_real_mcp_section_schema_uses_only_source_identity (test_retrieval.SectionLookupTests.test_real_mcp_section_schema_uses_only_source_identity) ... [11/12/26 04:43:38] INFO     Starting MCP server 'Quantic HR'   transport.py:241
+                             with transport 'stdio'                             
+ok
+test_chargeable_days_exclude_holiday_and_unscheduled_days (test_tools.HRToolsTests.test_chargeable_days_exclude_holiday_and_unscheduled_days) ... ok
+test_department_blackout_boundaries (test_tools.HRToolsTests.test_department_blackout_boundaries) ... ok
+test_draft_has_no_send_or_mutation (test_tools.HRToolsTests.test_draft_has_no_send_or_mutation) ... ok
+test_eligibility_waiting_period_and_blackout (test_tools.HRToolsTests.test_eligibility_waiting_period_and_blackout) ... ok
+test_exact_balance_is_sufficient_without_future_accrual (test_tools.HRToolsTests.test_exact_balance_is_sufficient_without_future_accrual) ... ok
+test_insufficient_balance_is_guidance_not_missing_data (test_tools.HRToolsTests.test_insufficient_balance_is_guidance_not_missing_data) ... ok
+test_notice_thresholds_count_business_days_and_holidays (test_tools.HRToolsTests.test_notice_thresholds_count_business_days_and_holidays) ... ok
+test_schedule_accepts_all_weekdays_and_rejects_invalid_days (test_tools.HRToolsTests.test_schedule_accepts_all_weekdays_and_rejects_invalid_days) ... ok
+test_snapshot_and_one_year_date_boundaries (test_tools.HRToolsTests.test_snapshot_and_one_year_date_boundaries) ... ok
+test_unknown_and_uncovered_dates (test_tools.HRToolsTests.test_unknown_and_uncovered_dates) ... ok
+test_waiting_period_opens_on_exactly_day_ninety (test_tools.HRToolsTests.test_waiting_period_opens_on_exactly_day_ninety) ... ok
+test_concurrent_fifty_one_reservations_allow_exactly_fifty_and_persist (test_usage.UsageDatabaseTests.test_concurrent_fifty_one_reservations_allow_exactly_fifty_and_persist) ... skipped 'Needs disposable provisioned PostgreSQL'
+test_fixed_midnight_boundaries_in_standard_and_daylight_time (test_usage.UsageDatabaseTests.test_fixed_midnight_boundaries_in_standard_and_daylight_time) ... skipped 'Needs disposable provisioned PostgreSQL'
+test_yesterday_is_separate_and_day_comes_from_los_angeles_database_clock (test_usage.UsageDatabaseTests.test_yesterday_is_separate_and_day_comes_from_los_angeles_database_clock) ... skipped 'Needs disposable provisioned PostgreSQL'
+test_database_failure_fails_closed_and_invalid_input_uses_no_allowance (test_usage.UsageGateTests.test_database_failure_fails_closed_and_invalid_input_uses_no_allowance) ... ok
+test_exhausted_with_prior_history_never_opens_mcp_or_model (test_usage.UsageGateTests.test_exhausted_with_prior_history_never_opens_mcp_or_model) ... ok
+test_injected_model_skips_meter_and_reservation_obeys_overall_timeout (test_usage.UsageGateTests.test_injected_model_skips_meter_and_reservation_obeys_overall_timeout) ... ok
+test_real_path_reserves_once_before_work_and_failed_attempt_is_not_refunded (test_usage.UsageGateTests.test_real_path_reserves_once_before_work_and_failed_attempt_is_not_refunded) ... ok
+test_answer_deadline_cancels_blocked_factory_before_rpc (test_vertex.VertexEmbeddingTests.test_answer_deadline_cancels_blocked_factory_before_rpc) ... ok
+test_document_count_and_dimensions_fail_before_next_request (test_vertex.VertexEmbeddingTests.test_document_count_and_dimensions_fail_before_next_request) ... ok
+test_document_requests_are_single_text_in_order_on_one_client (test_vertex.VertexEmbeddingTests.test_document_requests_are_single_text_in_order_on_one_client) ... ok
+test_mcp_child_receives_adc_settings_without_api_keys (test_vertex.VertexEmbeddingTests.test_mcp_child_receives_adc_settings_without_api_keys) ... ok
+test_native_selected_employee_tools_keep_other_arguments_and_public_schemas (test_vertex.VertexEmbeddingTests.test_native_selected_employee_tools_keep_other_arguments_and_public_schemas) ... [11/12/26 04:43:39] INFO     Starting MCP server 'Quantic HR'   transport.py:241
+                             with transport 'stdio'                             
+Both GOOGLE_API_KEY and GEMINI_API_KEY are set. Using GOOGLE_API_KEY.
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+Key 'additionalProperties' is not supported in schema, ignoring
+ok
+test_query_deadline_cancels_blocked_factory_before_rpc (test_vertex.VertexEmbeddingTests.test_query_deadline_cancels_blocked_factory_before_rpc) ... ok
+test_query_uses_query_task_type_and_validates_single_result (test_vertex.VertexEmbeddingTests.test_query_uses_query_task_type_and_validates_single_result) ... ok
+test_both_clients_use_explicit_adc_project_quota_and_locations (test_vertex.VertexSettingsTests.test_both_clients_use_explicit_adc_project_quota_and_locations) ... ok
+test_installed_sdks_keep_vertex_adc_even_with_ambient_api_keys (test_vertex.VertexSettingsTests.test_installed_sdks_keep_vertex_adc_even_with_ambient_api_keys) ... Both GOOGLE_API_KEY and GEMINI_API_KEY are set. Using GOOGLE_API_KEY.
+Both GOOGLE_API_KEY and GEMINI_API_KEY are set. Using GOOGLE_API_KEY.
+ok
+test_missing_adc_never_falls_back_to_ambient_api_keys (test_vertex.VertexSettingsTests.test_missing_adc_never_falls_back_to_ambient_api_keys) ... ok
+test_native_checker_schema_keeps_tools_off_and_original_generation_unchanged (test_vertex.VertexSettingsTests.test_native_checker_schema_keeps_tools_off_and_original_generation_unchanged) ... Both GOOGLE_API_KEY and GEMINI_API_KEY are set. Using GOOGLE_API_KEY.
+ok
+test_project_required_before_credential_discovery (test_vertex.VertexSettingsTests.test_project_required_before_credential_discovery) ... ok
+test_cancel_before_stream_headers_cancels_answer_and_releases_session (test_web.SessionTests.test_cancel_before_stream_headers_cancels_answer_and_releases_session) ... ok
+test_identity_bound_history_and_reset_during_request (test_web.SessionTests.test_identity_bound_history_and_reset_during_request) ... ok
+test_stream_ack_precedes_verified_answer_and_only_final_enters_history (test_web.SessionTests.test_stream_ack_precedes_verified_answer_and_only_final_enters_history) ... ok
+test_stream_context_change_replaces_stale_answer_without_history (test_web.SessionTests.test_stream_context_change_replaces_stale_answer_without_history) ... ok
+test_stream_disconnect_and_failed_initial_send_cancel_and_release_lock (test_web.SessionTests.test_stream_disconnect_and_failed_initial_send_cancel_and_release_lock) ... ok
+test_stream_errors_stay_before_headers_and_leave_no_start_waiter (test_web.SessionTests.test_stream_errors_stay_before_headers_and_leave_no_start_waiter) ... ok
+test_stream_finished_answer_is_not_published_after_context_changes (test_web.SessionTests.test_stream_finished_answer_is_not_published_after_context_changes) ... ok
+test_stream_late_failure_closes_without_publishing_exception_details (test_web.SessionTests.test_stream_late_failure_closes_without_publishing_exception_details) ... ok
+test_app_starts_and_widget_adapter_returns_answer_and_evidence (test_web.WebTests.test_app_starts_and_widget_adapter_returns_answer_and_evidence) ... ok
+test_cross_origin_malformed_and_oversized_messages_fail (test_web.WebTests.test_cross_origin_malformed_and_oversized_messages_fail) ... ok
+test_employee_change_clears_history_and_invalid_ids_are_rejected (test_web.WebTests.test_employee_change_clears_history_and_invalid_ids_are_rejected) ... ok
+test_health_allows_readiness_to_finish_within_its_own_budget (test_web.WebTests.test_health_allows_readiness_to_finish_within_its_own_budget) ... ok
+test_health_exposes_connectivity_without_model_calls (test_web.WebTests.test_health_exposes_connectivity_without_model_calls) ... ok
+test_source_display_escapes_untrusted_markdown_and_uses_internal_links (test_web.WebTests.test_source_display_escapes_untrusted_markdown_and_uses_internal_links) ... ok
+test_source_html_is_plain_text_and_sandboxed (test_web.WebTests.test_source_html_is_plain_text_and_sandboxed) ... ok
+test_sources_stay_with_each_reply_and_out_of_model_history (test_web.WebTests.test_sources_stay_with_each_reply_and_out_of_model_history) ... ok
+
+----------------------------------------------------------------------
+Ran 132 tests in 21.578s
+
+OK (skipped=6)

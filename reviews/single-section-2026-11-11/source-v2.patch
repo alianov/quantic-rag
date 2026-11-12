@@ -1,0 +1,178 @@
+diff --git a/README.md b/README.md
+index e883019..cf6880e 100644
+--- a/README.md
++++ b/README.md
+@@ -53,11 +53,19 @@ on `a25a1f4` passed **6/8**. The missing-agreement referral now passes. Q11 omit
+ personal waiting-period and blackout outcomes; Q25 asked for an employee despite
+ a valid selection and never prepared the draft. Both failures remain in the raw record.
+ 
+-The follow-up binds omitted employee-tool identity to the trusted selection,
+-while keeping explicit conflicting IDs blocked. It also asks the existing
+-checker to retain the actual PTO flags in its guidance. The five MCP tools and
+-public schemas, eight-call limit, 60-second deadline and single evidence check
+-remain in place. A fresh targeted rerun must establish acceptance.
++The [sixth targeted rerun](evaluation/results/targeted-eight-2026-11-11-7483265/summary.md)
++on `7483265` passed **6/8**. Q11 now includes the personal checks and Q25 creates
++the correct unsent draft, but Q20 hits the overall 60-second deadline and Q25
++adds a calendar citation that does not support its no-PTO-charge sentence.
++The separate one-case Q20 retry is retained alongside the complete run.
++
++Selected employee context is now supplied by the app when omitted from model
++arguments; explicit conflicting IDs remain blocked. The next follow-up requires
++one directly supporting section per checked policy claim, splitting claims across
++sections when needed. Native schema cardinality and a fail-closed renderer guard
++enforce the one-source shape. The five public MCP tools, eight-call limit,
++60-second deadline and single evidence check remain unchanged. Actual semantic
++support still requires a new live review; no8/8 or new25/25 is claimed.
+ 
+ The widget uses server-sent events: a safe progress message appears as soon as
+ the request is validated and the conversation is locked. The verified answer and
+diff --git a/deployed.md b/deployed.md
+index 4eea25c..d210842 100644
+--- a/deployed.md
++++ b/deployed.md
+@@ -3,14 +3,15 @@
+ **Infrastructure is deployed; answer quality remains limited.** The latest full
+ [25-case baseline](evaluation/results/rerun-2026-11-11-095a516/summary.md) ran on
+ `095a516` on 11 November and passed 17/25 cases in a separate AI review, with
+-21/25 useful completions. The later targeted runs passed 6/8, 6/8, 5/8, 6/8
+-and 6/8. Raw results and each remaining error are retained in
+-`evaluation/results/targeted-eight-2026-11-11-*`. The fifth run on `a25a1f4`
+-passes the contractor-referral case, but Q11 omits personal eligibility outcomes
+-and Q25 requests an employee despite a valid selection, without preparing a draft.
+-That source is deployed with streaming feedback. The selected-context follow-up
+-still requires review, exact-commit CI, deployment and a fresh live rerun.
+-Older trial records below remain historical evidence.
++21/25 useful completions. The later targeted runs passed 6/8, 6/8, 5/8, 6/8,
++6/8 and6/8. Raw results and each remaining error are retained in
++`evaluation/results/targeted-eight-2026-11-11-*`. The sixth run on `7483265`
++passes personal PTO eligibility and prepares a correct unsent draft, but Q20
++hits the 60-second deadline and Q25 adds one unsupported citation pair.
++The separate Q20 timeout retry is retained without replacing the failed record.
++That selected-context source is deployed with streaming feedback. The next
++single-section citation follow-up still needs review, exact-commit CI,
++deployment and a fresh live rerun. Older records remain historical evidence.
+ 
+ App: https://rag-quantic.druim.io/ · Health: https://rag-quantic.druim.io/health
+ 
+diff --git a/design-and-evaluation.md b/design-and-evaluation.md
+index 50fca6f..e359911 100644
+--- a/design-and-evaluation.md
++++ b/design-and-evaluation.md
+@@ -12,10 +12,14 @@ on `ed39cad` passed 6/8: Q15 missed the missing-agreement referral and Q20
+ received an upstream Google 504. The
+ [fifth targeted run](evaluation/results/targeted-eight-2026-11-11-a25a1f4/summary.md)
+ on `a25a1f4` also passed 6/8: Q11 omitted personal eligibility outcomes and Q25
+-returned an unnecessary employee clarification without a draft. The next
+-follow-up binds omitted tool identity to the trusted selection and retains PTO
+-flag outcomes. It needs fresh live verification. November 2 measurements below
+-remain historical.
++returned an unnecessary employee clarification without a draft. The
++[sixth targeted run](evaluation/results/targeted-eight-2026-11-11-7483265/summary.md)
++on `7483265` passed6/8: personal PTO checks and the unsent draft are now present,
++but Q20 hit the 60-second deadline and Q25 had one unsupported extra citation.
++Its separate Q20 retry does not replace that raw failure. The next follow-up
++requires one directly supporting section per policy claim, with native schema
++and renderer cardinality checks. It needs fresh live semantic review. November2
++measurements below remain historical.
+ 
+ This is a fictional-company educational HR assistant. It combines policy RAG
+ with two multi-step workflows: PTO guidance and remote-work guidance. It never
+diff --git a/quantic/agent.py b/quantic/agent.py
+index fe3b7c0..5909d08 100644
+--- a/quantic/agent.py
++++ b/quantic/agent.py
+@@ -79,7 +79,8 @@ conditions, missing-agreement referral and any actual unsent-draft fact. Answer
+ Distinguish accrual, eligibility and permission to use a benefit; do not transfer one stage's timing to another.
+ Do not assign one action's procedure to a different action without explicit evidence.
+ Return ONLY the requested JSON claim fields, without reasoning or tool calls. For ok, policy_claims contain
+-general company rules only, with supporting bare source_ids. Actively check whether a governing agreement,
++general company rules only, each fully supported by exactly one section in source_ids. Split claims across
++sections when needed; omit citations that provide only a related topic or context. Actively check whether a governing agreement,
+ document or context needed to establish applicability is absent, even if the candidate omitted that gap.
+ Put those specific gaps in evidence_gaps; the application labels them as missing context and adds an HR referral.
+ Routine pending manager approval is not a missing agreement or document; explain the known approval rule normally.
+@@ -102,7 +103,9 @@ CHECK_SCHEMA = {
+         "status": {"type": "string", "enum": ["ok", "clarification", "unsupported"]},
+         "policy_claims": {"type": "array", "items": {
+             "type": "object", "required": ["text", "source_ids"],
+-            "properties": {"text": {"type": "string"}, "source_ids": {"type": "array", "items": {"type": "string"}}},
++            "properties": {"text": {"type": "string"}, "source_ids": {
++                "type": "array", "items": {"type": "string"}, "minItems": 1, "maxItems": 1,
++            }},
+         }},
+         "record_claims": {"type": "array", "items": {
+             "type": "object", "required": ["text", "tool_name"],
+@@ -222,10 +225,9 @@ def render_checked(message, trace, employee_id):
+         paragraphs, citations = [], []
+         for policy in policies:
+             text, ids = claim_text(policy["text"]), policy["source_ids"]
+-            if (not isinstance(ids, list) or not ids
++            if (not isinstance(ids, list) or len(ids) != 1
+                     or any(not isinstance(value, str) or not re.fullmatch(r"c_[a-f0-9]{20}", value) for value in ids)):
+                 raise ValueError("Policy claims require source IDs")
+-            ids = list(dict.fromkeys(ids))
+             citations.extend(ids)
+             paragraphs.append(text + " " + " ".join(f"[{value}]" for value in ids))
+         available = set()
+diff --git a/tests/test_agent.py b/tests/test_agent.py
+index 6840a0f..929f7a3 100644
+--- a/tests/test_agent.py
++++ b/tests/test_agent.py
+@@ -326,8 +326,9 @@ class AgentTests(unittest.IsolatedAsyncioTestCase):
+         trace = [{"type": "tool_call", "name": "check_pto_balance", "arguments": {"employee_id": "E003"},
+                   "result": {"employee_id": "E003", "chargeable_days": "3"}}]
+         message = checked_claims([
+-            {"text": "  Requests\n\nneed\tmanager approval. ", "source_ids": [CID, CID]},
+-            {"text": "A separate\n\nsecurity rule applies.", "source_ids": [second, CID]},
++            {"text": "  Requests\n\nneed\tmanager approval. ", "source_ids": [CID]},
++            {"text": "A separate\n\nsecurity rule applies.", "source_ids": [second]},
++            {"text": "Managers review requests.", "source_ids": [CID]},
+         ], [{"text": " Three\n\nscheduled days are requested. ", "tool_name": "check_pto_balance"}], app_limits=True,
+             answer="THIS FREE-FORM ANSWER MUST NOT BE USED")
+         rendered = agent.render_checked(message, trace, "E003")
+@@ -335,7 +336,8 @@ class AgentTests(unittest.IsolatedAsyncioTestCase):
+         limits_note = "This app can prepare drafts. It cannot send messages, approve requests or change balances."
+         expected = (f"Requests need manager approval. [{CID}]\n"
+                     "According to check_pto_balance (synthetic data): Three scheduled days are requested.\n"
+-                    + limits_note + f"\n\nA separate security rule applies. [{second}] [{CID}]")
++                    + limits_note + f"\n\nA separate security rule applies. [{second}]"
++                    + f"\n\nManagers review requests. [{CID}]")
+         self.assertEqual(payload, {"status": "ok", "answer": expected, "citations": [CID, second]})
+         self.assertNotIn("[c_", payload["answer"].splitlines()[1])
+         self.assertEqual(payload["answer"].splitlines()[2], limits_note)
+@@ -347,6 +349,20 @@ class AgentTests(unittest.IsolatedAsyncioTestCase):
+         self.assertEqual(result["answer"], expected)
+         current.assert_awaited_once_with([CID, second])
+ 
++    async def test_checked_claim_requires_one_source_before_deduplication_or_truncation(self):
++        second = "c_" + "b" * 20
++        evidence = {CID: SOURCE, second: dict(SOURCE, id=second)}
++        for ids in ([], [CID, CID], [CID, second]):
++            with self.subTest(ids=ids), patch.object(agent, "sources_current", AsyncMock()) as current:
++                checked = checked_claims([{"text": "Manager approval is required.", "source_ids": ids}])
++                rendered = agent.render_checked(checked, [], None)
++                self.assertEqual(agent.final_payload(rendered), {})
++                result = await agent.finish(rendered, evidence, [], None)
++                self.assertEqual(result["status"], "unsupported")
++                self.assertEqual(result["citations"], [])
++                self.assertEqual(result["trace"], [{"type": "validation_error", "error": "invalid_payload"}])
++                current.assert_not_awaited()
++
+     async def test_checked_claim_renderer_rejects_invalid_fields_markers_and_legacy_free_form(self):
+         base = agent.final_payload(checked_claims([{"text": "Manager approval is required.", "source_ids": [CID]}]))
+         valid_record = {"text": "The selected employee is present.", "tool_name": "lookup_employee_profile"}
+diff --git a/tests/test_vertex.py b/tests/test_vertex.py
+index 316f3c1..0465a0d 100644
+--- a/tests/test_vertex.py
++++ b/tests/test_vertex.py
+@@ -107,6 +107,9 @@ class VertexSettingsTests(unittest.TestCase):
+                 self.assertIn("evidence_gaps", native.response_json_schema["required"])
+                 self.assertEqual(native.response_json_schema["properties"]["evidence_gaps"],
+                                  {"type": "array", "items": {"type": "string"}})
++                source_ids = native.response_json_schema["properties"]["policy_claims"]["items"]["properties"]["source_ids"]
++                self.assertEqual(source_ids, {"type": "array", "items": {"type": "string"},
++                                              "minItems": 1, "maxItems": 1})
+                 self.assertIsNone(native.tools)
+                 self.assertIsNone(native.tool_config)
+                 self.assertEqual(native.http_options.retry_options.attempts, 2)

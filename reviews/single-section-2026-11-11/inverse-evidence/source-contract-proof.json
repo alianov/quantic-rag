@@ -1,0 +1,55 @@
+{
+  "base": "7483265e74477948d177e2025077e2bf47002494",
+  "snapshot": "/private/tmp/quantic-single-section-snapshot-v1",
+  "manifest_sha256": "316d4a9edb19d8345df9d6743ac6a5d0f8abd82cf602f663b4372eb19d239ed2",
+  "manifest_inputs_verified": 714,
+  "unchanged_files": {
+    "quantic/web.py": "dc7e8825d216f332cd1f00de7e7f3b83f4524208c350b98b4bd0c6f127f965c8",
+    "quantic/auth.py": "44d35b4a9c1a2c3e482c8645df64c8c331aed432af11da68d2d6a0548d05c92e",
+    "quantic/usage.py": "c152510d1623e8099f2339070f7f00d604884825aeaba78c88aad9d858554432",
+    "quantic/config.py": "fb287bb622368ed5fead018b0ea5274ebfd04ecf87bfab596e36ea12989f4eb6",
+    "quantic/mcp_server.py": "3bf8c58317681de18d2438eca808eb8bae64359446895a32e40027bb8d4b3d49",
+    "quantic/tools.py": "369301816dc173a241b9808dddc33c74711a2403b1646934ecb618cba3640e33",
+    "quantic/retrieval.py": "2645fb0d1532443720967141481f21f1e77491444f0b0ce24e9a6ab068f823e9",
+    "compose.yaml": "483daefb9e6f9ab993a4e7a590c251578951f6ea158f85e19f153adcf145e215",
+    "requirements.txt": "450047fbee0fd563ef427becb263595f4f9263787c09edd54c3392447aad1a9f",
+    "evaluation/README.md": "8e7fafda9699c845dc0ad6ba284a648ddc6f21e5c1cf2e4f6d8734571c91a3a7",
+    "evaluation/cases.json": "be689a32a48d5eb7d0b252d6443089f2e046257db6dd014a4725fd7e794a9494",
+    "mock_data/employees.json": "c1f1ceb6763ed0b2eaee8aff247b227197bd0696af4e102a2fa50a5e84368e2b",
+    "mock_data/holidays.json": "6d5ba3544399bfc161fc21f4d333a5900a6efedf604ec8aa87c00541045ec953",
+    "static/chat.js": "c228cad353daa0d5359069a7af3f292f217e39f3289d7c5d8877d44b933a7992",
+    "static/widget/anythingllm-chat-widget.min.js": "de7a20594df81ff1e5c6719aa2fac31d9f7201636a636e179b7142a427ba3376"
+  },
+  "unchanged_agent_functions": {
+    "answer": true,
+    "model_tools": true,
+    "mcp_tools": true,
+    "model_client": true,
+    "tool_result": true,
+    "response": true,
+    "exception_causes": true,
+    "final_payload": true,
+    "claim_text": true,
+    "finish": true,
+    "health": true
+  },
+  "render_change": "Only per-policy source_ids len==1 guard and removal of the now-redundant per-claim dedupe; final cross-claim dedupe retained. Other renderer branches unchanged in captured patch.",
+  "private_schema_change": "source_ids array now minItems=1,maxItems=1; generic checker prompt asks fully supporting section and splitting claims when needed.",
+  "historical_evidence_hashes": {
+    "complete_eight": "7ee90eab5d44cdb9b8387418ae5d6d0da40d3d491e54b4c21fc16a6e96bfe945",
+    "q20_retry": "b1f0cf9e33d0dfe183d28b494ddc3e5c3a82d2c05187ce412a52be9a4dafdc90"
+  },
+  "applicability_to_v2": {
+    "snapshot": "/private/tmp/quantic-single-section-snapshot-v2",
+    "manifest": "/private/tmp/quantic-single-section-manifest-v2.json",
+    "manifest_sha256": "8787479c9b594be71d08394614289e63cc5f29ad0fb1e848636dfc7833b869a2",
+    "manifest_inputs_verified": 714,
+    "only_changed_file": "tests/test_agent.py",
+    "runtime_hash": "6e04f27714b0f545f04d37c750e6865ebf46667f7993f2b86d73064ada83fd39",
+    "test_hash": "6b876f704e6504bfea081e2f8caaa92c85b72582d363521841edd202a866a27d",
+    "change_review": "Positive checked claims now repeat A,B,A and assert exact three paragraphs, unique final citations[A,B], and one freshness request[A,B]. Cardinality-negative matrix adds empty[], retaining duplicate/distinct multi-ID failures. Rename reflects exactly-one requirement. No prior assertion weakened or deleted.",
+    "proof_reuse": "All runtime/docs/native-schema/probe/dependency inputs byte-identical to v1. Independent cardinality probe already exercises A,B,A and empty[]; prior discriminating runtime/source proofs remain applicable without rerun.",
+    "lane_verdict": "PASS for inverse/Ponytail/source-contract",
+    "overall_gate": "Parent v2 full suite, known-mutant proofs and separate corrected QA results remain independent overall acceptance gates."
+  }
+}

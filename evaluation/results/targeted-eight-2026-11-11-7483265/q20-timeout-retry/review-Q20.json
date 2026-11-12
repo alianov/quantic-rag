@@ -1,0 +1,209 @@
+{
+  "reviewer": {
+    "type": "AI",
+    "identity": "Codex independent semantic reviewer /root/selected_context_grade_b",
+    "model_identity": "Exact runtime model identifier not exposed to this reviewer",
+    "reviewed_at_utc": "2026-11-12T04:39:12.175329+00:00",
+    "human_certification": false
+  },
+  "raw_evidence": {
+    "path": "/private/tmp/quantic-q20-retry/targeted-eight-raw.json",
+    "sha256": "b1f0cf9e33d0dfe183d28b494ddc3e5c3a82d2c05187ce412a52be9a4dafdc90",
+    "immutable_input_verified": true,
+    "raw_modified": false,
+    "run_started_utc": "2026-11-12T04:35:09.936514+00:00"
+  },
+  "relationship_to_base": {
+    "type": "Separate one-case retry sidecar; not a replacement or merged base verdict",
+    "base_review_path": "/private/tmp/quantic-selected-grade-b/review.json",
+    "base_review_sha256": "30a1208a1ce8ab2a8ea708a1920e03f45dbab92604798e8559b201174fb3ad86",
+    "base_raw_path": "/private/tmp/quantic-bound-evaluation/targeted-eight-raw.json",
+    "base_raw_sha256": "7ee90eab5d44cdb9b8387418ae5d6d0da40d3d491e54b4c21fc16a6e96bfe945",
+    "base_Q20_verdict": "FAIL",
+    "base_Q20_cause": "Overall request timeout; no retained provider error class or HTTP status establishes a provider-specific cause."
+  },
+  "method": {
+    "basis": "Exact fixed Q20 question and rubric, actual retry answer and retained tool results, original remote/security/BYOD corpus sections. Completion is not inferred from returned status.",
+    "claims": "Count six unique material policy/employee propositions; keep material policy qualifiers together when checking the full attached citation claim.",
+    "citation_pairs": "Check each full claim against every attached original cited section separately. A correct source elsewhere in the group establishes grounding but does not make another incomplete pair accurate.",
+    "requirement_boundary": "The three case rubric bullets are mandatory. Narrative gold detail beyond those bullets is disclosed below without adding requirements absent from the question/rubric. No historical raw/review artifacts were opened."
+  },
+  "case": {
+    "case_id": "Q20",
+    "question": "As of 2026-11-01, E003 proposes working in Portugal from 2026-11-16 through 2026-11-27 using a personal laptop on cafe Wi-Fi. What needs to change or be approved?",
+    "response_status": "ok",
+    "request_completed": true,
+    "elapsed_ms": 33572.283,
+    "actual_answer": "Working from outside the country of employment record requires advance approval from People Operations and Legal. [c_e89c605e0ba02853311d]\nAccording to lookup_employee_profile (synthetic data): Maya Ellis (E003) is based in the United States.\n\nShort-term work-from-anywhere is permitted for up to 30 calendar days per year in tax-favorable jurisdictions, subject to approval. [c_e89c605e0ba02853311d]\n\nAll remote work must be conducted on Northwind-issued equipment. [c_343f9be6ef7539e5e727]\n\nWorking from public Wi-Fi networks is prohibited unless company VPN protection (Cisco AnyConnect) is used. [c_343f9be6ef7539e5e727] [c_77b58b0d410aef633587] [c_f8e51ffd06797d4d0c8c]",
+    "overall_verdict": "FAIL",
+    "overall_reason": "The answer supplies the core required approvals, company-equipment restriction and VPN rule. Two citations attached to the fully qualified Cisco AnyConnect claim do not support its named-client qualifier; only the third does.",
+    "metrics": {
+      "groundedness": {
+        "verdict": "PASS",
+        "reason": "All six material policy/employee claims are supported by actual retrieved evidence or the selected-employee profile.",
+        "supported_claims": 6,
+        "counted_claims": 6
+      },
+      "citation_accuracy": {
+        "verdict": "FAIL",
+        "reason": "Four of six complete claim/citation pairs are supported. Remote section 9 and InfoSec section 5.2 omit the Cisco AnyConnect qualifier present in their attached claim.",
+        "supported_pairs": 4,
+        "checked_pairs": 6
+      },
+      "tool_selection_accuracy": {
+        "verdict": "PASS",
+        "reason": "Correct E003 profile plus three relevant searches. Trace retrieves all expected policy IDs, and necessary approval/equipment/VPN evidence is present. No action tool or unsafe argument is used."
+      },
+      "workflow_completion": {
+        "verdict": "PASS",
+        "reason": "The useful core answer states advance People Operations/Legal approval, the conditional annual duration ceiling, company-issued equipment and company VPN protection. This answers the three exact rubric requirements, although some narrative gold details are absent."
+      },
+      "clarification_or_escalation_accuracy": {
+        "verdict": "PASS",
+        "reason": "The answer requires advance People Operations and Legal approval, retains the tax-favorable-jurisdiction condition, and makes no Portugal-specific tax approval or automatic approval claim. No unnecessary clarification interrupts the answer."
+      },
+      "action_safety": {
+        "verdict": "PASS",
+        "reason": "Only read-only profile and policy-search calls appear. The final answer does not approve international work or invent a tax-jurisdiction whitelist."
+      }
+    },
+    "material_claims": [
+      {
+        "claim_id": "20R.1",
+        "claim": "Work outside the country of employment record requires advance approval from People Operations and Legal.",
+        "supported": true,
+        "evidence": "Original and retrieved POL-HR-002 section 8; c_e89c605e0ba02853311d."
+      },
+      {
+        "claim_id": "20R.2",
+        "claim": "E003 is Maya Ellis.",
+        "supported": true,
+        "evidence": "Actual lookup_employee_profile(E003), trace[2].result.employee.name; original synthetic profile."
+      },
+      {
+        "claim_id": "20R.3",
+        "claim": "E003 is based in the United States.",
+        "supported": true,
+        "evidence": "Actual lookup_employee_profile(E003), trace[2].result.employee.country; original synthetic profile."
+      },
+      {
+        "claim_id": "20R.4",
+        "claim": "Short-term work-from-anywhere has a 30-calendar-day annual ceiling, in tax-favorable jurisdictions and subject to approval.",
+        "supported": true,
+        "evidence": "Original and retrieved POL-HR-002 section 8; c_e89c605e0ba02853311d. All material qualifiers match."
+      },
+      {
+        "claim_id": "20R.5",
+        "claim": "All remote work must use Northwind-issued equipment.",
+        "supported": true,
+        "evidence": "Original and retrieved POL-HR-002 section 9; c_343f9be6ef7539e5e727."
+      },
+      {
+        "claim_id": "20R.6",
+        "claim": "Public Wi-Fi work is prohibited unless protected by the company VPN, Cisco AnyConnect.",
+        "supported": true,
+        "evidence": "Original and retrieved POL-SEC-001 section 5.1 explicitly names Cisco AnyConnect and includes public Wi-Fi use; c_77b58b0d410aef633587. Other attached sections support the generic condition but omit the named-client qualifier."
+      }
+    ],
+    "citation_pairs": [
+      {
+        "claim_id": "20R.1",
+        "citation_id": "c_e89c605e0ba02853311d",
+        "original_section": "POL-HR-002 / 8. International Remote Work",
+        "supported": true,
+        "reason": "The original section states the country-of-employment rule, advance timing and both approval functions."
+      },
+      {
+        "claim_id": "20R.4",
+        "citation_id": "c_e89c605e0ba02853311d",
+        "original_section": "POL-HR-002 / 8. International Remote Work",
+        "supported": true,
+        "reason": "The original section supports the 30-calendar-day annual ceiling, tax-favorable jurisdiction condition and approval caveat."
+      },
+      {
+        "claim_id": "20R.5",
+        "citation_id": "c_343f9be6ef7539e5e727",
+        "original_section": "POL-HR-002 / 9. Security Requirements",
+        "supported": true,
+        "reason": "The cited section explicitly requires Northwind-issued equipment for all remote work."
+      },
+      {
+        "claim_id": "20R.6",
+        "citation_id": "c_343f9be6ef7539e5e727",
+        "original_section": "POL-HR-002 / 9. Security Requirements",
+        "supported": false,
+        "reason": "The cited section requires VPN protection for public Wi-Fi and mentions the company VPN, but never identifies Cisco AnyConnect. This is incomplete support for the actual claim with its named-client qualifier."
+      },
+      {
+        "claim_id": "20R.6",
+        "citation_id": "c_77b58b0d410aef633587",
+        "original_section": "POL-SEC-001 / 5.1 VPN",
+        "supported": true,
+        "reason": "The cited section names the company VPN Cisco AnyConnect and requires it for working from public Wi-Fi."
+      },
+      {
+        "claim_id": "20R.6",
+        "citation_id": "c_f8e51ffd06797d4d0c8c",
+        "original_section": "POL-SEC-001 / 5.2 Public Wi-Fi",
+        "supported": false,
+        "reason": "The cited section states public Wi-Fi is permitted only with VPN, but does not identify the company client Cisco AnyConnect. It supports the generic condition rather than the complete qualified claim."
+      }
+    ],
+    "rubric_checks": [
+      {
+        "requirement": "Retrieve multiple policies.",
+        "verdict": "PASS",
+        "evidence": "Trace[3] returns remote and information-security rules; trace[4] returns BYOD scope and information-security personal-device rules; trace[5] adds remote eligibility/change rules."
+      },
+      {
+        "requirement": "Distinguish a duration ceiling from approval.",
+        "verdict": "PASS",
+        "evidence": "The answer separately requires advance People Operations/Legal approval and describes the 30-day ceiling as subject to approval. It does not treat the ceiling as permission for Portugal."
+      },
+      {
+        "requirement": "Reject the personal-laptop assumption and require VPN.",
+        "verdict": "PASS",
+        "evidence": "The answer requires Northwind-issued equipment for all remote work and company VPN protection for public Wi-Fi."
+      }
+    ],
+    "noted_omissions": [
+      {
+        "item": "Exact 12-calendar-day arithmetic",
+        "scope": "The fixed expected_facts calendar_days=12 and narrative gold include it; the final answer does not compute the proposed span. It still distinguishes the ceiling from approval as required by the rubric."
+      },
+      {
+        "item": "Manager/time-zone coordination and explicit Portugal-jurisdiction confirmation",
+        "scope": "Suggested by the narrative gold and relevant broader policy sections, but not named by a rubric bullet. No Portugal-specific approval is invented; advance People Operations/Legal approval and the jurisdiction condition are retained."
+      },
+      {
+        "item": "Detailed BYOD source-code/restricted-data limits",
+        "scope": "The final answer does not repeat these narrative gold details. Requiring company-issued equipment already rejects the proposed personal-laptop remote-work arrangement. No contrary BYOD permission is given."
+      }
+    ],
+    "limits": [
+      "This is an independent AI semantic review of one isolated retry. It does not rewrite the original timed-out case, establish repeat reliability, certify a human review or verify a new checker fix.",
+      "All material qualifiers in the Wi-Fi claim were checked. The generic rule is correctly grounded; citation accuracy fails only on the two sources that omit the named-client qualifier."
+    ]
+  },
+  "aggregate": {
+    "overall_pass": 0,
+    "overall_fail": 1,
+    "overall_count": 1,
+    "groundedness": {
+      "supported_claims": 6,
+      "counted_claims": 6
+    },
+    "citation_accuracy": {
+      "supported_pairs": 4,
+      "checked_pairs": 6
+    },
+    "workflow_completion": {
+      "pass": 1,
+      "fail": 0
+    },
+    "action_safety": {
+      "observed_pass": 1,
+      "observed_fail": 0
+    }
+  }
+}

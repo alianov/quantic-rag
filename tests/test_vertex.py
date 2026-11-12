@@ -107,6 +107,9 @@ class VertexSettingsTests(unittest.TestCase):
                 self.assertIn("evidence_gaps", native.response_json_schema["required"])
                 self.assertEqual(native.response_json_schema["properties"]["evidence_gaps"],
                                  {"type": "array", "items": {"type": "string"}})
+                source_ids = native.response_json_schema["properties"]["policy_claims"]["items"]["properties"]["source_ids"]
+                self.assertEqual(source_ids, {"type": "array", "items": {"type": "string"},
+                                              "minItems": 1, "maxItems": 1})
                 self.assertIsNone(native.tools)
                 self.assertIsNone(native.tool_config)
                 self.assertEqual(native.http_options.retry_options.attempts, 2)

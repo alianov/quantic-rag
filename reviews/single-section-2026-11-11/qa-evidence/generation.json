@@ -1,0 +1,75 @@
+{
+  "count": 14,
+  "candidates": [
+    {
+      "id": "schema-native-1",
+      "line": 107,
+      "invalid_syntax": null
+    },
+    {
+      "id": "schema-native-2",
+      "line": 107,
+      "invalid_syntax": null
+    },
+    {
+      "id": "schema-native-3",
+      "line": 107,
+      "invalid_syntax": null
+    },
+    {
+      "id": "schema-native-4",
+      "line": 107,
+      "invalid_syntax": null
+    },
+    {
+      "id": "runtime-native-1",
+      "line": 228,
+      "invalid_syntax": null
+    },
+    {
+      "id": "runtime-native-2",
+      "line": 228,
+      "invalid_syntax": null
+    },
+    {
+      "id": "schema-seed-remove-minimum",
+      "line": null,
+      "invalid_syntax": null
+    },
+    {
+      "id": "schema-seed-remove-maximum",
+      "line": null,
+      "invalid_syntax": null
+    },
+    {
+      "id": "runtime-seed-remove-cardinality",
+      "line": null,
+      "invalid_syntax": null
+    },
+    {
+      "id": "runtime-seed-dedup-before-check",
+      "line": null,
+      "invalid_syntax": null
+    },
+    {
+      "id": "runtime-seed-truncate-before-check",
+      "line": null,
+      "invalid_syntax": null
+    },
+    {
+      "id": "runtime-seed-allow-empty",
+      "line": null,
+      "invalid_syntax": null
+    },
+    {
+      "id": "runtime-seed-global-answer-cap",
+      "line": null,
+      "invalid_syntax": null
+    },
+    {
+      "id": "runtime-seed-remove-global-dedup",
+      "line": null,
+      "invalid_syntax": null
+    }
+  ]
+}

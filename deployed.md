@@ -3,14 +3,15 @@
 **Infrastructure is deployed; answer quality remains limited.** The latest full
 [25-case baseline](evaluation/results/rerun-2026-11-11-095a516/summary.md) ran on
 `095a516` on 11 November and passed 17/25 cases in a separate AI review, with
-21/25 useful completions. The later targeted runs passed 6/8, 6/8, 5/8, 6/8
-and 6/8. Raw results and each remaining error are retained in
-`evaluation/results/targeted-eight-2026-11-11-*`. The fifth run on `a25a1f4`
-passes the contractor-referral case, but Q11 omits personal eligibility outcomes
-and Q25 requests an employee despite a valid selection, without preparing a draft.
-That source is deployed with streaming feedback. The selected-context follow-up
-still requires review, exact-commit CI, deployment and a fresh live rerun.
-Older trial records below remain historical evidence.
+21/25 useful completions. The later targeted runs passed 6/8, 6/8, 5/8, 6/8,
+6/8 and6/8. Raw results and each remaining error are retained in
+`evaluation/results/targeted-eight-2026-11-11-*`. The sixth run on `7483265`
+passes personal PTO eligibility and prepares a correct unsent draft, but Q20
+hits the 60-second deadline and Q25 adds one unsupported citation pair.
+The separate Q20 timeout retry is retained without replacing the failed record.
+That selected-context source is deployed with streaming feedback. The next
+single-section citation follow-up still needs review, exact-commit CI,
+deployment and a fresh live rerun. Older records remain historical evidence.
 
 App: https://rag-quantic.druim.io/ · Health: https://rag-quantic.druim.io/health
 

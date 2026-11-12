@@ -326,8 +326,9 @@ class AgentTests(unittest.IsolatedAsyncioTestCase):
         trace = [{"type": "tool_call", "name": "check_pto_balance", "arguments": {"employee_id": "E003"},
                   "result": {"employee_id": "E003", "chargeable_days": "3"}}]
         message = checked_claims([
-            {"text": "  Requests\n\nneed\tmanager approval. ", "source_ids": [CID, CID]},
-            {"text": "A separate\n\nsecurity rule applies.", "source_ids": [second, CID]},
+            {"text": "  Requests\n\nneed\tmanager approval. ", "source_ids": [CID]},
+            {"text": "A separate\n\nsecurity rule applies.", "source_ids": [second]},
+            {"text": "Managers review requests.", "source_ids": [CID]},
         ], [{"text": " Three\n\nscheduled days are requested. ", "tool_name": "check_pto_balance"}], app_limits=True,
             answer="THIS FREE-FORM ANSWER MUST NOT BE USED")
         rendered = agent.render_checked(message, trace, "E003")
@@ -335,7 +336,8 @@ class AgentTests(unittest.IsolatedAsyncioTestCase):
         limits_note = "This app can prepare drafts. It cannot send messages, approve requests or change balances."
         expected = (f"Requests need manager approval. [{CID}]\n"
                     "According to check_pto_balance (synthetic data): Three scheduled days are requested.\n"
-                    + limits_note + f"\n\nA separate security rule applies. [{second}] [{CID}]")
+                    + limits_note + f"\n\nA separate security rule applies. [{second}]"
+                    + f"\n\nManagers review requests. [{CID}]")
         self.assertEqual(payload, {"status": "ok", "answer": expected, "citations": [CID, second]})
         self.assertNotIn("[c_", payload["answer"].splitlines()[1])
         self.assertEqual(payload["answer"].splitlines()[2], limits_note)
@@ -346,6 +348,20 @@ class AgentTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(result["status"], "ok")
         self.assertEqual(result["answer"], expected)
         current.assert_awaited_once_with([CID, second])
+
+    async def test_checked_claim_requires_one_source_before_deduplication_or_truncation(self):
+        second = "c_" + "b" * 20
+        evidence = {CID: SOURCE, second: dict(SOURCE, id=second)}
+        for ids in ([], [CID, CID], [CID, second]):
+            with self.subTest(ids=ids), patch.object(agent, "sources_current", AsyncMock()) as current:
+                checked = checked_claims([{"text": "Manager approval is required.", "source_ids": ids}])
+                rendered = agent.render_checked(checked, [], None)
+                self.assertEqual(agent.final_payload(rendered), {})
+                result = await agent.finish(rendered, evidence, [], None)
+                self.assertEqual(result["status"], "unsupported")
+                self.assertEqual(result["citations"], [])
+                self.assertEqual(result["trace"], [{"type": "validation_error", "error": "invalid_payload"}])
+                current.assert_not_awaited()
 
     async def test_checked_claim_renderer_rejects_invalid_fields_markers_and_legacy_free_form(self):
         base = agent.final_payload(checked_claims([{"text": "Manager approval is required.", "source_ids": [CID]}]))
