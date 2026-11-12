@@ -1,0 +1,39 @@
+{
+  "verdict": "PASS",
+  "scope": "Pre-deployment source/integrity review; independent live8 acceptance remains pending.",
+  "base_commit": "e8bb9ecf16788a86c84994aedd40883e3a992492",
+  "snapshot": "/private/tmp/quantic-eight-rendering-review-snapshot-v2-i9g0d5sq",
+  "refinement_rounds": 1,
+  "changes": "Native schema and deterministic policy/record/app-limit rendering replace free-form checked-answer formatting; one original unbound client call, no new tools/services/dependencies.",
+  "qa_scores": {
+    "claim_validation": {
+      "killed": 67,
+      "real_survivors": 0,
+      "score_percent": 100
+    },
+    "record_provenance": {
+      "killed": 51,
+      "real_survivors": 0,
+      "score_percent": 100
+    },
+    "native_binding_publication": {
+      "killed": 15,
+      "real_survivors": 0,
+      "score_percent": 100
+    },
+    "shared_limits_cancellation": {
+      "killed": 4,
+      "real_survivors": 0,
+      "score_percent": 100
+    }
+  },
+  "qa_exclusions": "6 caught-private-message cosmetics; 2 equivalents proved by current trace/argument reachability and final citation-set guards. No watchdog-only kill or unresolved survivor.",
+  "corrections": "One test-only round isolates malformed input/provenance guards and checks continuing after rejected results. Product source unchanged during refinement.",
+  "ordinary_checks": "Frozen v1 full119 tests:113passed,6 unchangedDBskips. Final affected51Agentchecks passed. Nine parent-known-mutant copies failed their linked assertions.",
+  "independent_inverse_ponytail": "PASS on identical runtime/docs/SDK v1; test strengthening only in v2. Six offline end-to-end probes retained.",
+  "contracts": "Same public response/status/error codes and UI Sources/trace; internal checker contract documented/tested. No Allowly consumer/version changed; Allowly workspace lint N/A.",
+  "ci_gate": "Exact commit full PostgreSQL/MCP/native firewall/build CI must pass before deployment.",
+  "live_quality": "PENDING; native schema/format controls do not prove semantic entailment. Third5/8 raw and AI reviews are immutable.",
+  "usage": "Public50/day and DBcounter/constraint unchanged. Owner-authorized next-eight exception occurs only in a separately audited one-shot operator process; no reset/refund or persistent bypass.",
+  "retained_findings": []
+}

@@ -1,0 +1,2560 @@
+[
+  {
+    "id": "claims-native-1",
+    "boundary": "claims",
+    "exclude": null,
+    "reason": null,
+    "native_status": "ok_killed",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-1.diff",
+    "source_sha256": "87dbfe21357be600455512ee809a3f588c281632b0ca5e5a5dbcdbfc869e777e",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.126,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-1.log"
+  },
+  {
+    "id": "claims-native-2",
+    "boundary": "claims",
+    "exclude": null,
+    "reason": null,
+    "native_status": "ok_killed",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-2.diff",
+    "source_sha256": "d1683c21e9a5ffcdb46ecbf91665956d712158ab0abfb8a6ed523ccce54658df",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.076,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-2.log"
+  },
+  {
+    "id": "claims-native-3",
+    "boundary": "claims",
+    "exclude": null,
+    "reason": null,
+    "native_status": "ok_killed",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-3.diff",
+    "source_sha256": "fc9bf48600a4b3914059d9a45ea2b44fc744a40929a060ebbf6db4bb0466c632",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.083,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-3.log"
+  },
+  {
+    "id": "claims-native-4",
+    "boundary": "claims",
+    "exclude": null,
+    "reason": null,
+    "native_status": "ok_killed",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-4.diff",
+    "source_sha256": "07d9fc028e7a8fa9e8bcfe882bbbca50d27a8a8274a3df2ef035d0c0b249ed16",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.114,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-4.log"
+  },
+  {
+    "id": "claims-native-5",
+    "boundary": "claims",
+    "exclude": null,
+    "reason": null,
+    "native_status": "ok_killed",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-5.diff",
+    "source_sha256": "85d14f9000df8268001210d61869d4b7de6aed561a5a2cb2f86ed78dd54e3928",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.105,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-5.log"
+  },
+  {
+    "id": "claims-native-6",
+    "boundary": "claims",
+    "exclude": "cosmetic_excluded",
+    "reason": null,
+    "native_status": "bad_survived",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-6.diff",
+    "source_sha256": "f1b4fcb5fd7fdf4551f1e63cd40b9538a4b0ab81030935605aa257ff2a711838",
+    "status": "cosmetic_excluded"
+  },
+  {
+    "id": "claims-native-7",
+    "boundary": "claims",
+    "exclude": null,
+    "reason": null,
+    "native_status": "ok_killed",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-7.diff",
+    "source_sha256": "17f2a1fb04642a597adb1c8599dca62cbe6a246cf370a92770c5b50ff353d75a",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.219,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-7.log"
+  },
+  {
+    "id": "claims-native-8",
+    "boundary": "claims",
+    "exclude": null,
+    "reason": null,
+    "native_status": "ok_killed",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-8.diff",
+    "source_sha256": "c8bb6f25ec2152bd2ad4b296da9eb8b70b8949f2a02343a81c6a79e027170135",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.127,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-8.log"
+  },
+  {
+    "id": "claims-native-9",
+    "boundary": "claims",
+    "exclude": null,
+    "reason": null,
+    "native_status": "ok_killed",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-9.diff",
+    "source_sha256": "3b1f88c2527f6d5327c69f903d13402024b9320299128e59be72fb835d1a8f0b",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.118,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-9.log"
+  },
+  {
+    "id": "claims-native-10",
+    "boundary": "claims",
+    "exclude": null,
+    "reason": null,
+    "native_status": "ok_killed",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-10.diff",
+    "source_sha256": "6d13f192206f0336d95d3f4d7c22a433f3dbadef3f55aa10d1716ea0e3dc9eb3",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.094,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-10.log"
+  },
+  {
+    "id": "claims-native-11",
+    "boundary": "claims",
+    "exclude": null,
+    "reason": null,
+    "native_status": "ok_killed",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-11.diff",
+    "source_sha256": "3e42933a9386a73a998e1b34b910586fbd9ca28e2a12e884f460a21ed5e9da9a",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.101,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-11.log"
+  },
+  {
+    "id": "claims-native-12",
+    "boundary": "claims",
+    "exclude": null,
+    "reason": null,
+    "native_status": "ok_killed",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-12.diff",
+    "source_sha256": "1772890ee784a4950c14b3f1fea710c4bbe703d43b869194453107301615d09b",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.111,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-12.log"
+  },
+  {
+    "id": "claims-native-13",
+    "boundary": "claims",
+    "exclude": null,
+    "reason": null,
+    "native_status": "ok_killed",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-13.diff",
+    "source_sha256": "9eabb574bf1947e6ac490f76a346bf692cf5a396ff5128f41daff062c64a3e7a",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.133,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-13.log"
+  },
+  {
+    "id": "claims-native-14",
+    "boundary": "claims",
+    "exclude": null,
+    "reason": null,
+    "native_status": "ok_killed",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-14.diff",
+    "source_sha256": "8bb05ccb3625a02909886e6839328051530489ee502be8c31bfd7ea186f85e8f",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.133,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-14.log"
+  },
+  {
+    "id": "claims-native-15",
+    "boundary": "claims",
+    "exclude": null,
+    "reason": null,
+    "native_status": "ok_killed",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-15.diff",
+    "source_sha256": "a7c5b9ae51fab5a3c711e1ca1ff49f87b32c934d7f69287aa3d9c40e61072d41",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.131,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-15.log"
+  },
+  {
+    "id": "claims-native-16",
+    "boundary": "claims",
+    "exclude": null,
+    "reason": null,
+    "native_status": "ok_killed",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-16.diff",
+    "source_sha256": "3a558a72067852c3b1e2077a18628a8123324bd0df1d90ebd30a8a6e501f2d4a",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.114,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-16.log"
+  },
+  {
+    "id": "claims-native-17",
+    "boundary": "claims",
+    "exclude": null,
+    "reason": null,
+    "native_status": "ok_killed",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-17.diff",
+    "source_sha256": "104248de4e926d863265fae5692cb7ccdb8a4d5ebb8abe3a6e335d6d52480b95",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.149,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-17.log"
+  },
+  {
+    "id": "claims-native-18",
+    "boundary": "claims",
+    "exclude": null,
+    "reason": null,
+    "native_status": "ok_killed",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-18.diff",
+    "source_sha256": "c91b01ca23b98bc8dc7ace2046d034fd82aab2a5a4fe424461223186567a0794",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.162,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-18.log"
+  },
+  {
+    "id": "claims-native-19",
+    "boundary": "claims",
+    "exclude": null,
+    "reason": null,
+    "native_status": "bad_survived",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-19.diff",
+    "source_sha256": "3c3bdc85263f72d96195e53339672070624b659ede3ec23c46ba2a0af817ee57",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.122,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-19.log"
+  },
+  {
+    "id": "claims-native-20",
+    "boundary": "claims",
+    "exclude": null,
+    "reason": null,
+    "native_status": "ok_killed",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-20.diff",
+    "source_sha256": "7dc318d13ece7f722d3000bb90903d45b58ae8862025a2db9792796197b55642",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.114,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-20.log"
+  },
+  {
+    "id": "claims-native-21",
+    "boundary": "claims",
+    "exclude": null,
+    "reason": null,
+    "native_status": "ok_killed",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-21.diff",
+    "source_sha256": "1fdb8e8e805264089991fa09758c7027078acc9e63f2706a2031d1003cd0b8ab",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.109,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-21.log"
+  },
+  {
+    "id": "claims-native-22",
+    "boundary": "claims",
+    "exclude": null,
+    "reason": null,
+    "native_status": "ok_killed",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-22.diff",
+    "source_sha256": "53529419cb609496003ef49b992b7b672e2ed503564d7d2db838c4e85c59c72a",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.131,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-22.log"
+  },
+  {
+    "id": "claims-native-23",
+    "boundary": "claims",
+    "exclude": null,
+    "reason": null,
+    "native_status": "ok_killed",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-23.diff",
+    "source_sha256": "91913c732ee1a6585ac6805ecbb4dbf02de7eb2f02d378319233e4b8a3a88b2f",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.103,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-23.log"
+  },
+  {
+    "id": "claims-native-24",
+    "boundary": "claims",
+    "exclude": null,
+    "reason": null,
+    "native_status": "bad_survived",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-24.diff",
+    "source_sha256": "883770d169a3d5633e69190ee610f54de50dd0c6ed000fb9ea3e47bf4581571f",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.096,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-24.log"
+  },
+  {
+    "id": "claims-native-25",
+    "boundary": "claims",
+    "exclude": null,
+    "reason": null,
+    "native_status": "ok_killed",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-25.diff",
+    "source_sha256": "8dbd0285597a4479fde089b1d321d15b2599f115042df5bca79edef7d4b2e3b4",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.107,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-25.log"
+  },
+  {
+    "id": "claims-native-26",
+    "boundary": "claims",
+    "exclude": null,
+    "reason": null,
+    "native_status": "bad_survived",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-26.diff",
+    "source_sha256": "c4d7aeb1236dea7097ac8602bec099bffecd3321c296cdae5e003016b4cd3270",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.14,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-26.log"
+  },
+  {
+    "id": "claims-native-27",
+    "boundary": "claims",
+    "exclude": "cosmetic_excluded",
+    "reason": null,
+    "native_status": "bad_survived",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-27.diff",
+    "source_sha256": "c4396f9ccb3d2f95c5f9ea9f2eca3dc6d831dec48c33bb72628808cda7d199c9",
+    "status": "cosmetic_excluded"
+  },
+  {
+    "id": "claims-native-28",
+    "boundary": "claims",
+    "exclude": null,
+    "reason": null,
+    "native_status": "ok_killed",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-28.diff",
+    "source_sha256": "59390593587f398da613193c2c9a91da6dbaa31b11e6bdedb0b31bfb0600e81d",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.197,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-28.log"
+  },
+  {
+    "id": "claims-native-29",
+    "boundary": "claims",
+    "exclude": null,
+    "reason": null,
+    "native_status": "ok_killed",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-29.diff",
+    "source_sha256": "d66195b8c72c7cd96aff639adc3454c34063fa04983dddbb177a8292dcab3a4d",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.2,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-29.log"
+  },
+  {
+    "id": "claims-native-30",
+    "boundary": "claims",
+    "exclude": null,
+    "reason": null,
+    "native_status": "bad_survived",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-30.diff",
+    "source_sha256": "ba667b0d36f8eeda7a5b940f2a9118131067e8cdb9daa2b408266ef0c98930a5",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.209,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-30.log"
+  },
+  {
+    "id": "claims-native-31",
+    "boundary": "claims",
+    "exclude": "cosmetic_excluded",
+    "reason": null,
+    "native_status": "bad_survived",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-31.diff",
+    "source_sha256": "9c5fd2d4a687c5cd61ad59b319456192cc9f623d69eaba78ea08fb733cc00e48",
+    "status": "cosmetic_excluded"
+  },
+  {
+    "id": "claims-native-32",
+    "boundary": "claims",
+    "exclude": null,
+    "reason": null,
+    "native_status": "ok_killed",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-32.diff",
+    "source_sha256": "1fe3dbc6eabef6ebadcd90a131ee6213e9e420ce5c6e95358edf9bd06d5beddd",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.121,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-32.log"
+  },
+  {
+    "id": "claims-native-33",
+    "boundary": "claims",
+    "exclude": null,
+    "reason": null,
+    "native_status": "ok_killed",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-33.diff",
+    "source_sha256": "a01a770c4fa96125eaa5398e4cc279470974e90c16ce127fe7bbb6e5f14c948a",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.118,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-33.log"
+  },
+  {
+    "id": "claims-native-34",
+    "boundary": "claims",
+    "exclude": null,
+    "reason": null,
+    "native_status": "ok_killed",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-34.diff",
+    "source_sha256": "2757a62ff5af4defc2365265bfaf4ec6944efdcb7bbb5ebdbfc0e7ba207afa20",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.098,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-34.log"
+  },
+  {
+    "id": "claims-native-35",
+    "boundary": "claims",
+    "exclude": null,
+    "reason": null,
+    "native_status": "ok_killed",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-35.diff",
+    "source_sha256": "735560a5ab6f63845b31617b993474bc8f79352ccc790e382f354ede0559c879",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.119,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-35.log"
+  },
+  {
+    "id": "claims-native-36",
+    "boundary": "claims",
+    "exclude": "cosmetic_excluded",
+    "reason": null,
+    "native_status": "bad_survived",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-36.diff",
+    "source_sha256": "a81bc83fbd57ad437558f5e2531da874286572b3b83a1e38f699decf7b3beec9",
+    "status": "cosmetic_excluded"
+  },
+  {
+    "id": "claims-native-37",
+    "boundary": "claims",
+    "exclude": null,
+    "reason": null,
+    "native_status": "ok_killed",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-37.diff",
+    "source_sha256": "e50c3d586253b4270ae54d9dce4010fdfe1a6b367b228432e76fcabc4c3a9915",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.094,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-37.log"
+  },
+  {
+    "id": "claims-native-38",
+    "boundary": "claims",
+    "exclude": null,
+    "reason": null,
+    "native_status": "ok_killed",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-38.diff",
+    "source_sha256": "f673871f72e5a2c170373c213144a8c05cb4f828987bbbf5974b5572e1bb6765",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.147,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-38.log"
+  },
+  {
+    "id": "claims-native-39",
+    "boundary": "claims",
+    "exclude": null,
+    "reason": null,
+    "native_status": "ok_killed",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-39.diff",
+    "source_sha256": "988aac947d1d792dd791760db1ab9e3786f0fb0ab02341e67f88c8cf3a9867c0",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.17,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-39.log"
+  },
+  {
+    "id": "claims-native-40",
+    "boundary": "claims",
+    "exclude": null,
+    "reason": null,
+    "native_status": "ok_killed",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-40.diff",
+    "source_sha256": "56a96faf09b66ce8eb9f84ece40826fa253710c0a543788987a087a4828e9088",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.158,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-40.log"
+  },
+  {
+    "id": "claims-native-41",
+    "boundary": "claims",
+    "exclude": null,
+    "reason": null,
+    "native_status": "ok_killed",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-41.diff",
+    "source_sha256": "761fdf0db34eb815d6066639cfa7b775142ea1f7aa6fcdab05ebdee7789c3637",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.155,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-41.log"
+  },
+  {
+    "id": "claims-native-42",
+    "boundary": "claims",
+    "exclude": null,
+    "reason": null,
+    "native_status": "ok_killed",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-42.diff",
+    "source_sha256": "5ed66cab9b4a338365635a00d679f76d31c7203bac4eb86c10bb6f3d787c106a",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.098,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-42.log"
+  },
+  {
+    "id": "claims-native-43",
+    "boundary": "claims",
+    "exclude": null,
+    "reason": null,
+    "native_status": "ok_killed",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-43.diff",
+    "source_sha256": "3d642cea0ad91dd18f39b750e49ca02ca2fd9d9f08b2d6b57a0de913e496b8f7",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.116,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-43.log"
+  },
+  {
+    "id": "claims-native-44",
+    "boundary": "claims",
+    "exclude": null,
+    "reason": null,
+    "native_status": "ok_killed",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-44.diff",
+    "source_sha256": "2d772a9f208be7a40843a062befeb7896877d83a35bac81772ff15fd64893105",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.07,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-44.log"
+  },
+  {
+    "id": "claims-native-45",
+    "boundary": "claims",
+    "exclude": null,
+    "reason": null,
+    "native_status": "ok_killed",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-45.diff",
+    "source_sha256": "7b5e008b2026267a84b30b8a9d0d0e5ddaf6a502d6b2e255ead78618e1b98916",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.082,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-45.log"
+  },
+  {
+    "id": "claims-native-46",
+    "boundary": "claims",
+    "exclude": "equivalent_excluded",
+    "reason": "Final citation-set guard rejects every malformed string CID before freshness/publication.",
+    "native_status": "bad_survived",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-46.diff",
+    "source_sha256": "b5d023f1d23a455df8d646b780310d352c280e398167181bbdebd863d09b90ac",
+    "status": "equivalent_excluded"
+  },
+  {
+    "id": "claims-native-47",
+    "boundary": "claims",
+    "exclude": null,
+    "reason": null,
+    "native_status": "bad_survived",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-47.diff",
+    "source_sha256": "fadf8758e55b5c3af4e228bb9ee7ebbe952dafe9ac933560522006f3e6e7b8d8",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.082,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-47.log"
+  },
+  {
+    "id": "claims-native-48",
+    "boundary": "claims",
+    "exclude": "cosmetic_excluded",
+    "reason": null,
+    "native_status": "bad_survived",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-48.diff",
+    "source_sha256": "c4b54f5f337b639c2b39bf50d5e901d5b23d4ab6763de0a118ae312588c90578",
+    "status": "cosmetic_excluded"
+  },
+  {
+    "id": "claims-native-49",
+    "boundary": "claims",
+    "exclude": null,
+    "reason": null,
+    "native_status": "ok_killed",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-49.diff",
+    "source_sha256": "e6b4b41b3375b28070247a0ea1a7fa3d0145a3d3bb002467a28b4d5f6a09ea84",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.082,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-49.log"
+  },
+  {
+    "id": "claims-native-50",
+    "boundary": "claims",
+    "exclude": null,
+    "reason": null,
+    "native_status": "ok_killed",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-50.diff",
+    "source_sha256": "ace9cb5dd3fa36a014d2a2df2f5eea6b882d7b44ac41ac1b5595533aab04b6cd",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.078,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-50.log"
+  },
+  {
+    "id": "claims-native-51",
+    "boundary": "claims",
+    "exclude": null,
+    "reason": null,
+    "native_status": "ok_killed",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-51.diff",
+    "source_sha256": "c63b3e309bc63ea171297bf63111fe5f04d82bfff75fe6ebf377e23c77060c4f",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.067,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-51.log"
+  },
+  {
+    "id": "claims-native-52",
+    "boundary": "claims",
+    "exclude": null,
+    "reason": null,
+    "native_status": "ok_killed",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-52.diff",
+    "source_sha256": "a5d66e70937be89fd257f05e0cb90332dee39ed3ea4da4073036563ea33ea38e",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.1,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-52.log"
+  },
+  {
+    "id": "claims-native-53",
+    "boundary": "claims",
+    "exclude": null,
+    "reason": null,
+    "native_status": "ok_killed",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-53.diff",
+    "source_sha256": "729aa80e8e284f28f889f9995edae0486d36069778bbe373bede17843383e9a2",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.117,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-53.log"
+  },
+  {
+    "id": "claims-native-54",
+    "boundary": "claims",
+    "exclude": null,
+    "reason": null,
+    "native_status": "ok_killed",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-54.diff",
+    "source_sha256": "495311cdb2b5f8c193387b68b43f6745cb6d7bb7024566cb2d4ba3bfc62001ec",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.081,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-54.log"
+  },
+  {
+    "id": "claims-native-55",
+    "boundary": "claims",
+    "exclude": null,
+    "reason": null,
+    "native_status": "ok_killed",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-55.diff",
+    "source_sha256": "97018719bbfbcaafb7581f2b5a1e01b45373fd860a19fccbbe59c4d385b64d65",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.09,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-55.log"
+  },
+  {
+    "id": "claims-native-56",
+    "boundary": "claims",
+    "exclude": null,
+    "reason": null,
+    "native_status": "ok_killed",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-56.diff",
+    "source_sha256": "0a749be6bc0f49633f8cf76023d30a039a1c359693b4c60a4f7a08e902ca6666",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.068,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-56.log"
+  },
+  {
+    "id": "claims-native-57",
+    "boundary": "claims",
+    "exclude": null,
+    "reason": null,
+    "native_status": "ok_killed",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-57.diff",
+    "source_sha256": "52a8c4e742dff20f45a91bdce9aa2604c771f7eca7300920d4b483a0a3261cc8",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.071,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-57.log"
+  },
+  {
+    "id": "claims-native-58",
+    "boundary": "claims",
+    "exclude": null,
+    "reason": null,
+    "native_status": "ok_killed",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-58.diff",
+    "source_sha256": "1f548fccdbe665ca135778cddb402f086913666905e127c049f7a7295098c9a0",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.061,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-58.log"
+  },
+  {
+    "id": "claims-native-59",
+    "boundary": "claims",
+    "exclude": null,
+    "reason": null,
+    "native_status": "ok_killed",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-59.diff",
+    "source_sha256": "e294858da842adbfc0d88f431f6e0263f1af57bc7c90ebd037d5ce37dfa6e105",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.062,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-59.log"
+  },
+  {
+    "id": "claims-native-60",
+    "boundary": "claims",
+    "exclude": null,
+    "reason": null,
+    "native_status": "ok_killed",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-60.diff",
+    "source_sha256": "b9e4f03d30709ee3807b459ac717d7f8cb7f9cd72ba108aff589840981e58b6b",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.048,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-60.log"
+  },
+  {
+    "id": "claims-native-61",
+    "boundary": "claims",
+    "exclude": null,
+    "reason": null,
+    "native_status": "ok_killed",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-61.diff",
+    "source_sha256": "5d25074106b8cdd6915e27b0f26f48bba3adf1292f65452ec683abbd41d70a02",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.09,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-61.log"
+  },
+  {
+    "id": "claims-native-62",
+    "boundary": "claims",
+    "exclude": null,
+    "reason": null,
+    "native_status": "ok_killed",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-62.diff",
+    "source_sha256": "3252ffc6e7c21a4d520c2db25fd945619ebfa21a4e79984cdd39f581ca859a2e",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.074,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-62.log"
+  },
+  {
+    "id": "claims-native-63",
+    "boundary": "claims",
+    "exclude": null,
+    "reason": null,
+    "native_status": "ok_killed",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-63.diff",
+    "source_sha256": "8dda2013f880614f0e669306ba617e4ac1efae970308913eeb653509b6f8686c",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.07,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-63.log"
+  },
+  {
+    "id": "claims-native-64",
+    "boundary": "claims",
+    "exclude": null,
+    "reason": null,
+    "native_status": "ok_killed",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-64.diff",
+    "source_sha256": "19180f8dcd3ebaac3f1852376988f641b769680d95403bcc476743cf3b086d86",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.063,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-64.log"
+  },
+  {
+    "id": "claims-native-65",
+    "boundary": "claims",
+    "exclude": null,
+    "reason": null,
+    "native_status": "ok_killed",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-65.diff",
+    "source_sha256": "1ac57fb726003e4ca91ba6cb68b82e00bec6a897454980b1bf6a2d736961aef0",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.058,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-65.log"
+  },
+  {
+    "id": "claims-native-66",
+    "boundary": "claims",
+    "exclude": null,
+    "reason": null,
+    "native_status": "ok_killed",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-66.diff",
+    "source_sha256": "f9d7f265d0ce6cb85372fce5f399295657de65245a8adb50c165531f1f3ee51b",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.08,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-66.log"
+  },
+  {
+    "id": "claims-native-67",
+    "boundary": "claims",
+    "exclude": null,
+    "reason": null,
+    "native_status": "ok_killed",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-67.diff",
+    "source_sha256": "1dae6ffda360e087a7ad6259be22e37f15e1caf00a72fddcd4a6ef386e464ea2",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.077,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-67.log"
+  },
+  {
+    "id": "claims-native-68",
+    "boundary": "claims",
+    "exclude": null,
+    "reason": null,
+    "native_status": "ok_killed",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-68.diff",
+    "source_sha256": "e9a1491b15cf915b74ad7bb2ac630d860d2f2cf724eaa8f5d4b3e764080008ce",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.124,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/claims-native-68.log"
+  },
+  {
+    "id": "provenance-native-1",
+    "boundary": "provenance",
+    "exclude": null,
+    "reason": null,
+    "native_status": "ok_killed",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/provenance-native-1.diff",
+    "source_sha256": "16ca4518c4d41bfdcba734c77dcd21a3f2972f60db79a2ddc6982d3d2cfdac65",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.078,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/provenance-native-1.log"
+  },
+  {
+    "id": "provenance-native-2",
+    "boundary": "provenance",
+    "exclude": null,
+    "reason": null,
+    "native_status": "ok_killed",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/provenance-native-2.diff",
+    "source_sha256": "53d1d619d9de7811fa0fedc8d3b75a62acde4e56864829219503ca98828dc3b2",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.116,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/provenance-native-2.log"
+  },
+  {
+    "id": "provenance-native-3",
+    "boundary": "provenance",
+    "exclude": null,
+    "reason": null,
+    "native_status": "ok_killed",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/provenance-native-3.diff",
+    "source_sha256": "ee175bcdf0fc4517c27e12db9563cdcae123b2cfb98a6f54effab6d72a2bf8cc",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.081,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/provenance-native-3.log"
+  },
+  {
+    "id": "provenance-native-4",
+    "boundary": "provenance",
+    "exclude": null,
+    "reason": null,
+    "native_status": "ok_killed",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/provenance-native-4.diff",
+    "source_sha256": "40898cbca93ff377e0fdaa6b1b583c08076b90484507109a20f3e1e40787d7bb",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.062,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/provenance-native-4.log"
+  },
+  {
+    "id": "provenance-native-5",
+    "boundary": "provenance",
+    "exclude": null,
+    "reason": null,
+    "native_status": "ok_killed",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/provenance-native-5.diff",
+    "source_sha256": "4854dec33186a32a812b6bf3f2821b7a64334be1a07dd7727289c8dfde9b8472",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.07,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/provenance-native-5.log"
+  },
+  {
+    "id": "provenance-native-6",
+    "boundary": "provenance",
+    "exclude": null,
+    "reason": null,
+    "native_status": "ok_killed",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/provenance-native-6.diff",
+    "source_sha256": "310ec758a6a0b487fbe49d06856685fd9c3297800049d28d63ef4fd0a970adcb",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.09,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/provenance-native-6.log"
+  },
+  {
+    "id": "provenance-native-7",
+    "boundary": "provenance",
+    "exclude": null,
+    "reason": null,
+    "native_status": "ok_killed",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/provenance-native-7.diff",
+    "source_sha256": "91f0ba0e5d829613d45006aeb28809c5e5a20faee4042a614eaace4d1f1a470a",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.074,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/provenance-native-7.log"
+  },
+  {
+    "id": "provenance-native-8",
+    "boundary": "provenance",
+    "exclude": null,
+    "reason": null,
+    "native_status": "ok_killed",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/provenance-native-8.diff",
+    "source_sha256": "6e2a75de85479eaf4ca48a64c03c001134aa274652db4b58126d0f6480d56073",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.077,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/provenance-native-8.log"
+  },
+  {
+    "id": "provenance-native-9",
+    "boundary": "provenance",
+    "exclude": null,
+    "reason": null,
+    "native_status": "ok_killed",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/provenance-native-9.diff",
+    "source_sha256": "0133bf7098f1a61e8775442362596ad653db6008536e481566f97f3a1673cd1f",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.07,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/provenance-native-9.log"
+  },
+  {
+    "id": "provenance-native-10",
+    "boundary": "provenance",
+    "exclude": null,
+    "reason": null,
+    "native_status": "ok_killed",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/provenance-native-10.diff",
+    "source_sha256": "bc15f6d9582897989a1dfca458bc69ee9291f50236a93cc08e3aa17423fa3115",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.079,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/provenance-native-10.log"
+  },
+  {
+    "id": "provenance-native-11",
+    "boundary": "provenance",
+    "exclude": null,
+    "reason": null,
+    "native_status": "ok_killed",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/provenance-native-11.diff",
+    "source_sha256": "3984b7601d00df9a63d438432300fed25e0b1f927a44b55ba03899f0f72a9a7d",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.085,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/provenance-native-11.log"
+  },
+  {
+    "id": "provenance-native-12",
+    "boundary": "provenance",
+    "exclude": null,
+    "reason": null,
+    "native_status": "ok_killed",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/provenance-native-12.diff",
+    "source_sha256": "3dff6f84a8a4c3a3fc74109a3453d4f1e30aeb4e1ae504465aca3f97c6af4737",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.065,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/provenance-native-12.log"
+  },
+  {
+    "id": "provenance-native-13",
+    "boundary": "provenance",
+    "exclude": null,
+    "reason": null,
+    "native_status": "ok_killed",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/provenance-native-13.diff",
+    "source_sha256": "7aaad5b63db13d8f01c4fd141578f6a7107a6b9659da92d428d65f07757ce2b9",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.051,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/provenance-native-13.log"
+  },
+  {
+    "id": "provenance-native-14",
+    "boundary": "provenance",
+    "exclude": null,
+    "reason": null,
+    "native_status": "ok_killed",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/provenance-native-14.diff",
+    "source_sha256": "c86a777910acb35455d1d22f61d7b68f8ed138224717c39fe5ee5a42debd02f7",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.067,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/provenance-native-14.log"
+  },
+  {
+    "id": "provenance-native-15",
+    "boundary": "provenance",
+    "exclude": null,
+    "reason": null,
+    "native_status": "bad_survived",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/provenance-native-15.diff",
+    "source_sha256": "b8ac74257c82bb49fe7f007ce2372326ca115eb1ddcd61bcf9baa9d0c2161882",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.069,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/provenance-native-15.log"
+  },
+  {
+    "id": "provenance-native-16",
+    "boundary": "provenance",
+    "exclude": null,
+    "reason": null,
+    "native_status": "ok_killed",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/provenance-native-16.diff",
+    "source_sha256": "9ab01eadf39590463bdf4f476c158f23731739768cbbbb7964d91c162227a5b2",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.148,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/provenance-native-16.log"
+  },
+  {
+    "id": "provenance-native-17",
+    "boundary": "provenance",
+    "exclude": "equivalent_excluded",
+    "reason": "Current caller trace-field ownership plus MCP adapter forwarding/server argument validation excludes the only distinguishing inputs; see native17-reachability-proof.json.",
+    "native_status": "bad_survived",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/provenance-native-17.diff",
+    "source_sha256": "0d7c2509344e6d16e3cf2fc9f91dfef3465ee93c37da469ee4f6ee5e1d031932",
+    "status": "equivalent_excluded"
+  },
+  {
+    "id": "provenance-native-18",
+    "boundary": "provenance",
+    "exclude": null,
+    "reason": null,
+    "native_status": "ok_killed",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/provenance-native-18.diff",
+    "source_sha256": "1854f982703b54f2e2aa5f09da7118ad0924610a29d050246093e9196d7c7921",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.161,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/provenance-native-18.log"
+  },
+  {
+    "id": "provenance-native-19",
+    "boundary": "provenance",
+    "exclude": null,
+    "reason": null,
+    "native_status": "ok_killed",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/provenance-native-19.diff",
+    "source_sha256": "80660d2077a0048eabbc23a377f4e904977d65761e25d7a17115279dae94ac8e",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.15,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/provenance-native-19.log"
+  },
+  {
+    "id": "provenance-native-20",
+    "boundary": "provenance",
+    "exclude": null,
+    "reason": null,
+    "native_status": "ok_killed",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/provenance-native-20.diff",
+    "source_sha256": "748165614c356c4417c84d24435659fa26ad3f50070054f1efd57d1c548948b4",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.113,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/provenance-native-20.log"
+  },
+  {
+    "id": "provenance-native-21",
+    "boundary": "provenance",
+    "exclude": null,
+    "reason": null,
+    "native_status": "ok_killed",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/provenance-native-21.diff",
+    "source_sha256": "e7029b1e5e18050bd6ec5e0f2334722ba6bee26318e92355c9f487de126e8826",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.121,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/provenance-native-21.log"
+  },
+  {
+    "id": "provenance-native-22",
+    "boundary": "provenance",
+    "exclude": null,
+    "reason": null,
+    "native_status": "ok_killed",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/provenance-native-22.diff",
+    "source_sha256": "a30707daac932daadeb3115602bf9cb213071282405cf1caa17b9f42bae89a7b",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.083,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/provenance-native-22.log"
+  },
+  {
+    "id": "provenance-native-23",
+    "boundary": "provenance",
+    "exclude": null,
+    "reason": null,
+    "native_status": "ok_killed",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/provenance-native-23.diff",
+    "source_sha256": "8560b1c316beaf564c0138b730265149c8dbf68329940f88e2b2e470ab8b217c",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.103,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/provenance-native-23.log"
+  },
+  {
+    "id": "provenance-native-24",
+    "boundary": "provenance",
+    "exclude": null,
+    "reason": null,
+    "native_status": "ok_killed",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/provenance-native-24.diff",
+    "source_sha256": "e80833e3790f1eb802d50020ce1e5e0961bb870c48349c015575bef655f76cc5",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.087,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/provenance-native-24.log"
+  },
+  {
+    "id": "provenance-native-25",
+    "boundary": "provenance",
+    "exclude": null,
+    "reason": null,
+    "native_status": "ok_killed",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/provenance-native-25.diff",
+    "source_sha256": "ba22e0909de34e1369f2b59ba5bfc9058c9d140db150e96c323905042ae5ab28",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.096,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/provenance-native-25.log"
+  },
+  {
+    "id": "provenance-native-26",
+    "boundary": "provenance",
+    "exclude": null,
+    "reason": null,
+    "native_status": "ok_killed",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/provenance-native-26.diff",
+    "source_sha256": "a61d0bdb468c786eb4a156afce0f665199e45f3ac2b23edd09fa8ebf9ed83b2e",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.14,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/provenance-native-26.log"
+  },
+  {
+    "id": "provenance-native-27",
+    "boundary": "provenance",
+    "exclude": null,
+    "reason": null,
+    "native_status": "ok_killed",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/provenance-native-27.diff",
+    "source_sha256": "a7fd315f900e0b3e81bb3f77102ce6ae8e61ec0574804c44a697eb38a3b3454c",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.126,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/provenance-native-27.log"
+  },
+  {
+    "id": "provenance-native-28",
+    "boundary": "provenance",
+    "exclude": null,
+    "reason": null,
+    "native_status": "bad_survived",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/provenance-native-28.diff",
+    "source_sha256": "c89de62655d2e0c79bc61ba8825f5106892250601e1d5faeeb7866b6b8e7495a",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.098,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/provenance-native-28.log"
+  },
+  {
+    "id": "provenance-native-29",
+    "boundary": "provenance",
+    "exclude": null,
+    "reason": null,
+    "native_status": "ok_killed",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/provenance-native-29.diff",
+    "source_sha256": "c638e854982e62b122ac850dbd15990202ab4032fd860f05f06a0d5bab2fc905",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.102,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/provenance-native-29.log"
+  },
+  {
+    "id": "provenance-native-30",
+    "boundary": "provenance",
+    "exclude": null,
+    "reason": null,
+    "native_status": "ok_killed",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/provenance-native-30.diff",
+    "source_sha256": "f9f89dc18c5baccc2dc7051ce1e822d4387e9a0eadeb86ef342b9f0e6e46c9c8",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.094,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/provenance-native-30.log"
+  },
+  {
+    "id": "provenance-native-31",
+    "boundary": "provenance",
+    "exclude": null,
+    "reason": null,
+    "native_status": "ok_killed",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/provenance-native-31.diff",
+    "source_sha256": "e5db1a80c3d7a5b9aa25b2db61abab41520f77320bad98c08948ec309b7b842e",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.074,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/provenance-native-31.log"
+  },
+  {
+    "id": "provenance-native-32",
+    "boundary": "provenance",
+    "exclude": null,
+    "reason": null,
+    "native_status": "ok_killed",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/provenance-native-32.diff",
+    "source_sha256": "694135b8f48ec8b2f9b1006293b1bcf63c982ea6733badc041a2adeb16526633",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.096,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/provenance-native-32.log"
+  },
+  {
+    "id": "provenance-native-33",
+    "boundary": "provenance",
+    "exclude": null,
+    "reason": null,
+    "native_status": "ok_killed",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/provenance-native-33.diff",
+    "source_sha256": "b53d082654ef41dc10259893684e4180af35a5f3f02ee13687736e7f6a71308d",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.086,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/provenance-native-33.log"
+  },
+  {
+    "id": "provenance-native-34",
+    "boundary": "provenance",
+    "exclude": null,
+    "reason": null,
+    "native_status": "bad_survived",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/provenance-native-34.diff",
+    "source_sha256": "afef0423238f58950e679514f9faf5ebaed72857a5c5e1d9dbcf1a99429103cc",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.109,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/provenance-native-34.log"
+  },
+  {
+    "id": "provenance-native-35",
+    "boundary": "provenance",
+    "exclude": null,
+    "reason": null,
+    "native_status": "ok_killed",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/provenance-native-35.diff",
+    "source_sha256": "66dc8d9b21d0edec6f72d454dc3d5d115a06facf4b50cee0823c1352b643125e",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.103,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/provenance-native-35.log"
+  },
+  {
+    "id": "provenance-native-36",
+    "boundary": "provenance",
+    "exclude": null,
+    "reason": null,
+    "native_status": "ok_killed",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/provenance-native-36.diff",
+    "source_sha256": "4af428b2b7561f83b4ce03ae9809800445966d73bdec7bf9caea53cb43fa66ba",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.067,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/provenance-native-36.log"
+  },
+  {
+    "id": "provenance-native-37",
+    "boundary": "provenance",
+    "exclude": null,
+    "reason": null,
+    "native_status": "ok_killed",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/provenance-native-37.diff",
+    "source_sha256": "a0478f59292b2a80b5e9fda24d3535dd8ecfde7b2e398b8dca500cd3deed7e0e",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.134,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/provenance-native-37.log"
+  },
+  {
+    "id": "provenance-native-38",
+    "boundary": "provenance",
+    "exclude": null,
+    "reason": null,
+    "native_status": "ok_killed",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/provenance-native-38.diff",
+    "source_sha256": "e62177a67b11b977eb2ed3ddeae1afd5caf2caead0c6157751407bee918c0989",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.116,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/provenance-native-38.log"
+  },
+  {
+    "id": "provenance-native-39",
+    "boundary": "provenance",
+    "exclude": null,
+    "reason": null,
+    "native_status": "ok_killed",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/provenance-native-39.diff",
+    "source_sha256": "10dda53fe27271da833ef2085dc9d6c4e6cb69f079092e547e891747aa5f6917",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.08,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/provenance-native-39.log"
+  },
+  {
+    "id": "provenance-native-40",
+    "boundary": "provenance",
+    "exclude": null,
+    "reason": null,
+    "native_status": "ok_killed",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/provenance-native-40.diff",
+    "source_sha256": "780139e78aeaace77a3fa36c104120991532738a9ef6c149877c5e2f0eb89bbd",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.072,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/provenance-native-40.log"
+  },
+  {
+    "id": "provenance-native-41",
+    "boundary": "provenance",
+    "exclude": null,
+    "reason": null,
+    "native_status": "ok_killed",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/provenance-native-41.diff",
+    "source_sha256": "f19719dc0bf3c8dba883748dec276089677094342284da5067813613ac6122fd",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.062,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/provenance-native-41.log"
+  },
+  {
+    "id": "provenance-native-42",
+    "boundary": "provenance",
+    "exclude": null,
+    "reason": null,
+    "native_status": "ok_killed",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/provenance-native-42.diff",
+    "source_sha256": "240d8d49d538f179e60a2a10034af96cbd648da7528b43037c4f788cebdfcb77",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.057,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/provenance-native-42.log"
+  },
+  {
+    "id": "provenance-native-43",
+    "boundary": "provenance",
+    "exclude": null,
+    "reason": null,
+    "native_status": "ok_killed",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/provenance-native-43.diff",
+    "source_sha256": "808a92edc66728ffea600b0e9f81803d661bb35d61a2e73d23d096966436a880",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.114,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/provenance-native-43.log"
+  },
+  {
+    "id": "provenance-native-44",
+    "boundary": "provenance",
+    "exclude": null,
+    "reason": null,
+    "native_status": "ok_killed",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/provenance-native-44.diff",
+    "source_sha256": "cd3bc9498f5183aefd9faa789225b2e5936759fd9d1323b60719d89ffecef0cb",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.07,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/provenance-native-44.log"
+  },
+  {
+    "id": "provenance-native-45",
+    "boundary": "provenance",
+    "exclude": null,
+    "reason": null,
+    "native_status": "bad_survived",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/provenance-native-45.diff",
+    "source_sha256": "a6369a9e1c981d5b0801a1a0d3944ea55c6f622aebb1925a93e3c828bd4e2f9b",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.068,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/provenance-native-45.log"
+  },
+  {
+    "id": "provenance-native-46",
+    "boundary": "provenance",
+    "exclude": null,
+    "reason": null,
+    "native_status": "ok_killed",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/provenance-native-46.diff",
+    "source_sha256": "a718eeb9488fe8ebc095dfa14c54b3d34107cb658cab96b230707b07bd37f0d9",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.068,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/provenance-native-46.log"
+  },
+  {
+    "id": "provenance-native-47",
+    "boundary": "provenance",
+    "exclude": null,
+    "reason": null,
+    "native_status": "ok_killed",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/provenance-native-47.diff",
+    "source_sha256": "77dc3449ce37a99baa8243f3d12bb9cdae931ef4d4d36b2f112ed0f6b2f448d1",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.114,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/provenance-native-47.log"
+  },
+  {
+    "id": "provenance-native-48",
+    "boundary": "provenance",
+    "exclude": null,
+    "reason": null,
+    "native_status": "ok_killed",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/provenance-native-48.diff",
+    "source_sha256": "319c77207bc9cec40fd89575aa332a78631f9d6582c5c86031d3733997a769d1",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.085,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/provenance-native-48.log"
+  },
+  {
+    "id": "provenance-native-49",
+    "boundary": "provenance",
+    "exclude": null,
+    "reason": null,
+    "native_status": "ok_killed",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/provenance-native-49.diff",
+    "source_sha256": "53d857196f33fdb268f5a3d96a2b3a2dfe9d877acb216a9e1267f39e4c7c73d6",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.067,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/provenance-native-49.log"
+  },
+  {
+    "id": "provenance-native-50",
+    "boundary": "provenance",
+    "exclude": "cosmetic_excluded",
+    "reason": null,
+    "native_status": "bad_survived",
+    "test": [
+      "test_checked_claim",
+      "test_request_draft",
+      "test_unbound_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/provenance-native-50.diff",
+    "source_sha256": "49cf80c540a5a805c0b79d8e5767ab15a012dc1f401880ac7bd818ed48fc489d",
+    "status": "cosmetic_excluded"
+  },
+  {
+    "id": "binding-native-1",
+    "boundary": "binding",
+    "exclude": null,
+    "reason": null,
+    "native_status": "ok_killed",
+    "test": [
+      "test_checked_claim",
+      "test_one_format",
+      "test_unbound_check",
+      "test_checker_output",
+      "test_original_ok",
+      "test_request_draft",
+      "test_format_repair_does_not_reset"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/binding-native-1.diff",
+    "source_sha256": "78728744ff8d7850e6bc07dba8d0e9d60413cbda8426bc1922dc8158af5038ca",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.075,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/binding-native-1.log"
+  },
+  {
+    "id": "binding-native-2",
+    "boundary": "binding",
+    "exclude": null,
+    "reason": null,
+    "native_status": "ok_killed",
+    "test": [
+      "test_checked_claim",
+      "test_one_format",
+      "test_unbound_check",
+      "test_checker_output",
+      "test_original_ok",
+      "test_request_draft",
+      "test_format_repair_does_not_reset"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/binding-native-2.diff",
+    "source_sha256": "38312b5aee02be8ae434375bc11984bd88ee357f4673e1994ad8b8319dddbb45",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.085,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/binding-native-2.log"
+  },
+  {
+    "id": "binding-native-3",
+    "boundary": "binding",
+    "exclude": null,
+    "reason": null,
+    "native_status": "ok_killed",
+    "test": [
+      "test_checked_claim",
+      "test_one_format",
+      "test_unbound_check",
+      "test_checker_output",
+      "test_original_ok",
+      "test_request_draft",
+      "test_format_repair_does_not_reset"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/binding-native-3.diff",
+    "source_sha256": "89bc24093f82c98add61aa320826ed3d070583da9dd39a0b4d9ed4c364cf6b32",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.085,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/binding-native-3.log"
+  },
+  {
+    "id": "binding-native-4",
+    "boundary": "binding",
+    "exclude": null,
+    "reason": null,
+    "native_status": "ok_killed",
+    "test": [
+      "test_checked_claim",
+      "test_one_format",
+      "test_unbound_check",
+      "test_checker_output",
+      "test_original_ok",
+      "test_request_draft",
+      "test_format_repair_does_not_reset"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/binding-native-4.diff",
+    "source_sha256": "222363a4f7006f128345362b15b124957b9c9a8044d7e257e07c81ea607a64bb",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.072,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/binding-native-4.log"
+  },
+  {
+    "id": "binding-native-5",
+    "boundary": "binding",
+    "exclude": null,
+    "reason": null,
+    "native_status": "ok_killed",
+    "test": [
+      "test_checked_claim",
+      "test_one_format",
+      "test_unbound_check",
+      "test_checker_output",
+      "test_original_ok",
+      "test_request_draft",
+      "test_format_repair_does_not_reset"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/binding-native-5.diff",
+    "source_sha256": "17ece5bded1c741cc36a56fe6f9e41f984257ef1d1ab925d1dc6ccbe46a05ab9",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.072,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/binding-native-5.log"
+  },
+  {
+    "id": "binding-native-6",
+    "boundary": "binding",
+    "exclude": null,
+    "reason": null,
+    "native_status": "ok_killed",
+    "test": [
+      "test_checked_claim",
+      "test_one_format",
+      "test_unbound_check",
+      "test_checker_output",
+      "test_original_ok",
+      "test_request_draft",
+      "test_format_repair_does_not_reset"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/binding-native-6.diff",
+    "source_sha256": "9325b42a1a99120526a556b68258db9c8f5f1042696bf118551d7cdcf4a74a55",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.095,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/binding-native-6.log"
+  },
+  {
+    "id": "binding-native-7",
+    "boundary": "binding",
+    "exclude": null,
+    "reason": null,
+    "native_status": "bad_survived",
+    "test": [
+      "test_checked_claim",
+      "test_one_format",
+      "test_unbound_check",
+      "test_checker_output",
+      "test_original_ok",
+      "test_request_draft",
+      "test_format_repair_does_not_reset"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/binding-native-7.diff",
+    "source_sha256": "54d4bff0c1bbeba9033432cf20d9e7afa4fe7a7df87ad90afd11a35ec1283732",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.076,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/binding-native-7.log"
+  },
+  {
+    "id": "binding-native-8",
+    "boundary": "binding",
+    "exclude": null,
+    "reason": null,
+    "native_status": "bad_survived",
+    "test": [
+      "test_checked_claim",
+      "test_one_format",
+      "test_unbound_check",
+      "test_checker_output",
+      "test_original_ok",
+      "test_request_draft",
+      "test_format_repair_does_not_reset"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/binding-native-8.diff",
+    "source_sha256": "108bc137c6e2e1bdffeaf730f2f7a8cdb287369fe51fa2d08440c290170da529",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.081,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/binding-native-8.log"
+  },
+  {
+    "id": "binding-native-9",
+    "boundary": "binding",
+    "exclude": null,
+    "reason": null,
+    "native_status": "ok_killed",
+    "test": [
+      "test_checked_claim",
+      "test_one_format",
+      "test_unbound_check",
+      "test_checker_output",
+      "test_original_ok",
+      "test_request_draft",
+      "test_format_repair_does_not_reset"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/binding-native-9.diff",
+    "source_sha256": "f4c340d99b1d3643127508f296a09c0030f57746fbb231a1e1725cc2223e347c",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.069,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/binding-native-9.log"
+  },
+  {
+    "id": "binding-native-10",
+    "boundary": "binding",
+    "exclude": null,
+    "reason": null,
+    "native_status": "bad_survived",
+    "test": [
+      "test_checked_claim",
+      "test_one_format",
+      "test_unbound_check",
+      "test_checker_output",
+      "test_original_ok",
+      "test_request_draft",
+      "test_format_repair_does_not_reset"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/binding-native-10.diff",
+    "source_sha256": "9beb31c394c2a4274450bef04d059ea8511ff545031f613b66c898c35bf2cb79",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.062,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/binding-native-10.log"
+  },
+  {
+    "id": "profile_identity_guard_removed",
+    "boundary": "provenance",
+    "prior_status": "survived",
+    "test": [
+      "test_"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/profile_identity_guard_removed.diff",
+    "source_sha256": "bd6f716972eedbbc265799e038bbc189be33104353e227b1d5e07b012d3e8d9d",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 3.323,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/profile_identity_guard_removed.log"
+  },
+  {
+    "id": "draft_only_guard_removed",
+    "boundary": "provenance",
+    "prior_status": "survived",
+    "test": [
+      "test_"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/draft_only_guard_removed.diff",
+    "source_sha256": "6d2bfcf662aa2e46d2e84c82bf3677bd94219982531a22fd166e777c1ac79308",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 3.299,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/draft_only_guard_removed.log"
+  },
+  {
+    "id": "tool_error_guard_removed",
+    "boundary": "provenance",
+    "prior_status": "survived",
+    "test": [
+      "test_"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/tool_error_guard_removed.diff",
+    "source_sha256": "b84ce7e098b29f2fcd30ef72183017910215801a5144eb7b7132259a28ad8437",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 3.31,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/tool_error_guard_removed.log"
+  },
+  {
+    "id": "non_ok_mixed_claims_allowed",
+    "boundary": "claims",
+    "prior_status": "survived",
+    "test": [
+      "test_"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/non_ok_mixed_claims_allowed.diff",
+    "source_sha256": "5b0795d69dc0d9c4e89b1e4286571e9a936f08d51b09987852790c2707ab18dc",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 3.42,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/non_ok_mixed_claims_allowed.log"
+  },
+  {
+    "id": "ok_uses_ignored_freeform_answer",
+    "boundary": "claims",
+    "prior_status": "killed",
+    "test": [
+      "test_checked_claim_renderer_keeps"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/ok_uses_ignored_freeform_answer.diff",
+    "source_sha256": "f2f6cc4b43a6aedc2871b7c878a1e78706a8e2f8421d2e1b7007cc8be5bd6555",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.147,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/ok_uses_ignored_freeform_answer.log"
+  },
+  {
+    "id": "inline_marker_guard_removed",
+    "boundary": "claims",
+    "prior_status": "killed",
+    "test": [
+      "test_checked_claim_renderer_rejects"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/inline_marker_guard_removed.diff",
+    "source_sha256": "a045b9c7e4c3f0ec4b562f44a59ed90906cde30f0c08ec58d2ac485cf87f0fdd",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.092,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/inline_marker_guard_removed.log"
+  },
+  {
+    "id": "record_attribution_prefix_removed",
+    "boundary": "claims",
+    "prior_status": "killed",
+    "test": [
+      "test_checked_claim_renderer_keeps"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/record_attribution_prefix_removed.diff",
+    "source_sha256": "712c7eb90532e8d6aa818072edee4dadd901870172e111c9ac83d97aedb7bb1d",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.062,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/record_attribution_prefix_removed.log"
+  },
+  {
+    "id": "app_capability_cited_as_policy",
+    "boundary": "claims",
+    "prior_status": "killed",
+    "test": [
+      "test_checked_claim_renderer_keeps"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/app_capability_cited_as_policy.diff",
+    "source_sha256": "689daf78bece4ebbb7392cc5e969281d14e87acd00f3e1d0766300bfd95b8ce0",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.065,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/app_capability_cited_as_policy.log"
+  },
+  {
+    "id": "checker_schema_binding_removed",
+    "boundary": "binding",
+    "prior_status": "killed",
+    "test": [
+      "test_one_format_repair"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/checker_schema_binding_removed.diff",
+    "source_sha256": "2da131cb8b0463d48120f104544e69f20cad9da68071e7e455a9f027770e6b3a",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.07,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/checker_schema_binding_removed.log"
+  },
+  {
+    "id": "checker_uses_tool_bound_client",
+    "boundary": "binding",
+    "prior_status": "killed",
+    "test": [
+      "test_one_format_repair"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/checker_uses_tool_bound_client.diff",
+    "source_sha256": "9f653a297d1920b7f54572bccf60236d3d7597ef479958629e091a02973179d2",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.068,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/checker_uses_tool_bound_client.log"
+  },
+  {
+    "id": "raw_checker_tool_calls_stripped",
+    "boundary": "binding",
+    "prior_status": "killed",
+    "test": [
+      "test_checked_claim_raw_tool_call"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/raw_checker_tool_calls_stripped.diff",
+    "source_sha256": "e857f234c7d50bb058158f2cc3260f9d9fa53b150f44a18031a7a7cf9e4d4318",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.12,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/raw_checker_tool_calls_stripped.log"
+  },
+  {
+    "id": "rendered_final_validator_bypassed",
+    "boundary": "binding",
+    "prior_status": "killed",
+    "test": [
+      "test_checker_output_still"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/rendered_final_validator_bypassed.diff",
+    "source_sha256": "8c19406f36ba604060db6f0c355c4832127900ed654c4b17e85007ae9abfb1a5",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.105,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/rendered_final_validator_bypassed.log"
+  },
+  {
+    "id": "bad_checker_falls_back_to_unchecked_ok",
+    "boundary": "binding",
+    "prior_status": "killed",
+    "test": [
+      "test_original_ok"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/bad_checker_falls_back_to_unchecked_ok.diff",
+    "source_sha256": "83cd4da50784dc7cd5b78b5181ee3b81127c923315d649cfd98665eb03bf605d",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.092,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/bad_checker_falls_back_to_unchecked_ok.log"
+  },
+  {
+    "id": "second_quota_reservation",
+    "boundary": "budget",
+    "prior_status": "killed",
+    "test": [
+      "test_one_format_repair"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/second_quota_reservation.diff",
+    "source_sha256": "1bfeb839cfdcd1df2b60478e8ee9ae49435637316377191967288a49de020d0f",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.082,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/second_quota_reservation.log"
+  },
+  {
+    "id": "tool_counter_reset",
+    "boundary": "budget",
+    "prior_status": "killed",
+    "test": [
+      "test_format_repair_does_not_reset"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/tool_counter_reset.diff",
+    "source_sha256": "8c5c22dbd5d3fbde9f638bf2344e91a439b7965a9c47b4d341ee0c29e39092c6",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.091,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/tool_counter_reset.log"
+  },
+  {
+    "id": "deadline_restarted",
+    "boundary": "budget",
+    "prior_status": "killed",
+    "test": [
+      "test_format_repair_uses_the_original"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/deadline_restarted.diff",
+    "source_sha256": "3096c352a776028ce8ad757fe84d748bf72e811b5b3d28b86c6b4bfc83a92102",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.556,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/deadline_restarted.log"
+  },
+  {
+    "id": "cancellation_swallowed",
+    "boundary": "budget",
+    "prior_status": "killed",
+    "test": [
+      "test_external_cancellation_during_evidence_check"
+    ],
+    "diff": "/private/tmp/quantic-eight-rendering-qa/final-matrix/cancellation_swallowed.diff",
+    "source_sha256": "e260e736055bab97a5bd3dd37a37199aea862adc68a63b6977b8523fa681c94f",
+    "status": "killed",
+    "returncode": 1,
+    "elapsed_seconds": 1.057,
+    "log": "/private/tmp/quantic-eight-rendering-qa/final-matrix/cancellation_swallowed.log"
+  }
+]

@@ -1,0 +1,12 @@
+--- quantic/agent.py
++++ quantic/agent.py
+@@ -202,7 +202,7 @@
+         paragraphs, citations = [], []
+         for policy in policies:
+             text, ids = claim_text(policy["text"]), policy["source_ids"]
+-            if (not isinstance(ids, list) or not ids
++            if (not isinstance(ids, list) and not ids
+                     or any(not isinstance(value, str) or not re.fullmatch(r"c_[a-f0-9]{20}", value) for value in ids)):
+                 raise ValueError("Policy claims require source IDs")
+             ids = list(dict.fromkeys(ids))
+

@@ -1,0 +1,331 @@
+{
+  "created_utc": "2026-11-12T01:56:01.285021+00:00",
+  "mode": "report_only",
+  "verdict": "PASS",
+  "scope": "Offline test-detection/integrity lane for native structured checking and deterministic claim rendering. Live answer correctness and deployment acceptance remain separate parent gates.",
+  "source": {
+    "base": "e8bb9ecf16788a86c84994aedd40883e3a992492",
+    "snapshot": "/private/tmp/quantic-eight-rendering-review-snapshot-v2-i9g0d5sq",
+    "manifest": "/private/tmp/quantic-eight-rendering-review-manifest-v2.json",
+    "manifest_sha256": "ced93b3a602450473e7f4076d56f5c2be585184a084b70d1fb37d2945fbbbab9",
+    "patch": "/private/tmp/quantic-eight-rendering-review-v2.patch",
+    "input_files_verified_before_and_after": 217,
+    "changed_file_hashes": {
+      "README.md": "58458557a7d8e1d8c5c7f4f9f3bdca168cc22c93aa30c098fa73dc0eff222599",
+      "deployed.md": "d39b217a12cdfc125e6832591bf036114be70b82d1256f459c8725665355c688",
+      "design-and-evaluation.md": "5fc2e2c299e8899887598a80c6dca2cc6b1781d53b36c006915685a699be7e72",
+      "quantic/agent.py": "06174acbc3a85b631b27784fbc3c63e736b72ed5e163c194cfaefd9f4e8d2977",
+      "tests/test_agent.py": "d16a2a32338ebd4210c297096a754ff58a2ede03e06b87fddabf680ac8c07e2d",
+      "tests/test_vertex.py": "54e2e937a375f49bf3e7a25934a8f7c6953687bd36c2c902becb9c124e23fc72"
+    },
+    "runtime_unchanged_from_v1": true,
+    "refinement_rounds": 1,
+    "only_v2_source_change": "tests/test_agent.py strengthened; product/SDK/docs unchanged."
+  },
+  "boundaries": {
+    "claims": {
+      "killed": 67,
+      "real_gap_survivors": 0,
+      "score_percent": 100.0,
+      "cosmetic_excluded": 5,
+      "equivalent_excluded": 1,
+      "duplicate_excluded": 0,
+      "gate_strictly_above_80": true
+    },
+    "provenance": {
+      "killed": 51,
+      "real_gap_survivors": 0,
+      "score_percent": 100.0,
+      "cosmetic_excluded": 1,
+      "equivalent_excluded": 1,
+      "duplicate_excluded": 0,
+      "gate_strictly_above_80": true
+    },
+    "binding": {
+      "killed": 15,
+      "real_gap_survivors": 0,
+      "score_percent": 100.0,
+      "cosmetic_excluded": 0,
+      "equivalent_excluded": 0,
+      "duplicate_excluded": 0,
+      "gate_strictly_above_80": true
+    },
+    "budget": {
+      "killed": 4,
+      "real_gap_survivors": 0,
+      "score_percent": 100.0,
+      "cosmetic_excluded": 0,
+      "equivalent_excluded": 0,
+      "duplicate_excluded": 0,
+      "gate_strictly_above_80": true
+    }
+  },
+  "matrix": {
+    "native_candidates": 128,
+    "explicit_seeds": 17,
+    "total_entries": 145,
+    "unique_behavioral_candidates_killed": 137,
+    "real_gap_survivors": 0,
+    "cosmetic_excluded": 6,
+    "equivalent_excluded": 2,
+    "duplicates_excluded": 0,
+    "raw_watchdog_outcomes": 0,
+    "kills_counted_from_watchdog_alone": 0,
+    "source_hash_checked_inside_each_final_container": true,
+    "results": "/private/tmp/quantic-eight-rendering-qa/final-matrix/results.json"
+  },
+  "retained_v1_findings_and_resolution": [
+    {
+      "class": "malformed structured payloads",
+      "initial": "Valid CID mapping accepted when source_ids list guard weakened; marker in ignored answer not tested; falsy wrong-type non-ok policy list and mixed claim kinds untested.",
+      "correction": "Invalid-field and non-ok matrices include those exact counterexamples. Existing valid/invalid assertions remain. All corresponding mutants now fail."
+    },
+    {
+      "class": "successful selected-employee record authority",
+      "initial": "Combined conditions masked missing profile-result identity, draft-only flag and error-bearing matching-ID result checks.",
+      "correction": "Guard-isolating invalid MCP result objects now exercise each constraint independently. Isolated removal mutants fail."
+    },
+    {
+      "class": "recovery after a rejected result",
+      "initial": "continue-to-break mutations could hide later valid record evidence.",
+      "correction": "Positive recovery matrix places error, invalid profile, wrong-ID balance and invalid draft before valid profile/draft results; exact complete rendered output required. All mutants fail."
+    },
+    {
+      "class": "accepted non-ok trace semantics",
+      "initial": "Rejected legitimate unsupported status kept public unsupported status but falsely emitted invalid_payload trace.",
+      "correction": "Both legitimate non-ok statuses require final status trace and no validation_error; native status mutant now fails."
+    }
+  ],
+  "remaining_findings": [],
+  "parent_pass_clean_fail_known_mutant": {
+    "path": "/private/tmp/quantic-eight-rendering-parent-proof/proof.json",
+    "clean": "All51 final Agent checks pass",
+    "known_broken_failures": 9,
+    "covered": [
+      "profile result ID",
+      "draft-only flag",
+      "error-bearing result",
+      "mixed non-ok claims",
+      "source_ids mapping",
+      "CID in ignored answer",
+      "non-ok wrong type",
+      "legitimate non-ok final trace",
+      "wrong-ID balance recovery"
+    ],
+    "same_final_test_sha256": "d16a2a32338ebd4210c297096a754ff58a2ede03e06b87fddabf680ac8c07e2d"
+  },
+  "exclusion_ledger": [
+    {
+      "mutants": [
+        "claims6",
+        "claims27",
+        "claims31",
+        "claims36",
+        "claims48",
+        "provenance50"
+      ],
+      "count": 6,
+      "classification": "cosmetic",
+      "proof": "Only private caught ValueError messages change. render_checked returns the same empty invalid payload, so public answer/status/error code and operations are unchanged."
+    },
+    {
+      "mutant": "claims-native46",
+      "classification": "equivalent at citation/publication boundary",
+      "proof": "It bypasses the renderer CID-format regex for string IDs only. A string outside c_[a-f0-9]{20} cannot equal the bare ID of a finish inline marker; exact citation-set equality rejects before freshness/publication. Non-string values still fail through TypeError/type validation. Invalid native input remains unsupported with no published sources; diagnostic category can differ.",
+      "removal_recommendation": false
+    },
+    {
+      "mutant": "provenance-native17",
+      "classification": "equivalent over current reachable runtime traces",
+      "proof": "/private/tmp/quantic-eight-rendering-qa/native17-reachability-proof.json",
+      "summary": "Non-tool headers are app-owned and never own name/args/result. Employee calls have valid owned headers. Policy calls cannot successfully carry selected employee_id: installed adapter forwards all extras, installed FastMCP rejects them before body. None-selected guard remains. New per-request trace is never restored/replayed into this helper.",
+      "scope_limit": "Arbitrary direct Python/fabricated trace invocations can distinguish the mutant; no current runtime caller supplies that state. Keep the guard for corruption/future callers; reassess if trace writers, replay entrypoints or tool input contracts change.",
+      "removal_recommendation": false
+    }
+  ],
+  "weak_assertion_scan": {
+    "findings": [],
+    "assertion_meaning_weakened": false,
+    "v2_change": "Only stronger invalid-field/guard-isolation/recovery/legitimate-final assertions were added. No existing case or equality was deleted/narrowed.",
+    "fixture_adaptation": "Checker fakes now return internal claim-shaped JSON and expose native bind kwargs. Output assertions explicitly require policy-only citation placement and actual record-tool labels. Legacy unchecked-format rejection changes its expected error class to invalid_payload under the new protocol while retaining unsupported/no sources/no extra calls.",
+    "semantic_limit": "Scripted checker text proves data/control wiring, not whether the live model classifies or grounds a claim correctly."
+  },
+  "impossible_case_ledger": [
+    {
+      "case": "Record authority from malformed or error-bearing MCP result",
+      "classification": "boundary_defense",
+      "normative": "Use only successful selected-employee results",
+      "reachability": "MCP output schema is a general dict; error plus contextual employee ID and malformed result fields are schema-admissible external data even if current local tool normally emits a smaller object.",
+      "guard": "Result dict/error, selected identity, draft_only/sent flags and available-tool membership",
+      "proof": "Isolated actual-result guard removals plus negative cases and positive recovery cases now detected.",
+      "removal_gate": "Retain while MCP results are externally parsed data."
+    },
+    {
+      "case": "Model returns malformed claim shapes, inline CID spoofing or non-ok mixed claims",
+      "classification": "boundary_defense",
+      "normative": "Native schema helps generation; runtime still rejects malformed output and never publishes unchecked fallback",
+      "reachability": "External model/SDK output is untrusted; native schema is not an application-side validation proof.",
+      "guard": "claim_text/render_checked plus unchanged finish and raw-toolcall guard",
+      "proof": "Native structural, format, classification and explicit bypass/unchecked-fallback mutations killed.",
+      "removal_gate": "Retain permanent trust-boundary checks."
+    },
+    {
+      "case": "Checker returns tool calls despite no bound tools",
+      "classification": "boundary_defense",
+      "normative": "Checker cannot execute tools and invalid responses fail closed",
+      "reachability": "Raw AIMessage tool_calls remains representable at the SDK boundary and in fault/mock/provider responses.",
+      "guard": "answer checks raw tool_calls before render; finish rejects them; no extra tools execute",
+      "proof": "Raw legitimate claim JSON plus tool call and guard-removal mutations detected.",
+      "removal_gate": "Keep; do not replace with a prompt-only guarantee."
+    },
+    {
+      "case": "Non-tool metadata trace event carries employee-tool authority fields",
+      "classification": "unreachable under current caller construction; guard retained as corruption/future defense",
+      "normative": "Only actual current tool execution may support a record claim",
+      "reachability_proof": "/private/tmp/quantic-eight-rendering-qa/native17-reachability-proof.json",
+      "proof_limits": "No arbitrary Python invocation or memory corruption claim. No product behavior deletion proposed."
+    }
+  ],
+  "dependency_footprint": {
+    "operation": "One substantive answer through final evidence check and deterministic render",
+    "required_checker_delta": {
+      "model_requests": 1,
+      "additional_mcp_calls": 0,
+      "additional_quota_reservations": 0,
+      "additional_model_client_constructions": 0
+    },
+    "binding": "Original unbound chat.bind adds only native response MIME/schema. Tool-bound generation stays separate; existing retries and request timeout remain on the same client. Binding spies and the native SDK settings test cover this contract; no provider acceptance claimed.",
+    "renderer": "Pure stdlib JSON/string/list/set logic reuses fresh evidence and current trace. No new import, library, service or outbound call.",
+    "freshness": "Existing draft/checked-final freshness checks remain separate across awaited model work; no unsafe caching or duplicate fetch removal proposed.",
+    "cleanup_findings": []
+  },
+  "inherited_evidence": {
+    "prior_qa": "/private/tmp/quantic-eight-grounding-qa-report.json",
+    "source_symbol_reuse": "/private/tmp/quantic-eight-rendering-qa/reuse-proof.json",
+    "parent_contract_proof": "/private/tmp/quantic-eight-rendering-contract-and-reuse-proof.json",
+    "unchanged_symbols": [
+      "finish",
+      "final_payload",
+      "mcp_tools",
+      "model_client",
+      "tool_result",
+      "response",
+      "exception_causes",
+      "health"
+    ],
+    "unchanged_files": [
+      "retrieval/MCP/tools/config/usage/evaluation runner/gold/fixtures/public UI/requirements"
+    ],
+    "fresh_assessment": "claim_text/render_checked and answer native binding/raw-message/render/publication path were assessed afresh. Budget/quota/timeout/cancellation mutations rerun with final fixtures.",
+    "prior_scores_not_relabelled": "Prior103/103 remains historical. New137/137 does not alter any recorded live5/8,6/8 or25-case result."
+  },
+  "runner": {
+    "repository_native": "None found",
+    "fallback": "Existing mutmut2.5.1; no installation/dependency/hook/config change",
+    "scope": "Three sequential bounded native touched-line passes plus explicit critical guards; final exact cold-copy matrix uses the same candidates on v2",
+    "image": "quantic-rag-app:review",
+    "isolation": "--network none --read-only --cap-drop ALL --security-opt no-new-privileges:true; read-only source; exec-enabled /tmp tmpfs",
+    "source_proof": "Expected SHA256 checked inside each final container before tests",
+    "tests": "Focused renderer + valid profile/draft workflow selectors, binding/final guards and exact budget/cancellation targets. No watchdog-only kills.",
+    "ordinary_gates": "Coordinator119-test v1 suite113pass6DBskips and unchanged infra/node/UI inputs reused. Parent final51 Agent clean control and nine known-mutant negatives linked. Required exact-commit real DB/MCP CI remains parent-owned.",
+    "graph": "Parent graph index attempt was outside configured allowed roots; direct source/rg fallback and exact caller/append-site reads used. No graph completeness claim."
+  },
+  "restrictions": {
+    "provider_calls": 0,
+    "production_access": false,
+    "database_calls": 0,
+    "secrets_mounted": false,
+    "working_repo_or_project_tests_edited": false,
+    "dependency_hook_or_repo_config_edits": false,
+    "further_delegation": false,
+    "task_owned_running_containers_after_checks": 0,
+    "mutation_copies_only": "/private/tmp/quantic-eight-rendering-qa"
+  },
+  "quality_limits": "The renderer deterministically controls layout, IDs, record-tool labels and fixed app-limit wording. It does not independently prove that a policy claim is entailed, a record claim matches the result, or the model assigned the claim to the right kind. A new uniform-version real eight-case run with independent semantic review is still required after exact-commit CI/deployment.",
+  "artifacts": {
+    "v1-report.json": {
+      "path": "/private/tmp/quantic-eight-rendering-qa/v1-report.json",
+      "sha256": "21c68753daadb1d5c6dfeff6119311b79690c0037169744209a3d906595147e9"
+    },
+    "claims-mutants.json": {
+      "path": "/private/tmp/quantic-eight-rendering-qa/claims-mutants.json",
+      "sha256": "4c2fdfebefab50e18f881158f806c51845086e2c403f813de6c915c3a737624e"
+    },
+    "provenance-mutants.json": {
+      "path": "/private/tmp/quantic-eight-rendering-qa/provenance-mutants.json",
+      "sha256": "bfc8ddbdfe55766ba86f62add7c88fc5cdd69a290a774bb6519a3b15502d44bb"
+    },
+    "binding-mutants.json": {
+      "path": "/private/tmp/quantic-eight-rendering-qa/binding-mutants.json",
+      "sha256": "025187d4030a9e61dca7bb94a7d0c1b1609d0a7bf22107a1ceeb1ab854bbf1f6"
+    },
+    "seed-results.json": {
+      "path": "/private/tmp/quantic-eight-rendering-qa/seed-results.json",
+      "sha256": "2673d9737cfcf1fd089b83034d4ad016c6f20a651e36ed9471cc77ac6c40fbe6"
+    },
+    "native-recheck-results.json": {
+      "path": "/private/tmp/quantic-eight-rendering-qa/native-recheck-results.json",
+      "sha256": "53ebd28a7f20794ae955e5a6ee0ec0edad0c6ecf0802f7f4f2b88dc73f357896"
+    },
+    "counterexample-probes.json": {
+      "path": "/private/tmp/quantic-eight-rendering-qa/counterexample-probes.json",
+      "sha256": "ea390a48d7cc8370fbe1ba49c9834181c98d488dc446f586e36989a50f3b7526"
+    },
+    "extra-counterexample-probes.json": {
+      "path": "/private/tmp/quantic-eight-rendering-qa/extra-counterexample-probes.json",
+      "sha256": "ab962e95585561f8f2b9d571c9d896039cc176bb692d51036800a7ad0bdbd41d"
+    },
+    "nonok-type-probe.json": {
+      "path": "/private/tmp/quantic-eight-rendering-qa/nonok-type-probe.json",
+      "sha256": "2a2c07fa09e89acb512a600b3ed6b1bfff0c007e8325663dc56a5df1e373d5b2"
+    },
+    "native17-reachability-proof.json": {
+      "path": "/private/tmp/quantic-eight-rendering-qa/native17-reachability-proof.json",
+      "sha256": "a371798bc1b8574e502371a3cdbcc95334ae0e9dd976504f3f09224225b4b4d6"
+    },
+    "mcp-argument-probe-result.json": {
+      "path": "/private/tmp/quantic-eight-rendering-qa/mcp-argument-probe-result.json",
+      "sha256": "a0f8f0cd506f07374f79b016938f4eefddd1d35cfe3685339b4baff2db48e6f5"
+    },
+    "adapter-argument-forwarding-source.txt": {
+      "path": "/private/tmp/quantic-eight-rendering-qa/adapter-argument-forwarding-source.txt",
+      "sha256": "1a2fc43dd055e098d7a234568caccf7317594bbb835c5d43bd134180e98dfe85"
+    },
+    "reuse-proof.json": {
+      "path": "/private/tmp/quantic-eight-rendering-qa/reuse-proof.json",
+      "sha256": "8da3813cd199270c37d2f72932ac49d6ca2bee9c65e53067234e6040433751b1"
+    },
+    "final-matrix/results.json": {
+      "path": "/private/tmp/quantic-eight-rendering-qa/final-matrix/results.json",
+      "sha256": "8fb29e5564a04148f0daf9660ba42bcfb1ef654a5e85ccc77d34db146d37c7ff"
+    },
+    "final-matrix/summary.json": {
+      "path": "/private/tmp/quantic-eight-rendering-qa/final-matrix/summary.json",
+      "sha256": "95a190f365e6ea387dc20c945ef1bf35f04e815d67c4b59f03339da483fe5b75"
+    },
+    "final_matrix.py": {
+      "path": "/private/tmp/quantic-eight-rendering-qa/final_matrix.py",
+      "sha256": "f67cb8ab1e7eea3d53a6a75ce308a74bed5dc4f68111f78eb681c967ea1b215a"
+    },
+    "docker_unittest.py": {
+      "path": "/private/tmp/quantic-eight-rendering-qa/docker_unittest.py",
+      "sha256": "a25972e5808a90ed05a54412b553cc031566587f8d7f849ec758b41a4607e310"
+    },
+    "seeds.py": {
+      "path": "/private/tmp/quantic-eight-rendering-qa/seeds.py",
+      "sha256": "701cf0c6f6774a2a8c2fd9eba15393ea3fee10123cb99ffb09155f02d58a6549"
+    },
+    "claims-scope.patch": {
+      "path": "/private/tmp/quantic-eight-rendering-qa/claims-scope.patch",
+      "sha256": "42154f9943009a3ef14d04b6d6d9a68929e9d12aebd803f1ce5ef781933346f2"
+    },
+    "provenance-scope.patch": {
+      "path": "/private/tmp/quantic-eight-rendering-qa/provenance-scope.patch",
+      "sha256": "99fbd9eddc0a18580b7b9a8954e069ad2bc46e8e4aa265ada744b7c455859531"
+    },
+    "binding-scope.patch": {
+      "path": "/private/tmp/quantic-eight-rendering-qa/binding-scope.patch",
+      "sha256": "cf12fa08489fed0eb6412a9dd78d7a1b2dbab7ac9043cd5e12e6e4e4d3ef0854"
+    }
+  }
+}

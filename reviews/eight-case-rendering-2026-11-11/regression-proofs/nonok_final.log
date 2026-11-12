@@ -1,0 +1,19 @@
+test_checked_claim_non_substantive_output_keeps_existing_status_behavior (test_agent.AgentTests.test_checked_claim_non_substantive_output_keeps_existing_status_behavior) ... 
+  test_checked_claim_non_substantive_output_keeps_existing_status_behavior (test_agent.AgentTests.test_checked_claim_non_substantive_output_keeps_existing_status_behavior) (status='unsupported') ... FAIL
+
+======================================================================
+FAIL: test_checked_claim_non_substantive_output_keeps_existing_status_behavior (test_agent.AgentTests.test_checked_claim_non_substantive_output_keeps_existing_status_behavior) (status='unsupported')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/tests/test_agent.py", line 402, in test_checked_claim_non_substantive_output_keeps_existing_status_behavior
+    self.assertEqual(result["trace"][-1]["type"], "final")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'validation_error' != 'final'
+- validation_error
++ final
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+FAILED (failures=1)

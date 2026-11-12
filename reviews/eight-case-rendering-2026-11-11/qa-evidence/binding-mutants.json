@@ -1,0 +1,82 @@
+[
+  {
+    "id": 1,
+    "file": "quantic/agent.py",
+    "line": 335,
+    "code": "                        checked = await chat.bind(response_mime_type=\"application/json\", response_json_schema=CHECK_SCHEMA).ainvoke(",
+    "status": "ok_killed",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -332,7 +332,7 @@\n                             \"app_capabilities\": {\"read_only\": True, \"draft_only\": True,\n                                                  \"send\": False, \"approve\": False, \"change_balance\": False},\n                         }\n-                        checked = await chat.bind(response_mime_type=\"application/json\", response_json_schema=CHECK_SCHEMA).ainvoke(\n+                        checked = await chat.bind(response_mime_type=\"XXapplication/jsonXX\", response_json_schema=CHECK_SCHEMA).ainvoke(\n                             [SystemMessage(content=CHECK_SYSTEM), HumanMessage(content=json.dumps(packet))])\n                         if not getattr(checked, \"tool_calls\", None):\n                             checked = render_checked(checked, trace, employee_id)\n\n"
+  },
+  {
+    "id": 2,
+    "file": "quantic/agent.py",
+    "line": 336,
+    "code": "                            [SystemMessage(content=CHECK_SYSTEM), HumanMessage(content=json.dumps(packet))])",
+    "status": "ok_killed",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -332,8 +332,7 @@\n                             \"app_capabilities\": {\"read_only\": True, \"draft_only\": True,\n                                                  \"send\": False, \"approve\": False, \"change_balance\": False},\n                         }\n-                        checked = await chat.bind(response_mime_type=\"application/json\", response_json_schema=CHECK_SCHEMA).ainvoke(\n-                            [SystemMessage(content=CHECK_SYSTEM), HumanMessage(content=json.dumps(packet))])\n+                        checked = None\n                         if not getattr(checked, \"tool_calls\", None):\n                             checked = render_checked(checked, trace, employee_id)\n                         checked_result = await finish(checked, evidence, trace, employee_id)\n\n"
+  },
+  {
+    "id": 3,
+    "file": "quantic/agent.py",
+    "line": 337,
+    "code": "                        if not getattr(checked, \"tool_calls\", None):",
+    "status": "ok_killed",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -334,7 +334,7 @@\n                         }\n                         checked = await chat.bind(response_mime_type=\"application/json\", response_json_schema=CHECK_SCHEMA).ainvoke(\n                             [SystemMessage(content=CHECK_SYSTEM), HumanMessage(content=json.dumps(packet))])\n-                        if not getattr(checked, \"tool_calls\", None):\n+                        if  getattr(checked, \"tool_calls\", None):\n                             checked = render_checked(checked, trace, employee_id)\n                         checked_result = await finish(checked, evidence, trace, employee_id)\n                         if getattr(checked, \"tool_calls\", None) and calls >= maximum:\n\n"
+  },
+  {
+    "id": 4,
+    "file": "quantic/agent.py",
+    "line": 337,
+    "code": "                        if not getattr(checked, \"tool_calls\", None):",
+    "status": "ok_killed",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -334,7 +334,7 @@\n                         }\n                         checked = await chat.bind(response_mime_type=\"application/json\", response_json_schema=CHECK_SCHEMA).ainvoke(\n                             [SystemMessage(content=CHECK_SYSTEM), HumanMessage(content=json.dumps(packet))])\n-                        if not getattr(checked, \"tool_calls\", None):\n+                        if not getattr(checked, \"XXtool_callsXX\", None):\n                             checked = render_checked(checked, trace, employee_id)\n                         checked_result = await finish(checked, evidence, trace, employee_id)\n                         if getattr(checked, \"tool_calls\", None) and calls >= maximum:\n\n"
+  },
+  {
+    "id": 5,
+    "file": "quantic/agent.py",
+    "line": 338,
+    "code": "                            checked = render_checked(checked, trace, employee_id)",
+    "status": "ok_killed",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -335,7 +335,7 @@\n                         checked = await chat.bind(response_mime_type=\"application/json\", response_json_schema=CHECK_SCHEMA).ainvoke(\n                             [SystemMessage(content=CHECK_SYSTEM), HumanMessage(content=json.dumps(packet))])\n                         if not getattr(checked, \"tool_calls\", None):\n-                            checked = render_checked(checked, trace, employee_id)\n+                            checked = None\n                         checked_result = await finish(checked, evidence, trace, employee_id)\n                         if getattr(checked, \"tool_calls\", None) and calls >= maximum:\n                             return response(\"limit\", TOOL_LIMIT_ANSWER, trace)\n\n"
+  },
+  {
+    "id": 6,
+    "file": "quantic/agent.py",
+    "line": 339,
+    "code": "                        checked_result = await finish(checked, evidence, trace, employee_id)",
+    "status": "ok_killed",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -336,7 +336,7 @@\n                             [SystemMessage(content=CHECK_SYSTEM), HumanMessage(content=json.dumps(packet))])\n                         if not getattr(checked, \"tool_calls\", None):\n                             checked = render_checked(checked, trace, employee_id)\n-                        checked_result = await finish(checked, evidence, trace, employee_id)\n+                        checked_result = None\n                         if getattr(checked, \"tool_calls\", None) and calls >= maximum:\n                             return response(\"limit\", TOOL_LIMIT_ANSWER, trace)\n                         return checked_result\n\n"
+  },
+  {
+    "id": 7,
+    "file": "quantic/agent.py",
+    "line": 340,
+    "code": "                        if getattr(checked, \"tool_calls\", None) and calls >= maximum:",
+    "status": "bad_survived",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -337,7 +337,7 @@\n                         if not getattr(checked, \"tool_calls\", None):\n                             checked = render_checked(checked, trace, employee_id)\n                         checked_result = await finish(checked, evidence, trace, employee_id)\n-                        if getattr(checked, \"tool_calls\", None) and calls >= maximum:\n+                        if getattr(checked, \"XXtool_callsXX\", None) and calls >= maximum:\n                             return response(\"limit\", TOOL_LIMIT_ANSWER, trace)\n                         return checked_result\n                     messages.append(message)\n\n"
+  },
+  {
+    "id": 8,
+    "file": "quantic/agent.py",
+    "line": 340,
+    "code": "                        if getattr(checked, \"tool_calls\", None) and calls >= maximum:",
+    "status": "bad_survived",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -337,7 +337,7 @@\n                         if not getattr(checked, \"tool_calls\", None):\n                             checked = render_checked(checked, trace, employee_id)\n                         checked_result = await finish(checked, evidence, trace, employee_id)\n-                        if getattr(checked, \"tool_calls\", None) and calls >= maximum:\n+                        if getattr(checked, \"tool_calls\", None) and calls > maximum:\n                             return response(\"limit\", TOOL_LIMIT_ANSWER, trace)\n                         return checked_result\n                     messages.append(message)\n\n"
+  },
+  {
+    "id": 9,
+    "file": "quantic/agent.py",
+    "line": 340,
+    "code": "                        if getattr(checked, \"tool_calls\", None) and calls >= maximum:",
+    "status": "ok_killed",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -337,7 +337,7 @@\n                         if not getattr(checked, \"tool_calls\", None):\n                             checked = render_checked(checked, trace, employee_id)\n                         checked_result = await finish(checked, evidence, trace, employee_id)\n-                        if getattr(checked, \"tool_calls\", None) and calls >= maximum:\n+                        if getattr(checked, \"tool_calls\", None) or calls >= maximum:\n                             return response(\"limit\", TOOL_LIMIT_ANSWER, trace)\n                         return checked_result\n                     messages.append(message)\n\n"
+  },
+  {
+    "id": 10,
+    "file": "quantic/agent.py",
+    "line": 341,
+    "code": "                            return response(\"limit\", TOOL_LIMIT_ANSWER, trace)",
+    "status": "bad_survived",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -338,7 +338,7 @@\n                             checked = render_checked(checked, trace, employee_id)\n                         checked_result = await finish(checked, evidence, trace, employee_id)\n                         if getattr(checked, \"tool_calls\", None) and calls >= maximum:\n-                            return response(\"limit\", TOOL_LIMIT_ANSWER, trace)\n+                            return response(\"XXlimitXX\", TOOL_LIMIT_ANSWER, trace)\n                         return checked_result\n                     messages.append(message)\n                     for call in message.tool_calls:\n\n"
+  }
+]

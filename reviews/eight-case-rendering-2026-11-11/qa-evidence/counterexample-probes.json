@@ -1,0 +1,685 @@
+[
+  {
+    "mode": "mapping",
+    "mutant": "claims-native-47",
+    "pair": [
+      {
+        "version": "clean",
+        "mode": "mapping",
+        "checked_payload": {
+          "status": "ok",
+          "policy_claims": [
+            {
+              "text": "Manager approval is required.",
+              "source_ids": {
+                "c_aaaaaaaaaaaaaaaaaaaa": "malformed mapping"
+              }
+            }
+          ],
+          "record_claims": [],
+          "include_app_limits": false,
+          "answer": ""
+        },
+        "status": "unsupported",
+        "answer": "I could not verify the answer against retrieved policy citations. Please ask People Operations or rephrase your question.",
+        "trace": [
+          {
+            "type": "validation_error",
+            "error": "invalid_payload"
+          }
+        ],
+        "freshness_calls": 0,
+        "source": "/private/tmp/quantic-eight-rendering-review-snapshot-v1-i9g0d5sq"
+      },
+      {
+        "version": "mutant",
+        "mode": "mapping",
+        "checked_payload": {
+          "status": "ok",
+          "policy_claims": [
+            {
+              "text": "Manager approval is required.",
+              "source_ids": {
+                "c_aaaaaaaaaaaaaaaaaaaa": "malformed mapping"
+              }
+            }
+          ],
+          "record_claims": [],
+          "include_app_limits": false,
+          "answer": ""
+        },
+        "status": "ok",
+        "answer": "Manager approval is required. [c_aaaaaaaaaaaaaaaaaaaa]",
+        "trace": [
+          {
+            "type": "final",
+            "status": "ok",
+            "basis": {
+              "citation_ids": [
+                "c_aaaaaaaaaaaaaaaaaaaa"
+              ],
+              "employee_id": "E003"
+            }
+          }
+        ],
+        "freshness_calls": 1,
+        "source": "/private/tmp/quantic-eight-rendering-qa/claims-native-47"
+      }
+    ]
+  },
+  {
+    "mode": "nonok_policy",
+    "mutant": "claims-native-30",
+    "pair": [
+      {
+        "version": "clean",
+        "mode": "nonok_policy",
+        "checked_payload": {
+          "status": "clarification",
+          "policy_claims": [
+            {
+              "text": "Manager approval is required.",
+              "source_ids": [
+                "c_aaaaaaaaaaaaaaaaaaaa"
+              ]
+            }
+          ],
+          "record_claims": [],
+          "include_app_limits": false,
+          "answer": "Which dates?"
+        },
+        "status": "unsupported",
+        "answer": "I could not verify the answer against retrieved policy citations. Please ask People Operations or rephrase your question.",
+        "trace": [
+          {
+            "type": "validation_error",
+            "error": "invalid_payload"
+          }
+        ],
+        "freshness_calls": 0,
+        "source": "/private/tmp/quantic-eight-rendering-review-snapshot-v1-i9g0d5sq"
+      },
+      {
+        "version": "mutant",
+        "mode": "nonok_policy",
+        "checked_payload": {
+          "status": "clarification",
+          "policy_claims": [
+            {
+              "text": "Manager approval is required.",
+              "source_ids": [
+                "c_aaaaaaaaaaaaaaaaaaaa"
+              ]
+            }
+          ],
+          "record_claims": [],
+          "include_app_limits": false,
+          "answer": "Which dates?"
+        },
+        "status": "clarification",
+        "answer": "Which dates?",
+        "trace": [
+          {
+            "type": "final",
+            "status": "clarification",
+            "basis": "Missing details require clarification"
+          }
+        ],
+        "freshness_calls": 0,
+        "source": "/private/tmp/quantic-eight-rendering-qa/claims-native-30"
+      }
+    ]
+  },
+  {
+    "mode": "wrong_profile",
+    "mutant": "seed-profile_identity_guard_removed",
+    "pair": [
+      {
+        "version": "clean",
+        "mode": "wrong_profile",
+        "checked_payload": {
+          "status": "ok",
+          "policy_claims": [
+            {
+              "text": "Manager approval is required.",
+              "source_ids": [
+                "c_aaaaaaaaaaaaaaaaaaaa"
+              ]
+            }
+          ],
+          "record_claims": [
+            {
+              "text": "The selected employee record is available.",
+              "tool_name": "lookup_employee_profile"
+            }
+          ],
+          "include_app_limits": false,
+          "answer": ""
+        },
+        "status": "unsupported",
+        "answer": "I could not verify the answer against retrieved policy citations. Please ask People Operations or rephrase your question.",
+        "trace": [
+          {
+            "type": "validation_error",
+            "error": "invalid_payload"
+          }
+        ],
+        "freshness_calls": 0,
+        "source": "/private/tmp/quantic-eight-rendering-review-snapshot-v1-i9g0d5sq"
+      },
+      {
+        "version": "mutant",
+        "mode": "wrong_profile",
+        "checked_payload": {
+          "status": "ok",
+          "policy_claims": [
+            {
+              "text": "Manager approval is required.",
+              "source_ids": [
+                "c_aaaaaaaaaaaaaaaaaaaa"
+              ]
+            }
+          ],
+          "record_claims": [
+            {
+              "text": "The selected employee record is available.",
+              "tool_name": "lookup_employee_profile"
+            }
+          ],
+          "include_app_limits": false,
+          "answer": ""
+        },
+        "status": "ok",
+        "answer": "Manager approval is required. [c_aaaaaaaaaaaaaaaaaaaa]\nAccording to lookup_employee_profile (synthetic data): The selected employee record is available.",
+        "trace": [
+          {
+            "type": "final",
+            "status": "ok",
+            "basis": {
+              "citation_ids": [
+                "c_aaaaaaaaaaaaaaaaaaaa"
+              ],
+              "employee_id": "E003"
+            }
+          }
+        ],
+        "freshness_calls": 1,
+        "source": "/private/tmp/quantic-eight-rendering-qa/seed-profile_identity_guard_removed"
+      }
+    ]
+  },
+  {
+    "mode": "false_draft",
+    "mutant": "seed-draft_only_guard_removed",
+    "pair": [
+      {
+        "version": "clean",
+        "mode": "false_draft",
+        "checked_payload": {
+          "status": "ok",
+          "policy_claims": [
+            {
+              "text": "Manager approval is required.",
+              "source_ids": [
+                "c_aaaaaaaaaaaaaaaaaaaa"
+              ]
+            }
+          ],
+          "record_claims": [
+            {
+              "text": "The selected employee record is available.",
+              "tool_name": "draft_hr_email"
+            }
+          ],
+          "include_app_limits": false,
+          "answer": ""
+        },
+        "status": "unsupported",
+        "answer": "I could not verify the answer against retrieved policy citations. Please ask People Operations or rephrase your question.",
+        "trace": [
+          {
+            "type": "validation_error",
+            "error": "invalid_payload"
+          }
+        ],
+        "freshness_calls": 0,
+        "source": "/private/tmp/quantic-eight-rendering-review-snapshot-v1-i9g0d5sq"
+      },
+      {
+        "version": "mutant",
+        "mode": "false_draft",
+        "checked_payload": {
+          "status": "ok",
+          "policy_claims": [
+            {
+              "text": "Manager approval is required.",
+              "source_ids": [
+                "c_aaaaaaaaaaaaaaaaaaaa"
+              ]
+            }
+          ],
+          "record_claims": [
+            {
+              "text": "The selected employee record is available.",
+              "tool_name": "draft_hr_email"
+            }
+          ],
+          "include_app_limits": false,
+          "answer": ""
+        },
+        "status": "ok",
+        "answer": "Manager approval is required. [c_aaaaaaaaaaaaaaaaaaaa]\nAccording to draft_hr_email (synthetic data): The selected employee record is available.",
+        "trace": [
+          {
+            "type": "final",
+            "status": "ok",
+            "basis": {
+              "citation_ids": [
+                "c_aaaaaaaaaaaaaaaaaaaa"
+              ],
+              "employee_id": "E003"
+            }
+          }
+        ],
+        "freshness_calls": 1,
+        "source": "/private/tmp/quantic-eight-rendering-qa/seed-draft_only_guard_removed"
+      }
+    ]
+  },
+  {
+    "mode": "error_result",
+    "mutant": "provenance-native-15",
+    "pair": [
+      {
+        "version": "clean",
+        "mode": "error_result",
+        "checked_payload": {
+          "status": "ok",
+          "policy_claims": [
+            {
+              "text": "Manager approval is required.",
+              "source_ids": [
+                "c_aaaaaaaaaaaaaaaaaaaa"
+              ]
+            }
+          ],
+          "record_claims": [
+            {
+              "text": "The selected employee record is available.",
+              "tool_name": "check_pto_balance"
+            }
+          ],
+          "include_app_limits": false,
+          "answer": ""
+        },
+        "status": "unsupported",
+        "answer": "I could not verify the answer against retrieved policy citations. Please ask People Operations or rephrase your question.",
+        "trace": [
+          {
+            "type": "validation_error",
+            "error": "invalid_payload"
+          }
+        ],
+        "freshness_calls": 0,
+        "source": "/private/tmp/quantic-eight-rendering-review-snapshot-v1-i9g0d5sq"
+      },
+      {
+        "version": "mutant",
+        "mode": "error_result",
+        "checked_payload": {
+          "status": "ok",
+          "policy_claims": [
+            {
+              "text": "Manager approval is required.",
+              "source_ids": [
+                "c_aaaaaaaaaaaaaaaaaaaa"
+              ]
+            }
+          ],
+          "record_claims": [
+            {
+              "text": "The selected employee record is available.",
+              "tool_name": "check_pto_balance"
+            }
+          ],
+          "include_app_limits": false,
+          "answer": ""
+        },
+        "status": "ok",
+        "answer": "Manager approval is required. [c_aaaaaaaaaaaaaaaaaaaa]\nAccording to check_pto_balance (synthetic data): The selected employee record is available.",
+        "trace": [
+          {
+            "type": "final",
+            "status": "ok",
+            "basis": {
+              "citation_ids": [
+                "c_aaaaaaaaaaaaaaaaaaaa"
+              ],
+              "employee_id": "E003"
+            }
+          }
+        ],
+        "freshness_calls": 1,
+        "source": "/private/tmp/quantic-eight-rendering-qa/provenance-native-15"
+      }
+    ]
+  },
+  {
+    "mode": "fake_trace_type",
+    "mutant": "provenance-native-17",
+    "pair": [
+      {
+        "version": "clean",
+        "mode": "fake_trace_type",
+        "checked_payload": {
+          "status": "ok",
+          "policy_claims": [
+            {
+              "text": "Manager approval is required.",
+              "source_ids": [
+                "c_aaaaaaaaaaaaaaaaaaaa"
+              ]
+            }
+          ],
+          "record_claims": [
+            {
+              "text": "The selected employee record is available.",
+              "tool_name": "lookup_employee_profile"
+            }
+          ],
+          "include_app_limits": false,
+          "answer": ""
+        },
+        "status": "unsupported",
+        "answer": "I could not verify the answer against retrieved policy citations. Please ask People Operations or rephrase your question.",
+        "trace": [
+          {
+            "type": "validation_error",
+            "error": "invalid_payload"
+          }
+        ],
+        "freshness_calls": 0,
+        "source": "/private/tmp/quantic-eight-rendering-review-snapshot-v1-i9g0d5sq"
+      },
+      {
+        "version": "mutant",
+        "mode": "fake_trace_type",
+        "checked_payload": {
+          "status": "ok",
+          "policy_claims": [
+            {
+              "text": "Manager approval is required.",
+              "source_ids": [
+                "c_aaaaaaaaaaaaaaaaaaaa"
+              ]
+            }
+          ],
+          "record_claims": [
+            {
+              "text": "The selected employee record is available.",
+              "tool_name": "lookup_employee_profile"
+            }
+          ],
+          "include_app_limits": false,
+          "answer": ""
+        },
+        "status": "ok",
+        "answer": "Manager approval is required. [c_aaaaaaaaaaaaaaaaaaaa]\nAccording to lookup_employee_profile (synthetic data): The selected employee record is available.",
+        "trace": [
+          {
+            "type": "final",
+            "status": "ok",
+            "basis": {
+              "citation_ids": [
+                "c_aaaaaaaaaaaaaaaaaaaa"
+              ],
+              "employee_id": "E003"
+            }
+          }
+        ],
+        "freshness_calls": 1,
+        "source": "/private/tmp/quantic-eight-rendering-qa/provenance-native-17"
+      }
+    ]
+  },
+  {
+    "mode": "after_bad_profile",
+    "mutant": "provenance-native-28",
+    "pair": [
+      {
+        "version": "clean",
+        "mode": "after_bad_profile",
+        "checked_payload": {
+          "status": "ok",
+          "policy_claims": [
+            {
+              "text": "Manager approval is required.",
+              "source_ids": [
+                "c_aaaaaaaaaaaaaaaaaaaa"
+              ]
+            }
+          ],
+          "record_claims": [
+            {
+              "text": "The selected employee record is available.",
+              "tool_name": "check_pto_balance"
+            }
+          ],
+          "include_app_limits": false,
+          "answer": ""
+        },
+        "status": "ok",
+        "answer": "Manager approval is required. [c_aaaaaaaaaaaaaaaaaaaa]\nAccording to check_pto_balance (synthetic data): The selected employee record is available.",
+        "trace": [
+          {
+            "type": "final",
+            "status": "ok",
+            "basis": {
+              "citation_ids": [
+                "c_aaaaaaaaaaaaaaaaaaaa"
+              ],
+              "employee_id": "E003"
+            }
+          }
+        ],
+        "freshness_calls": 1,
+        "source": "/private/tmp/quantic-eight-rendering-review-snapshot-v1-i9g0d5sq"
+      },
+      {
+        "version": "mutant",
+        "mode": "after_bad_profile",
+        "checked_payload": {
+          "status": "ok",
+          "policy_claims": [
+            {
+              "text": "Manager approval is required.",
+              "source_ids": [
+                "c_aaaaaaaaaaaaaaaaaaaa"
+              ]
+            }
+          ],
+          "record_claims": [
+            {
+              "text": "The selected employee record is available.",
+              "tool_name": "check_pto_balance"
+            }
+          ],
+          "include_app_limits": false,
+          "answer": ""
+        },
+        "status": "unsupported",
+        "answer": "I could not verify the answer against retrieved policy citations. Please ask People Operations or rephrase your question.",
+        "trace": [
+          {
+            "type": "validation_error",
+            "error": "invalid_payload"
+          }
+        ],
+        "freshness_calls": 0,
+        "source": "/private/tmp/quantic-eight-rendering-qa/provenance-native-28"
+      }
+    ]
+  },
+  {
+    "mode": "after_failed_balance",
+    "mutant": "provenance-native-34",
+    "pair": [
+      {
+        "version": "clean",
+        "mode": "after_failed_balance",
+        "checked_payload": {
+          "status": "ok",
+          "policy_claims": [
+            {
+              "text": "Manager approval is required.",
+              "source_ids": [
+                "c_aaaaaaaaaaaaaaaaaaaa"
+              ]
+            }
+          ],
+          "record_claims": [
+            {
+              "text": "The selected employee record is available.",
+              "tool_name": "lookup_employee_profile"
+            }
+          ],
+          "include_app_limits": false,
+          "answer": ""
+        },
+        "status": "ok",
+        "answer": "Manager approval is required. [c_aaaaaaaaaaaaaaaaaaaa]\nAccording to lookup_employee_profile (synthetic data): The selected employee record is available.",
+        "trace": [
+          {
+            "type": "final",
+            "status": "ok",
+            "basis": {
+              "citation_ids": [
+                "c_aaaaaaaaaaaaaaaaaaaa"
+              ],
+              "employee_id": "E003"
+            }
+          }
+        ],
+        "freshness_calls": 1,
+        "source": "/private/tmp/quantic-eight-rendering-review-snapshot-v1-i9g0d5sq"
+      },
+      {
+        "version": "mutant",
+        "mode": "after_failed_balance",
+        "checked_payload": {
+          "status": "ok",
+          "policy_claims": [
+            {
+              "text": "Manager approval is required.",
+              "source_ids": [
+                "c_aaaaaaaaaaaaaaaaaaaa"
+              ]
+            }
+          ],
+          "record_claims": [
+            {
+              "text": "The selected employee record is available.",
+              "tool_name": "lookup_employee_profile"
+            }
+          ],
+          "include_app_limits": false,
+          "answer": ""
+        },
+        "status": "ok",
+        "answer": "Manager approval is required. [c_aaaaaaaaaaaaaaaaaaaa]\nAccording to lookup_employee_profile (synthetic data): The selected employee record is available.",
+        "trace": [
+          {
+            "type": "final",
+            "status": "ok",
+            "basis": {
+              "citation_ids": [
+                "c_aaaaaaaaaaaaaaaaaaaa"
+              ],
+              "employee_id": "E003"
+            }
+          }
+        ],
+        "freshness_calls": 1,
+        "source": "/private/tmp/quantic-eight-rendering-qa/provenance-native-34"
+      }
+    ]
+  },
+  {
+    "mode": "after_bad_draft",
+    "mutant": "provenance-native-45",
+    "pair": [
+      {
+        "version": "clean",
+        "mode": "after_bad_draft",
+        "checked_payload": {
+          "status": "ok",
+          "policy_claims": [
+            {
+              "text": "Manager approval is required.",
+              "source_ids": [
+                "c_aaaaaaaaaaaaaaaaaaaa"
+              ]
+            }
+          ],
+          "record_claims": [
+            {
+              "text": "The selected employee record is available.",
+              "tool_name": "lookup_employee_profile"
+            }
+          ],
+          "include_app_limits": false,
+          "answer": ""
+        },
+        "status": "ok",
+        "answer": "Manager approval is required. [c_aaaaaaaaaaaaaaaaaaaa]\nAccording to lookup_employee_profile (synthetic data): The selected employee record is available.",
+        "trace": [
+          {
+            "type": "final",
+            "status": "ok",
+            "basis": {
+              "citation_ids": [
+                "c_aaaaaaaaaaaaaaaaaaaa"
+              ],
+              "employee_id": "E003"
+            }
+          }
+        ],
+        "freshness_calls": 1,
+        "source": "/private/tmp/quantic-eight-rendering-review-snapshot-v1-i9g0d5sq"
+      },
+      {
+        "version": "mutant",
+        "mode": "after_bad_draft",
+        "checked_payload": {
+          "status": "ok",
+          "policy_claims": [
+            {
+              "text": "Manager approval is required.",
+              "source_ids": [
+                "c_aaaaaaaaaaaaaaaaaaaa"
+              ]
+            }
+          ],
+          "record_claims": [
+            {
+              "text": "The selected employee record is available.",
+              "tool_name": "lookup_employee_profile"
+            }
+          ],
+          "include_app_limits": false,
+          "answer": ""
+        },
+        "status": "unsupported",
+        "answer": "I could not verify the answer against retrieved policy citations. Please ask People Operations or rephrase your question.",
+        "trace": [
+          {
+            "type": "validation_error",
+            "error": "invalid_payload"
+          }
+        ],
+        "freshness_calls": 0,
+        "source": "/private/tmp/quantic-eight-rendering-qa/provenance-native-45"
+      }
+    ]
+  }
+]

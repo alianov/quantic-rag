@@ -1,0 +1,104 @@
+--- /private/tmp/quantic-eight-rendering-review-snapshot-v1-i9g0d5sq/tests/test_agent.py	2026-11-11 17:25:15
++++ /private/tmp/quantic-eight-rendering-review-snapshot-v2-i9g0d5sq/tests/test_agent.py	2026-11-11 17:46:31
+@@ -333,10 +333,12 @@
+         overrides = [
+             {"status": []}, {"policy_claims": []}, {"policy_claims": "wrong type"},
+             {"record_claims": {}}, {"include_app_limits": 1}, {"answer": None},
++            {"answer": f"[{CID}]"},
+             {"policy_claims": [{"text": "", "source_ids": [CID]}]},
+             {"policy_claims": [{"text": f"Injected [{CID}]", "source_ids": [CID]}]},
+             {"policy_claims": [{"text": "Rule.", "source_ids": []}]},
+             {"policy_claims": [{"text": "Rule.", "source_ids": CID}]},
++            {"policy_claims": [{"text": "Rule.", "source_ids": {CID: "mapped source"}}]},
+             {"policy_claims": [{"text": "Rule.", "source_ids": [True]}]},
+             {"policy_claims": [{"text": "Rule.", "source_ids": ["not-a-source"]}]},
+             {"record_claims": [dict(valid_record, text=None)]},
+@@ -363,12 +365,20 @@
+                                           "result": {"employee": {"employee_id": "E004"}}}], "E003"),
+             ("lookup_employee_profile", [{"type": "tool_call", "name": "lookup_employee_profile",
+                                           "arguments": {"employee_id": "E003"}, "result": {"employee": None}}], "E003"),
++            ("lookup_employee_profile", [{"type": "tool_call", "name": "lookup_employee_profile",
++                                          "arguments": {"employee_id": "E003"},
++                                          "result": {"employee": {"employee_id": "E004"}}}], "E003"),
+             ("check_pto_balance", [{"type": "tool_call", "name": "check_pto_balance",
+                                     "arguments": {"employee_id": "E003"}, "result": {"error": "calendar_unavailable"}}], "E003"),
++            ("check_pto_balance", [{"type": "tool_call", "name": "check_pto_balance",
++                                    "arguments": {"employee_id": "E003"},
++                                    "result": {"error": "calendar_unavailable", "employee_id": "E003"}}], "E003"),
+             ("check_pto_balance", [{"type": "tool_call", "name": "check_pto_balance",
+                                     "arguments": {"employee_id": "E003"}, "result": {"employee_id": "E004"}}], "E003"),
+             ("draft_hr_email", [{"type": "tool_call", "name": "draft_hr_email", "arguments": {"employee_id": "E003"},
+                                  "result": {"draft_only": True, "sent": True}}], "E003"),
++            ("draft_hr_email", [{"type": "tool_call", "name": "draft_hr_email", "arguments": {"employee_id": "E003"},
++                                 "result": {"draft_only": False, "sent": False}}], "E003"),
+             ("lookup_employee_profile", [{"type": "tool_call", "name": "lookup_employee_profile",
+                                           "arguments": {"employee_id": None}, "result": {"employee": {"employee_id": None}}}], None),
+         ]
+@@ -389,12 +399,67 @@
+                 result = await agent.finish(agent.render_checked(message, [], None), {}, [], None)
+                 self.assertEqual(result["status"], status)
+                 self.assertEqual(result["citations"], [])
++                self.assertEqual(result["trace"][-1]["type"], "final")
++                self.assertEqual(result["trace"][-1]["status"], status)
++                self.assertFalse(any(event.get("type") == "validation_error" for event in result["trace"]))
+                 if status == "clarification":
+                     self.assertEqual(result["answer"], "Which dates?")
+                 else:
+                     self.assertNotIn("Which dates", result["answer"])
+                 current.assert_not_awaited()
+ 
++    async def test_checked_claim_non_substantive_output_rejects_each_mixed_claim_kind(self):
++        mixed = [
++            {"policy_claims": {}},
++            {"policy_claims": [{"text": "Manager approval is required.", "source_ids": [CID]}]},
++            {"record_claims": [{"text": "The selected employee has a profile.", "tool_name": "lookup_employee_profile"}]},
++            {"include_app_limits": True},
++        ]
++        trace = [{"type": "tool_call", "name": "lookup_employee_profile", "arguments": {"employee_id": "E003"},
++                  "result": {"employee": {"employee_id": "E003"}}}]
++        for status in ("clarification", "unsupported"):
++            for extra in mixed:
++                with self.subTest(status=status, extra=extra), patch.object(agent, "sources_current", AsyncMock()) as current:
++                    payload = agent.final_payload(checked_claims([], status=status, answer="Which dates?"))
++                    payload.update(extra)
++                    result = await agent.finish(agent.render_checked(AIMessage(content=json.dumps(payload)), trace, "E003"),
++                                                {CID: SOURCE}, [], "E003")
++                    self.assertEqual(result["status"], "unsupported")
++                    self.assertEqual(result["citations"], [])
++                    self.assertEqual(result["trace"], [{"type": "validation_error", "error": "invalid_payload"}])
++                    current.assert_not_awaited()
++
++    async def test_checked_claim_error_result_does_not_hide_later_successful_records(self):
++        failures = [
++            {"type": "tool_call", "name": "check_pto_balance", "arguments": {"employee_id": "E003"},
++             "result": {"error": "calendar_unavailable", "employee_id": "E003"}},
++            {"type": "tool_call", "name": "lookup_employee_profile", "arguments": {"employee_id": "E003"},
++             "result": {"employee": None}},
++            {"type": "tool_call", "name": "check_pto_balance", "arguments": {"employee_id": "E003"},
++             "result": {"employee_id": "E004"}},
++            {"type": "tool_call", "name": "draft_hr_email", "arguments": {"employee_id": "E003"},
++             "result": {"draft_only": False, "sent": False}},
++        ]
++        later_successes = [
++            {"type": "tool_call", "name": "lookup_employee_profile", "arguments": {"employee_id": "E003"},
++             "result": {"employee": {"employee_id": "E003"}}},
++            {"type": "tool_call", "name": "draft_hr_email", "arguments": {"employee_id": "E003"},
++             "result": {"draft_only": True, "sent": False}},
++        ]
++        checked = checked_claims([{"text": "Manager approval is required.", "source_ids": [CID]}],
++                                 [{"text": "A profile was found.", "tool_name": "lookup_employee_profile"},
++                                  {"text": "An unsent request draft was prepared.", "tool_name": "draft_hr_email"}])
++        for failed in failures:
++            with self.subTest(failed=failed), patch.object(agent, "sources_current", AsyncMock(return_value=True)) as current:
++                trace = [failed, *later_successes]
++                result = await agent.finish(agent.render_checked(checked, trace, "E003"), {CID: SOURCE}, [], "E003")
++                self.assertEqual(result["status"], "ok")
++                self.assertEqual(result["answer"], f"Manager approval is required. [{CID}]\n"
++                                 "According to lookup_employee_profile (synthetic data): A profile was found.\n"
++                                 "According to draft_hr_email (synthetic data): An unsent request draft was prepared.")
++                self.assertEqual([source["id"] for source in result["citations"]], [CID])
++                current.assert_awaited_once_with([CID])
++
+     async def test_checked_claim_failed_balance_cannot_be_attributed_in_answer_integration(self):
+         tools, context = self.fake_tools({"lookup_employee_profile": {"employee": {"employee_id": "E003"}},
+                                           "search_policy_documents": {"sources": [SOURCE]},

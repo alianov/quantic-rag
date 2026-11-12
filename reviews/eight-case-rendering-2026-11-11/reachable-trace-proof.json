@@ -1,0 +1,20 @@
+{
+  "mutant": "provenance-native17",
+  "classification": "equivalent on reachable current answer traces; no deletion proposed",
+  "only_runtime_caller": "quantic/agent.py answer calls render_checked with its new per-request trace; web/evaluation/scripts do not pass prior persisted traces to render_checked",
+  "trace_writers": {
+    "metadata_events": "quota/discovery/final/draft-validation/errors never acquire name/arguments/result",
+    "tool_events": "name/arguments/type assigned by app before tool call; only result field is external; model cannot overwrite the owning event header"
+  },
+  "reachable_partition": [
+    "Selected-employee tool_call: both original OR and mutant AND see type/name predicates false; unchanged remaining guards apply.",
+    "Non-tool metadata: name absent, both predicates true; both versions skip.",
+    "Policy tool_call: original skips by tool name; mutant reaches unchanged employee binding guard. employee_id=None rejects; selected ID requires arguments.employee_id match, but both policy signatures forbid this extra argument. A failed argument-validation call exits answer before rendering."
+  ],
+  "adapter_forwarding": "Installed StructuredTool dict-schema _parse_input returns full dict; _to_args_and_kwargs copies it; MCP adapter request.args=arguments is forwarded unchanged. App uses no interceptors. Extras are not stripped before FastMCP.",
+  "server_validation_probe": "/private/tmp/quantic-eight-rendering-qa/mcp-argument-probe-result.json",
+  "probe_result": "Both signatures reject employee_id with ValidationError before body; body_calls=[]; input schema additionalProperties=false.",
+  "source_read": "/private/tmp/quantic-eight-rendering-qa/adapter-argument-forwarding-source.txt",
+  "historical_and_stored_state": "render_checked is new; no earlier writer calls it. answer initializes trace=[] and never imports previous trace. Web history stores role/content/citations only; evaluation calls answer, not render_checked. Current request errors return before final checker; traces are not queued/replayed through this helper.",
+  "scope_limit": "Equivalent for current runtime callers/schema/adapter inputs, not arbitrary direct Python invocations or memory corruption. Keep the defense; repeat proof if new trace writers, replay entrypoints, MCP input schema or interceptors change."
+}

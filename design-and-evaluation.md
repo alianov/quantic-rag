@@ -5,7 +5,9 @@ The latest full baseline is the [11 November evaluation](evaluation/results/reru
 eight-case runs each passed 6/8, with their distinct failures retained in the
 [first](evaluation/results/targeted-eight-2026-11-11-b3c1418/summary.md) and
 [second](evaluation/results/targeted-eight-2026-11-11-ff2f5ca/summary.md) reports.
-The current evidence-check change requires its own live rerun. November 2
+The [third targeted run](evaluation/results/targeted-eight-2026-11-11-e8bb9ec/summary.md)
+passed 5/8 and exposed checker formatting/provenance failures. The current
+deterministic-rendering change requires its own live rerun. November 2
 measurements below are historical and unchanged.
 
 This is a fictional-company educational HR assistant. It combines policy RAG
@@ -88,14 +90,19 @@ does not add a shorter deadline, and the Docker HTTP probe allows 20 seconds.
 Before publication, an otherwise valid substantive answer gets one final model
 check against the exact question, full retrieved policy text, selected employee's
 actual tool results and the app's read-only/draft-only capabilities. This call
-has no tools or conversation history. It can correct unsupported extra claims and
-paragraph citation formatting. An eligible uncited-paragraph draft also gets
-this check after source identity and freshness validation. Other invalid or stale
-drafts fail closed. The checked answer must pass the same citation-set, paragraph
-and freshness checks; failure never publishes the unchecked draft. The original
-tool counter, reservation and overall deadline apply throughout. This is an AI
-quality check, not a guarantee that every claim is correct; independent live
-evaluation remains necessary.
+has no tools or conversation history. Gemini's
+[native JSON schema](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/control-generated-output) separates
+general policy claims with source IDs from employee claims with a named tool.
+Code attaches citation markers to policy text and names the actual successful
+synthetic tool for each employee statement. A boolean can select a fixed app
+capability note; the model does not write that note or give it a policy citation.
+An eligible uncited-paragraph draft also gets this check after source identity
+and freshness validation. Other invalid or stale drafts fail closed. The rendered
+answer must pass the same citation-set, paragraph and freshness checks; failure
+never publishes the unchecked draft. The original tool counter, reservation and
+overall deadline apply throughout. Schema and rendering control format and
+provenance; the factual check still uses an AI model and requires independent
+live evaluation.
 Tool execution is sequential; a model response containing several tool requests
 still consumes the same shared counter. No planner/critic team or custom graph
 is needed for these two workflows.

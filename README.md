@@ -42,10 +42,14 @@ Q24 safely refused but skipped useful guidance. Those failures remain recorded.
 The [second targeted rerun](evaluation/results/targeted-eight-2026-11-11-ff2f5ca/summary.md)
 on `ff2f5ca` also passed **6/8**. Q15 confused accrual with permission to use PTO;
 Q24 added an unsupported Workday process for balance changes.
-The current follow-up adds one final evidence check before publishing a substantive
-answer, using full retrieved text and actual tool results. It cannot call tools
-and shares the original reservation, tool limit and deadline. Live acceptance
-still requires a fresh eight-case rerun.
+The [third targeted rerun](evaluation/results/targeted-eight-2026-11-11-e8bb9ec/summary.md)
+on `e8bb9ec` passed **5/8**. Its checker lost employee-record attribution in Q11,
+returned an uncited paragraph in Q20 and attached a policy citation to an app
+limitation in Q24. The current follow-up requests separate policy and employee
+claims using Gemini's native JSON schema. Code renders the policy citations,
+named synthetic tool attribution and fixed app-limits note. The single checker
+still shares the original reservation, tool limit and deadline. A fresh eight-case
+rerun must establish live acceptance.
 
 Section reads use retrieved source IDs, generation has one native transient retry,
 and readiness uses aligned deadlines.

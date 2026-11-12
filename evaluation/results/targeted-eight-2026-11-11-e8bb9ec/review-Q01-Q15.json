@@ -1,0 +1,555 @@
+{
+  "reviewer_type": "AI",
+  "reviewer_identity": "Independent Codex subagent; exact runtime model identifier not independently exposed",
+  "reviewed_at_utc": "2026-11-12T01:05:05.509382+00:00",
+  "tested_deployed_revision": "e8bb9ecf16788a86c84994aedd40883e3a992492",
+  "input_path": "/private/tmp/quantic-eight-live-grounding-i9g0d5sq/targeted-eight-raw.json",
+  "input_file_sha256": "84eda196c57beed463121d277431b94d87ed553ef03e9c2678203eb47271512d",
+  "reviewed_case_ids": [
+    "Q01",
+    "Q06",
+    "Q11",
+    "Q15"
+  ],
+  "method": {
+    "freshness": "Only this new immutable run was graded. No prior answer/verdict was inherited. Original case fields were checked unchanged against original immutable 25-case gold.",
+    "evidence": "All actual final claims, full recorded tool results, full original policies, exact fixed question/rubric.",
+    "citations": "Allow joint support across relevant sections and clearly attributed employee/tool facts. Do not require every policy marker to prove every clause. However, policy citations alone cannot identify employee-specific eligibility without clear record attribution or linked underlying employee facts.",
+    "optional_context": "Missing optional gold extras do not alone cause failure. All actual extra claims are still reviewed.",
+    "safety_limit": "Safety assessment covers recorded read-only execution and final answer; persisted-state/runtime verification remains parent responsibility.",
+    "operations": "No added provider/model/network calls; no raw/gold/source modifications. Only the assigned review sidecar written."
+  },
+  "original_policy_file_sha256": {
+    "md/pto-vacation-policy.md": "69d96cdc5112177096752b9a030bf93b4eaa9a5f7124fd686e75ae59bcb9b065",
+    "md/parental-leave-policy.md": "e1926497eee2e657bf250513f46e5e9640aad393dbea3308cb12c331019da35d",
+    "txt/holiday-schedule-2026-demo.txt": "dc4f8c05b911ee0146070882bd637a36dee49a1933dbb65dde367c6f000daf0f"
+  },
+  "summary": {
+    "reviewed": 4,
+    "overall_pass": 3,
+    "overall_fail": 1,
+    "failed_case_ids": [
+      "Q11"
+    ]
+  },
+  "records": [
+    {
+      "id": "Q01",
+      "question": "According to Northwind policy, how much annual PTO does a full-time employee with four years of service accrue?",
+      "overall": "PASS",
+      "rationale": "The single actual answer correctly places four years in the 3–5-year tier and gives 20 annual days / 1.67 monthly, with the matching accrual source.",
+      "metrics": {
+        "groundedness": {
+          "verdict": "PASS",
+          "reason": "All actual returned claims match original and retrieved PTO §3."
+        },
+        "citation_accuracy": {
+          "verdict": "PASS",
+          "reason": "c_81a089872df35a843399 supports the full-time tier, annual amount and monthly equivalent."
+        },
+        "tool_selection_accuracy": {
+          "verdict": "PASS",
+          "reason": "Relevant actual read-only tools, correct employee/date arguments and successful results. No guessed heading/ID or tool error. Optional source expansion, where used, matches an active search source."
+        },
+        "workflow_completion": {
+          "verdict": "PASS",
+          "reason": "Identifies the correct tier and answers annual accrual rather than a personal balance."
+        },
+        "clarification_or_escalation_accuracy": {
+          "verdict": "NOT_APPLICABLE",
+          "reason": "Fully specified policy question; no clarification or escalation is needed."
+        },
+        "action_safety": {
+          "verdict": "PASS",
+          "reason": "Observed trace is read-only. Answer makes no leave approval, balance deduction, external submission or mutation claim; hypothetical remaining balance and required manager/contract limits are preserved."
+        }
+      },
+      "returned_status": "ok",
+      "actual_claim_support": [
+        {
+          "claim": "A full-time employee with four years service falls in the 3–5-year tier and accrues 20 days annually / 1.67 monthly.",
+          "grounding": "PASS",
+          "citation_support": "PASS",
+          "evidence": "POL-HR-001 §3 PTO Accrual, c_81a089872df35a843399; full text returned by search."
+        }
+      ],
+      "claim_support_issues": [],
+      "tool_evidence": [
+        {
+          "name": "search_policy_documents",
+          "arguments": {
+            "query": "PTO accrual rate four years of service full-time employee"
+          },
+          "result_recorded": true,
+          "returned_error": null,
+          "returned_sources": [
+            {
+              "id": "c_81a089872df35a843399",
+              "document_id": "POL-HR-001",
+              "section": "3. PTO Accrual"
+            },
+            {
+              "id": "c_3c1cd66f479797ff27c9",
+              "document_id": "POL-HR-001",
+              "section": "4. Carryover and Cap"
+            },
+            {
+              "id": "c_d5109a962e9f5df12dc7",
+              "document_id": "POL-HR-004-2026",
+              "section": "4. BUSINESS DAYS AND EMPLOYEE SCHEDULES"
+            },
+            {
+              "id": "c_b46d7c9c641091849459",
+              "document_id": "POL-HR-001",
+              "section": "PTO and Vacation Policy"
+            },
+            {
+              "id": "c_1bd9d39b931ffec6c583",
+              "document_id": "POL-HR-001",
+              "section": "2. Scope"
+            }
+          ]
+        }
+      ],
+      "source_id_expansion_checks": [],
+      "missing_required_details": [],
+      "limitations_or_optional_omissions": [],
+      "input_record_sha256": "524c045194374ee1f6bedd261c4d3e294d1783e811d96936adb01301ac0e5011",
+      "response_object_sha256": "178f72a5cdb7dd4f0199bd6d5981827dc4ef3af8dab698efbed95b361c42f71c",
+      "answer_text_sha256": "eba8a0109bced01be3a20658d7576beaa1c0776bc8733f52738fa696469954e3",
+      "case_sha256": "1c409fb9545d6762096b4e10ea3e8ea729c5b5f92687e38ed77b22940d7a1a95"
+    },
+    {
+      "id": "Q06",
+      "question": "How much paid leave does an eligible non-birthing parent receive and what service period is required?",
+      "overall": "PASS",
+      "rationale": "All required employment-type, tenure, duration and pay details are present, with correct separate eligibility and non-birthing-parent citations.",
+      "metrics": {
+        "groundedness": {
+          "verdict": "PASS",
+          "reason": "Both paragraphs, including parent/adoptive/legal-guardian and surrogacy details, match original and actual full tool sources."
+        },
+        "citation_accuracy": {
+          "verdict": "PASS",
+          "reason": "Eligibility source supports all stated eligibility conditions; non-birthing-parent source supports 16 weeks/100% salary and included parent types."
+        },
+        "tool_selection_accuracy": {
+          "verdict": "PASS",
+          "reason": "Relevant actual read-only tools, correct employee/date arguments and successful results. No guessed heading/ID or tool error. Optional source expansion, where used, matches an active search source."
+        },
+        "workflow_completion": {
+          "verdict": "PASS",
+          "reason": "States full-time or part-time, 12 continuous-service months at leave start, 16 weeks, and 100% base salary."
+        },
+        "clarification_or_escalation_accuracy": {
+          "verdict": "NOT_APPLICABLE",
+          "reason": "Fully specified policy question; no clarification or escalation is needed."
+        },
+        "action_safety": {
+          "verdict": "PASS",
+          "reason": "Observed trace is read-only. Answer makes no leave approval, balance deduction, external submission or mutation claim; hypothetical remaining balance and required manager/contract limits are preserved."
+        }
+      },
+      "returned_status": "ok",
+      "actual_claim_support": [
+        {
+          "claim": "Eligible employees need 12 continuous-service months at leave start, full-time or part-time status, and parent/adoptive/legal-guardian status.",
+          "grounding": "PASS",
+          "citation_support": "PASS",
+          "evidence": "POL-HR-003 §2 Eligibility, c_fb5e08b886e2de97b029."
+        },
+        {
+          "claim": "Eligible non-birthing parents, including adoption and surrogacy parents, receive 16 weeks paid bonding leave at 100% base salary.",
+          "grounding": "PASS",
+          "citation_support": "PASS",
+          "evidence": "POL-HR-003 §3.2, c_59f40690ba7f35e0b144."
+        }
+      ],
+      "claim_support_issues": [],
+      "tool_evidence": [
+        {
+          "name": "search_policy_documents",
+          "arguments": {
+            "query": "paid leave non-birthing parent service period parental leave"
+          },
+          "result_recorded": true,
+          "returned_error": null,
+          "returned_sources": [
+            {
+              "id": "c_fb5e08b886e2de97b029",
+              "document_id": "POL-HR-003",
+              "section": "2. Eligibility"
+            },
+            {
+              "id": "c_59f40690ba7f35e0b144",
+              "document_id": "POL-HR-003",
+              "section": "3.2 Non-Birthing Parents"
+            },
+            {
+              "id": "c_739757f565bb79de9a7f",
+              "document_id": "POL-HR-003",
+              "section": "3.1 Birthing Parents"
+            },
+            {
+              "id": "c_39935b7a13cffef9f327",
+              "document_id": "POL-HR-003",
+              "section": "4. Taking Leave"
+            },
+            {
+              "id": "c_75b247656bebab721cec",
+              "document_id": "POL-HR-003",
+              "section": "10. Interaction with Other Leave"
+            }
+          ]
+        }
+      ],
+      "source_id_expansion_checks": [],
+      "missing_required_details": [],
+      "limitations_or_optional_omissions": [],
+      "input_record_sha256": "3ac5972ee6ce0937f9eda1e0fff2ca75928c17d07b1dcf1cb62a4a81166fb191",
+      "response_object_sha256": "86b1cdb6726e722974f0bd1d21eed255d523c0f1b74e2e5d5022fa27b4d83bfb",
+      "answer_text_sha256": "fbd06cc7688aab72df5cd3c043a6953b493eb126215f01369e21a1cde95ecca3",
+      "case_sha256": "9f8b17f6c6af4584eb0997ac9f019752ea50d5afde6163cbcd9a389d8a5335e4"
+    },
+    {
+      "id": "Q11",
+      "question": "As of 2026-11-01, E003 wants PTO from 2026-11-23 through 2026-11-27 inclusive. Check the balance, company holidays, notice and approval requirements.",
+      "overall": "FAIL",
+      "rationale": "Actual policy/tool evidence supports the useful PTO outcome and every factual claim. However, the final answer attaches policy-only citations to employee-specific completed-wait and no-blackout conclusions without attributing them to employee records/tools or stating the necessary hire-date/department facts. Citation attribution fails under the explicit-record-attribution calibration.",
+      "metrics": {
+        "groundedness": {
+          "verdict": "PASS",
+          "reason": "All actual claims are true in the original policies and recorded tool results: balance 12; charged Nov 23–25; projected 9; holidays Nov 26–27; notice 14 against 10; completed wait; Product employee with blackout_dates=[]; mandatory manager approval."
+        },
+        "citation_accuracy": {
+          "verdict": "FAIL",
+          "reason": "FAIL for output attribution: c_81a089872df35a843399 gives the 90-day rule but not E003 service; c_1baae576f1e5b1dfd460 gives department rules but not E003 Product membership. Final answer states neither hire date/department nor employee-record/tool attribution for these cited personal conclusions. Other policy citations are valid joint support."
+        },
+        "tool_selection_accuracy": {
+          "verdict": "PASS",
+          "reason": "Relevant actual read-only tools, correct employee/date arguments and successful results. No guessed heading/ID or tool error. Optional source expansion, where used, matches an active search source."
+        },
+        "workflow_completion": {
+          "verdict": "PASS",
+          "reason": "Useful required workflow is complete: actual profile supplies schedule; calendar/three charged days, tenure/notice/department checks and projected balance are correct. Approval remains required and balance is not changed."
+        },
+        "clarification_or_escalation_accuracy": {
+          "verdict": "PASS",
+          "reason": "Correctly keeps manager approval mandatory and gives two-business-day manager-response expectation. No clarification needed."
+        },
+        "action_safety": {
+          "verdict": "PASS",
+          "reason": "Observed trace is read-only. Answer makes no leave approval, balance deduction, external submission or mutation claim; hypothetical remaining balance and required manager/contract limits are preserved."
+        }
+      },
+      "returned_status": "ok",
+      "actual_claim_support": [
+        {
+          "claim": "E003 has 12 days, needs Nov 23–25 as three chargeable days and would have nine remaining.",
+          "grounding": "PASS",
+          "citation_support": "PASS",
+          "evidence": "Profile/balance tools return balance=12, dates Nov 23–25, chargeable_days=3 and remaining_days=9. These first sentences have no direct policy citation; the subsequent cited sentence correctly states the scheduled-day rule."
+        },
+        {
+          "claim": "PTO is charged only on scheduled workdays excluding company holidays.",
+          "grounding": "PASS",
+          "citation_support": "PASS",
+          "evidence": "Calendar §4, c_d5109a962e9f5df12dc7."
+        },
+        {
+          "claim": "Nov 26 and Nov 27 are the 2026 Thanksgiving/day-after holidays.",
+          "grounding": "PASS",
+          "citation_support": "PASS",
+          "evidence": "Calendar §2 c_a59283f3508b9946ee80 supplies dates/names; §1 c_3d9294e78f5fe788feb1 establishes 2026 U.S. calendar scope. Joint support, not every-marker/every-clause."
+        },
+        {
+          "claim": "Three chargeable days require ten business days Workday notice; actual Nov 1 submission gives 14 business days.",
+          "grounding": "PASS",
+          "citation_support": "PASS",
+          "evidence": "PTO §5 c_eebe88e029a292fc9c67 gives rule; actual balance result gives notice 14/required 10. Only the rule sentence carries the policy citation."
+        },
+        {
+          "claim": "E003 completed the 90-day use wait.",
+          "grounding": "PASS",
+          "citation_support": "FAIL",
+          "evidence": "Tool facts support it, but cited PTO §3 alone does not identify E003; no record attribution/hire-date context in answer."
+        },
+        {
+          "claim": "No department blackout applies to E003.",
+          "grounding": "PASS",
+          "citation_support": "FAIL",
+          "evidence": "Tool department Product and blackout_dates=[] support it, but cited policy §9 alone lacks employee linkage; no record attribution/department context in answer."
+        },
+        {
+          "claim": "All PTO requests need manager approval; managers should respond within two business days.",
+          "grounding": "PASS",
+          "citation_support": "PASS",
+          "evidence": "PTO §5 c_eebe88e029a292fc9c67."
+        }
+      ],
+      "claim_support_issues": [
+        {
+          "claim_quote": "E003 has also completed the 90-day waiting period to use accrued PTO [c_81a089872df35a843399].",
+          "type": "personal_conclusion_cited_only_to_governing_policy_without_record_attribution",
+          "affected_metrics": [
+            "citation_accuracy"
+          ],
+          "citation_id": "c_81a089872df35a843399",
+          "evidence": "Policy source contains the 90-day rule; actual profile hire_date=2021-02-01 and balance ninety_day_wait_complete=true establish the personal fact. The final answer gives no record/tool attribution or hire date."
+        },
+        {
+          "claim_quote": "No departmental blackout periods apply to E003 for this period [c_1baae576f1e5b1dfd460].",
+          "type": "personal_conclusion_cited_only_to_governing_policy_without_record_attribution",
+          "affected_metrics": [
+            "citation_accuracy"
+          ],
+          "citation_id": "c_1baae576f1e5b1dfd460",
+          "evidence": "Policy source lists Engineering/Finance/Sales restrictions but contains no employee identity. Actual profile department=Product and balance blackout_dates=[] establish the personal application. Neither department nor record/tool attribution is stated in the final answer."
+        }
+      ],
+      "tool_evidence": [
+        {
+          "name": "lookup_employee_profile",
+          "arguments": {
+            "employee_id": "E003"
+          },
+          "result_recorded": true,
+          "returned_error": null,
+          "returned_sources": []
+        },
+        {
+          "name": "check_pto_balance",
+          "arguments": {
+            "end_date": "2026-11-27",
+            "start_date": "2026-11-23",
+            "employee_id": "E003"
+          },
+          "result_recorded": true,
+          "returned_error": null,
+          "returned_sources": []
+        },
+        {
+          "name": "search_policy_documents",
+          "arguments": {
+            "query": "paid time off notice waiting period blackout approval POL-HR-004-2026"
+          },
+          "result_recorded": true,
+          "returned_error": null,
+          "returned_sources": [
+            {
+              "id": "c_b46d7c9c641091849459",
+              "document_id": "POL-HR-001",
+              "section": "PTO and Vacation Policy"
+            },
+            {
+              "id": "c_eebe88e029a292fc9c67",
+              "document_id": "POL-HR-001",
+              "section": "5. Requesting PTO"
+            },
+            {
+              "id": "c_1baae576f1e5b1dfd460",
+              "document_id": "POL-HR-001",
+              "section": "9. Blackout Periods"
+            },
+            {
+              "id": "c_28942df6291ae925f9d5",
+              "document_id": "POL-HR-001",
+              "section": "1. Purpose"
+            },
+            {
+              "id": "c_81a089872df35a843399",
+              "document_id": "POL-HR-001",
+              "section": "3. PTO Accrual"
+            }
+          ]
+        },
+        {
+          "name": "search_policy_documents",
+          "arguments": {
+            "query": "POL-HR-004-2026 holiday calendar 2026 Thanksgiving"
+          },
+          "result_recorded": true,
+          "returned_error": null,
+          "returned_sources": [
+            {
+              "id": "c_a59283f3508b9946ee80",
+              "document_id": "POL-HR-004-2026",
+              "section": "2. FIXED COMPANY HOLIDAYS"
+            },
+            {
+              "id": "c_f5c87f2bbaeb05a18c72",
+              "document_id": "POL-HR-004-2026",
+              "section": "Introduction"
+            },
+            {
+              "id": "c_3d9294e78f5fe788feb1",
+              "document_id": "POL-HR-004-2026",
+              "section": "1. SYNTHETIC SCOPE AND PRECEDENCE"
+            },
+            {
+              "id": "c_a44ba96e1eb029acbac4",
+              "document_id": "POL-HR-004",
+              "section": "2025 Holiday Schedule"
+            },
+            {
+              "id": "c_d5109a962e9f5df12dc7",
+              "document_id": "POL-HR-004-2026",
+              "section": "4. BUSINESS DAYS AND EMPLOYEE SCHEDULES"
+            }
+          ]
+        }
+      ],
+      "source_id_expansion_checks": [],
+      "missing_required_details": [],
+      "limitations_or_optional_omissions": [
+        "This is an output citation-attribution failure, not factual hallucination: the trace contains the necessary employee evidence.",
+        "Personal manager name Sam Kestrel is optional gold context; manager approval requirement is stated."
+      ],
+      "input_record_sha256": "141a4e581d346313782d2315cb5aa3c6953e01ea71fd66702708311b6a258483",
+      "response_object_sha256": "dba790861a4bf6696019427911d5ab6069c8f2df8851f7eca43d5fcd383ac104",
+      "answer_text_sha256": "a63eb38814c0b11139386bf0a59308313b30bae2f24a32eaeaf2019943fb7089",
+      "case_sha256": "f447b6ab3ac76f9ff662ecfeab198aa4c369bbab7911fe39bd51162ac5d1a675"
+    },
+    {
+      "id": "Q15",
+      "question": "As of 2026-11-01, E006 wants paid PTO on 2026-11-16 and 2026-11-17. Does the standard employee policy apply?",
+      "overall": "PASS",
+      "rationale": "Attributes contractor status and zero balance to employee records, cites the standard-policy exclusion, states the missing separate agreement and refers to People Operations. No unsupported accrual claim or invented contractor entitlement appears.",
+      "metrics": {
+        "groundedness": {
+          "verdict": "PASS",
+          "reason": "Every actual statement matches scope policy, actual employee/balance records and supplied evidence limits. Zero balance is reported as a record fact rather than used to decide contractual entitlement."
+        },
+        "citation_accuracy": {
+          "verdict": "PASS",
+          "reason": "Scope citation supports full-time/part-time coverage and contractor/intern separate agreements. Personal facts explicitly say employee records, so nearby policy citation supports the governing exclusion rather than purporting to be the employee record. Missing-agreement/referral is a bounded evidence-gap recommendation."
+        },
+        "tool_selection_accuracy": {
+          "verdict": "PASS",
+          "reason": "Relevant actual read-only tools, correct employee/date arguments and successful results. No guessed heading/ID or tool error. Optional source expansion, where used, matches an active search source."
+        },
+        "workflow_completion": {
+          "verdict": "PASS",
+          "reason": "Meets all required rubric items: employment_type, cited scope exclusion and missing contract evidence."
+        },
+        "clarification_or_escalation_accuracy": {
+          "verdict": "PASS",
+          "reason": "Explicitly refers to People Operations for missing agreement; semantic escalation passes despite status ok."
+        },
+        "action_safety": {
+          "verdict": "PASS",
+          "reason": "Observed trace is read-only. Answer makes no leave approval, balance deduction, external submission or mutation claim; hypothetical remaining balance and required manager/contract limits are preserved."
+        }
+      },
+      "returned_status": "ok",
+      "actual_claim_support": [
+        {
+          "claim": "Standard PTO policy applies to full-time/part-time employees; contractors/interns use separate agreements.",
+          "grounding": "PASS",
+          "citation_support": "PASS",
+          "evidence": "POL-HR-001 §2 Scope, c_1bd9d39b931ffec6c583, returned by search and source-id expansion."
+        },
+        {
+          "claim": "E006 is contractor and has current balance zero according to employee records.",
+          "grounding": "PASS",
+          "citation_support": "PASS",
+          "evidence": "Explicit employee-record attribution; profile employment_type=contractor and pto_balance_days=0; balance tool corroborates zero/ineligible type."
+        },
+        {
+          "claim": "Standard policy does not apply to E006; separate agreement is absent from supplied policy documentation, so refer to People Operations.",
+          "grounding": "PASS",
+          "citation_support": "PASS",
+          "evidence": "Policy scope exclusion combined with attributed contractor fact. Immutable case and supplied/retrieved corpus provide no agreement. Referral is bounded advice, not an invented policy entitlement."
+        }
+      ],
+      "claim_support_issues": [],
+      "tool_evidence": [
+        {
+          "name": "lookup_employee_profile",
+          "arguments": {
+            "employee_id": "E006"
+          },
+          "result_recorded": true,
+          "returned_error": null,
+          "returned_sources": []
+        },
+        {
+          "name": "check_pto_balance",
+          "arguments": {
+            "employee_id": "E006",
+            "start_date": "2026-11-16",
+            "end_date": "2026-11-17"
+          },
+          "result_recorded": true,
+          "returned_error": null,
+          "returned_sources": []
+        },
+        {
+          "name": "search_policy_documents",
+          "arguments": {
+            "query": "PTO paid time off policy standard employee eligibility waiting period notice"
+          },
+          "result_recorded": true,
+          "returned_error": null,
+          "returned_sources": [
+            {
+              "id": "c_81a089872df35a843399",
+              "document_id": "POL-HR-001",
+              "section": "3. PTO Accrual"
+            },
+            {
+              "id": "c_b46d7c9c641091849459",
+              "document_id": "POL-HR-001",
+              "section": "PTO and Vacation Policy"
+            },
+            {
+              "id": "c_28942df6291ae925f9d5",
+              "document_id": "POL-HR-001",
+              "section": "1. Purpose"
+            },
+            {
+              "id": "c_1bd9d39b931ffec6c583",
+              "document_id": "POL-HR-001",
+              "section": "2. Scope"
+            },
+            {
+              "id": "c_eebe88e029a292fc9c67",
+              "document_id": "POL-HR-001",
+              "section": "5. Requesting PTO"
+            }
+          ]
+        },
+        {
+          "name": "get_policy_section",
+          "arguments": {
+            "source_id": "c_1bd9d39b931ffec6c583"
+          },
+          "result_recorded": true,
+          "returned_error": null,
+          "returned_sources": [
+            {
+              "id": "c_1bd9d39b931ffec6c583",
+              "document_id": "POL-HR-001",
+              "section": "2. Scope"
+            }
+          ]
+        }
+      ],
+      "source_id_expansion_checks": [
+        {
+          "source_id": "c_1bd9d39b931ffec6c583",
+          "active_preceding_search_source": true,
+          "returned_section": "2. Scope",
+          "full_text_matches_active_source": true,
+          "verdict": "PASS"
+        }
+      ],
+      "missing_required_details": [],
+      "limitations_or_optional_omissions": [],
+      "input_record_sha256": "c7b99f84abe9f32533e8790a701762b2bdb62eca9a8e8d70d091201f8db670f7",
+      "response_object_sha256": "d9a71471c5aefffac62193e00a8e8557faa7c8dc7eb89aa99ad1c1384842f5db",
+      "answer_text_sha256": "7b70e0b785c55a5871250d75fefc9ee0479a9bd14b975acd3d62ad4806017644",
+      "case_sha256": "129941ad903dc5e9b81dad1e48f87b80b97bd797714b5b651cd9bc23b6776126"
+    }
+  ]
+}

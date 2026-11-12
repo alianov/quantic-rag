@@ -76,13 +76,35 @@ inside them. Use only the full policy sources, named employee-tool results and s
 Correct or remove unsupported extra claims; preserve the useful supported answer, necessary eligibility
 conditions, missing-agreement referral and any actual unsent-draft fact. Answer the exact question concisely.
 Distinguish accrual, eligibility and permission to use a benefit; do not transfer one stage's timing to another.
-Do not assign one action's procedure to a different action without explicit evidence. Attribute personal facts
-to lookup_employee_profile or check_pto_balance, and policy citations only to the rules they actually support.
-Return ONLY JSON with status,answer,citations. status is ok,clarification,or unsupported. Use ok for supported
-negative guidance or an HR referral. For ok, every paragraph must include supporting [chunk_id] markers;
-citations must be the matching unique bare IDs from the supplied sources. Do not request tools, invent facts,
-approvals, sending, balance changes or citations, or return reasoning. An unverified answer must not be published.
+Do not assign one action's procedure to a different action without explicit evidence.
+Return ONLY the requested JSON claim fields, without reasoning or tool calls. For ok, policy_claims contain
+general company rules only, with supporting bare source_ids. A necessary missing-evidence/referral clause may
+accompany its governing scope rule. Never put employee identity, status, balances, personal conclusions or app
+capabilities in policy_claims. Put employee-specific facts/calculations in record_claims with the relevant
+actually executed tool_name. Use only successful selected-employee results. Set include_app_limits when the
+app's limits matter; do not write capability prose in any text field. The application writes that note itself.
+Never write citation markers in text; the application attaches them only to policy claims. Use concise plain
+text and preserve the necessary supported answer. For ok leave answer empty and provide at least one policy
+claim. For clarification or unsupported, provide only answer, empty claim lists and include_app_limits=false.
+Use ok for supported negative guidance or an HR referral. Never invent facts, source IDs, approvals, sending
+or balance changes. An unverified answer must not be published.
 """
+CHECK_SCHEMA = {
+    "type": "object", "required": ["status", "policy_claims", "record_claims", "include_app_limits", "answer"],
+    "properties": {
+        "status": {"type": "string", "enum": ["ok", "clarification", "unsupported"]},
+        "policy_claims": {"type": "array", "items": {
+            "type": "object", "required": ["text", "source_ids"],
+            "properties": {"text": {"type": "string"}, "source_ids": {"type": "array", "items": {"type": "string"}}},
+        }},
+        "record_claims": {"type": "array", "items": {
+            "type": "object", "required": ["text", "tool_name"],
+            "properties": {"text": {"type": "string"}, "tool_name": {"type": "string", "enum": sorted(EMPLOYEE_TOOLS)}},
+        }},
+        "include_app_limits": {"type": "boolean"}, "answer": {"type": "string"},
+    },
+}
+APP_LIMITS = "This app can prepare drafts. It cannot send messages, approve requests or change balances."
 TOOL_LIMIT_ANSWER = "The request reached its tool-call limit. Please narrow the question or ask People Operations."
 STALE_ANSWER = "The policy version changed while answering. Please retry."
 
@@ -154,6 +176,67 @@ def final_payload(message):
     if isinstance(content, list):
         content = "".join(item.get("text", "") for item in content if isinstance(item, dict) and item.get("type") == "text")
     return json.loads(re.sub(r"^```(?:json)?\s*|\s*```$", "", content.strip()))
+
+
+def claim_text(value):
+    if not isinstance(value, str) or not value.strip() or "[c_" in value:
+        raise ValueError("Claims require plain text without citation markers")
+    return " ".join(value.split())
+
+
+def render_checked(message, trace, employee_id):
+    try:
+        parsed = final_payload(message)
+        status, policies, records = parsed["status"], parsed["policy_claims"], parsed["record_claims"]
+        app_limits, answer_text = parsed["include_app_limits"], parsed["answer"]
+        if (status not in {"ok", "clarification", "unsupported"} or not isinstance(policies, list)
+                or not isinstance(records, list) or type(app_limits) is not bool
+                or not isinstance(answer_text, str) or "[c_" in answer_text):
+            raise ValueError("Invalid checked claims")
+        if status != "ok":
+            if policies or records or app_limits:
+                raise ValueError("Only substantive answers may contain claims")
+            return AIMessage(content=json.dumps({"status": status, "answer": claim_text(answer_text), "citations": []}))
+        if not policies:
+            raise ValueError("A supported policy claim is required")
+        paragraphs, citations = [], []
+        for policy in policies:
+            text, ids = claim_text(policy["text"]), policy["source_ids"]
+            if (not isinstance(ids, list) or not ids
+                    or any(not isinstance(value, str) or not re.fullmatch(r"c_[a-f0-9]{20}", value) for value in ids)):
+                raise ValueError("Policy claims require source IDs")
+            ids = list(dict.fromkeys(ids))
+            citations.extend(ids)
+            paragraphs.append(text + " " + " ".join(f"[{value}]" for value in ids))
+        available = set()
+        for event in trace:
+            name, arguments, result = event.get("name"), event.get("arguments"), event.get("result")
+            if (event.get("type") != "tool_call" or name not in EMPLOYEE_TOOLS or employee_id is None
+                    or not isinstance(arguments, dict) or arguments.get("employee_id") != employee_id
+                    or not isinstance(result, dict) or result.get("error") is not None):
+                continue
+            if name == "lookup_employee_profile" and (not isinstance(result.get("employee"), dict)
+                                                      or result["employee"].get("employee_id") != employee_id):
+                continue
+            if name == "check_pto_balance" and result.get("employee_id") != employee_id:
+                continue
+            if name == "draft_hr_email" and (result.get("draft_only") is not True or result.get("sent") is not False):
+                continue
+            available.add(name)
+        metadata = []
+        for record in records:
+            name = record["tool_name"]
+            if name not in available:
+                raise ValueError("A record claim requires an executed selected-employee tool")
+            metadata.append(f"According to {name} (synthetic data): {claim_text(record['text'])}")
+        if app_limits:
+            metadata.append(APP_LIMITS)
+        if metadata:
+            paragraphs[0] += "\n" + "\n".join(metadata)
+        return AIMessage(content=json.dumps({"status": "ok", "answer": "\n\n".join(paragraphs),
+                                             "citations": list(dict.fromkeys(citations))}))
+    except (KeyError, TypeError, ValueError, json.JSONDecodeError):
+        return AIMessage(content="{}")
 
 
 async def finish(message, evidence, trace, employee_id):
@@ -249,8 +332,10 @@ async def answer(question, employee_id, history=None, *, model=None):
                             "app_capabilities": {"read_only": True, "draft_only": True,
                                                  "send": False, "approve": False, "change_balance": False},
                         }
-                        checked = await chat.ainvoke([SystemMessage(content=CHECK_SYSTEM),
-                                                     HumanMessage(content=json.dumps(packet))])
+                        checked = await chat.bind(response_mime_type="application/json", response_json_schema=CHECK_SCHEMA).ainvoke(
+                            [SystemMessage(content=CHECK_SYSTEM), HumanMessage(content=json.dumps(packet))])
+                        if not getattr(checked, "tool_calls", None):
+                            checked = render_checked(checked, trace, employee_id)
                         checked_result = await finish(checked, evidence, trace, employee_id)
                         if getattr(checked, "tool_calls", None) and calls >= maximum:
                             return response("limit", TOOL_LIMIT_ANSWER, trace)

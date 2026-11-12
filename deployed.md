@@ -3,11 +3,11 @@
 **Infrastructure is deployed; answer quality remains limited.** The latest full
 [25-case baseline](evaluation/results/rerun-2026-11-11-095a516/summary.md) ran on
 `095a516` on 11 November and passed 17/25 cases in a separate AI review, with
-21/25 useful completions. The two later targeted eight-case runs each passed
-6/8; their raw results and distinct remaining errors are retained in
-`evaluation/results/targeted-eight-2026-11-11-*`. The current final evidence-check
-change requires another targeted rerun before live acceptance. Older trial
-records below remain historical evidence.
+21/25 useful completions. The later targeted eight-case runs passed 6/8, 6/8 and
+5/8; raw results and each distinct remaining error are retained in
+`evaluation/results/targeted-eight-2026-11-11-*`. The current deterministic
+citation/provenance rendering requires another targeted rerun before live
+acceptance. Older trial records below remain historical evidence.
 
 App: https://rag-quantic.druim.io/ · Health: https://rag-quantic.druim.io/health
 

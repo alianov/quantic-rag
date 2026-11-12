@@ -1,0 +1,12 @@
+--- quantic/agent.py
++++ quantic/agent.py
+@@ -189,7 +189,7 @@
+         parsed = final_payload(message)
+         status, policies, records = parsed["status"], parsed["policy_claims"], parsed["record_claims"]
+         app_limits, answer_text = parsed["include_app_limits"], parsed["answer"]
+-        if (status not in {"ok", "clarification", "unsupported"} or not isinstance(policies, list)
++        if (status not in {"ok", "clarification", "XXunsupportedXX"} or not isinstance(policies, list)
+                 or not isinstance(records, list) or type(app_limits) is not bool
+                 or not isinstance(answer_text, str) or "[c_" in answer_text):
+             raise ValueError("Invalid checked claims")
+

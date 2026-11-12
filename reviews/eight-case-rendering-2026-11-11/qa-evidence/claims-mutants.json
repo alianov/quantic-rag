@@ -1,0 +1,546 @@
+[
+  {
+    "id": 1,
+    "file": "quantic/agent.py",
+    "line": 182,
+    "code": "    if not isinstance(value, str) or not value.strip() or \"[c_\" in value:",
+    "status": "ok_killed",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -179,7 +179,7 @@\n \n \n def claim_text(value):\n-    if not isinstance(value, str) or not value.strip() or \"[c_\" in value:\n+    if  isinstance(value, str) or not value.strip() or \"[c_\" in value:\n         raise ValueError(\"Claims require plain text without citation markers\")\n     return \" \".join(value.split())\n \n\n"
+  },
+  {
+    "id": 2,
+    "file": "quantic/agent.py",
+    "line": 182,
+    "code": "    if not isinstance(value, str) or not value.strip() or \"[c_\" in value:",
+    "status": "ok_killed",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -179,7 +179,7 @@\n \n \n def claim_text(value):\n-    if not isinstance(value, str) or not value.strip() or \"[c_\" in value:\n+    if not isinstance(value, str) or  value.strip() or \"[c_\" in value:\n         raise ValueError(\"Claims require plain text without citation markers\")\n     return \" \".join(value.split())\n \n\n"
+  },
+  {
+    "id": 3,
+    "file": "quantic/agent.py",
+    "line": 182,
+    "code": "    if not isinstance(value, str) or not value.strip() or \"[c_\" in value:",
+    "status": "ok_killed",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -179,7 +179,7 @@\n \n \n def claim_text(value):\n-    if not isinstance(value, str) or not value.strip() or \"[c_\" in value:\n+    if not isinstance(value, str) or not value.strip() or \"XX[c_XX\" in value:\n         raise ValueError(\"Claims require plain text without citation markers\")\n     return \" \".join(value.split())\n \n\n"
+  },
+  {
+    "id": 4,
+    "file": "quantic/agent.py",
+    "line": 182,
+    "code": "    if not isinstance(value, str) or not value.strip() or \"[c_\" in value:",
+    "status": "ok_killed",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -179,7 +179,7 @@\n \n \n def claim_text(value):\n-    if not isinstance(value, str) or not value.strip() or \"[c_\" in value:\n+    if not isinstance(value, str) or not value.strip() or \"[c_\" not in value:\n         raise ValueError(\"Claims require plain text without citation markers\")\n     return \" \".join(value.split())\n \n\n"
+  },
+  {
+    "id": 5,
+    "file": "quantic/agent.py",
+    "line": 182,
+    "code": "    if not isinstance(value, str) or not value.strip() or \"[c_\" in value:",
+    "status": "ok_killed",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -179,7 +179,7 @@\n \n \n def claim_text(value):\n-    if not isinstance(value, str) or not value.strip() or \"[c_\" in value:\n+    if not isinstance(value, str) and not value.strip() or \"[c_\" in value:\n         raise ValueError(\"Claims require plain text without citation markers\")\n     return \" \".join(value.split())\n \n\n"
+  },
+  {
+    "id": 6,
+    "file": "quantic/agent.py",
+    "line": 183,
+    "code": "        raise ValueError(\"Claims require plain text without citation markers\")",
+    "status": "bad_survived",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -180,7 +180,7 @@\n \n def claim_text(value):\n     if not isinstance(value, str) or not value.strip() or \"[c_\" in value:\n-        raise ValueError(\"Claims require plain text without citation markers\")\n+        raise ValueError(\"XXClaims require plain text without citation markersXX\")\n     return \" \".join(value.split())\n \n \n\n"
+  },
+  {
+    "id": 7,
+    "file": "quantic/agent.py",
+    "line": 184,
+    "code": "    return \" \".join(value.split())",
+    "status": "ok_killed",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -181,7 +181,7 @@\n def claim_text(value):\n     if not isinstance(value, str) or not value.strip() or \"[c_\" in value:\n         raise ValueError(\"Claims require plain text without citation markers\")\n-    return \" \".join(value.split())\n+    return \"XX XX\".join(value.split())\n \n \n def render_checked(message, trace, employee_id):\n\n"
+  },
+  {
+    "id": 8,
+    "file": "quantic/agent.py",
+    "line": 189,
+    "code": "        parsed = final_payload(message)",
+    "status": "ok_killed",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -186,7 +186,7 @@\n \n def render_checked(message, trace, employee_id):\n     try:\n-        parsed = final_payload(message)\n+        parsed = None\n         status, policies, records = parsed[\"status\"], parsed[\"policy_claims\"], parsed[\"record_claims\"]\n         app_limits, answer_text = parsed[\"include_app_limits\"], parsed[\"answer\"]\n         if (status not in {\"ok\", \"clarification\", \"unsupported\"} or not isinstance(policies, list)\n\n"
+  },
+  {
+    "id": 9,
+    "file": "quantic/agent.py",
+    "line": 190,
+    "code": "        status, policies, records = parsed[\"status\"], parsed[\"policy_claims\"], parsed[\"record_claims\"]",
+    "status": "ok_killed",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -187,7 +187,7 @@\n def render_checked(message, trace, employee_id):\n     try:\n         parsed = final_payload(message)\n-        status, policies, records = parsed[\"status\"], parsed[\"policy_claims\"], parsed[\"record_claims\"]\n+        status, policies, records = parsed[\"XXstatusXX\"], parsed[\"policy_claims\"], parsed[\"record_claims\"]\n         app_limits, answer_text = parsed[\"include_app_limits\"], parsed[\"answer\"]\n         if (status not in {\"ok\", \"clarification\", \"unsupported\"} or not isinstance(policies, list)\n                 or not isinstance(records, list) or type(app_limits) is not bool\n\n"
+  },
+  {
+    "id": 10,
+    "file": "quantic/agent.py",
+    "line": 190,
+    "code": "        status, policies, records = parsed[\"status\"], parsed[\"policy_claims\"], parsed[\"record_claims\"]",
+    "status": "ok_killed",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -187,7 +187,7 @@\n def render_checked(message, trace, employee_id):\n     try:\n         parsed = final_payload(message)\n-        status, policies, records = parsed[\"status\"], parsed[\"policy_claims\"], parsed[\"record_claims\"]\n+        status, policies, records = parsed[\"status\"], parsed[\"XXpolicy_claimsXX\"], parsed[\"record_claims\"]\n         app_limits, answer_text = parsed[\"include_app_limits\"], parsed[\"answer\"]\n         if (status not in {\"ok\", \"clarification\", \"unsupported\"} or not isinstance(policies, list)\n                 or not isinstance(records, list) or type(app_limits) is not bool\n\n"
+  },
+  {
+    "id": 11,
+    "file": "quantic/agent.py",
+    "line": 190,
+    "code": "        status, policies, records = parsed[\"status\"], parsed[\"policy_claims\"], parsed[\"record_claims\"]",
+    "status": "ok_killed",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -187,7 +187,7 @@\n def render_checked(message, trace, employee_id):\n     try:\n         parsed = final_payload(message)\n-        status, policies, records = parsed[\"status\"], parsed[\"policy_claims\"], parsed[\"record_claims\"]\n+        status, policies, records = parsed[\"status\"], parsed[\"policy_claims\"], parsed[\"XXrecord_claimsXX\"]\n         app_limits, answer_text = parsed[\"include_app_limits\"], parsed[\"answer\"]\n         if (status not in {\"ok\", \"clarification\", \"unsupported\"} or not isinstance(policies, list)\n                 or not isinstance(records, list) or type(app_limits) is not bool\n\n"
+  },
+  {
+    "id": 12,
+    "file": "quantic/agent.py",
+    "line": 190,
+    "code": "        status, policies, records = parsed[\"status\"], parsed[\"policy_claims\"], parsed[\"record_claims\"]",
+    "status": "ok_killed",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -187,7 +187,7 @@\n def render_checked(message, trace, employee_id):\n     try:\n         parsed = final_payload(message)\n-        status, policies, records = parsed[\"status\"], parsed[\"policy_claims\"], parsed[\"record_claims\"]\n+        status, policies, records = None\n         app_limits, answer_text = parsed[\"include_app_limits\"], parsed[\"answer\"]\n         if (status not in {\"ok\", \"clarification\", \"unsupported\"} or not isinstance(policies, list)\n                 or not isinstance(records, list) or type(app_limits) is not bool\n\n"
+  },
+  {
+    "id": 13,
+    "file": "quantic/agent.py",
+    "line": 191,
+    "code": "        app_limits, answer_text = parsed[\"include_app_limits\"], parsed[\"answer\"]",
+    "status": "ok_killed",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -188,7 +188,7 @@\n     try:\n         parsed = final_payload(message)\n         status, policies, records = parsed[\"status\"], parsed[\"policy_claims\"], parsed[\"record_claims\"]\n-        app_limits, answer_text = parsed[\"include_app_limits\"], parsed[\"answer\"]\n+        app_limits, answer_text = parsed[\"XXinclude_app_limitsXX\"], parsed[\"answer\"]\n         if (status not in {\"ok\", \"clarification\", \"unsupported\"} or not isinstance(policies, list)\n                 or not isinstance(records, list) or type(app_limits) is not bool\n                 or not isinstance(answer_text, str) or \"[c_\" in answer_text):\n\n"
+  },
+  {
+    "id": 14,
+    "file": "quantic/agent.py",
+    "line": 191,
+    "code": "        app_limits, answer_text = parsed[\"include_app_limits\"], parsed[\"answer\"]",
+    "status": "ok_killed",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -188,7 +188,7 @@\n     try:\n         parsed = final_payload(message)\n         status, policies, records = parsed[\"status\"], parsed[\"policy_claims\"], parsed[\"record_claims\"]\n-        app_limits, answer_text = parsed[\"include_app_limits\"], parsed[\"answer\"]\n+        app_limits, answer_text = parsed[\"include_app_limits\"], parsed[\"XXanswerXX\"]\n         if (status not in {\"ok\", \"clarification\", \"unsupported\"} or not isinstance(policies, list)\n                 or not isinstance(records, list) or type(app_limits) is not bool\n                 or not isinstance(answer_text, str) or \"[c_\" in answer_text):\n\n"
+  },
+  {
+    "id": 15,
+    "file": "quantic/agent.py",
+    "line": 191,
+    "code": "        app_limits, answer_text = parsed[\"include_app_limits\"], parsed[\"answer\"]",
+    "status": "ok_killed",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -188,7 +188,7 @@\n     try:\n         parsed = final_payload(message)\n         status, policies, records = parsed[\"status\"], parsed[\"policy_claims\"], parsed[\"record_claims\"]\n-        app_limits, answer_text = parsed[\"include_app_limits\"], parsed[\"answer\"]\n+        app_limits, answer_text = None\n         if (status not in {\"ok\", \"clarification\", \"unsupported\"} or not isinstance(policies, list)\n                 or not isinstance(records, list) or type(app_limits) is not bool\n                 or not isinstance(answer_text, str) or \"[c_\" in answer_text):\n\n"
+  },
+  {
+    "id": 16,
+    "file": "quantic/agent.py",
+    "line": 192,
+    "code": "        if (status not in {\"ok\", \"clarification\", \"unsupported\"} or not isinstance(policies, list)",
+    "status": "ok_killed",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -189,7 +189,7 @@\n         parsed = final_payload(message)\n         status, policies, records = parsed[\"status\"], parsed[\"policy_claims\"], parsed[\"record_claims\"]\n         app_limits, answer_text = parsed[\"include_app_limits\"], parsed[\"answer\"]\n-        if (status not in {\"ok\", \"clarification\", \"unsupported\"} or not isinstance(policies, list)\n+        if (status  in {\"ok\", \"clarification\", \"unsupported\"} or not isinstance(policies, list)\n                 or not isinstance(records, list) or type(app_limits) is not bool\n                 or not isinstance(answer_text, str) or \"[c_\" in answer_text):\n             raise ValueError(\"Invalid checked claims\")\n\n"
+  },
+  {
+    "id": 17,
+    "file": "quantic/agent.py",
+    "line": 192,
+    "code": "        if (status not in {\"ok\", \"clarification\", \"unsupported\"} or not isinstance(policies, list)",
+    "status": "ok_killed",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -189,7 +189,7 @@\n         parsed = final_payload(message)\n         status, policies, records = parsed[\"status\"], parsed[\"policy_claims\"], parsed[\"record_claims\"]\n         app_limits, answer_text = parsed[\"include_app_limits\"], parsed[\"answer\"]\n-        if (status not in {\"ok\", \"clarification\", \"unsupported\"} or not isinstance(policies, list)\n+        if (status not in {\"XXokXX\", \"clarification\", \"unsupported\"} or not isinstance(policies, list)\n                 or not isinstance(records, list) or type(app_limits) is not bool\n                 or not isinstance(answer_text, str) or \"[c_\" in answer_text):\n             raise ValueError(\"Invalid checked claims\")\n\n"
+  },
+  {
+    "id": 18,
+    "file": "quantic/agent.py",
+    "line": 192,
+    "code": "        if (status not in {\"ok\", \"clarification\", \"unsupported\"} or not isinstance(policies, list)",
+    "status": "ok_killed",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -189,7 +189,7 @@\n         parsed = final_payload(message)\n         status, policies, records = parsed[\"status\"], parsed[\"policy_claims\"], parsed[\"record_claims\"]\n         app_limits, answer_text = parsed[\"include_app_limits\"], parsed[\"answer\"]\n-        if (status not in {\"ok\", \"clarification\", \"unsupported\"} or not isinstance(policies, list)\n+        if (status not in {\"ok\", \"XXclarificationXX\", \"unsupported\"} or not isinstance(policies, list)\n                 or not isinstance(records, list) or type(app_limits) is not bool\n                 or not isinstance(answer_text, str) or \"[c_\" in answer_text):\n             raise ValueError(\"Invalid checked claims\")\n\n"
+  },
+  {
+    "id": 19,
+    "file": "quantic/agent.py",
+    "line": 192,
+    "code": "        if (status not in {\"ok\", \"clarification\", \"unsupported\"} or not isinstance(policies, list)",
+    "status": "bad_survived",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -189,7 +189,7 @@\n         parsed = final_payload(message)\n         status, policies, records = parsed[\"status\"], parsed[\"policy_claims\"], parsed[\"record_claims\"]\n         app_limits, answer_text = parsed[\"include_app_limits\"], parsed[\"answer\"]\n-        if (status not in {\"ok\", \"clarification\", \"unsupported\"} or not isinstance(policies, list)\n+        if (status not in {\"ok\", \"clarification\", \"XXunsupportedXX\"} or not isinstance(policies, list)\n                 or not isinstance(records, list) or type(app_limits) is not bool\n                 or not isinstance(answer_text, str) or \"[c_\" in answer_text):\n             raise ValueError(\"Invalid checked claims\")\n\n"
+  },
+  {
+    "id": 20,
+    "file": "quantic/agent.py",
+    "line": 192,
+    "code": "        if (status not in {\"ok\", \"clarification\", \"unsupported\"} or not isinstance(policies, list)",
+    "status": "ok_killed",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -189,7 +189,7 @@\n         parsed = final_payload(message)\n         status, policies, records = parsed[\"status\"], parsed[\"policy_claims\"], parsed[\"record_claims\"]\n         app_limits, answer_text = parsed[\"include_app_limits\"], parsed[\"answer\"]\n-        if (status not in {\"ok\", \"clarification\", \"unsupported\"} or not isinstance(policies, list)\n+        if (status not in {\"ok\", \"clarification\", \"unsupported\"} or  isinstance(policies, list)\n                 or not isinstance(records, list) or type(app_limits) is not bool\n                 or not isinstance(answer_text, str) or \"[c_\" in answer_text):\n             raise ValueError(\"Invalid checked claims\")\n\n"
+  },
+  {
+    "id": 21,
+    "file": "quantic/agent.py",
+    "line": 193,
+    "code": "                or not isinstance(records, list) or type(app_limits) is not bool",
+    "status": "ok_killed",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -190,7 +190,7 @@\n         status, policies, records = parsed[\"status\"], parsed[\"policy_claims\"], parsed[\"record_claims\"]\n         app_limits, answer_text = parsed[\"include_app_limits\"], parsed[\"answer\"]\n         if (status not in {\"ok\", \"clarification\", \"unsupported\"} or not isinstance(policies, list)\n-                or not isinstance(records, list) or type(app_limits) is not bool\n+                or  isinstance(records, list) or type(app_limits) is not bool\n                 or not isinstance(answer_text, str) or \"[c_\" in answer_text):\n             raise ValueError(\"Invalid checked claims\")\n         if status != \"ok\":\n\n"
+  },
+  {
+    "id": 22,
+    "file": "quantic/agent.py",
+    "line": 193,
+    "code": "                or not isinstance(records, list) or type(app_limits) is not bool",
+    "status": "ok_killed",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -190,7 +190,7 @@\n         status, policies, records = parsed[\"status\"], parsed[\"policy_claims\"], parsed[\"record_claims\"]\n         app_limits, answer_text = parsed[\"include_app_limits\"], parsed[\"answer\"]\n         if (status not in {\"ok\", \"clarification\", \"unsupported\"} or not isinstance(policies, list)\n-                or not isinstance(records, list) or type(app_limits) is not bool\n+                or not isinstance(records, list) or type(app_limits) is  bool\n                 or not isinstance(answer_text, str) or \"[c_\" in answer_text):\n             raise ValueError(\"Invalid checked claims\")\n         if status != \"ok\":\n\n"
+  },
+  {
+    "id": 23,
+    "file": "quantic/agent.py",
+    "line": 194,
+    "code": "                or not isinstance(answer_text, str) or \"[c_\" in answer_text):",
+    "status": "ok_killed",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -191,7 +191,7 @@\n         app_limits, answer_text = parsed[\"include_app_limits\"], parsed[\"answer\"]\n         if (status not in {\"ok\", \"clarification\", \"unsupported\"} or not isinstance(policies, list)\n                 or not isinstance(records, list) or type(app_limits) is not bool\n-                or not isinstance(answer_text, str) or \"[c_\" in answer_text):\n+                or  isinstance(answer_text, str) or \"[c_\" in answer_text):\n             raise ValueError(\"Invalid checked claims\")\n         if status != \"ok\":\n             if policies or records or app_limits:\n\n"
+  },
+  {
+    "id": 24,
+    "file": "quantic/agent.py",
+    "line": 194,
+    "code": "                or not isinstance(answer_text, str) or \"[c_\" in answer_text):",
+    "status": "bad_survived",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -191,7 +191,7 @@\n         app_limits, answer_text = parsed[\"include_app_limits\"], parsed[\"answer\"]\n         if (status not in {\"ok\", \"clarification\", \"unsupported\"} or not isinstance(policies, list)\n                 or not isinstance(records, list) or type(app_limits) is not bool\n-                or not isinstance(answer_text, str) or \"[c_\" in answer_text):\n+                or not isinstance(answer_text, str) or \"XX[c_XX\" in answer_text):\n             raise ValueError(\"Invalid checked claims\")\n         if status != \"ok\":\n             if policies or records or app_limits:\n\n"
+  },
+  {
+    "id": 25,
+    "file": "quantic/agent.py",
+    "line": 194,
+    "code": "                or not isinstance(answer_text, str) or \"[c_\" in answer_text):",
+    "status": "ok_killed",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -191,7 +191,7 @@\n         app_limits, answer_text = parsed[\"include_app_limits\"], parsed[\"answer\"]\n         if (status not in {\"ok\", \"clarification\", \"unsupported\"} or not isinstance(policies, list)\n                 or not isinstance(records, list) or type(app_limits) is not bool\n-                or not isinstance(answer_text, str) or \"[c_\" in answer_text):\n+                or not isinstance(answer_text, str) or \"[c_\" not in answer_text):\n             raise ValueError(\"Invalid checked claims\")\n         if status != \"ok\":\n             if policies or records or app_limits:\n\n"
+  },
+  {
+    "id": 26,
+    "file": "quantic/agent.py",
+    "line": 194,
+    "code": "                or not isinstance(answer_text, str) or \"[c_\" in answer_text):",
+    "status": "bad_survived",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -189,7 +189,7 @@\n         parsed = final_payload(message)\n         status, policies, records = parsed[\"status\"], parsed[\"policy_claims\"], parsed[\"record_claims\"]\n         app_limits, answer_text = parsed[\"include_app_limits\"], parsed[\"answer\"]\n-        if (status not in {\"ok\", \"clarification\", \"unsupported\"} or not isinstance(policies, list)\n+        if (status not in {\"ok\", \"clarification\", \"unsupported\"} and not isinstance(policies, list)\n                 or not isinstance(records, list) or type(app_limits) is not bool\n                 or not isinstance(answer_text, str) or \"[c_\" in answer_text):\n             raise ValueError(\"Invalid checked claims\")\n\n"
+  },
+  {
+    "id": 27,
+    "file": "quantic/agent.py",
+    "line": 195,
+    "code": "            raise ValueError(\"Invalid checked claims\")",
+    "status": "bad_survived",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -192,7 +192,7 @@\n         if (status not in {\"ok\", \"clarification\", \"unsupported\"} or not isinstance(policies, list)\n                 or not isinstance(records, list) or type(app_limits) is not bool\n                 or not isinstance(answer_text, str) or \"[c_\" in answer_text):\n-            raise ValueError(\"Invalid checked claims\")\n+            raise ValueError(\"XXInvalid checked claimsXX\")\n         if status != \"ok\":\n             if policies or records or app_limits:\n                 raise ValueError(\"Only substantive answers may contain claims\")\n\n"
+  },
+  {
+    "id": 28,
+    "file": "quantic/agent.py",
+    "line": 196,
+    "code": "        if status != \"ok\":",
+    "status": "ok_killed",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -193,7 +193,7 @@\n                 or not isinstance(records, list) or type(app_limits) is not bool\n                 or not isinstance(answer_text, str) or \"[c_\" in answer_text):\n             raise ValueError(\"Invalid checked claims\")\n-        if status != \"ok\":\n+        if status == \"ok\":\n             if policies or records or app_limits:\n                 raise ValueError(\"Only substantive answers may contain claims\")\n             return AIMessage(content=json.dumps({\"status\": status, \"answer\": claim_text(answer_text), \"citations\": []}))\n\n"
+  },
+  {
+    "id": 29,
+    "file": "quantic/agent.py",
+    "line": 196,
+    "code": "        if status != \"ok\":",
+    "status": "ok_killed",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -193,7 +193,7 @@\n                 or not isinstance(records, list) or type(app_limits) is not bool\n                 or not isinstance(answer_text, str) or \"[c_\" in answer_text):\n             raise ValueError(\"Invalid checked claims\")\n-        if status != \"ok\":\n+        if status != \"XXokXX\":\n             if policies or records or app_limits:\n                 raise ValueError(\"Only substantive answers may contain claims\")\n             return AIMessage(content=json.dumps({\"status\": status, \"answer\": claim_text(answer_text), \"citations\": []}))\n\n"
+  },
+  {
+    "id": 30,
+    "file": "quantic/agent.py",
+    "line": 197,
+    "code": "            if policies or records or app_limits:",
+    "status": "bad_survived",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -194,7 +194,7 @@\n                 or not isinstance(answer_text, str) or \"[c_\" in answer_text):\n             raise ValueError(\"Invalid checked claims\")\n         if status != \"ok\":\n-            if policies or records or app_limits:\n+            if policies and records or app_limits:\n                 raise ValueError(\"Only substantive answers may contain claims\")\n             return AIMessage(content=json.dumps({\"status\": status, \"answer\": claim_text(answer_text), \"citations\": []}))\n         if not policies:\n\n"
+  },
+  {
+    "id": 31,
+    "file": "quantic/agent.py",
+    "line": 198,
+    "code": "                raise ValueError(\"Only substantive answers may contain claims\")",
+    "status": "bad_survived",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -195,7 +195,7 @@\n             raise ValueError(\"Invalid checked claims\")\n         if status != \"ok\":\n             if policies or records or app_limits:\n-                raise ValueError(\"Only substantive answers may contain claims\")\n+                raise ValueError(\"XXOnly substantive answers may contain claimsXX\")\n             return AIMessage(content=json.dumps({\"status\": status, \"answer\": claim_text(answer_text), \"citations\": []}))\n         if not policies:\n             raise ValueError(\"A supported policy claim is required\")\n\n"
+  },
+  {
+    "id": 32,
+    "file": "quantic/agent.py",
+    "line": 199,
+    "code": "            return AIMessage(content=json.dumps({\"status\": status, \"answer\": claim_text(answer_text), \"citations\": []}))",
+    "status": "ok_killed",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -196,7 +196,7 @@\n         if status != \"ok\":\n             if policies or records or app_limits:\n                 raise ValueError(\"Only substantive answers may contain claims\")\n-            return AIMessage(content=json.dumps({\"status\": status, \"answer\": claim_text(answer_text), \"citations\": []}))\n+            return AIMessage(content=json.dumps({\"XXstatusXX\": status, \"answer\": claim_text(answer_text), \"citations\": []}))\n         if not policies:\n             raise ValueError(\"A supported policy claim is required\")\n         paragraphs, citations = [], []\n\n"
+  },
+  {
+    "id": 33,
+    "file": "quantic/agent.py",
+    "line": 199,
+    "code": "            return AIMessage(content=json.dumps({\"status\": status, \"answer\": claim_text(answer_text), \"citations\": []}))",
+    "status": "ok_killed",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -196,7 +196,7 @@\n         if status != \"ok\":\n             if policies or records or app_limits:\n                 raise ValueError(\"Only substantive answers may contain claims\")\n-            return AIMessage(content=json.dumps({\"status\": status, \"answer\": claim_text(answer_text), \"citations\": []}))\n+            return AIMessage(content=json.dumps({\"status\": status, \"XXanswerXX\": claim_text(answer_text), \"citations\": []}))\n         if not policies:\n             raise ValueError(\"A supported policy claim is required\")\n         paragraphs, citations = [], []\n\n"
+  },
+  {
+    "id": 34,
+    "file": "quantic/agent.py",
+    "line": 199,
+    "code": "            return AIMessage(content=json.dumps({\"status\": status, \"answer\": claim_text(answer_text), \"citations\": []}))",
+    "status": "ok_killed",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -196,7 +196,7 @@\n         if status != \"ok\":\n             if policies or records or app_limits:\n                 raise ValueError(\"Only substantive answers may contain claims\")\n-            return AIMessage(content=json.dumps({\"status\": status, \"answer\": claim_text(answer_text), \"citations\": []}))\n+            return AIMessage(content=json.dumps({\"status\": status, \"answer\": claim_text(answer_text), \"XXcitationsXX\": []}))\n         if not policies:\n             raise ValueError(\"A supported policy claim is required\")\n         paragraphs, citations = [], []\n\n"
+  },
+  {
+    "id": 35,
+    "file": "quantic/agent.py",
+    "line": 200,
+    "code": "        if not policies:",
+    "status": "ok_killed",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -197,7 +197,7 @@\n             if policies or records or app_limits:\n                 raise ValueError(\"Only substantive answers may contain claims\")\n             return AIMessage(content=json.dumps({\"status\": status, \"answer\": claim_text(answer_text), \"citations\": []}))\n-        if not policies:\n+        if  policies:\n             raise ValueError(\"A supported policy claim is required\")\n         paragraphs, citations = [], []\n         for policy in policies:\n\n"
+  },
+  {
+    "id": 36,
+    "file": "quantic/agent.py",
+    "line": 201,
+    "code": "            raise ValueError(\"A supported policy claim is required\")",
+    "status": "bad_survived",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -198,7 +198,7 @@\n                 raise ValueError(\"Only substantive answers may contain claims\")\n             return AIMessage(content=json.dumps({\"status\": status, \"answer\": claim_text(answer_text), \"citations\": []}))\n         if not policies:\n-            raise ValueError(\"A supported policy claim is required\")\n+            raise ValueError(\"XXA supported policy claim is requiredXX\")\n         paragraphs, citations = [], []\n         for policy in policies:\n             text, ids = claim_text(policy[\"text\"]), policy[\"source_ids\"]\n\n"
+  },
+  {
+    "id": 37,
+    "file": "quantic/agent.py",
+    "line": 202,
+    "code": "        paragraphs, citations = [], []",
+    "status": "ok_killed",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -199,7 +199,7 @@\n             return AIMessage(content=json.dumps({\"status\": status, \"answer\": claim_text(answer_text), \"citations\": []}))\n         if not policies:\n             raise ValueError(\"A supported policy claim is required\")\n-        paragraphs, citations = [], []\n+        paragraphs, citations = None\n         for policy in policies:\n             text, ids = claim_text(policy[\"text\"]), policy[\"source_ids\"]\n             if (not isinstance(ids, list) or not ids\n\n"
+  },
+  {
+    "id": 38,
+    "file": "quantic/agent.py",
+    "line": 204,
+    "code": "            text, ids = claim_text(policy[\"text\"]), policy[\"source_ids\"]",
+    "status": "ok_killed",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -201,7 +201,7 @@\n             raise ValueError(\"A supported policy claim is required\")\n         paragraphs, citations = [], []\n         for policy in policies:\n-            text, ids = claim_text(policy[\"text\"]), policy[\"source_ids\"]\n+            text, ids = claim_text(policy[\"XXtextXX\"]), policy[\"source_ids\"]\n             if (not isinstance(ids, list) or not ids\n                     or any(not isinstance(value, str) or not re.fullmatch(r\"c_[a-f0-9]{20}\", value) for value in ids)):\n                 raise ValueError(\"Policy claims require source IDs\")\n\n"
+  },
+  {
+    "id": 39,
+    "file": "quantic/agent.py",
+    "line": 204,
+    "code": "            text, ids = claim_text(policy[\"text\"]), policy[\"source_ids\"]",
+    "status": "ok_killed",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -201,7 +201,7 @@\n             raise ValueError(\"A supported policy claim is required\")\n         paragraphs, citations = [], []\n         for policy in policies:\n-            text, ids = claim_text(policy[\"text\"]), policy[\"source_ids\"]\n+            text, ids = claim_text(policy[\"text\"]), policy[\"XXsource_idsXX\"]\n             if (not isinstance(ids, list) or not ids\n                     or any(not isinstance(value, str) or not re.fullmatch(r\"c_[a-f0-9]{20}\", value) for value in ids)):\n                 raise ValueError(\"Policy claims require source IDs\")\n\n"
+  },
+  {
+    "id": 40,
+    "file": "quantic/agent.py",
+    "line": 204,
+    "code": "            text, ids = claim_text(policy[\"text\"]), policy[\"source_ids\"]",
+    "status": "ok_killed",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -201,7 +201,7 @@\n             raise ValueError(\"A supported policy claim is required\")\n         paragraphs, citations = [], []\n         for policy in policies:\n-            text, ids = claim_text(policy[\"text\"]), policy[\"source_ids\"]\n+            text, ids = None\n             if (not isinstance(ids, list) or not ids\n                     or any(not isinstance(value, str) or not re.fullmatch(r\"c_[a-f0-9]{20}\", value) for value in ids)):\n                 raise ValueError(\"Policy claims require source IDs\")\n\n"
+  },
+  {
+    "id": 41,
+    "file": "quantic/agent.py",
+    "line": 205,
+    "code": "            if (not isinstance(ids, list) or not ids",
+    "status": "ok_killed",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -202,7 +202,7 @@\n         paragraphs, citations = [], []\n         for policy in policies:\n             text, ids = claim_text(policy[\"text\"]), policy[\"source_ids\"]\n-            if (not isinstance(ids, list) or not ids\n+            if ( isinstance(ids, list) or not ids\n                     or any(not isinstance(value, str) or not re.fullmatch(r\"c_[a-f0-9]{20}\", value) for value in ids)):\n                 raise ValueError(\"Policy claims require source IDs\")\n             ids = list(dict.fromkeys(ids))\n\n"
+  },
+  {
+    "id": 42,
+    "file": "quantic/agent.py",
+    "line": 205,
+    "code": "            if (not isinstance(ids, list) or not ids",
+    "status": "ok_killed",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -202,7 +202,7 @@\n         paragraphs, citations = [], []\n         for policy in policies:\n             text, ids = claim_text(policy[\"text\"]), policy[\"source_ids\"]\n-            if (not isinstance(ids, list) or not ids\n+            if (not isinstance(ids, list) or  ids\n                     or any(not isinstance(value, str) or not re.fullmatch(r\"c_[a-f0-9]{20}\", value) for value in ids)):\n                 raise ValueError(\"Policy claims require source IDs\")\n             ids = list(dict.fromkeys(ids))\n\n"
+  },
+  {
+    "id": 43,
+    "file": "quantic/agent.py",
+    "line": 206,
+    "code": "                    or any(not isinstance(value, str) or not re.fullmatch(r\"c_[a-f0-9]{20}\", value) for value in ids)):",
+    "status": "ok_killed",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -203,7 +203,7 @@\n         for policy in policies:\n             text, ids = claim_text(policy[\"text\"]), policy[\"source_ids\"]\n             if (not isinstance(ids, list) or not ids\n-                    or any(not isinstance(value, str) or not re.fullmatch(r\"c_[a-f0-9]{20}\", value) for value in ids)):\n+                    or any( isinstance(value, str) or not re.fullmatch(r\"c_[a-f0-9]{20}\", value) for value in ids)):\n                 raise ValueError(\"Policy claims require source IDs\")\n             ids = list(dict.fromkeys(ids))\n             citations.extend(ids)\n\n"
+  },
+  {
+    "id": 44,
+    "file": "quantic/agent.py",
+    "line": 206,
+    "code": "                    or any(not isinstance(value, str) or not re.fullmatch(r\"c_[a-f0-9]{20}\", value) for value in ids)):",
+    "status": "ok_killed",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -203,7 +203,7 @@\n         for policy in policies:\n             text, ids = claim_text(policy[\"text\"]), policy[\"source_ids\"]\n             if (not isinstance(ids, list) or not ids\n-                    or any(not isinstance(value, str) or not re.fullmatch(r\"c_[a-f0-9]{20}\", value) for value in ids)):\n+                    or any(not isinstance(value, str) or  re.fullmatch(r\"c_[a-f0-9]{20}\", value) for value in ids)):\n                 raise ValueError(\"Policy claims require source IDs\")\n             ids = list(dict.fromkeys(ids))\n             citations.extend(ids)\n\n"
+  },
+  {
+    "id": 45,
+    "file": "quantic/agent.py",
+    "line": 206,
+    "code": "                    or any(not isinstance(value, str) or not re.fullmatch(r\"c_[a-f0-9]{20}\", value) for value in ids)):",
+    "status": "ok_killed",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -203,7 +203,7 @@\n         for policy in policies:\n             text, ids = claim_text(policy[\"text\"]), policy[\"source_ids\"]\n             if (not isinstance(ids, list) or not ids\n-                    or any(not isinstance(value, str) or not re.fullmatch(r\"c_[a-f0-9]{20}\", value) for value in ids)):\n+                    or any(not isinstance(value, str) or not re.fullmatch(r\"XXc_[a-f0-9]{20}XX\", value) for value in ids)):\n                 raise ValueError(\"Policy claims require source IDs\")\n             ids = list(dict.fromkeys(ids))\n             citations.extend(ids)\n\n"
+  },
+  {
+    "id": 46,
+    "file": "quantic/agent.py",
+    "line": 206,
+    "code": "                    or any(not isinstance(value, str) or not re.fullmatch(r\"c_[a-f0-9]{20}\", value) for value in ids)):",
+    "status": "bad_survived",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -203,7 +203,7 @@\n         for policy in policies:\n             text, ids = claim_text(policy[\"text\"]), policy[\"source_ids\"]\n             if (not isinstance(ids, list) or not ids\n-                    or any(not isinstance(value, str) or not re.fullmatch(r\"c_[a-f0-9]{20}\", value) for value in ids)):\n+                    or any(not isinstance(value, str) and not re.fullmatch(r\"c_[a-f0-9]{20}\", value) for value in ids)):\n                 raise ValueError(\"Policy claims require source IDs\")\n             ids = list(dict.fromkeys(ids))\n             citations.extend(ids)\n\n"
+  },
+  {
+    "id": 47,
+    "file": "quantic/agent.py",
+    "line": 206,
+    "code": "                    or any(not isinstance(value, str) or not re.fullmatch(r\"c_[a-f0-9]{20}\", value) for value in ids)):",
+    "status": "bad_survived",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -202,7 +202,7 @@\n         paragraphs, citations = [], []\n         for policy in policies:\n             text, ids = claim_text(policy[\"text\"]), policy[\"source_ids\"]\n-            if (not isinstance(ids, list) or not ids\n+            if (not isinstance(ids, list) and not ids\n                     or any(not isinstance(value, str) or not re.fullmatch(r\"c_[a-f0-9]{20}\", value) for value in ids)):\n                 raise ValueError(\"Policy claims require source IDs\")\n             ids = list(dict.fromkeys(ids))\n\n"
+  },
+  {
+    "id": 48,
+    "file": "quantic/agent.py",
+    "line": 207,
+    "code": "                raise ValueError(\"Policy claims require source IDs\")",
+    "status": "bad_survived",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -204,7 +204,7 @@\n             text, ids = claim_text(policy[\"text\"]), policy[\"source_ids\"]\n             if (not isinstance(ids, list) or not ids\n                     or any(not isinstance(value, str) or not re.fullmatch(r\"c_[a-f0-9]{20}\", value) for value in ids)):\n-                raise ValueError(\"Policy claims require source IDs\")\n+                raise ValueError(\"XXPolicy claims require source IDsXX\")\n             ids = list(dict.fromkeys(ids))\n             citations.extend(ids)\n             paragraphs.append(text + \" \" + \" \".join(f\"[{value}]\" for value in ids))\n\n"
+  },
+  {
+    "id": 49,
+    "file": "quantic/agent.py",
+    "line": 208,
+    "code": "            ids = list(dict.fromkeys(ids))",
+    "status": "ok_killed",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -205,7 +205,7 @@\n             if (not isinstance(ids, list) or not ids\n                     or any(not isinstance(value, str) or not re.fullmatch(r\"c_[a-f0-9]{20}\", value) for value in ids)):\n                 raise ValueError(\"Policy claims require source IDs\")\n-            ids = list(dict.fromkeys(ids))\n+            ids = None\n             citations.extend(ids)\n             paragraphs.append(text + \" \" + \" \".join(f\"[{value}]\" for value in ids))\n         available = set()\n\n"
+  },
+  {
+    "id": 50,
+    "file": "quantic/agent.py",
+    "line": 210,
+    "code": "            paragraphs.append(text + \" \" + \" \".join(f\"[{value}]\" for value in ids))",
+    "status": "ok_killed",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -207,7 +207,7 @@\n                 raise ValueError(\"Policy claims require source IDs\")\n             ids = list(dict.fromkeys(ids))\n             citations.extend(ids)\n-            paragraphs.append(text + \" \" + \" \".join(f\"[{value}]\" for value in ids))\n+            paragraphs.append(text - \" \" + \" \".join(f\"[{value}]\" for value in ids))\n         available = set()\n         for event in trace:\n             name, arguments, result = event.get(\"name\"), event.get(\"arguments\"), event.get(\"result\")\n\n"
+  },
+  {
+    "id": 51,
+    "file": "quantic/agent.py",
+    "line": 210,
+    "code": "            paragraphs.append(text + \" \" + \" \".join(f\"[{value}]\" for value in ids))",
+    "status": "ok_killed",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -207,7 +207,7 @@\n                 raise ValueError(\"Policy claims require source IDs\")\n             ids = list(dict.fromkeys(ids))\n             citations.extend(ids)\n-            paragraphs.append(text + \" \" + \" \".join(f\"[{value}]\" for value in ids))\n+            paragraphs.append(text + \"XX XX\" + \" \".join(f\"[{value}]\" for value in ids))\n         available = set()\n         for event in trace:\n             name, arguments, result = event.get(\"name\"), event.get(\"arguments\"), event.get(\"result\")\n\n"
+  },
+  {
+    "id": 52,
+    "file": "quantic/agent.py",
+    "line": 210,
+    "code": "            paragraphs.append(text + \" \" + \" \".join(f\"[{value}]\" for value in ids))",
+    "status": "ok_killed",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -207,7 +207,7 @@\n                 raise ValueError(\"Policy claims require source IDs\")\n             ids = list(dict.fromkeys(ids))\n             citations.extend(ids)\n-            paragraphs.append(text + \" \" + \" \".join(f\"[{value}]\" for value in ids))\n+            paragraphs.append(text + \" \" - \" \".join(f\"[{value}]\" for value in ids))\n         available = set()\n         for event in trace:\n             name, arguments, result = event.get(\"name\"), event.get(\"arguments\"), event.get(\"result\")\n\n"
+  },
+  {
+    "id": 53,
+    "file": "quantic/agent.py",
+    "line": 210,
+    "code": "            paragraphs.append(text + \" \" + \" \".join(f\"[{value}]\" for value in ids))",
+    "status": "ok_killed",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -207,7 +207,7 @@\n                 raise ValueError(\"Policy claims require source IDs\")\n             ids = list(dict.fromkeys(ids))\n             citations.extend(ids)\n-            paragraphs.append(text + \" \" + \" \".join(f\"[{value}]\" for value in ids))\n+            paragraphs.append(text + \" \" + \"XX XX\".join(f\"[{value}]\" for value in ids))\n         available = set()\n         for event in trace:\n             name, arguments, result = event.get(\"name\"), event.get(\"arguments\"), event.get(\"result\")\n\n"
+  },
+  {
+    "id": 54,
+    "file": "quantic/agent.py",
+    "line": 210,
+    "code": "            paragraphs.append(text + \" \" + \" \".join(f\"[{value}]\" for value in ids))",
+    "status": "ok_killed",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -207,7 +207,7 @@\n                 raise ValueError(\"Policy claims require source IDs\")\n             ids = list(dict.fromkeys(ids))\n             citations.extend(ids)\n-            paragraphs.append(text + \" \" + \" \".join(f\"[{value}]\" for value in ids))\n+            paragraphs.append(text + \" \" + \" \".join(f\"XX[{value}]XX\" for value in ids))\n         available = set()\n         for event in trace:\n             name, arguments, result = event.get(\"name\"), event.get(\"arguments\"), event.get(\"result\")\n\n"
+  },
+  {
+    "id": 55,
+    "file": "quantic/agent.py",
+    "line": 231,
+    "code": "            metadata.append(f\"According to {name} (synthetic data): {claim_text(record['text'])}\")",
+    "status": "ok_killed",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -228,7 +228,7 @@\n             name = record[\"tool_name\"]\n             if name not in available:\n                 raise ValueError(\"A record claim requires an executed selected-employee tool\")\n-            metadata.append(f\"According to {name} (synthetic data): {claim_text(record['text'])}\")\n+            metadata.append(f\"According to {name} (synthetic data): {claim_text(record['XXtextXX'])}\")\n         if app_limits:\n             metadata.append(APP_LIMITS)\n         if metadata:\n\n"
+  },
+  {
+    "id": 56,
+    "file": "quantic/agent.py",
+    "line": 231,
+    "code": "            metadata.append(f\"According to {name} (synthetic data): {claim_text(record['text'])}\")",
+    "status": "ok_killed",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -228,7 +228,7 @@\n             name = record[\"tool_name\"]\n             if name not in available:\n                 raise ValueError(\"A record claim requires an executed selected-employee tool\")\n-            metadata.append(f\"According to {name} (synthetic data): {claim_text(record['text'])}\")\n+            metadata.append(f\"XXAccording to {name} (synthetic data): {claim_text(record['text'])}XX\")\n         if app_limits:\n             metadata.append(APP_LIMITS)\n         if metadata:\n\n"
+  },
+  {
+    "id": 57,
+    "file": "quantic/agent.py",
+    "line": 235,
+    "code": "            paragraphs[0] += \"\\n\" + \"\\n\".join(metadata)",
+    "status": "ok_killed",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -232,7 +232,7 @@\n         if app_limits:\n             metadata.append(APP_LIMITS)\n         if metadata:\n-            paragraphs[0] += \"\\n\" + \"\\n\".join(metadata)\n+            paragraphs[1] += \"\\n\" + \"\\n\".join(metadata)\n         return AIMessage(content=json.dumps({\"status\": \"ok\", \"answer\": \"\\n\\n\".join(paragraphs),\n                                              \"citations\": list(dict.fromkeys(citations))}))\n     except (KeyError, TypeError, ValueError, json.JSONDecodeError):\n\n"
+  },
+  {
+    "id": 58,
+    "file": "quantic/agent.py",
+    "line": 235,
+    "code": "            paragraphs[0] += \"\\n\" + \"\\n\".join(metadata)",
+    "status": "ok_killed",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -232,7 +232,7 @@\n         if app_limits:\n             metadata.append(APP_LIMITS)\n         if metadata:\n-            paragraphs[0] += \"\\n\" + \"\\n\".join(metadata)\n+            paragraphs[0] = \"\\n\" + \"\\n\".join(metadata)\n         return AIMessage(content=json.dumps({\"status\": \"ok\", \"answer\": \"\\n\\n\".join(paragraphs),\n                                              \"citations\": list(dict.fromkeys(citations))}))\n     except (KeyError, TypeError, ValueError, json.JSONDecodeError):\n\n"
+  },
+  {
+    "id": 59,
+    "file": "quantic/agent.py",
+    "line": 235,
+    "code": "            paragraphs[0] += \"\\n\" + \"\\n\".join(metadata)",
+    "status": "ok_killed",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -232,7 +232,7 @@\n         if app_limits:\n             metadata.append(APP_LIMITS)\n         if metadata:\n-            paragraphs[0] += \"\\n\" + \"\\n\".join(metadata)\n+            paragraphs[0] -= \"\\n\" + \"\\n\".join(metadata)\n         return AIMessage(content=json.dumps({\"status\": \"ok\", \"answer\": \"\\n\\n\".join(paragraphs),\n                                              \"citations\": list(dict.fromkeys(citations))}))\n     except (KeyError, TypeError, ValueError, json.JSONDecodeError):\n\n"
+  },
+  {
+    "id": 60,
+    "file": "quantic/agent.py",
+    "line": 235,
+    "code": "            paragraphs[0] += \"\\n\" + \"\\n\".join(metadata)",
+    "status": "ok_killed",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -232,7 +232,7 @@\n         if app_limits:\n             metadata.append(APP_LIMITS)\n         if metadata:\n-            paragraphs[0] += \"\\n\" + \"\\n\".join(metadata)\n+            paragraphs[0] += \"XX\\nXX\" + \"\\n\".join(metadata)\n         return AIMessage(content=json.dumps({\"status\": \"ok\", \"answer\": \"\\n\\n\".join(paragraphs),\n                                              \"citations\": list(dict.fromkeys(citations))}))\n     except (KeyError, TypeError, ValueError, json.JSONDecodeError):\n\n"
+  },
+  {
+    "id": 61,
+    "file": "quantic/agent.py",
+    "line": 235,
+    "code": "            paragraphs[0] += \"\\n\" + \"\\n\".join(metadata)",
+    "status": "ok_killed",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -232,7 +232,7 @@\n         if app_limits:\n             metadata.append(APP_LIMITS)\n         if metadata:\n-            paragraphs[0] += \"\\n\" + \"\\n\".join(metadata)\n+            paragraphs[0] += \"\\n\" - \"\\n\".join(metadata)\n         return AIMessage(content=json.dumps({\"status\": \"ok\", \"answer\": \"\\n\\n\".join(paragraphs),\n                                              \"citations\": list(dict.fromkeys(citations))}))\n     except (KeyError, TypeError, ValueError, json.JSONDecodeError):\n\n"
+  },
+  {
+    "id": 62,
+    "file": "quantic/agent.py",
+    "line": 235,
+    "code": "            paragraphs[0] += \"\\n\" + \"\\n\".join(metadata)",
+    "status": "ok_killed",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -232,7 +232,7 @@\n         if app_limits:\n             metadata.append(APP_LIMITS)\n         if metadata:\n-            paragraphs[0] += \"\\n\" + \"\\n\".join(metadata)\n+            paragraphs[0] += \"\\n\" + \"XX\\nXX\".join(metadata)\n         return AIMessage(content=json.dumps({\"status\": \"ok\", \"answer\": \"\\n\\n\".join(paragraphs),\n                                              \"citations\": list(dict.fromkeys(citations))}))\n     except (KeyError, TypeError, ValueError, json.JSONDecodeError):\n\n"
+  },
+  {
+    "id": 63,
+    "file": "quantic/agent.py",
+    "line": 236,
+    "code": "        return AIMessage(content=json.dumps({\"status\": \"ok\", \"answer\": \"\\n\\n\".join(paragraphs),",
+    "status": "ok_killed",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -233,7 +233,7 @@\n             metadata.append(APP_LIMITS)\n         if metadata:\n             paragraphs[0] += \"\\n\" + \"\\n\".join(metadata)\n-        return AIMessage(content=json.dumps({\"status\": \"ok\", \"answer\": \"\\n\\n\".join(paragraphs),\n+        return AIMessage(content=json.dumps({\"XXstatusXX\": \"ok\", \"answer\": \"\\n\\n\".join(paragraphs),\n                                              \"citations\": list(dict.fromkeys(citations))}))\n     except (KeyError, TypeError, ValueError, json.JSONDecodeError):\n         return AIMessage(content=\"{}\")\n\n"
+  },
+  {
+    "id": 64,
+    "file": "quantic/agent.py",
+    "line": 236,
+    "code": "        return AIMessage(content=json.dumps({\"status\": \"ok\", \"answer\": \"\\n\\n\".join(paragraphs),",
+    "status": "ok_killed",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -233,7 +233,7 @@\n             metadata.append(APP_LIMITS)\n         if metadata:\n             paragraphs[0] += \"\\n\" + \"\\n\".join(metadata)\n-        return AIMessage(content=json.dumps({\"status\": \"ok\", \"answer\": \"\\n\\n\".join(paragraphs),\n+        return AIMessage(content=json.dumps({\"status\": \"XXokXX\", \"answer\": \"\\n\\n\".join(paragraphs),\n                                              \"citations\": list(dict.fromkeys(citations))}))\n     except (KeyError, TypeError, ValueError, json.JSONDecodeError):\n         return AIMessage(content=\"{}\")\n\n"
+  },
+  {
+    "id": 65,
+    "file": "quantic/agent.py",
+    "line": 236,
+    "code": "        return AIMessage(content=json.dumps({\"status\": \"ok\", \"answer\": \"\\n\\n\".join(paragraphs),",
+    "status": "ok_killed",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -233,7 +233,7 @@\n             metadata.append(APP_LIMITS)\n         if metadata:\n             paragraphs[0] += \"\\n\" + \"\\n\".join(metadata)\n-        return AIMessage(content=json.dumps({\"status\": \"ok\", \"answer\": \"\\n\\n\".join(paragraphs),\n+        return AIMessage(content=json.dumps({\"status\": \"ok\", \"XXanswerXX\": \"\\n\\n\".join(paragraphs),\n                                              \"citations\": list(dict.fromkeys(citations))}))\n     except (KeyError, TypeError, ValueError, json.JSONDecodeError):\n         return AIMessage(content=\"{}\")\n\n"
+  },
+  {
+    "id": 66,
+    "file": "quantic/agent.py",
+    "line": 236,
+    "code": "        return AIMessage(content=json.dumps({\"status\": \"ok\", \"answer\": \"\\n\\n\".join(paragraphs),",
+    "status": "ok_killed",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -233,7 +233,7 @@\n             metadata.append(APP_LIMITS)\n         if metadata:\n             paragraphs[0] += \"\\n\" + \"\\n\".join(metadata)\n-        return AIMessage(content=json.dumps({\"status\": \"ok\", \"answer\": \"\\n\\n\".join(paragraphs),\n+        return AIMessage(content=json.dumps({\"status\": \"ok\", \"answer\": \"XX\\n\\nXX\".join(paragraphs),\n                                              \"citations\": list(dict.fromkeys(citations))}))\n     except (KeyError, TypeError, ValueError, json.JSONDecodeError):\n         return AIMessage(content=\"{}\")\n\n"
+  },
+  {
+    "id": 67,
+    "file": "quantic/agent.py",
+    "line": 237,
+    "code": "                                             \"citations\": list(dict.fromkeys(citations))}))",
+    "status": "ok_killed",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -234,7 +234,7 @@\n         if metadata:\n             paragraphs[0] += \"\\n\" + \"\\n\".join(metadata)\n         return AIMessage(content=json.dumps({\"status\": \"ok\", \"answer\": \"\\n\\n\".join(paragraphs),\n-                                             \"citations\": list(dict.fromkeys(citations))}))\n+                                             \"XXcitationsXX\": list(dict.fromkeys(citations))}))\n     except (KeyError, TypeError, ValueError, json.JSONDecodeError):\n         return AIMessage(content=\"{}\")\n \n\n"
+  },
+  {
+    "id": 68,
+    "file": "quantic/agent.py",
+    "line": 239,
+    "code": "        return AIMessage(content=\"{}\")",
+    "status": "ok_killed",
+    "diff": "--- quantic/agent.py\n+++ quantic/agent.py\n@@ -236,7 +236,7 @@\n         return AIMessage(content=json.dumps({\"status\": \"ok\", \"answer\": \"\\n\\n\".join(paragraphs),\n                                              \"citations\": list(dict.fromkeys(citations))}))\n     except (KeyError, TypeError, ValueError, json.JSONDecodeError):\n-        return AIMessage(content=\"{}\")\n+        return AIMessage(content=\"XX{}XX\")\n \n \n async def finish(message, evidence, trace, employee_id):\n\n"
+  }
+]

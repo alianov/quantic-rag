@@ -87,6 +87,33 @@ class VertexSettingsTests(unittest.TestCase):
                 embedding_client.close()
                 chat.client.close()
 
+    def test_native_checker_schema_keeps_tools_off_and_original_generation_unchanged(self):
+        with patch.dict(os.environ, ENVIRONMENT, clear=True), \
+                patch.object(config.google.auth, "default", return_value=(AnonymousCredentials(), None)):
+            chat = agent.model_client()
+            try:
+                messages = [HumanMessage(content="Offline schema configuration check")]
+                generation = chat.bind_tools([{
+                    "name": "offline_tool", "description": "Offline binding check",
+                    "parameters": {"type": "object", "properties": {}},
+                }])
+                before = chat._prepare_request(messages, **generation.kwargs)["config"].model_dump()
+                checker = chat.bind(response_mime_type="application/json", response_json_schema=agent.CHECK_SCHEMA)
+                native = chat._prepare_request(messages, **checker.kwargs)["config"]
+                self.assertIs(checker.bound, chat)
+                self.assertEqual(native.response_mime_type, "application/json")
+                self.assertEqual(native.response_json_schema, agent.CHECK_SCHEMA)
+                self.assertIsNone(native.tools)
+                self.assertIsNone(native.tool_config)
+                self.assertEqual(native.http_options.retry_options.attempts, 2)
+                self.assertEqual(native.http_options.timeout, 45000)
+                self.assertTrue(before["tools"])
+                self.assertIsNone(before["response_json_schema"])
+                self.assertIsNone(before["response_mime_type"])
+                self.assertEqual(chat._prepare_request(messages, **generation.kwargs)["config"].model_dump(), before)
+            finally:
+                chat.client.close()
+
 
 class VertexEmbeddingTests(unittest.IsolatedAsyncioTestCase):
     def test_document_requests_are_single_text_in_order_on_one_client(self):

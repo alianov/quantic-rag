@@ -1,0 +1,108 @@
+{
+  "created_utc": "2026-11-12T01:49:28.562988+00:00",
+  "verdict": "FAIL",
+  "mode": "report_only",
+  "snapshot": "/private/tmp/quantic-eight-rendering-review-snapshot-v1-i9g0d5sq",
+  "source_hash": "06174acbc3a85b631b27784fbc3c63e736b72ed5e163c194cfaefd9f4e8d2977",
+  "ordinary_receipt": "Coordinator119 tests,113passed6unchangedDBskips; not repeated.",
+  "native_candidates": 128,
+  "explicit_seeds": 17,
+  "boundary_scores": {
+    "claims": {
+      "killed": 61,
+      "real_gap_survivors": 6,
+      "score_percent": 91.04477611940298,
+      "material_gap": true
+    },
+    "provenance": {
+      "killed": 44,
+      "real_gap_survivors": 7,
+      "score_percent": 86.27450980392157,
+      "material_gap": true
+    },
+    "binding": {
+      "killed": 15,
+      "real_gap_survivors": 0,
+      "score_percent": 100.0,
+      "material_gap": false
+    },
+    "budget": {
+      "killed": 4,
+      "real_gap_survivors": 0,
+      "score_percent": 100.0,
+      "material_gap": false
+    }
+  },
+  "exclusions": {
+    "private_caught_message_cosmetics": 6,
+    "current_caller_reachability_equivalent": 1,
+    "downstream_citation_guard_equivalent": 1,
+    "duplicate_mutations": 0
+  },
+  "findings": [
+    {
+      "class": "malformed claim payload validation",
+      "severity": "P2",
+      "examples": [
+        "valid-CID source_ids mapping admitted by weakened list guard",
+        "CID in ignored ok answer field admitted",
+        "falsy wrong-type policy_claims on non-ok output admitted",
+        "mixed claim kinds on non-ok output accepted"
+      ],
+      "counterexamples": [
+        "claims-native-47.diff",
+        "claims-native-24.diff",
+        "claims-native-26.diff",
+        "claims-native-30.diff",
+        "non_ok_mixed_claims_allowed.diff"
+      ]
+    },
+    {
+      "class": "record provenance/error recovery",
+      "severity": "P2",
+      "examples": [
+        "wrong profile result ID under correct selected args",
+        "draft_only=False/sent=False result",
+        "error-bearing result with matching employee context",
+        "rejected record followed by later valid results incorrectly stops scan"
+      ],
+      "counterexamples": [
+        "profile_identity_guard_removed.diff",
+        "draft_only_guard_removed.diff",
+        "tool_error_guard_removed.diff",
+        "provenance-native-15.diff",
+        "provenance-native-28.diff",
+        "provenance-native-34.diff",
+        "provenance-native-45.diff"
+      ]
+    },
+    {
+      "class": "legitimate unsupported output misclassified as malformed",
+      "severity": "P3",
+      "example": "Removing unsupported from accepted renderer status set leaves public status unsupported but changes valid-final trace to validation_error.",
+      "counterexamples": [
+        "claims-native-19.diff"
+      ]
+    }
+  ],
+  "no_current_production_defect_confirmed": "Clean frozen code passes every discriminating counterexample; issues are missing test-detection cases.",
+  "evidence": {
+    "seed-results.json": "/private/tmp/quantic-eight-rendering-qa/seed-results.json",
+    "native-recheck-results.json": "/private/tmp/quantic-eight-rendering-qa/native-recheck-results.json",
+    "counterexample-probes.json": "/private/tmp/quantic-eight-rendering-qa/counterexample-probes.json",
+    "extra-counterexample-probes.json": "/private/tmp/quantic-eight-rendering-qa/extra-counterexample-probes.json",
+    "nonok-type-probe.json": "/private/tmp/quantic-eight-rendering-qa/nonok-type-probe.json",
+    "native17-reachability-proof.json": "/private/tmp/quantic-eight-rendering-qa/native17-reachability-proof.json",
+    "claims-mutants.json": "/private/tmp/quantic-eight-rendering-qa/claims-mutants.json",
+    "provenance-mutants.json": "/private/tmp/quantic-eight-rendering-qa/provenance-mutants.json",
+    "binding-mutants.json": "/private/tmp/quantic-eight-rendering-qa/binding-mutants.json"
+  },
+  "equivalent_claim46_proof": "Mutant weakens CID regex check only for string IDs; non-string IDs still raise TypeError or fail. A string outside c_[a-f0-9]{20} cannot be the exact bare ID corresponding to finish inline-marker regex; citation-set equality rejects before freshness or publication. Both fail closed; error classification on malformed native input may differ. No invalid source/citation is published.",
+  "restrictions": {
+    "provider_calls": 0,
+    "database_calls": 0,
+    "production_access": false,
+    "source_or_project_test_edits": false,
+    "further_delegation": false
+  }
+}

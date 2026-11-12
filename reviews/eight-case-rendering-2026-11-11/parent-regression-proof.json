@@ -1,0 +1,86 @@
+{
+  "snapshot": "/private/tmp/quantic-eight-rendering-review-snapshot-v2-i9g0d5sq",
+  "test_sha256": "d16a2a32338ebd4210c297096a754ff58a2ede03e06b87fddabf680ac8c07e2d",
+  "records": [
+    {
+      "name": "clean",
+      "diff": null,
+      "test": "all AgentTests",
+      "returncode": 0,
+      "expected": "pass",
+      "log": "/private/tmp/quantic-eight-rendering-parent-proof/clean.log"
+    },
+    {
+      "name": "profile_identity",
+      "diff": "profile_identity_guard_removed.diff",
+      "test": "test_checked_claim_record_attribution_requires_successful_selected_employee_result",
+      "returncode": 1,
+      "expected": "fail",
+      "log": "/private/tmp/quantic-eight-rendering-parent-proof/profile_identity.log"
+    },
+    {
+      "name": "draft_flag",
+      "diff": "draft_only_guard_removed.diff",
+      "test": "test_checked_claim_record_attribution_requires_successful_selected_employee_result",
+      "returncode": 1,
+      "expected": "fail",
+      "log": "/private/tmp/quantic-eight-rendering-parent-proof/draft_flag.log"
+    },
+    {
+      "name": "tool_error",
+      "diff": "tool_error_guard_removed.diff",
+      "test": "test_checked_claim_record_attribution_requires_successful_selected_employee_result",
+      "returncode": 1,
+      "expected": "fail",
+      "log": "/private/tmp/quantic-eight-rendering-parent-proof/tool_error.log"
+    },
+    {
+      "name": "mixed_claims",
+      "diff": "non_ok_mixed_claims_allowed.diff",
+      "test": "test_checked_claim_non_substantive_output_rejects_each_mixed_claim_kind",
+      "returncode": 1,
+      "expected": "fail",
+      "log": "/private/tmp/quantic-eight-rendering-parent-proof/mixed_claims.log"
+    },
+    {
+      "name": "source_mapping",
+      "diff": "claims-native-47.diff",
+      "test": "test_checked_claim_renderer_rejects_invalid_fields_markers_and_legacy_free_form",
+      "returncode": 1,
+      "expected": "fail",
+      "log": "/private/tmp/quantic-eight-rendering-parent-proof/source_mapping.log"
+    },
+    {
+      "name": "unused_answer_marker",
+      "diff": "claims-native-24.diff",
+      "test": "test_checked_claim_renderer_rejects_invalid_fields_markers_and_legacy_free_form",
+      "returncode": 1,
+      "expected": "fail",
+      "log": "/private/tmp/quantic-eight-rendering-parent-proof/unused_answer_marker.log"
+    },
+    {
+      "name": "nonok_type",
+      "diff": "claims-native-26.diff",
+      "test": "test_checked_claim_non_substantive_output_rejects_each_mixed_claim_kind",
+      "returncode": 1,
+      "expected": "fail",
+      "log": "/private/tmp/quantic-eight-rendering-parent-proof/nonok_type.log"
+    },
+    {
+      "name": "nonok_final",
+      "diff": "claims-native-19.diff",
+      "test": "test_checked_claim_non_substantive_output_keeps_existing_status_behavior",
+      "returncode": 1,
+      "expected": "fail",
+      "log": "/private/tmp/quantic-eight-rendering-parent-proof/nonok_final.log"
+    },
+    {
+      "name": "later_recovery",
+      "diff": "provenance-native-34.diff",
+      "test": "test_checked_claim_error_result_does_not_hide_later_successful_records",
+      "returncode": 1,
+      "expected": "fail",
+      "log": "/private/tmp/quantic-eight-rendering-parent-proof/later_recovery.log"
+    }
+  ]
+}
