@@ -554,12 +554,21 @@ async def answer(question, employee_id, history=None, *, model=None, retrieval_k
                     if not message.tool_calls:
                         result = await finish(message, evidence, trace, employee_id)
                         uncited = result["status"] == "unsupported" and trace[-1].get("error") == "uncited_paragraph"
-                        if result["status"] != "ok" and not uncited:
+                        employee_results = [
+                            {key: event[key] for key in ("name", "arguments", "result")}
+                            for event in trace if event.get("type") == "tool_call"
+                            and event.get("name") in EMPLOYEE_TOOLS and "result" in event
+                        ]
+                        clarification = result["status"] == "clarification" and (
+                            bool(evidence) or any(isinstance(item["result"], dict) and item["result"].get("error") is None
+                                                  for item in employee_results))
+                        if result["status"] != "ok" and not uncited and not clarification:
                             return result
                         candidate = final_payload(message)
-                        if uncited and not await sources_current(candidate["citations"]):
+                        current_ids = list(evidence) if clarification else candidate["citations"]
+                        if (uncited or clarification) and current_ids and not await sources_current(current_ids):
                             return response("unavailable", STALE_ANSWER, trace, employee_id=employee_id)
-                        if result["status"] == "ok":
+                        if result["status"] == "ok" or clarification:
                             trace[-1]["type"] = "draft_validation"
                         packet = {
                             "question": question.strip(), "selected_employee": employee_id,
@@ -568,11 +577,7 @@ async def answer(question, employee_id, history=None, *, model=None, retrieval_k
                                 and isinstance(item.get("content"), str)],
                             "candidate": {key: candidate[key] for key in ("status", "answer", "citations")},
                             "sources": list(evidence.values()),
-                            "employee_tool_results": [
-                                {key: event[key] for key in ("name", "arguments", "result")}
-                                for event in trace if event.get("type") == "tool_call"
-                                and event.get("name") in EMPLOYEE_TOOLS and "result" in event
-                            ],
+                            "employee_tool_results": employee_results,
                             "app_capabilities": {"read_only": True, "draft_only": True,
                                                  "send": False, "approve": False, "change_balance": False},
                         }

@@ -529,6 +529,44 @@ class AgentTests(unittest.IsolatedAsyncioTestCase):
             payload["missing_request_details"] = missing
             self.assertEqual(agent.final_payload(agent.render_checked(AIMessage(content=json.dumps(payload)), [], "E008", {})), {})
 
+    async def test_initial_clarification_after_tools_preserves_required_on_site_context(self):
+        profile = hr_tools.lookup_employee_profile("E008")
+        source = dict(SOURCE, text="On-site roles need People Operations review for alternatives or accommodations.")
+        for policy, current in ((True, True), (True, False), (False, True)):
+            with self.subTest(policy=policy, current=current):
+                _, context = self.fake_tools({"lookup_employee_profile": profile,
+                                             "search_policy_documents": {"sources": [source]}})
+                calls = [call("lookup_employee_profile", {"employee_id": "E008"})]
+                if policy:
+                    calls.append(call("search_policy_documents", {"query": "remote work requests"}, "2"))
+                model = ScriptedModel([
+                    AIMessage(content="", tool_calls=calls),
+                    AIMessage(content=json.dumps({"status": "clarification", "answer": "What dates and destination?", "citations": []})),
+                ], checks=[checked_claims([], status="clarification", answer="What dates and destination?",
+                                         missing=["exact_dates", "destination"])])
+                with context, patch.object(agent, "sources_current", AsyncMock(return_value=current)) as freshness:
+                    result = await agent.answer("Can I switch my lab facilities role to remote work next week?", "E008", model=model)
+                if policy:
+                    freshness.assert_awaited_once_with([CID])
+                else:
+                    freshness.assert_not_awaited()
+                if current:
+                    self.assertEqual(result["status"], "clarification")
+                    for text in ("exact start and end dates", "work destination", "role requires on-site work",
+                                 "People Operations about alternatives or accommodations"):
+                        self.assertIn(text, result["answer"])
+                    self.assertEqual(len(model.check_seen), 1)
+                    packet = json.loads(model.check_seen[0][1].content)
+                    self.assertEqual(packet["candidate"]["status"], "clarification")
+                    self.assertEqual(packet["sources"], [source] if policy else [])
+                    self.assertEqual(packet["employee_tool_results"][0]["result"], profile)
+                    self.assertEqual([e["type"] for e in result["trace"] if e.get("status") == "clarification"],
+                                     ["draft_validation", "final"])
+                else:
+                    self.assertEqual(result["status"], "unavailable")
+                    self.assertEqual(result["answer"], agent.STALE_ANSWER)
+                    self.assertEqual(model.check_seen, [])
+
     def test_installed_sdk_caps_intermediate_generation_without_reducing_checker_budget(self):
         from google.auth.credentials import AnonymousCredentials
         with patch.object(agent, "model_parameters", return_value={
@@ -1490,11 +1528,12 @@ class AgentTests(unittest.IsolatedAsyncioTestCase):
         model = ScriptedModel([
             AIMessage(content="", tool_calls=[call("lookup_employee_profile", {"employee_id": "E003"})]),
             AIMessage(content=json.dumps({"status": "clarification", "answer": "What exact dates do you want?", "citations": []})),
-        ])
+        ], checks=[checked_claims([], status="clarification", answer="What exact dates do you want?")])
         result = await agent.answer("Can I take time off?", "E003", model=model)
         self.assertEqual(result["status"], "clarification")
         event = next(event for event in result["trace"] if event["type"] == "tool_call")
         self.assertEqual(event["result"]["employee"]["name"], "Maya Ellis")
+        self.assertEqual(len(model.check_seen), 1)
 
 
 if __name__ == "__main__":
