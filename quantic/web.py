@@ -16,13 +16,15 @@ from quantic import agent
 from quantic.auth import current_user, write_user
 
 ROOT = Path(__file__).resolve().parents[1]
+PTO_COMPARISON_QUERY = ("As of 2026-11-01, E003 wants PTO from 2026-11-23 through 2026-11-27 inclusive. "
+                        "Check the balance, company holidays, notice and approval requirements.")
 app = FastAPI(title="Quantic HR assistant", docs_url=None, redoc_url=None, openapi_url=None)
 app.mount("/static", StaticFiles(directory=ROOT / "static"), name="static")
 
 
 @dataclass
 class Conversation:
-    employee_id: str
+    employee_id: str | None
     history: list = field(default_factory=list)
     result: dict = field(default_factory=dict)
     revision: int = 0
@@ -37,6 +39,11 @@ sessions: dict[tuple[str, str], Conversation] = {}
 def employees():
     records = json.loads((ROOT / "mock_data/employees.json").read_text())
     return records if isinstance(records, list) else records["employees"]
+
+
+def evaluation_cases():
+    return [{key: row[key] for key in ("id", "question", "employee_id")}
+            for row in json.loads((ROOT / "evaluation/cases.json").read_text())]
 
 
 def conversation(user, session_id):
@@ -175,6 +182,48 @@ def employee_list(user=Depends(current_user)):
 async def chat(request: Request, user=Depends(write_user)):
     body = await payload(request)
     return await run_chat(user, body.get("session_id"), body.get("message"), body.get("employee_id"))
+
+
+@app.post("/api/demo/pto-retrieval")
+async def pto_retrieval(request: Request, user=Depends(write_user)):
+    body = await payload(request)
+    k = body.get("k")
+    if set(body) != {"k"} or type(k) is not int or k not in (3, 6):
+        raise HTTPException(400, "Choose 3 or 6 passages for the fixed PTO example")
+    started = time.monotonic()
+    try:
+        # Retrieval only: one query embedding, no answer generation or chat quota reservation.
+        async with asyncio.timeout(30), agent.mcp_tools() as tools:
+            result = agent.tool_result(await tools["search_policy_documents"].ainvoke(
+                {"query": PTO_COMPARISON_QUERY, "k": k}))
+            if not isinstance(result.get("sources"), list):
+                raise RuntimeError("Policy retrieval did not return sources")
+    except Exception:
+        raise HTTPException(503, "Policy retrieval is temporarily unavailable; try again") from None
+    return {"query": PTO_COMPARISON_QUERY, "k": k, "sources": result["sources"],
+            "elapsed_seconds": round(time.monotonic() - started, 3)}
+
+
+@app.get("/api/demo/evaluation-cases")
+def evaluation_case_list(user=Depends(current_user)):
+    return {"cases": evaluation_cases()}
+
+
+@app.post("/api/demo/evaluation-case")
+async def bind_evaluation_case(request: Request, user=Depends(write_user)):
+    body = await payload(request)
+    case = next((row for row in evaluation_cases() if row["id"] == body.get("case_id")), None)
+    if set(body) != {"case_id", "session_id"} or case is None:
+        raise HTTPException(400, "Choose a listed evaluation case")
+    state = conversation(user, body.get("session_id"))
+    if state.lock.locked():
+        raise HTTPException(409, "Wait for the current answer before running a case")
+    # The trusted case catalog includes intentional no-employee and unknown-ID tests.
+    state.employee_id = case["employee_id"]
+    state.history.clear()
+    state.result.clear()
+    state.revision += 1
+    return {"employee_id": state.employee_id, "revision": state.revision}
 
 
 @app.get("/api/chat/state/{session_id}")

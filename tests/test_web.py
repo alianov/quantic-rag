@@ -1,10 +1,12 @@
 import asyncio
+from contextlib import asynccontextmanager
 import json
 import os
 from pathlib import Path
 import tempfile
+from types import SimpleNamespace
 import unittest
-from unittest.mock import patch
+from unittest.mock import AsyncMock, patch
 from uuid import uuid4
 
 from fastapi import HTTPException
@@ -144,6 +146,94 @@ class WebTests(unittest.TestCase):
         with patch.object(web.agent, "health", side_effect=health):
             self.assertEqual(self.client.get("/health").json(), {"status": "ok", "database": True, "mcp": True, "indexed_documents": 16})
         self.assertEqual(self.answer_mock.call_count, 0)
+
+    def test_pto_comparison_uses_real_tool_interface_and_only_changes_k(self):
+        search = AsyncMock(side_effect=lambda args: {"sources": [{"id": f"c{n}"} for n in range(args["k"])]})
+        @asynccontextmanager
+        async def tools():
+            yield {"search_policy_documents": SimpleNamespace(ainvoke=search)}
+
+        with patch.object(web.agent, "mcp_tools", side_effect=tools), \
+                patch.object(web.agent, "reserve_message", new_callable=AsyncMock, return_value=False) as reserve, \
+                patch.object(web.agent, "model_client", side_effect=AssertionError("No generation in retrieval demo")):
+            for k in (3, 6):
+                response = self.client.post("/api/demo/pto-retrieval", headers=self.headers, json={"k": k})
+                self.assertEqual(response.status_code, 200)
+                result = response.json()
+                self.assertEqual(result["k"], k)
+                self.assertEqual(result["query"], web.PTO_COMPARISON_QUERY)
+                self.assertEqual(len(result["sources"]), k)
+                self.assertGreaterEqual(result["elapsed_seconds"], 0)
+            reserve.assert_not_awaited()
+        self.assertEqual([call.args[0] for call in search.await_args_list],
+                         [{"query": web.PTO_COMPARISON_QUERY, "k": k} for k in (3, 6)])
+        self.answer_mock.assert_not_called()
+        self.assertEqual(web.sessions, {})
+
+    def test_pto_comparison_validates_scope_identity_origin_and_failures(self):
+        path = "/api/demo/pto-retrieval"
+        with patch.object(web.agent, "mcp_tools") as tools:
+            for body in ({}, {"k": True}, {"k": 3.0}, {"k": "3"}, {"k": 5}, {"k": 3, "query": "Different"}):
+                self.assertEqual(self.client.post(path, headers=self.headers, json=body).status_code, 400)
+            self.assertEqual(self.client.post(path, headers={"Origin": "https://other.invalid"}, json={"k": 3}).status_code, 403)
+            with patch.dict(os.environ, {"APP_ENV": "production", "CF_ACCESS_TEAM_DOMAIN": "test.cloudflareaccess.com", "CF_ACCESS_AUD": "test"}):
+                self.assertEqual(self.client.post(path, headers=self.headers, json={"k": 3}).status_code, 401)
+            tools.assert_not_called()
+        @asynccontextmanager
+        async def unavailable():
+            raise TimeoutError("private provider error")
+            yield
+        with patch.object(web.agent, "mcp_tools", side_effect=unavailable):
+            response = self.client.post(path, headers=self.headers, json={"k": 3})
+        self.assertEqual(response.status_code, 503)
+        self.assertNotIn("private provider error", response.text)
+
+    def test_all_evaluation_cases_bind_exact_context_and_use_normal_chat(self):
+        original = json.loads((web.ROOT / "evaluation/cases.json").read_text())
+        catalog = self.client.get("/api/demo/evaluation-cases")
+        self.assertEqual(catalog.status_code, 200)
+        cases = catalog.json()["cases"]
+        self.assertEqual(len(cases), 25)
+        self.assertEqual(cases, [{key: row[key] for key in ("id", "question", "employee_id")} for row in original])
+        self.assertTrue(all(set(row) == {"id", "question", "employee_id"} for row in cases))
+        for row in cases:
+            with self.subTest(case=row["id"]):
+                result = self.client.post("/api/demo/evaluation-case", headers=self.headers,
+                                          json={"case_id": row["id"], "session_id": self.sid})
+                self.assertEqual(result.status_code, 200)
+                self.assertEqual(result.json()["employee_id"], row["employee_id"])
+                state = self.client.get("/api/chat/state/" + self.sid).json()
+                self.assertEqual(state["employee_id"], row["employee_id"])
+                self.assertEqual(state["result"], {})
+                self.assertEqual(self.client.get("/api/chat/embed/quantic-chat/" + self.sid).json(), {"history": []})
+                self.client.post("/api/chat", headers=self.headers, json={"message": row["question"], "session_id": self.sid})
+                self.answer_mock.assert_awaited_with(row["question"], row["employee_id"], history=[])
+                state = self.client.get("/api/chat/state/" + self.sid).json()
+                self.assertEqual(state["result"]["trace"], RESULT["trace"])
+                self.assertEqual(state["result"]["citations"], RESULT["citations"])
+
+    def test_case_binding_rejects_arbitrary_context_unauthorized_and_busy_requests(self):
+        path = "/api/demo/evaluation-case"
+        body = {"case_id": "Q11", "session_id": self.sid}
+        for invalid in ({**body, "case_id": "Q99"}, {**body, "employee_id": "E999"},
+                        {**body, "session_id": "invalid"}, {"case_id": "Q11"}):
+            self.assertEqual(self.client.post(path, headers=self.headers, json=invalid).status_code, 400)
+        self.assertEqual(self.client.post(path, json=body).status_code, 403)
+        with patch.dict(os.environ, {"APP_ENV": "production", "CF_ACCESS_TEAM_DOMAIN": "test.cloudflareaccess.com", "CF_ACCESS_AUD": "test"}):
+            self.assertEqual(self.client.get("/api/demo/evaluation-cases").status_code, 401)
+            self.assertEqual(self.client.post(path, headers=self.headers, json=body).status_code, 401)
+        state = web.conversation({"sub": "local-demo"}, self.sid)
+        state.history = [{"role": "user", "content": "Existing"}]
+        asyncio.run(state.lock.acquire())
+        try:
+            self.assertEqual(self.client.post(path, headers=self.headers, json=body).status_code, 409)
+            self.assertEqual(state.employee_id, "E001")
+            self.assertEqual(state.history, [{"role": "user", "content": "Existing"}])
+        finally:
+            state.lock.release()
+        self.assertEqual(self.client.post("/api/chat/session/" + self.sid, headers=self.headers,
+                                         json={"employee_id": "E999"}).status_code, 400)
+        self.answer_mock.assert_not_called()
 
     def test_health_allows_readiness_to_finish_within_its_own_budget(self):
         async def slow_health():
@@ -344,7 +434,7 @@ class SessionTests(unittest.IsolatedAsyncioTestCase):
                 await response.body_iterator.aclose()
 
     async def test_stream_finished_answer_is_not_published_after_context_changes(self):
-        for change in ("reset", "employee", "expired_session", "later_reply"):
+        for change in ("reset", "employee", "evaluation_case", "expired_session", "later_reply"):
             with self.subTest(change=change):
                 sid, user = str(uuid4()), {"sub": "stream-user"}
                 with patch.object(web.agent, "answer", side_effect=fake_answer):
@@ -358,6 +448,11 @@ class SessionTests(unittest.IsolatedAsyncioTestCase):
                             await web.reset(sid, user)
                         elif change == "employee":
                             web.set_employee(state, "E002")
+                        elif change == "evaluation_case":
+                            async def receive():
+                                return {"type": "http.request", "body": json.dumps({"case_id": "Q22", "session_id": sid}).encode()}
+                            request = web.Request({"type": "http", "method": "POST", "path": "/api/demo/evaluation-case", "headers": []}, receive)
+                            await web.bind_evaluation_case(request, user)
                         elif change == "expired_session":
                             state.touched -= 3601
                             self.assertIsNot(web.conversation(user, sid), state)

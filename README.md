@@ -28,6 +28,18 @@ AnythingLLM widget bundle. There is no Box, file manager or Keycloak service.
 Live app: [rag-quantic.druim.io](https://rag-quantic.druim.io/).
 Sign-in uses Cloudflare Access; the owner configured the reviewer email allowlist.
 Policy sources appear below each chat answer, and the tool-call trace remains expandable.
+Open **Compare PTO retrieval · 3 or 6 passages**, then click **PTO · 3 passages**
+and **PTO · 6 passages**. Both run the same fixed Maya PTO question through the
+real MCP search tool and keep the returned policy text side by side. This is a
+retrieval-only comparison: it uses a query embedding, generates no chat answer,
+and does not consume the 50-message daily chat allowance. Normal chat still uses
+its existing retrieval settings and allowance.
+The **Run an evaluation case · 25 questions** selector loads the existing case
+catalog without its gold answers or grading rubrics. **Run selected case** starts
+a fresh conversation with that case's exact employee context, including the
+no-employee and unknown-employee tests, then sends its question through normal
+chat. The new answer includes the usual Sources and Tool-call trace. These live
+runs use the daily chat allowance and are not automatically graded as passes.
 
 The two original failures are fixed: **Q09 cites both BYOD and Information
 Security; Q17 compares 42 inclusive days with the 30-day ceiling and retains

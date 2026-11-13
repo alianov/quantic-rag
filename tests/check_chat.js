@@ -4,10 +4,10 @@ const fs = require("node:fs");
 const vm = require("node:vm");
 
 class Node {
-  constructor(tag) { this.tag = tag; this.children = []; this.dataset = {}; this.classList = {toggle() {}}; }
+  constructor(tag) { this.tag = tag; this.children = []; this.dataset = {}; this.listeners = {}; this.classList = {toggle() {}}; }
   append(...nodes) { this.children.push(...nodes); }
   replaceChildren(...nodes) { this.children = nodes; }
-  addEventListener() {}
+  addEventListener(name, callback) { this.listeners[name] = callback; }
   set innerHTML(_) { throw new Error("Render model text with textContent"); }
 }
 
@@ -25,11 +25,33 @@ async function main() {
   ]}};
   const document = {getElementById: get, createElement: tag => new Node(tag),
     body: {append(script) { queueMicrotask(() => script.onload()); }}};
-  const fetch = async url => ({ok: true, json: async () => url === "/api/me" ? {user: {email: "demo@example.test"}} :
-    url === "/api/employees" ? {employees: [{employee_id: "E003", name: "Demo"}]} : state});
+  const retrievalCalls = [];
+  const cases = JSON.parse(fs.readFileSync("evaluation/cases.json", "utf8")).map(({id, question, employee_id}) => ({id, question, employee_id}));
+  const caseCalls = [], prompts = [];
+  let bindingFails = false;
+  const fetch = async (url, options) => {
+    if (url === "/api/demo/pto-retrieval") {
+      const body = JSON.parse(options.body); retrievalCalls.push(body);
+      assert.equal(options.method, "POST"); assert.equal(options.credentials, "same-origin");
+      return {ok: true, json: async () => ({k: body.k, query: "Same fixed PTO question", elapsed_seconds: 0.25,
+        sources: Array.from({length: body.k}, () => ({title: "PTO", document_id: "PTO/unsafe?", section: "Notice",
+          text: draft.body, url: "javascript:unsafe()"}))})};
+    }
+    if (url === "/api/demo/evaluation-cases") return {ok: true, json: async () => ({cases})};
+    if (url === "/api/demo/evaluation-case") {
+      const body = JSON.parse(options.body); caseCalls.push(body);
+      assert.equal(options.method, "POST"); assert.equal(options.credentials, "same-origin");
+      if (bindingFails) return {ok: false, status: 409};
+      const selected = cases.find(row => row.id === body.case_id);
+      return {ok: true, json: async () => ({employee_id: selected.employee_id, revision: 10})};
+    }
+    return {ok: true, json: async () => url === "/api/me" ? {user: {email: "demo@example.test"}} :
+      url === "/api/employees" ? {employees: [{employee_id: "E003", name: "Demo"}]} : state};
+  };
   vm.runInNewContext(fs.readFileSync(process.argv[2] || "static/chat.js", "utf8"), {
     document, fetch, URL, localStorage: {getItem: () => "session"}, location: {origin: "https://example.test"},
-    MutationObserver: class { observe() {} }, window: {}, setTimeout: callback => timers.push(callback),
+    MutationObserver: class { observe() {} }, CustomEvent: class { constructor(type, detail) { this.type = type; Object.assign(this, detail); } },
+    window: {dispatchEvent(event) { assert.equal(event.type, "anythingllm-embed-send-prompt"); prompts.push(event.detail.command); }}, setTimeout: callback => timers.push(callback),
   });
   await new Promise(resolve => setImmediate(resolve));
   assert.equal(get("drafts").children.length, 1, "Only an unsent draft may be previewed");
@@ -40,12 +62,42 @@ async function main() {
   assert.equal(card.children[0].textContent, "Draft email · Not sent");
   assert.equal(card.children.find(child => child.tag === "pre").textContent, draft.body);
   assert.ok(card.children.some(child => child.textContent === "Subject: PTO request"));
+  for (const [button, panel, count] of [["pto-three", "retrieval-three", 3], ["pto-six", "retrieval-six", 6]]) {
+    assert.equal(get(button).disabled, false);
+    await get(button).listeners.click();
+    const results = get(panel);
+    assert.equal(results.hidden, false);
+    assert.equal(results.children.length, count + 2);
+    assert.equal(results.children[0].textContent, `${count} passages · ${count} returned`);
+    assert.equal(results.children[2].children[1].href, "/api/policies/PTO%2Funsafe%3F");
+    assert.equal(results.children[2].children[2].textContent, draft.body);
+  }
+  assert.deepEqual(retrievalCalls, [{k: 3}, {k: 6}]);
+  assert.equal(get("retrieval-three").children.length, 5, "Retain the first result alongside the second");
+  assert.equal(get("retrieval-query").textContent, "Search query: Same fixed PTO question");
   state = {employee_id: "E004", revision: 2, busy: false, result: {}};
   await timers.shift()();
   assert.equal(get("drafts").children.length, 0, "Reset/employee changes must clear the old draft");
   assert.equal(get("trace").children.length, 0, "Reset must clear old tool results");
   assert.equal(get("trace-panel").hidden, true);
   assert.equal(get("chat-results").hidden, true, "Hide empty answer details");
-  console.log("Draft and trace check passed: plain text, unsent only, trace retained, reset clears both.");
+  assert.equal(get("evaluation-case").children.length, 25);
+  assert.equal(get("evaluation-case").disabled, false);
+  for (const row of cases) {
+    get("evaluation-case").value = row.id;
+    get("evaluation-case").listeners.change();
+    assert.equal(get("evaluation-question").textContent, row.question);
+    await get("run-case").listeners.click();
+    assert.deepEqual(caseCalls.at(-1), {case_id: row.id, session_id: "session"});
+    assert.equal(get("employee").value, row.employee_id || "");
+    assert.equal(prompts.at(-1), row.question);
+    assert.match(get("evaluation-status").textContent, /not automatically graded/);
+  }
+  assert.equal(prompts.length, 25);
+  bindingFails = true;
+  await get("run-case").listeners.click();
+  assert.equal(prompts.length, 25, "A failed binding must not send the case question");
+  assert.match(get("evaluation-status").textContent, /could not start/);
+  console.log("Chat UI check passed: safe drafts/trace, 3/6 retrieval, all 25 case prompts and employee bindings, failed binding prevents dispatch.");
 }
 main().catch(error => { console.error(error); process.exitCode = 1; });

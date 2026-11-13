@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Quantic HR assistant</title>
-  <link rel="stylesheet" href="/static/chat.css?v=3">
-  <script src="/static/chat.js?v=2" defer></script>
+  <link rel="stylesheet" href="/static/chat.css?v=4">
+  <script src="/static/chat.js?v=3" defer></script>
 </head>
 <body>
 <header><div><p class="eyebrow">QUANTIC MSAIE · NORTHWIND TECHNOLOGIES</p><h1>HR policy assistant</h1></div><div><span id="identity"></span><a href="/cdn-cgi/access/logout">Sign out</a></div></header>
@@ -15,6 +15,25 @@
     <button id="pto" disabled>Try PTO guidance</button><button id="remote" disabled>Try remote-work guidance</button>
   </section>
   <p id="notice" role="status" aria-live="polite">Connecting…</p>
+  <details class="retrieval-demo">
+    <summary>Run an evaluation case · 25 questions</summary>
+    <p>Each case runs independently with its test employee context; previous chat is not used. Review the live answer, Sources and Tool-call trace below. A completed response is not an automatically graded pass.</p>
+    <div class="toolbar"><label for="evaluation-case">Evaluation case</label><select id="evaluation-case" disabled></select><button id="run-case" disabled>Run selected case</button></div>
+    <p id="evaluation-question"></p>
+    <p id="evaluation-status" role="status" aria-live="polite">Each run uses the normal daily chat allowance.</p>
+  </details>
+  <details class="retrieval-demo">
+    <summary>Compare PTO retrieval · 3 or 6 passages</summary>
+    <p>Fixed example: Maya Ellis requests November 23–27, 2026 off, as of November 1. Both buttons use the same question, policies and embedding model; only the number of retrieved passages changes.</p>
+    <div class="toolbar"><button id="pto-three" disabled>PTO · 3 passages</button><button id="pto-six" disabled>PTO · 6 passages</button></div>
+    <p>Retrieval only: shows matching policy text, without generating an answer or using the daily chat allowance. More passages do not always mean better evidence.</p>
+    <p id="retrieval-status" role="status" aria-live="polite"></p>
+    <p id="retrieval-query" hidden></p>
+    <div class="retrieval-columns">
+      <section id="retrieval-three" aria-label="Three-passage results" hidden></section>
+      <section id="retrieval-six" aria-label="Six-passage results" hidden></section>
+    </div>
+  </details>
   <div class="workspace">
     <section id="chat-stage" class="chat-stage" aria-label="Chat"></section>
     <section id="chat-results" class="chat-results" aria-label="Answer details" hidden>
