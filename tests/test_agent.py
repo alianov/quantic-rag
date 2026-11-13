@@ -20,10 +20,11 @@ def call(name, arguments=None, number="1"):
     return {"name": name, "args": arguments or {}, "id": number, "type": "tool_call"}
 
 
-def checked_claims(policies, records=(), app_limits=False, *, status="ok", answer="", gaps=(), requests=(), pto=None):
+def checked_claims(policies, records=(), app_limits=False, *, status="ok", answer="", gaps=(), requests=(), pto=None, missing=()):
     payload = {"status": status, "policy_claims": list(policies),
                                          "record_claims": list(records), "request_claims": list(requests), "evidence_gaps": list(gaps),
-                                         "include_app_limits": app_limits, "answer": answer}
+                                         "include_app_limits": app_limits, "answer": answer,
+                                         "missing_request_details": list(missing)}
     if pto is not None:
         payload["pto_assessment"] = pto
     return AIMessage(content=json.dumps(payload))
@@ -38,6 +39,7 @@ class ScriptedModel:
         self.check_seen = []
         self.check_bindings = []
         self.tool_bindings = []
+        self.generation_options = []
 
     def bind_tools(self, tools):
         self.tool_bindings.append(tools)
@@ -53,7 +55,8 @@ class ScriptedModel:
         value = next(replies)
         return await value() if callable(value) else value
 
-    async def bound_invoke(self, messages):
+    async def bound_invoke(self, messages, **kwargs):
+        self.generation_options.append(kwargs)
         return await self.invoke_reply(messages, self.messages, self.bound_seen)
 
     async def ainvoke(self, messages):
@@ -400,6 +403,7 @@ class AgentTests(unittest.IsolatedAsyncioTestCase):
                          ["draft_validation", "final"])
         self.assertEqual(len(model.bound_seen), 2)
         self.assertEqual(len(model.check_seen), 1)
+        self.assertEqual(model.generation_options, [{"max_output_tokens": 900}] * 2)
 
     async def test_one_format_repair_publishes_only_validated_answer_and_reserves_once(self):
         tools, context = self.fake_tools({"search_policy_documents": {"sources": [SOURCE]}})
@@ -489,6 +493,53 @@ class AgentTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual([event["type"] for event in result["trace"] if event.get("status") == "ok"],
                          ["draft_validation", "final"])
         tools["lookup_employee_profile"].ainvoke.assert_awaited_once()
+
+    async def test_remote_clarification_repairs_on_site_advice_before_personal_guidance(self):
+        profile = hr_tools.lookup_employee_profile("E008")
+        source = dict(SOURCE, text="An on-site role requires People Operations review for alternatives or accommodations.")
+        _, context = self.fake_tools({"lookup_employee_profile": profile,
+                                      "search_policy_documents": {"sources": [source]}})
+        question = "Can I switch my lab facilities role to remote work next week?"
+        model = ScriptedModel([
+            AIMessage(content="", tool_calls=[call("lookup_employee_profile", {"employee_id": "E008"}),
+                call("search_policy_documents", {"query": "remote eligibility"}, "2")]),
+            AIMessage(content=json.dumps({"status": "ok", "answer": f"On-site roles need review. [{CID}]", "citations": [CID]})),
+        ], checks=[checked_claims([{"text": "On-site roles need review.", "source_ids": [CID]}],
+                                 missing=["exact_dates", "destination"])])
+        with context, patch.object(agent, "sources_current", AsyncMock(return_value=True)):
+            result = await agent.answer(question, "E008", model=model)
+        self.assertEqual(result["status"], "clarification")
+        self.assertIn("exact start and end dates", result["answer"])
+        self.assertIn("work destination", result["answer"])
+        self.assertIn("role requires on-site work", result["answer"])
+        self.assertIn("People Operations about alternatives or accommodations", result["answer"])
+        self.assertNotIn("approved", result["answer"])
+        self.assertEqual(result["citations"], [])
+        self.assertEqual(result["trace"][-1]["status"], "clarification")
+        self.assertEqual(json.loads(model.check_seen[0][1].content)["question"], question)
+
+    def test_missing_detail_repair_never_uses_another_employee_profile(self):
+        message = checked_claims([], missing=["destination"])
+        trace = [{"type": "tool_call", "name": "lookup_employee_profile", "arguments": {"employee_id": "E008"},
+                  "result": {"employee": {"employee_id": "E006", "role_requires_on_site": True}}}]
+        result = agent.final_payload(agent.render_checked(message, trace, "E008", {}))
+        self.assertEqual(result, {"status": "clarification", "answer": "Please provide the work destination for your remote-work request.", "citations": []})
+        for missing in (None, "exact_dates", ["unknown"], ["destination", "destination"], [{}]):
+            payload = json.loads(message.content)
+            payload["missing_request_details"] = missing
+            self.assertEqual(agent.final_payload(agent.render_checked(AIMessage(content=json.dumps(payload)), [], "E008", {})), {})
+
+    def test_installed_sdk_caps_intermediate_generation_without_reducing_checker_budget(self):
+        from google.auth.credentials import AnonymousCredentials
+        with patch.object(agent, "model_parameters", return_value={
+                "vertexai": True, "project": "offline-project", "credentials": AnonymousCredentials(), "location": "global"}):
+            chat = agent.model_client()
+        try:
+            messages = [HumanMessage(content="Offline draft token-budget check")]
+            self.assertEqual(chat._prepare_request(messages, max_output_tokens=900)["config"].max_output_tokens, 900)
+            self.assertEqual(chat._prepare_request(messages)["config"].max_output_tokens, 2500)
+        finally:
+            chat.client.close()
 
     async def test_request_draft_check_receives_profile_balance_and_unsent_draft_results(self):
         profile_args = {"employee_id": "E003"}
