@@ -1,4 +1,4 @@
-{$PUBLIC_HOSTNAME:rag-quantic.druim.io} {
+{$PUBLIC_ORIGIN} {
     encode zstd gzip
     reverse_proxy app:8041
 }

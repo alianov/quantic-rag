@@ -20,7 +20,7 @@ def local_request(request: Request) -> bool:
 
 
 def public_origin(request: Request) -> str:
-    origin = os.getenv("PUBLIC_ORIGIN", "https://rag-quantic.druim.io").rstrip("/")
+    origin = os.getenv("PUBLIC_ORIGIN", "").rstrip("/")
     if local_request(request):
         return f"{request.url.scheme}://{request.url.netloc}"
     parsed = urlsplit(origin)

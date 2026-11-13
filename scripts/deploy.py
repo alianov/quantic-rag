@@ -62,12 +62,10 @@ def main():
     def compose(path, commit):
         return ("sudo env QUANTIC_SECRET_DIR=/etc/quantic-rag/secrets QUANTIC_APP_IMAGE=quantic-rag-app:" + commit
                 + " docker compose --project-directory " + shlex.quote(path)
-                + " --env-file /etc/quantic-rag/app.env")
+                + " --env-file /etc/quantic-rag/.env")
 
-    ssh("sudo install -d -m 0700 /etc/quantic-rag && "
-        "if ! sudo test -f /etc/quantic-rag/app.env; then "
-        "printf 'APP_ENV=production\\nPUBLIC_ORIGIN=https://rag-quantic.druim.io\\n' "
-        "| sudo tee /etc/quantic-rag/app.env >/dev/null; sudo chmod 0600 /etc/quantic-rag/app.env; fi")
+    ssh("sudo test -f /etc/quantic-rag/.env || "
+        "{ echo 'Create /etc/quantic-rag/.env from .env.production.example with real deployment values' >&2; exit 1; }")
     ssh("sudo install -m 0755 " + shlex.quote(release + "/infra/metadata-firewall.sh")
         + " /usr/local/sbin/quantic-metadata-firewall && sudo install -m 0644 "
         + shlex.quote(release + "/infra/quantic-metadata-firewall.service")

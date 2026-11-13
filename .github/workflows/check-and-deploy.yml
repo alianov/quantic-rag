@@ -21,6 +21,7 @@ jobs:
       - run: python -m pip install -r requirements.txt
       - name: Prepare disposable database
         run: |
+          cp .env.production.example .env
           export QUANTIC_SECRET_DIR="$RUNNER_TEMP/quantic-secrets"
           python scripts/init-secrets.py
           printf 'services:\n  postgres:\n    ports: ["127.0.0.1:5432:5432"]\nnetworks:\n  vector_db:\n    internal: false\n' > "$RUNNER_TEMP/ci-compose.yaml"

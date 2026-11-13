@@ -45,7 +45,7 @@ The evaluation selector starts a fresh conversation with the selected new case.
 | Preset | Settings | Secrets and model access | Authentication |
 | --- | --- | --- | --- |
 | Local | Copy [.env.example](.env.example) to `.env` | Database passwords and `GEMINI_API_KEY` from `.env` | No Cloudflare login on localhost |
-| Production | [.env.production.example](.env.production.example) is the template for `/etc/quantic-rag/app.env` | Database password files and Google Cloud Application Default Credentials (ADC) for Vertex AI | Verified Cloudflare Access JWT required |
+| Production | Copy [.env.production.example](.env.production.example) to the ignored `.env` (on the VM: `/etc/quantic-rag/.env`) | Database password files and Google Cloud Application Default Credentials (ADC) for Vertex AI | Verified Cloudflare Access JWT required |
 
 The Make commands always use local mode and [compose.local.yaml](compose.local.yaml).
 Production uses [compose.yaml](compose.yaml) and the deployment command below.
@@ -102,10 +102,12 @@ both the actual client address and requested hostname to be loopback.
 ## Production configuration
 
 Use [.env.production.example](.env.production.example) as the template for the
-VM's `/etc/quantic-rag/app.env`. Set `PUBLIC_ORIGIN`, `CF_ACCESS_TEAM_DOMAIN`,
+ignored `.env` (on the VM: `/etc/quantic-rag/.env`). Set `PUBLIC_ORIGIN`, `CF_ACCESS_TEAM_DOMAIN`,
 `CF_ACCESS_AUD` and `GOOGLE_CLOUD_PROJECT` for the deployment. `QUANTIC_SECRET_DIR`
 points to the database password files described below. Production publishes no
 DB port and uses the VM's Google Cloud identity instead of a Gemini API key.
+The app, ingestion and HTTPS edge read the URL and project from this file;
+production Compose refuses to start if either value is missing.
 
 Use the deployment command under **Checks and deployment**; `make run` and
 `make ingest` are local development commands.

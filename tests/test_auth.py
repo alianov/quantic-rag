@@ -123,6 +123,12 @@ class AccessTests(unittest.TestCase):
                 self.assertEqual(caught.exception.status_code, 403)
             self.assertEqual(auth.write_user(request({"origin": "https://rag-quantic.druim.io"}))["sub"], "person-1")
 
+    def test_production_origin_requires_configuration(self):
+        with patch.dict(os.environ, {"PUBLIC_ORIGIN": ""}):
+            with self.assertRaises(HTTPException) as caught:
+                auth.public_origin(request())
+            self.assertEqual(caught.exception.status_code, 503)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -19,9 +19,14 @@ with tempfile.TemporaryDirectory(prefix='quantic-infra-check-') as directory:
     all_secrets = set().union(*expected.values())
     for name in all_secrets:
         (Path(directory) / name).write_text('test-only-password\n')
+    settings = {'QUANTIC_SECRET_DIR': directory, 'GOOGLE_CLOUD_PROJECT': 'test-gcp-project',
+                'PUBLIC_ORIGIN': 'https://test.example.com'}
+    env_file = Path(directory) / '.env'
+    env_file.write_text(''.join(f'{key}={value}\n' for key, value in settings.items()))
     config = json.loads(subprocess.check_output(
-        ['docker', 'compose', '--profile', '*', '-f', str(root / 'compose.yaml'), 'config', '--format', 'json'],
-        env={**os.environ, 'QUANTIC_SECRET_DIR': directory}, text=True,
+        ['docker', 'compose', '--env-file', str(env_file), '--profile', '*', '-f', str(root / 'compose.yaml'),
+         'config', '--format', 'json'],
+        env={key: value for key, value in os.environ.items() if key not in settings}, text=True,
     ))
     assert set(config['services']) == set(expected), 'Unexpected service'
     for name, allowed in expected.items():
@@ -36,12 +41,14 @@ with tempfile.TemporaryDirectory(prefix='quantic-infra-check-') as directory:
         assert egress == ({'edge_egress'} if name == 'edge' else
                           {'model_egress'} if name in {'app', 'ingest'} else set()), name
         if name in {'app', 'ingest'}:
-            assert service['environment']['GOOGLE_CLOUD_PROJECT'] == 'funnelops-quantic-ai-20261101', name
+            assert service['environment']['GOOGLE_CLOUD_PROJECT'] == 'test-gcp-project', name
         assert not any('KEY' in key or 'CREDENTIALS' in key for key in service.get('environment', {})), name
         ports = service.get('ports', [])
         if name == 'app':
+            assert service['environment']['PUBLIC_ORIGIN'] == 'https://test.example.com'
             assert len(ports) == 1 and ports[0]['host_ip'] == '127.0.0.1' and ports[0]['target'] == 8041
         elif name == 'edge':
+            assert service['environment']['PUBLIC_ORIGIN'] == 'https://test.example.com'
             assert {port['target'] for port in ports} == {80, 443}
         else:
             assert not ports, f'Published private service port: {name}'
