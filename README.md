@@ -34,6 +34,8 @@ department blackout. Sick/safe/prenatal leave uses separate policy rules and has
 no personal balance calculator. The assistant never sends, approves or changes a
 balance. Sources, quoted policy requirements, operational Tool run and unsent
 message drafts remain visible in the UI.
+Answer drafts stream live while the model writes. The checked result replaces
+the draft and is the only version saved in conversation history.
 
 The database/container setup and licensed AnythingLLM widget reuse Tuttnauer RAG
 components. The 3/6-passage comparison uses one fixed Maya vacation request and

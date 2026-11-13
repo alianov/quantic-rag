@@ -14,7 +14,9 @@ Current deployment `4a01ca1` adds shorter intermediate drafts and checked tool-a
 The AnythingLLM widget calls an authenticated FastAPI adapter. A bounded LangChain
 loop calls five actual stdio MCP tools. Policy passages come from PostgreSQL
 pgvector cosine search with 768-dimensional Vertex embeddings. A final evidence
-check validates directly supporting citations before the answer is published.
+check validates directly supporting citations before the final answer is saved.
+The widget shows a labelled live draft during generation, then replaces it with
+the checked result. Drafts, tool arguments and hidden reasoning do not enter history.
 Source freshness, employee identity binding, draft-only actions, the shared daily
 allowance, eight-tool budget and 60-second deadline remain in force.
 

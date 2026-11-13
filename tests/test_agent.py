@@ -7,7 +7,7 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import AsyncMock, call as mock_call, patch
 
-from langchain_core.messages import AIMessage, HumanMessage, SystemMessage, ToolMessage
+from langchain_core.messages import AIMessage, AIMessageChunk, HumanMessage, SystemMessage, ToolMessage
 
 from evaluation.run import operational_response
 from quantic import agent, tools as hr_tools
@@ -64,6 +64,74 @@ class ScriptedModel:
 
 
 class AgentTests(unittest.IsolatedAsyncioTestCase):
+    async def test_live_draft_stream_merges_tools_and_keeps_thoughts_private(self):
+        ready, release = asyncio.Event(), asyncio.Event()
+        previews = []
+        model = ScriptedModel([], checks=[checked_claims([
+            {"text": "Manager approval is required.", "source_ids": [CID]},
+        ])])
+        rounds = 0
+
+        async def stream(messages, **kwargs):
+            nonlocal rounds
+            self.assertEqual(kwargs, {"max_output_tokens": 900})
+            rounds += 1
+            if rounds == 1:
+                yield AIMessageChunk(content="", tool_call_chunks=[{
+                    "name": "search_policy_documents", "args": '{"query":', "id": "lookup", "index": 0,
+                }])
+                yield AIMessageChunk(content="", tool_call_chunks=[{
+                    "name": None, "args": '"PTO"}', "id": None, "index": 0,
+                }])
+                return
+            self.assertIsInstance(messages[-1], ToolMessage)
+            yield AIMessageChunk(content=[{"type": "thinking", "thinking": "PRIVATE THOUGHT"}])
+            yield AIMessageChunk(content=[{"type": "text", "text": '{"status":"ok","answer":"Draft '}])
+            await release.wait()
+            yield AIMessageChunk(content=[{"type": "text", "text": f'answer [{CID}]","citations":["{CID}"]}}'}])
+
+        def preview(text):
+            previews.append(text)
+            ready.set()
+
+        model.bind_tools = lambda tools: SimpleNamespace(astream=stream)
+        tools, context = self.fake_tools({"search_policy_documents": {"sources": [SOURCE]}})
+        with context, patch.object(agent, "sources_current", AsyncMock(return_value=True)):
+            task = asyncio.create_task(agent.answer("Read the PTO policy", None, model=model, on_draft=preview))
+            try:
+                await asyncio.wait_for(ready.wait(), 1)
+                self.assertFalse(task.done(), "Draft text must arrive before generation completes")
+                self.assertEqual(previews, ["Draft "])
+                tools["search_policy_documents"].ainvoke.assert_awaited_once_with({"query": "PTO"})
+                release.set()
+                result = await task
+                self.assertEqual(result["status"], "ok")
+                self.assertIn("Manager approval is required.", result["answer"])
+                self.assertNotIn("Draft answer", result["answer"])
+                self.assertNotIn("PRIVATE", json.dumps(previews))
+                self.assertEqual(len(model.check_seen), 1)
+            finally:
+                task.cancel()
+                await asyncio.gather(task, return_exceptions=True)
+
+    async def test_cancelled_model_stream_closes_the_provider_iterator(self):
+        ready, closed = asyncio.Event(), asyncio.Event()
+
+        async def stream(*args, **kwargs):
+            try:
+                yield AIMessageChunk(content='{"status":"clarification","answer":"Which dates?')
+                await asyncio.Future()
+            finally:
+                closed.set()
+
+        task = asyncio.create_task(agent.draft_message(
+            SimpleNamespace(astream=stream), [], lambda text: ready.set()))
+        await asyncio.wait_for(ready.wait(), 1)
+        task.cancel()
+        with self.assertRaises(asyncio.CancelledError):
+            await task
+        self.assertTrue(closed.is_set())
+
     def fake_tools(self, values):
         parameters = {"search_policy_documents": ("query",), "get_policy_section": ("source_id",),
                       "lookup_employee_profile": ("employee_id",),

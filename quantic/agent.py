@@ -1,14 +1,15 @@
 """One bounded LangChain function-calling loop, executing actual MCP tools."""
 import asyncio
 from copy import deepcopy
-from contextlib import asynccontextmanager
+from contextlib import aclosing, asynccontextmanager
 import json
 import os
 import re
 import sys
 
 import psycopg
-from langchain_core.messages import AIMessage, HumanMessage, SystemMessage, ToolMessage
+from langchain_core.messages import AIMessage, HumanMessage, SystemMessage, ToolMessage, message_chunk_to_message
+from langchain_core.utils.json import parse_partial_json
 from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_mcp_adapters.client import MultiServerMCPClient
 from langchain_mcp_adapters.tools import load_mcp_tools
@@ -278,11 +279,35 @@ def exception_causes(error):
     return [detail]
 
 
-def final_payload(message):
+def final_payload(message, *, partial=False):
     content = message.content
     if isinstance(content, list):
         content = "".join(item.get("text", "") for item in content if isinstance(item, dict) and item.get("type") == "text")
-    return json.loads(re.sub(r"^```(?:json)?\s*|\s*```$", "", content.strip()))
+    parser = parse_partial_json if partial else json.loads
+    content = content.lstrip() if partial else content.strip()
+    return parser(re.sub(r"^```(?:json)?\s*|\s*```$", "", content))
+
+
+async def draft_message(model, messages, on_draft=None):
+    if on_draft is None:
+        return await model.ainvoke(messages, max_output_tokens=900)
+    message = None
+    async with aclosing(model.astream(messages, max_output_tokens=900)) as stream:
+        async for chunk in stream:
+            message = chunk if message is None else message + chunk
+            if message.tool_calls or message.tool_call_chunks:
+                continue
+            try:
+                # ponytail: reparse the 900-token draft; use incremental parsing if that limit grows.
+                draft = final_payload(message, partial=True)
+            except (ValueError, TypeError):
+                continue
+            if (isinstance(draft, dict) and draft.get("status") in {"ok", "clarification", "unsupported"}
+                    and isinstance(draft.get("answer"), str) and 0 < len(draft["answer"]) <= 8000):
+                on_draft(draft["answer"])
+    if message is None:
+        raise ValueError("The model returned an empty stream")
+    return message_chunk_to_message(message)
 
 
 def claim_text(value):
@@ -497,7 +522,7 @@ async def finish(message, evidence, trace, employee_id):
         return response("unsupported", "I could not verify the answer against retrieved policy citations. Please ask People Operations or rephrase your question.", trace, employee_id=employee_id)
 
 
-async def answer(question, employee_id, history=None, *, model=None, retrieval_k=None):
+async def answer(question, employee_id, history=None, *, model=None, retrieval_k=None, on_draft=None):
     trace, evidence = [], {}
     if retrieval_k is not None:
         if type(retrieval_k) is not int or retrieval_k not in (3, 6) or employee_id != "E003":
@@ -550,7 +575,7 @@ async def answer(question, employee_id, history=None, *, model=None, retrieval_k
                 chat = model if model is not None else await asyncio.to_thread(model_client)
                 bound_model = chat.bind_tools(model_tools(tools, employee_id))
                 while True:
-                    message = await bound_model.ainvoke(messages, max_output_tokens=900)
+                    message = await draft_message(bound_model, messages, on_draft)
                     if not message.tool_calls:
                         result = await finish(message, evidence, trace, employee_id)
                         uncited = result["status"] == "unsupported" and trace[-1].get("error") == "uncited_paragraph"

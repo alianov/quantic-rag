@@ -115,7 +115,7 @@ def widget_text(answer, citations=()):
     return answer + "\n\n### Sources\n\n" + "\n\n".join(sources) if sources else answer
 
 
-async def run_chat(user, session_id, message, employee_id=None, *, started=None):
+async def run_chat(user, session_id, message, employee_id=None, *, started=None, on_draft=None):
     if not isinstance(message, str) or not 0 < len(message.strip()) <= 4000:
         raise HTTPException(400, "Message must contain 1–4000 characters")
     state = conversation(user, session_id)
@@ -131,12 +131,13 @@ async def run_chat(user, session_id, message, employee_id=None, *, started=None)
         if started is not None:
             started.set_result((state, revision))
         failed = False
+        options = {"on_draft": on_draft} if on_draft is not None else {}
         try:
             if retrieval_k is not None:
-                result = await agent.answer(PTO_COMPARISON_QUERY, "E003", history=[], retrieval_k=retrieval_k)
+                result = await agent.answer(PTO_COMPARISON_QUERY, "E003", history=[], retrieval_k=retrieval_k, **options)
                 result["comparison"] = {"retrieval_k": retrieval_k, "query": PTO_COMPARISON_QUERY}
             else:
-                result = await agent.answer(message.strip(), state.employee_id, history=list(state.history))
+                result = await agent.answer(message.strip(), state.employee_id, history=list(state.history), **options)
         except asyncio.CancelledError:
             raise
         except Exception as error:
@@ -273,7 +274,15 @@ class ChatStreamingResponse(StreamingResponse):
 async def widget_chat(request: Request, user=Depends(write_user)):
     body = await payload(request)
     started = asyncio.get_running_loop().create_future()
-    task = asyncio.create_task(run_chat(user, body.get("sessionId"), body.get("message"), started=started))
+    drafts = asyncio.Queue(maxsize=1)
+
+    def on_draft(text):
+        if drafts.full():
+            drafts.get_nowait()
+        drafts.put_nowait(text)
+
+    task = asyncio.create_task(run_chat(user, body.get("sessionId"), body.get("message"),
+                                      started=started, on_draft=on_draft))
     try:
         await asyncio.wait({task, started}, return_when=asyncio.FIRST_COMPLETED)
         if task.done():
@@ -285,12 +294,26 @@ async def widget_chat(request: Request, user=Depends(write_user)):
     finally:
         started.cancel()
 
-    event = {"uuid": str(uuid4()), "type": "textResponseChunk", "textResponse": "Checking your request…",
+    event = {"uuid": str(uuid4()), "type": "textResponseChunk", "textResponse": "**Draft · checking sources**\n\n",
              "sources": [], "close": False}
 
     async def stream():
         try:
             yield "data: " + json.dumps(event) + "\n\n"
+            displayed = ""
+            while not task.done():
+                update = asyncio.create_task(drafts.get())
+                try:
+                    await asyncio.wait({task, update}, return_when=asyncio.FIRST_COMPLETED)
+                    if (update.done() and state.revision == revision
+                            and sessions.get((user["sub"], str(body["sessionId"]))) is state):
+                        text = update.result()
+                        if text.startswith(displayed) and len(text) > len(displayed):
+                            delta, displayed = text[len(displayed):], text
+                            yield "data: " + json.dumps({**event, "textResponse": delta}) + "\n\n"
+                finally:
+                    update.cancel()
+                    await asyncio.gather(update, return_exceptions=True)
             try:
                 result = await task
                 if (sessions.get((user["sub"], str(body["sessionId"]))) is not state

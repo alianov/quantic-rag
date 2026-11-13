@@ -4,7 +4,7 @@ import os
 from pathlib import Path
 import tempfile
 import unittest
-from unittest.mock import patch
+from unittest.mock import ANY, patch
 from uuid import uuid4
 
 from fastapi import HTTPException
@@ -19,7 +19,7 @@ RESULT = {"answer": "Five days remain [c1].", "citations": [{"id": "c1", "docume
 DISPLAY = "Five days remain [c1].\n\n### Sources\n\n**PTO**\n\n[PTO](/api/policies/PTO)\n\n> Manager approval is required\\."
 
 
-async def fake_answer(question, employee_id, history=None):
+async def fake_answer(question, employee_id, history=None, *, on_draft=None):
     return RESULT.copy()
 
 
@@ -45,7 +45,7 @@ class WebTests(unittest.TestCase):
         events = [json.loads(frame.removeprefix("data: ")) for frame in response.text.strip().split("\n\n")]
         self.assertEqual(len(events), 2)
         self.assertEqual(events[0], {"uuid": events[1]["uuid"], "type": "textResponseChunk",
-                                     "textResponse": "Checking your request…", "sources": [], "close": False})
+                                     "textResponse": "**Draft · checking sources**\n\n", "sources": [], "close": False})
         event = events[1]
         self.assertEqual(event["type"], "textResponse")
         self.assertEqual(event["textResponse"], DISPLAY)
@@ -163,7 +163,7 @@ class WebTests(unittest.TestCase):
                 response = self.client.post("/api/chat/embed/quantic-chat/stream-chat", headers=self.headers,
                                             json={"message": web.comparison_prompt(k), "sessionId": self.sid})
                 self.assertEqual(response.status_code, 200)
-                self.answer_mock.assert_awaited_with(web.PTO_COMPARISON_QUERY, "E003", history=[], retrieval_k=k)
+                self.answer_mock.assert_awaited_with(web.PTO_COMPARISON_QUERY, "E003", history=[], retrieval_k=k, on_draft=ANY)
                 events = [json.loads(frame.removeprefix("data: ")) for frame in response.text.strip().split("\n\n")]
                 self.assertEqual(events[-1]["textResponse"], DISPLAY)
                 result = self.client.get("/api/chat/state/" + self.sid).json()["result"]
@@ -270,8 +270,11 @@ class SessionTests(unittest.IsolatedAsyncioTestCase):
     async def test_stream_ack_precedes_verified_answer_and_only_final_enters_history(self):
         sid, user = str(uuid4()), {"sub": "stream-user"}
         finish = asyncio.Event()
+        draft_ready = asyncio.Event()
 
         async def delayed(*args, **kwargs):
+            await draft_ready.wait()
+            kwargs["on_draft"]("Live draft")
             await finish.wait()
             return RESULT.copy()
 
@@ -280,13 +283,19 @@ class SessionTests(unittest.IsolatedAsyncioTestCase):
             try:
                 first = json.loads((await asyncio.wait_for(anext(response.body_iterator), 0.5)).removeprefix("data: "))
                 self.assertEqual(first, {"uuid": first["uuid"], "type": "textResponseChunk",
-                                         "textResponse": "Checking your request…", "sources": [], "close": False})
+                                         "textResponse": "**Draft · checking sources**\n\n", "sources": [], "close": False})
                 self.assertFalse(finish.is_set())
                 state = web.conversation(user, sid)
                 self.assertTrue(state.lock.locked())
                 self.assertEqual(state.history, [])
                 self.assertEqual(state.result, {})
-                answer.assert_awaited_once_with("PTO?", "E001", history=[])
+                answer.assert_awaited_once_with("PTO?", "E001", history=[], on_draft=ANY)
+                draft_ready.set()
+                draft = json.loads((await asyncio.wait_for(anext(response.body_iterator), 0.5)).removeprefix("data: "))
+                self.assertEqual(draft, {**first, "textResponse": "Live draft"})
+                self.assertEqual(state.history, [])
+                self.assertEqual(state.result, {})
+                self.assertFalse(finish.is_set())
                 finish.set()
                 final = json.loads((await asyncio.wait_for(anext(response.body_iterator), 0.5)).removeprefix("data: "))
                 self.assertEqual(final, {"uuid": first["uuid"], "type": "textResponse",
@@ -308,6 +317,7 @@ class SessionTests(unittest.IsolatedAsyncioTestCase):
 
                 async def delayed(*args, **kwargs):
                     try:
+                        kwargs["on_draft"]("Live draft")
                         await asyncio.Future()
                     finally:
                         cancelled.set()
@@ -332,6 +342,8 @@ class SessionTests(unittest.IsolatedAsyncioTestCase):
                     else:
                         first = await asyncio.wait_for(anext(response.body_iterator), 0.5)
                         self.assertNotIn(RESULT["answer"], first)
+                        draft = await asyncio.wait_for(anext(response.body_iterator), 0.5)
+                        self.assertIn("Live draft", draft)
                         await response.body_iterator.aclose()
                     self.assertTrue(cancelled.is_set())
                     self.assertFalse(state.lock.locked())
@@ -396,6 +408,7 @@ class SessionTests(unittest.IsolatedAsyncioTestCase):
 
                 async def delayed(*args, **kwargs):
                     await finish.wait()
+                    kwargs["on_draft"]("PRIVATE STALE DRAFT")
                     return {**RESULT, "answer": "PRIVATE STALE ANSWER"}
 
                 with patch.object(web.agent, "answer", side_effect=delayed):

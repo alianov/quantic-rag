@@ -136,7 +136,14 @@ function checkWidgetHistory() {
   const chat = vm.runInNewContext(`const yc="anythingllm-embed-send-prompt";${bundle.slice(start, end)};jS`, {
     U, window, w: {jsx() {}, jsxs() {}}, VS: {}, GS: {},
     Ss: {async streamChat(session, settings, message, receive) {
+      receive({uuid: message, type: "textResponseChunk", textResponse: "**Draft · checking sources**\n\n", close: false});
+      receive({uuid: message, type: "textResponseChunk", textResponse: "Live answer", close: false});
+      assert.equal(hooks[2].value.at(-1).content, "**Draft · checking sources**\n\nLive answer",
+        "Actual widget must append live chunks to the current draft bubble");
+      assert.equal(hooks[1].value, true, "Keep input busy while the final answer is being checked");
       receive({uuid: message, type: "textResponse", textResponse: `Answer for ${message}`, close: true});
+      assert.equal(hooks[2].value.at(-1).content, `Answer for ${message}`,
+        "Final checked text must replace the live draft");
     }},
   });
   const props = {sessionId: "test", settings: {}, knownHistory: []};
