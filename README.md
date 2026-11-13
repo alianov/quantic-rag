@@ -58,25 +58,31 @@ no-employee and unknown-employee tests, then sends its question through normal
 chat. The new answer includes the usual Sources and folded Tool run. These live
 runs use the daily chat allowance and are not automatically graded as passes.
 
-The two original failures are fixed: **Q09 cites both BYOD and Information
-Security; Q17 compares 42 inclusive days with the 30-day ceiling and retains
-the required company-device/VPN conditions.** The [latest full run](evaluation/results/full-2026-11-12-1ea4719/summary.md)
-on deployed `1ea4719` passes **23/25** cases in separate AI reviews. Q24 and Q25
-hit the 60-second deadline. A [separate two-case retry](evaluation/results/full-2026-11-12-1ea4719/retry-Q24-Q25/summary.md)
-passes **2/2** on the exact same source, in 16.084s and 13.874s.
+The [latest full run](evaluation/results/full-2026-11-13-ff3961f/summary.md)
+on deployed `ff3961f` passes **22/25** cases in separate AI reviews.
+**Q17** correctly compares 42 inclusive days with the 30-day ceiling, but omits
+the required company-device/VPN conditions despite retrieving them.
+**Q18 and Q24** hit the 60-second deadline during final answer checking.
+This batch needs those three cases fixed before claiming a clean submission run.
+The original cases, corpus and fixtures were not changed; no retry replaces a failure.
 
-All 25 case IDs therefore have passing current-release results across those
-attempts. **This is not a clean 25/25 batch:** both timeout failures remain
-recorded. The retry returns useful safe PTO guidance and an actual unsent
-approval-request draft, with no approval, sending or balance-change claim.
-The original cases, corpus and fixtures were not changed.
+Q11 returns **3 charged / 12 available / 9 projected** days, with notice assessed
+from RAG as **MET (14 actual versus 10 required business days)** and approval
+**REQUIRED but UNCONFIRMED**. Q25 returns an actual unsent approval-request draft
+to Sam Kestrel, with no approval, sending or balance-change claim.
 
-All 44 checked application files matched the deployed source before and after
-both processes. CI passed all 133 tests on that source. The two processes used
-25 plus two owner-authorized evaluation-only overrides; the public counter
-remained 50/50, with no reset, refund or public-limit change. The repository
-remains private until the final publication step. These are prototype
-measurements and AI judgments, not human certification or reliable HR advice.
+All 44 checked application files matched the deployed source before and after.
+Existing CI passed all 148 tests on that exact application commit. This run used
+25 normal reservations, taking the public counter from 0 to 25/50, with no quota
+override, reset, refund or public-limit change. The repository remains private
+until the final publication step. These are prototype measurements and AI
+judgments, not human certification or an official grade.
+
+The [previous complete batch](evaluation/results/full-2026-11-12-1ea4719/summary.md)
+on `1ea4719` passed 23/25, with Q24/Q25 timeouts. Its
+[separate two-case retry](evaluation/results/full-2026-11-12-1ea4719/retry-Q24-Q25/summary.md)
+passed 2/2. Those historical results remain separate from the new batch and
+do not establish a clean 25/25 run on the current release.
 
 Historical results are preserved: the [first 12 November run](evaluation/results/full-2026-11-12-f223b1c/summary.md),
 the [1694eac full run](evaluation/results/full-2026-11-12-1694eac/summary.md),

@@ -1,0 +1,8 @@
+{
+  "headSha": "ff3961f1418db093a64b06de1994db9160fb7fd2",
+  "conclusion": "success",
+  "status": "completed",
+  "workflowName": "Check",
+  "url": "https://github.com/alianov/quantic-rag/actions/runs/43380390723",
+  "verification": "Read from gh run view after this evaluation finished; prior CI for exact deployed revision, not a new test run."
+}

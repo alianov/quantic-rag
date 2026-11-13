@@ -1,5 +1,11 @@
 # Evaluation
 
+The [latest full live run](results/full-2026-11-13-ff3961f/summary.md) on deployed
+`ff3961f` passes **22/25** in independent AI review. Q17 omits required security
+conditions; Q18 and Q24 time out. All 25 attempts used the normal daily allowance
+(0 to 25/50), with no override or counter reset. Raw records and separate reviews
+are retained; earlier successful retries do not replace these new failures.
+
 Real chat evaluations count toward the app's shared 50-attempt daily allowance,
 which resets at midnight in Los Angeles. The owner authorized two
 25-case trials within that allowance; both count, with no exemption. Do not reset
