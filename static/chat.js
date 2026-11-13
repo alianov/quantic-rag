@@ -24,8 +24,18 @@
     if (state.revision === revision) return;
     revision = state.revision;
     const result = state.result || {};
+    const trace = Array.isArray(result.trace) ? result.trace : [];
+    const hasAnswer = typeof result.answer === "string" && Boolean(result.answer.trim());
     $("drafts").replaceChildren(); $("trace").replaceChildren();
-    (Array.isArray(result.trace) ? result.trace : []).forEach((step, index) => {
+    $("trace-panel").open = false;
+    if (hasAnswer) {
+      $("trace").append(element("p", `Status: ${result.status || "complete"}`));
+      if (!trace.some(step => step.type === "tool_call" || step.tool || step.name)) {
+        $("trace").append(element("p", "No tools were run for this response."));
+      }
+      if (result.comparison) $("trace").append(element("p", `PTO comparison · ${result.comparison.retrieval_k} policy passages`));
+    }
+    trace.forEach((step, index) => {
       if (step.name === "draft_hr_email" && step.result?.draft_only === true && step.result.sent === false) {
         const draft = step.result;
         const card = document.createElement("article");
@@ -37,7 +47,7 @@
       item.append(element("h3", `${index + 1}. ${step.tool || step.name || step.type || "Result"}`));
       item.append(element("pre", JSON.stringify(step, null, 2))); $("trace").append(item);
     });
-    $("trace-panel").hidden = !Array.isArray(result.trace) || !result.trace.length;
+    $("trace-panel").hidden = !hasAnswer;
     $("chat-results").hidden = !$("drafts").children.length && $("trace-panel").hidden;
     notice(state.busy ? "Preparing a grounded answer…" : allowance);
   }
@@ -71,25 +81,14 @@
   $("remote").addEventListener("click", () => demo("Can I work from Canada from 2026-11-09 through 2026-12-18? Check my profile, remote-work and security policies, and explain the required approvals. Draft a manager request if appropriate."));
   async function comparePto(k) {
     $("pto-three").disabled = true; $("pto-six").disabled = true;
-    $("retrieval-status").textContent = `Retrieving ${k} policy passages…`;
+    $("comparison-status").textContent = `Requesting an answer using ${k} policy passages…`;
     try {
-      const result = await checked(await fetch("/api/demo/pto-retrieval", {method: "POST", credentials: "same-origin",
-        headers: {"Content-Type": "application/json"}, body: JSON.stringify({k})}));
-      const panel = $(k === 3 ? "retrieval-three" : "retrieval-six");
-      panel.replaceChildren(element("h2", `${k} passages · ${result.sources.length} returned`),
-        element("p", `search_policy_documents · k=${k} · ${result.elapsed_seconds}s`));
-      result.sources.forEach((source, index) => {
-        const card = document.createElement("article");
-        const link = element("a", `${source.document_id} · ${source.section || "Document"}`);
-        link.href = `/api/policies/${encodeURIComponent(source.document_id)}`;
-        card.append(element("h3", `${index + 1}. ${source.title}`), link,
-          element("p", source.text || source.snippet || ""));
-        panel.append(card);
-      });
-      panel.hidden = false;
-      $("retrieval-query").textContent = `Search query: ${result.query}`; $("retrieval-query").hidden = false;
-      $("retrieval-status").textContent = "Compare the passages and look for the notice and manager-approval rules.";
-    } catch (error) { $("retrieval-status").textContent = error.message; }
+      const question = evaluationCases.find(row => row.id === "Q11")?.question;
+      if (!question) throw new Error("The PTO comparison example is unavailable. Refresh and retry.");
+      $("employee").value = "E003";
+      const sent = await demo(`PTO comparison · ${k} passages\n\n${question}`);
+      $("comparison-status").textContent = sent ? "The answer will appear in chat. Open its folded Tool run below for the retrieved evidence." : "The comparison could not start. Check the message above and retry.";
+    } catch (error) { $("comparison-status").textContent = error.message; }
     finally { $("pto-three").disabled = stopped; $("pto-six").disabled = stopped; }
   }
   $("pto-three").addEventListener("click", () => comparePto(3));
@@ -105,7 +104,7 @@
     $("run-case").disabled = true;
     $("evaluation-status").textContent = "Starting a fresh live response…";
     const sent = await demo(selected.question, selected.id);
-    $("evaluation-status").textContent = sent ? "Fresh response requested. Review its answer, Sources and Tool-call trace; this run is not automatically graded." : "The case could not start. Check the message above and retry.";
+    $("evaluation-status").textContent = sent ? "Fresh response requested. Review its answer, Sources and Tool run; this run is not automatically graded." : "The case could not start. Check the message above and retry.";
     $("run-case").disabled = stopped;
   });
   async function poll() {
@@ -122,7 +121,6 @@
       const me = await checked(await fetch("/api/me", {credentials: "same-origin"}));
       $("identity").textContent = me.user.email;
       const data = await checked(await fetch("/api/employees", {credentials: "same-origin"}));
-      $("pto-three").disabled = false; $("pto-six").disabled = false;
       data.employees.forEach(employee => { const option = element("option", `${employee.employee_id} · ${employee.name}`); option.value = employee.employee_id; $("employee").append(option); });
       const catalog = await checked(await fetch("/api/demo/evaluation-cases", {credentials: "same-origin"}));
       evaluationCases = catalog.cases;
@@ -145,13 +143,13 @@
         $("chat-stage").append(widget.parentElement); observer.disconnect();
       });
       observer.observe(document.body, {childList: true, subtree: true});
-      const script = document.createElement("script"); script.src = "/static/widget/anythingllm-chat-widget.min.js";
+      const script = document.createElement("script"); script.src = "/static/widget/anythingllm-chat-widget.min.js?v=2";
       Object.assign(script.dataset, {embedId: "quantic-chat", baseApiUrl: new URL("/api/chat/embed", location.origin).href,
         assistantName: "Northwind HR assistant", greeting: "Choose a synthetic employee, then ask about company policies, PTO or remote work.",
         defaultMessages: "What is our PTO policy?", openOnLoad: "on", windowHeight: "100%", windowWidth: "100%",
         buttonColor: "#006c68", userBgColor: "#006c68", assistantBgColor: "#ffffff", sendMessageText: "Ask about HR policies…", resetChatText: "Reset conversation", noSponsor: "true"});
       script.onerror = () => notice("Chat could not load. Refresh to try again.", true);
-      script.onload = () => { $("employee").disabled = false; $("pto").disabled = false; $("remote").disabled = false; $("evaluation-case").disabled = false; $("run-case").disabled = false; poll(); };
+      script.onload = () => { $("employee").disabled = false; $("pto").disabled = false; $("remote").disabled = false; $("pto-three").disabled = false; $("pto-six").disabled = false; $("evaluation-case").disabled = false; $("run-case").disabled = false; poll(); };
       document.body.append(script);
     } catch (error) { notice(error.message, true); }
   }

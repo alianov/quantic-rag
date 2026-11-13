@@ -16,8 +16,7 @@ from quantic import agent
 from quantic.auth import current_user, write_user
 
 ROOT = Path(__file__).resolve().parents[1]
-PTO_COMPARISON_QUERY = ("As of 2026-11-01, E003 wants PTO from 2026-11-23 through 2026-11-27 inclusive. "
-                        "Check the balance, company holidays, notice and approval requirements.")
+PTO_COMPARISON_QUERY = agent.PTO_COMPARISON_QUERY
 app = FastAPI(title="Quantic HR assistant", docs_url=None, redoc_url=None, openapi_url=None)
 app.mount("/static", StaticFiles(directory=ROOT / "static"), name="static")
 
@@ -125,16 +124,32 @@ async def run_chat(user, session_id, message, employee_id=None, *, started=None)
     async with state.lock:
         if employee_id is not None:
             set_employee(state, employee_id)
+        retrieval_k = next((k for k in (3, 6) if message == comparison_prompt(k)), None)
+        if retrieval_k is not None and state.employee_id != "E003":
+            raise HTTPException(400, "Select Maya Ellis for the fixed PTO comparison")
         revision = state.revision
         if started is not None:
             started.set_result((state, revision))
-        result = await agent.answer(message.strip(), state.employee_id, history=list(state.history))
+        failed = False
+        try:
+            if retrieval_k is not None:
+                result = await agent.answer(PTO_COMPARISON_QUERY, "E003", history=[], retrieval_k=retrieval_k)
+                result["comparison"] = {"retrieval_k": retrieval_k, "query": PTO_COMPARISON_QUERY}
+            else:
+                result = await agent.answer(message.strip(), state.employee_id, history=list(state.history))
+        except asyncio.CancelledError:
+            raise
+        except Exception as error:
+            failed = True
+            result = {"answer": "The service is temporarily unavailable. Please try again.", "citations": [],
+                      "snippets": [], "trace": [{"type": "error", "error": type(error).__name__}], "status": "unavailable"}
         if state.revision != revision:
             return {"answer": "The conversation changed while answering. Ask again for the selected employee.",
                     "citations": [], "snippets": [], "trace": [], "status": "clarification"}
-        state.history.extend([{"role": "user", "content": message.strip()},
-                              {"role": "assistant", "content": result["answer"],
-                               "citations": result.get("citations", [])}])
+        if not failed:
+            state.history.extend([{"role": "user", "content": message.strip()},
+                                  {"role": "assistant", "content": result["answer"],
+                                   "citations": result.get("citations", [])}])
         state.history[:] = state.history[-12:]
         state.result = result
         state.revision += 1
@@ -184,24 +199,8 @@ async def chat(request: Request, user=Depends(write_user)):
     return await run_chat(user, body.get("session_id"), body.get("message"), body.get("employee_id"))
 
 
-@app.post("/api/demo/pto-retrieval")
-async def pto_retrieval(request: Request, user=Depends(write_user)):
-    body = await payload(request)
-    k = body.get("k")
-    if set(body) != {"k"} or type(k) is not int or k not in (3, 6):
-        raise HTTPException(400, "Choose 3 or 6 passages for the fixed PTO example")
-    started = time.monotonic()
-    try:
-        # Retrieval only: one query embedding, no answer generation or chat quota reservation.
-        async with asyncio.timeout(30), agent.mcp_tools() as tools:
-            result = agent.tool_result(await tools["search_policy_documents"].ainvoke(
-                {"query": PTO_COMPARISON_QUERY, "k": k}))
-            if not isinstance(result.get("sources"), list):
-                raise RuntimeError("Policy retrieval did not return sources")
-    except Exception:
-        raise HTTPException(503, "Policy retrieval is temporarily unavailable; try again") from None
-    return {"query": PTO_COMPARISON_QUERY, "k": k, "sources": result["sources"],
-            "elapsed_seconds": round(time.monotonic() - started, 3)}
+def comparison_prompt(k):
+    return f"PTO comparison · {k} passages\n\n{PTO_COMPARISON_QUERY}"
 
 
 @app.get("/api/demo/evaluation-cases")

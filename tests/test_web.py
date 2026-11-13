@@ -1,12 +1,10 @@
 import asyncio
-from contextlib import asynccontextmanager
 import json
 import os
 from pathlib import Path
 import tempfile
-from types import SimpleNamespace
 import unittest
-from unittest.mock import AsyncMock, patch
+from unittest.mock import patch
 from uuid import uuid4
 
 from fastapi import HTTPException
@@ -147,46 +145,46 @@ class WebTests(unittest.TestCase):
             self.assertEqual(self.client.get("/health").json(), {"status": "ok", "database": True, "mcp": True, "indexed_documents": 16})
         self.assertEqual(self.answer_mock.call_count, 0)
 
-    def test_pto_comparison_uses_real_tool_interface_and_only_changes_k(self):
-        search = AsyncMock(side_effect=lambda args: {"sources": [{"id": f"c{n}"} for n in range(args["k"])]})
-        @asynccontextmanager
-        async def tools():
-            yield {"search_policy_documents": SimpleNamespace(ainvoke=search)}
-
-        with patch.object(web.agent, "mcp_tools", side_effect=tools), \
-                patch.object(web.agent, "reserve_message", new_callable=AsyncMock, return_value=False) as reserve, \
-                patch.object(web.agent, "model_client", side_effect=AssertionError("No generation in retrieval demo")):
+    def test_pto_comparison_generates_in_normal_chat_with_fixed_context_and_keeps_answers(self):
+        self.assertEqual(next(row["question"] for row in web.evaluation_cases() if row["id"] == "Q11"), web.PTO_COMPARISON_QUERY)
+        with patch.object(web, "employees", return_value=ROSTER + [{"employee_id": "E003", "name": "Maya"}]):
+            self.client.post("/api/chat/session/" + self.sid, headers=self.headers, json={"employee_id": "E003"})
             for k in (3, 6):
-                response = self.client.post("/api/demo/pto-retrieval", headers=self.headers, json={"k": k})
+                self.answer_mock.return_value = RESULT.copy()
+                self.answer_mock.side_effect = None
+                response = self.client.post("/api/chat/embed/quantic-chat/stream-chat", headers=self.headers,
+                                            json={"message": web.comparison_prompt(k), "sessionId": self.sid})
                 self.assertEqual(response.status_code, 200)
-                result = response.json()
-                self.assertEqual(result["k"], k)
-                self.assertEqual(result["query"], web.PTO_COMPARISON_QUERY)
-                self.assertEqual(len(result["sources"]), k)
-                self.assertGreaterEqual(result["elapsed_seconds"], 0)
-            reserve.assert_not_awaited()
-        self.assertEqual([call.args[0] for call in search.await_args_list],
-                         [{"query": web.PTO_COMPARISON_QUERY, "k": k} for k in (3, 6)])
-        self.answer_mock.assert_not_called()
-        self.assertEqual(web.sessions, {})
+                self.answer_mock.assert_awaited_with(web.PTO_COMPARISON_QUERY, "E003", history=[], retrieval_k=k)
+                events = [json.loads(frame.removeprefix("data: ")) for frame in response.text.strip().split("\n\n")]
+                self.assertEqual(events[-1]["textResponse"], DISPLAY)
+                result = self.client.get("/api/chat/state/" + self.sid).json()["result"]
+                self.assertEqual(result["comparison"], {"retrieval_k": k, "query": web.PTO_COMPARISON_QUERY})
+                self.assertEqual(result["trace"], RESULT["trace"])
+            history = self.client.get("/api/chat/embed/quantic-chat/" + self.sid).json()["history"]
+            self.assertEqual([row["content"] for row in history if row["role"] == "user"],
+                             [web.comparison_prompt(k) for k in (3, 6)])
+            self.assertEqual([row["content"] for row in history if row["role"] == "assistant"], [DISPLAY, DISPLAY])
+            self.client.post("/api/chat", headers=self.headers, json={"message": "Normal follow-up", "session_id": self.sid})
+            self.assertNotIn("retrieval_k", self.answer_mock.call_args.kwargs, "A comparison must not leave a pending mode")
+            self.assertEqual(self.answer_mock.call_args.args, ("Normal follow-up", "E003"))
 
-    def test_pto_comparison_validates_scope_identity_origin_and_failures(self):
-        path = "/api/demo/pto-retrieval"
-        with patch.object(web.agent, "mcp_tools") as tools:
-            for body in ({}, {"k": True}, {"k": 3.0}, {"k": "3"}, {"k": 5}, {"k": 3, "query": "Different"}):
-                self.assertEqual(self.client.post(path, headers=self.headers, json=body).status_code, 400)
-            self.assertEqual(self.client.post(path, headers={"Origin": "https://other.invalid"}, json={"k": 3}).status_code, 403)
-            with patch.dict(os.environ, {"APP_ENV": "production", "CF_ACCESS_TEAM_DOMAIN": "test.cloudflareaccess.com", "CF_ACCESS_AUD": "test"}):
-                self.assertEqual(self.client.post(path, headers=self.headers, json={"k": 3}).status_code, 401)
-            tools.assert_not_called()
-        @asynccontextmanager
-        async def unavailable():
-            raise TimeoutError("private provider error")
-            yield
-        with patch.object(web.agent, "mcp_tools", side_effect=unavailable):
-            response = self.client.post(path, headers=self.headers, json={"k": 3})
-        self.assertEqual(response.status_code, 503)
-        self.assertNotIn("private provider error", response.text)
+    def test_comparison_markers_are_exact_selected_employee_bound_and_keep_chat_protections(self):
+        marker = web.comparison_prompt(3)
+        response = self.client.post("/api/chat", headers=self.headers, json={"message": marker, "session_id": self.sid})
+        self.assertEqual(response.status_code, 400)
+        self.answer_mock.assert_not_called()
+        self.assertEqual(next(iter(web.sessions.values())).employee_id, "E001")
+        for origin in ("https://other.invalid", "null", ""):
+            self.assertEqual(self.client.post("/api/chat", headers={"Origin": origin},
+                                             json={"message": marker, "session_id": self.sid}).status_code, 403)
+        for altered in (marker + " extra", marker.replace("3 passages", "5 passages"), " " + marker):
+            self.client.post("/api/chat", headers=self.headers, json={"message": altered, "session_id": self.sid})
+            self.assertNotIn("retrieval_k", self.answer_mock.call_args.kwargs)
+        self.assertEqual(self.client.post("/api/demo/pto-retrieval", headers=self.headers, json={"k": 3}).status_code, 404)
+        with patch.dict(os.environ, {"APP_ENV": "production", "CF_ACCESS_TEAM_DOMAIN": "test.cloudflareaccess.com", "CF_ACCESS_AUD": "test"}):
+            self.assertEqual(self.client.post("/api/chat", headers=self.headers,
+                                             json={"message": marker, "session_id": self.sid}).status_code, 401)
 
     def test_all_evaluation_cases_bind_exact_context_and_use_normal_chat(self):
         original = json.loads((web.ROOT / "evaluation/cases.json").read_text())
@@ -429,7 +427,11 @@ class SessionTests(unittest.IsolatedAsyncioTestCase):
                 self.assertTrue(final["close"])
                 self.assertEqual(final["sources"], [])
                 self.assertEqual(final["textResponse"], "The service is temporarily unavailable. Please try again.")
-                self.assertEqual(web.conversation(user, sid).history, [])
+                state = web.conversation(user, sid)
+                self.assertEqual(state.history, [])
+                self.assertEqual(state.result["status"], "unavailable")
+                self.assertEqual(state.result["trace"], [{"type": "error", "error": "RuntimeError"}])
+                self.assertNotIn("PRIVATE PROVIDER DETAIL", json.dumps(state.result))
             finally:
                 await response.body_iterator.aclose()
 

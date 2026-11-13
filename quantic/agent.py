@@ -134,6 +134,8 @@ CHECK_SCHEMA = {
 APP_LIMITS = "This app can prepare drafts. It cannot send messages, approve requests or change balances."
 TOOL_LIMIT_ANSWER = "The request reached its tool-call limit. Please narrow the question or ask People Operations."
 STALE_ANSWER = "The policy version changed while answering. Please retry."
+PTO_COMPARISON_QUERY = ("As of 2026-11-01, E003 wants PTO from 2026-11-23 through 2026-11-27 inclusive. "
+                        "Check the balance, company holidays, notice and approval requirements.")
 
 
 @asynccontextmanager
@@ -325,8 +327,12 @@ async def finish(message, evidence, trace, employee_id):
         return response("unsupported", "I could not verify the answer against retrieved policy citations. Please ask People Operations or rephrase your question.", trace)
 
 
-async def answer(question, employee_id, history=None, *, model=None):
+async def answer(question, employee_id, history=None, *, model=None, retrieval_k=None):
     trace, evidence = [], {}
+    if retrieval_k is not None:
+        if type(retrieval_k) is not int or retrieval_k not in (3, 6) or employee_id != "E003":
+            return response("clarification", "Choose Maya Ellis and 3 or 6 passages for the PTO comparison.", trace)
+        question, history = PTO_COMPARISON_QUERY, []
     if not isinstance(question, str) or not 1 <= len(question.strip()) <= 2000:
         return response("clarification", "Please enter a question of 1–2000 characters.", trace)
     if employee_id is not None and (not isinstance(employee_id, str) or not re.fullmatch(r"[A-Z0-9-]{1,32}", employee_id)):
@@ -348,9 +354,27 @@ async def answer(question, employee_id, history=None, *, model=None):
                         cls = HumanMessage if item.get("role") == "user" else AIMessage
                         messages.append(cls(content=item["content"][:2000]))
                 messages.append(HumanMessage(content=question.strip()))
+                calls = 0
+                if retrieval_k is not None:
+                    arguments = {"query": PTO_COMPARISON_QUERY, "k": retrieval_k}
+                    event = {"type": "tool_call", "number": 1, "name": "search_policy_documents", "arguments": arguments}
+                    trace.append(event)
+                    result = tool_result(await tools["search_policy_documents"].ainvoke(arguments))
+                    event["result"] = result
+                    sources = result.get("sources", [])
+                    if (len(sources) != retrieval_k or len({source["id"] for source in sources}) != retrieval_k):
+                        return response("unavailable", "The comparison could not retrieve the requested number of passages. Please retry.", trace)
+                    evidence.update((source["id"], source) for source in sources)
+                    trace.append({"type": "comparison", "retrieval_k": retrieval_k, "retrieved_count": len(evidence),
+                                  "source_ids": list(evidence)})
+                    messages[0].content += ("\nControlled PTO comparison: the supplied policy passages have already been retrieved. "
+                        "Use only the supplied policy evidence; no further policy retrieval is available. "
+                        "Use employee tools for personal facts. Explain missing policy context rather than inventing a rule.")
+                    messages.append(HumanMessage(content=json.dumps({"retrieved_policy_evidence": sources})))
+                    tools = {name: tool for name, tool in tools.items() if name in EMPLOYEE_TOOLS}
+                    calls = 1
                 chat = model if model is not None else await asyncio.to_thread(model_client)
                 bound_model = chat.bind_tools(model_tools(tools, employee_id))
-                calls = 0
                 while True:
                     message = await bound_model.ainvoke(messages)
                     if not message.tool_calls:

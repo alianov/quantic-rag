@@ -27,18 +27,23 @@ AnythingLLM widget bundle. There is no Box, file manager or Keycloak service.
 
 Live app: [rag-quantic.druim.io](https://rag-quantic.druim.io/).
 Sign-in uses Cloudflare Access; the owner configured the reviewer email allowlist.
-Policy sources appear below each chat answer, and the tool-call trace remains expandable.
-Open **Compare PTO retrieval · 3 or 6 passages**, then click **PTO · 3 passages**
-and **PTO · 6 passages**. Both run the same fixed Maya PTO question through the
-real MCP search tool and keep the returned policy text side by side. This is a
-retrieval-only comparison: it uses a query embedding, generates no chat answer,
-and does not consume the 50-message daily chat allowance. Normal chat still uses
-its existing retrieval settings and allowance.
+Policy sources appear below each chat answer. **Tool run** sits below the chat
+and starts folded for every new response, including clarification and limit
+responses that made no tool calls. It records operations, not hidden reasoning.
+Open **Compare PTO answers · 3 or 6 passages**, then click **PTO · 3 passages**
+and **PTO · 6 passages**. Both generate a fresh answer to the same fixed Maya
+question in the existing chat, with the same models and employee context. Each
+run ignores earlier conversation, preloads exactly 3 or 6 policy passages through
+one real MCP search, and prevents further policy searches or section expansion.
+Employee tools, citation/freshness validation, the final checker and the eight-tool /
+60-second bounds remain active. Tool run includes the retrieved text and actual
+operations. Both generated answers use the normal 50-message daily allowance;
+this experiment does not promise that six passages always improves an answer.
 The **Run an evaluation case · 25 questions** selector loads the existing case
 catalog without its gold answers or grading rubrics. **Run selected case** starts
 a fresh conversation with that case's exact employee context, including the
 no-employee and unknown-employee tests, then sends its question through normal
-chat. The new answer includes the usual Sources and Tool-call trace. These live
+chat. The new answer includes the usual Sources and folded Tool run. These live
 runs use the daily chat allowance and are not automatically graded as passes.
 
 The two original failures are fixed: **Q09 cites both BYOD and Information

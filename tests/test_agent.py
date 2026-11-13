@@ -75,6 +75,97 @@ class AgentTests(unittest.IsolatedAsyncioTestCase):
 
         return tools, patch.object(agent, "mcp_tools", opened)
 
+    async def test_comparison_generates_from_exact_fixed_context_and_reserves_before_retrieval(self):
+        systems = []
+        for k in (3, 6):
+            with self.subTest(k=k):
+                text = f"This example contains {k} policy passages."
+                sources = [dict(SOURCE, id=f"c_{n:020x}", text=f"Reference wording: {text}") for n in range(k)]
+                cid = sources[0]["id"]
+                tools, context = self.fake_tools({"search_policy_documents": {"sources": sources},
+                    "lookup_employee_profile": {"employee": {"employee_id": "E003"}}})
+                model = ScriptedModel([
+                    AIMessage(content="", tool_calls=[call("lookup_employee_profile")]),
+                    AIMessage(content=json.dumps({"status": "ok", "answer": f"The provided context contains {k} policy passages. [{cid}]", "citations": [cid]})),
+                ], checks=[checked_claims([{"text": text, "source_ids": [cid]}])])
+                with context, patch.object(agent, "sources_current", AsyncMock(return_value=True)), \
+                        patch.object(agent, "reserve_message", AsyncMock(return_value=True)) as reserve, \
+                        patch.object(agent, "model_client", return_value=model) as factory:
+                    async def prefetch(arguments):
+                        reserve.assert_awaited_once_with()
+                        factory.assert_not_called()
+                        return {"sources": sources}
+                    tools["search_policy_documents"].ainvoke.side_effect = prefetch
+                    result = await agent.answer("Display label is not the query", "E003",
+                                                history=[{"role": "assistant", "content": "PRIVATE OLD ANSWER"}], retrieval_k=k)
+                self.assertEqual(result["status"], "ok")
+                self.assertEqual(result["answer"], f"{text} [{cid}]", "Publish the checked model output, not canned retrieval text")
+                reserve.assert_awaited_once_with()
+                factory.assert_called_once_with()
+                tools["search_policy_documents"].ainvoke.assert_awaited_once_with({"query": agent.PTO_COMPARISON_QUERY, "k": k})
+                tools["get_policy_section"].ainvoke.assert_not_awaited()
+                self.assertEqual({tool["name"] for tool in model.tool_bindings[0]}, agent.EMPLOYEE_TOOLS)
+                context_sources = json.loads(model.bound_seen[0][-1].content)["retrieved_policy_evidence"]
+                self.assertEqual(context_sources, sources)
+                checker = json.loads(model.check_seen[0][1].content)
+                self.assertEqual(checker["sources"], sources)
+                self.assertEqual(checker["question"], agent.PTO_COMPARISON_QUERY)
+                self.assertEqual([event["number"] for event in result["trace"] if event["type"] == "tool_call"], [1, 2])
+                self.assertNotIn("PRIVATE OLD ANSWER", str(model.seen))
+                systems.append(model.bound_seen[0][0].content)
+        self.assertEqual(systems[0], systems[1], "Only the retrieved policy context should change between variants")
+
+    async def test_comparison_cannot_refill_context_and_prefetch_counts_toward_eight(self):
+        sources = [dict(SOURCE, id=f"c_{n:020x}") for n in range(3)]
+        for name in ("search_policy_documents", "get_policy_section"):
+            tools, context = self.fake_tools({"search_policy_documents": {"sources": sources}})
+            model = ScriptedModel([AIMessage(content="", tool_calls=[call(name, {"query": "refill", "k": 6})])])
+            with context:
+                result = await agent.answer(agent.PTO_COMPARISON_QUERY, "E003", model=model, retrieval_k=3)
+            self.assertEqual(result["status"], "unavailable")
+            self.assertEqual(tools["search_policy_documents"].ainvoke.await_count, 1)
+            tools["get_policy_section"].ainvoke.assert_not_awaited()
+        tools, context = self.fake_tools({"search_policy_documents": {"sources": sources},
+                                          "lookup_employee_profile": {"employee": {"employee_id": "E003"}}})
+        model = ScriptedModel([AIMessage(content="", tool_calls=[call("lookup_employee_profile", number=str(n)) for n in range(9)])])
+        with context:
+            result = await agent.answer(agent.PTO_COMPARISON_QUERY, "E003", model=model, retrieval_k=3)
+        self.assertEqual(result["status"], "limit")
+        self.assertEqual(tools["lookup_employee_profile"].ainvoke.await_count, 7)
+        self.assertEqual([event["number"] for event in result["trace"] if event["type"] == "tool_call"], list(range(1, 9)))
+
+    async def test_comparison_fails_closed_for_wrong_context_quota_and_incomplete_prefetch(self):
+        with patch.object(agent, "mcp_tools") as opened, patch.object(agent, "model_client") as factory, \
+                patch.object(agent, "reserve_message", AsyncMock(return_value=False)) as reserve:
+            for k, employee in ((5, "E003"), (True, "E003"), (3.0, "E003"), (3, "E001"), (6, None)):
+                self.assertEqual((await agent.answer("PTO", employee, retrieval_k=k))["status"], "clarification")
+            reserve.assert_not_awaited()
+            self.assertEqual((await agent.answer("PTO", "E003", retrieval_k=3))["status"], "limit")
+            reserve.assert_awaited_once_with()
+            opened.assert_not_called(); factory.assert_not_called()
+        for sources in ([SOURCE], [SOURCE] * 3):
+            tools, context = self.fake_tools({"search_policy_documents": {"sources": sources}})
+            model = ScriptedModel([])
+            with context:
+                result = await agent.answer("PTO", "E003", model=model, retrieval_k=3)
+            self.assertEqual(result["status"], "unavailable")
+            self.assertEqual(model.seen, [])
+
+    async def test_comparison_prefetch_uses_existing_overall_timeout(self):
+        tools, context = self.fake_tools({})
+        cancelled = asyncio.Event()
+        async def slow(arguments):
+            try:
+                await asyncio.sleep(10)
+            finally:
+                cancelled.set()
+        tools["search_policy_documents"].ainvoke.side_effect = slow
+        with context, patch.dict(os.environ, {"AGENT_TIMEOUT_SECONDS": "0.02"}):
+            result = await asyncio.wait_for(
+                agent.answer("PTO", "E003", model=ScriptedModel([]), retrieval_k=3), timeout=0.5)
+        self.assertEqual(result["status"], "timeout")
+        self.assertTrue(cancelled.is_set())
+
     async def test_parallel_request_cannot_execute_more_than_eight(self):
         tools, context = self.fake_tools({"lookup_employee_profile": {"employee": {"employee_id": "E003"}}})
         model = ScriptedModel([AIMessage(content="", tool_calls=[call("lookup_employee_profile", {"employee_id": "E003"}, str(i)) for i in range(12)])])
