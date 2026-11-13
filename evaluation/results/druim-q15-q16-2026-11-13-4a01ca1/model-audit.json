@@ -1,0 +1,1 @@
+{"model_client_creation_case_ids": ["Q15", "Q16"], "note": "Default live answer path, no injected model. Zero creations plus early return before model_client establishes no model invocation for missing work state."}

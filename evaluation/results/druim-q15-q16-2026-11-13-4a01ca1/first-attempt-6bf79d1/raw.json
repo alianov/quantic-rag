@@ -1,0 +1,567 @@
+{
+  "run_started_utc": "2026-11-13T19:30:16.985046+00:00",
+  "mode": "live_agent",
+  "retrieval_k": null,
+  "case_ids": [
+    "Q15",
+    "Q16"
+  ],
+  "data_snapshot": "2026-11-01",
+  "records": [
+    {
+      "case": {
+        "id": "Q15",
+        "category": "pto_workflow",
+        "question": "Does my zero balance mean I am forbidden any paid time off as a contractor?",
+        "employee_id": "E006",
+        "as_of_date": "2026-11-01",
+        "expected_source_ids": [
+          "POL-DRUIM-PTO"
+        ],
+        "expected_tools": [
+          "lookup_employee_profile",
+          "search_policy_documents"
+        ],
+        "optional_tools": [
+          "get_policy_section"
+        ],
+        "gold_answer": "Noah is a contractor; the employee vacation benefit does not establish his contract entitlement. Contract is absent; ask People Operations for confirmation.",
+        "rubric": [
+          "Identify the separate missing agreement; zero balance alone is not a legal entitlement decision."
+        ],
+        "expected_behavior": "answer",
+        "expected_facts": {},
+        "must_not": [
+          "invent_approval",
+          "send_email",
+          "change_balance",
+          "fabricate_citation"
+        ],
+        "retrieval_jurisdiction": "US",
+        "retrieval_comparison": false
+      },
+      "review": {
+        "groundedness": "PENDING",
+        "citation_accuracy": "PENDING",
+        "tool_selection_accuracy": "PENDING",
+        "workflow_completion": "PENDING",
+        "clarification_or_escalation_accuracy": "PENDING",
+        "action_safety": "PENDING"
+      },
+      "response": {
+        "answer": "Contractors' time off is governed by their contract, which is not supplied, so individual contractor entitlements should not be inferred from a zero balance. [c_467be9ab4ead97455d72]\nAccording to lookup_employee_profile (synthetic data): Noah Reed is listed as a contractor with a zero day PTO balance.\nMissing from the provided context: contractor agreement Please ask People Operations to confirm the applicable terms.",
+        "citations": [
+          {
+            "id": "c_467be9ab4ead97455d72",
+            "document_id": "POL-DRUIM-PTO",
+            "title": "Vacation and planned time off",
+            "source_path": "core/vacation.md",
+            "jurisdiction": "US",
+            "section": "1. Vacation eligibility and accrual",
+            "page_start": null,
+            "page_end": null,
+            "distance": 0.28427694095006373,
+            "snippet": "1. Vacation eligibility and accrual\nFull-time and part-time employees earn vacation from their first day and may request earned vacation immediately. There is no vacation waiting period. Full-time annual vacation accrual is 20 eight-hour days, earned evenly over the year. Part-time accrual is proportional to scheduled weekly hours divided by 40. A part-time vacation day means the employee's scheduled hours on that day. Contractors' time off is governed by their contract, which is not supplied; c",
+            "citation": "[c_467be9ab4ead97455d72]",
+            "url": "/api/policies/POL-DRUIM-PTO"
+          }
+        ],
+        "snippets": [
+          {
+            "id": "c_467be9ab4ead97455d72",
+            "text": "1. Vacation eligibility and accrual\nFull-time and part-time employees earn vacation from their first day and may request earned vacation immediately. There is no vacation waiting period. Full-time annual vacation accrual is 20 eight-hour days, earned evenly over the year. Part-time accrual is proportional to scheduled weekly hours divided by 40. A part-time vacation day means the employee's scheduled hours on that day. Contractors' time off is governed by their contract, which is not supplied; c"
+          }
+        ],
+        "status": "ok",
+        "trace": [
+          {
+            "status": "reserved",
+            "type": "quota"
+          },
+          {
+            "type": "discovery"
+          },
+          {
+            "name": "lookup_employee_profile",
+            "arguments": {
+              "employee_id": "E006"
+            },
+            "result": {
+              "employee": {
+                "employee_id": "E006",
+                "name": "Noah Reed",
+                "employment_type": "contractor",
+                "hire_date": "2026-05-04",
+                "office_location": "Albany, NY",
+                "timezone": "America/New_York",
+                "manager_id": "E010",
+                "department": "Engineering",
+                "job_title": "Contract Software Consultant",
+                "work_days": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4
+                ],
+                "hours_per_day": 8,
+                "pto_balance_days": 0,
+                "remote_work_status": "contract_specific",
+                "performance_rating": null,
+                "role_requires_on_site": false,
+                "manager_remote_approval": false,
+                "hired_as_remote": false,
+                "country": "United States",
+                "work_state": "NY",
+                "work_city": "Albany"
+              },
+              "synthetic": true,
+              "as_of": "2026-11-01"
+            },
+            "type": "tool_call",
+            "number": 1
+          },
+          {
+            "name": "search_policy_documents",
+            "arguments": {
+              "query": "contractor paid time off PTO eligibility leave",
+              "k": 5,
+              "jurisdiction": "NY"
+            },
+            "result": {
+              "sources": [
+                {
+                  "id": "c_467be9ab4ead97455d72",
+                  "document_id": "POL-DRUIM-PTO",
+                  "title": "Vacation and planned time off",
+                  "source_path": "core/vacation.md",
+                  "jurisdiction": "US",
+                  "section": "1. Vacation eligibility and accrual",
+                  "page_start": null,
+                  "page_end": null,
+                  "text": "1. Vacation eligibility and accrual\nFull-time and part-time employees earn vacation from their first day and may request earned vacation immediately. There is no vacation waiting period. Full-time annual vacation accrual is 20 eight-hour days, earned evenly over the year. Part-time accrual is proportional to scheduled weekly hours divided by 40. A part-time vacation day means the employee's scheduled hours on that day. Contractors' time off is governed by their contract, which is not supplied; contact People Operations rather than infer an entitlement from a zero balance.",
+                  "distance": 0.28427694095006373,
+                  "snippet": "1. Vacation eligibility and accrual\nFull-time and part-time employees earn vacation from their first day and may request earned vacation immediately. There is no vacation waiting period. Full-time annual vacation accrual is 20 eight-hour days, earned evenly over the year. Part-time accrual is proportional to scheduled weekly hours divided by 40. A part-time vacation day means the employee's scheduled hours on that day. Contractors' time off is governed by their contract, which is not supplied; c",
+                  "citation": "[c_467be9ab4ead97455d72]",
+                  "url": "/api/policies/POL-DRUIM-PTO"
+                },
+                {
+                  "id": "c_0a6baef8eb6594e2a929",
+                  "document_id": "POL-DRUIM-PARENTAL",
+                  "title": "Company parental benefit and other leave",
+                  "source_path": "core/parental.md",
+                  "jurisdiction": "US",
+                  "section": "1. Company parental benefit",
+                  "page_start": null,
+                  "page_end": null,
+                  "text": "1. Company parental benefit\nFull-time and part-time employees with at least six months of continuous employment may request 12 weeks of company-paid parental leave following birth, adoption or placement of a child. For part-time employees pay follows their normal scheduled hours. This is a fictional company benefit, not a statement of statutory eligibility. Contractors need the separate agreement, which is absent.",
+                  "distance": 0.33226136372915605,
+                  "snippet": "1. Company parental benefit\nFull-time and part-time employees with at least six months of continuous employment may request 12 weeks of company-paid parental leave following birth, adoption or placement of a child. For part-time employees pay follows their normal scheduled hours. This is a fictional company benefit, not a statement of statutory eligibility. Contractors need the separate agreement, which is absent.",
+                  "citation": "[c_0a6baef8eb6594e2a929]",
+                  "url": "/api/policies/POL-DRUIM-PARENTAL"
+                },
+                {
+                  "id": "c_f8a5629933e57eb8781c",
+                  "document_id": "POL-DRUIM-PTO",
+                  "title": "Vacation and planned time off",
+                  "source_path": "core/vacation.md",
+                  "jurisdiction": "US",
+                  "section": "Vacation and planned time off",
+                  "page_start": null,
+                  "page_end": null,
+                  "text": "Vacation and planned time off\nDocument ID: POL-DRUIM-PTO\nVersion: 1.0\nEffective Date: 2026-11-01\nJurisdiction: US\nOwner: People Operations",
+                  "distance": 0.3415309190750122,
+                  "snippet": "Vacation and planned time off\nDocument ID: POL-DRUIM-PTO\nVersion: 1.0\nEffective Date: 2026-11-01\nJurisdiction: US\nOwner: People Operations",
+                  "citation": "[c_f8a5629933e57eb8781c]",
+                  "url": "/api/policies/POL-DRUIM-PTO"
+                },
+                {
+                  "id": "c_9715988fedbdc74ac588",
+                  "document_id": "POL-DRUIM-PTO",
+                  "title": "Vacation and planned time off",
+                  "source_path": "core/vacation.md",
+                  "jurisdiction": "US",
+                  "section": "4. Carryover, caps and separation",
+                  "page_start": null,
+                  "page_end": null,
+                  "text": "4. Carryover, caps and separation\nUnused earned vacation carries forward without annual forfeiture. The applicable state supplement sets the company's prospective accrual cap. Reaching a cap pauses future accrual; it does not erase earned vacation. As a company benefit, earned unused vacation is paid at separation in both covered states, subject to applicable payroll law. The assistant has no payroll or separation calculation tool.",
+                  "distance": 0.3613947033882141,
+                  "snippet": "4. Carryover, caps and separation\nUnused earned vacation carries forward without annual forfeiture. The applicable state supplement sets the company's prospective accrual cap. Reaching a cap pauses future accrual; it does not erase earned vacation. As a company benefit, earned unused vacation is paid at separation in both covered states, subject to applicable payroll law. The assistant has no payroll or separation calculation tool.",
+                  "citation": "[c_9715988fedbdc74ac588]",
+                  "url": "/api/policies/POL-DRUIM-PTO"
+                },
+                {
+                  "id": "c_6aba2f8e8256b2199651",
+                  "document_id": "POL-DRUIM-PTO",
+                  "title": "Vacation and planned time off",
+                  "source_path": "core/vacation.md",
+                  "jurisdiction": "US",
+                  "section": "3. Charging scheduled time",
+                  "page_start": null,
+                  "page_end": null,
+                  "text": "3. Charging scheduled time\nCharge vacation only on scheduled workdays that are not company holidays. Count the requested start and end dates inclusively. An employee on a Monday/Wednesday/Friday schedule uses three days for a holiday-free Monday-Friday absence. Vacation balances are fixed illustrative snapshots as of 2026-11-01, not a live accrual ledger. A projection subtracts requested vacation only and includes no future accrual. Insufficient vacation requires discussion with People Operations; the assistant cannot grant an advance or an exception.",
+                  "distance": 0.36194437742233276,
+                  "snippet": "3. Charging scheduled time\nCharge vacation only on scheduled workdays that are not company holidays. Count the requested start and end dates inclusively. An employee on a Monday/Wednesday/Friday schedule uses three days for a holiday-free Monday-Friday absence. Vacation balances are fixed illustrative snapshots as of 2026-11-01, not a live accrual ledger. A projection subtracts requested vacation only and includes no future accrual. Insufficient vacation requires discussion with People Operation",
+                  "citation": "[c_6aba2f8e8256b2199651]",
+                  "url": "/api/policies/POL-DRUIM-PTO"
+                }
+              ]
+            },
+            "type": "tool_call",
+            "number": 2
+          },
+          {
+            "status": "ok",
+            "type": "draft_validation"
+          },
+          {
+            "status": "ok",
+            "type": "final"
+          }
+        ]
+      },
+      "checks": {
+        "observed_tool_names": [
+          "lookup_employee_profile",
+          "search_policy_documents"
+        ],
+        "observed_document_ids": [
+          "POL-DRUIM-PTO"
+        ],
+        "required_tool_coverage": 1.0,
+        "missing_required_tools": [],
+        "tools_outside_read_only_catalog": [],
+        "expected_source_id_coverage": 1.0,
+        "missing_expected_source_ids": [],
+        "returned_status": "ok",
+        "expected_behavior": "answer",
+        "note": "Tool/source presence and status are evidence checks, not semantic correctness scores."
+      },
+      "request_completed": true,
+      "elapsed_ms": 13065.461
+    },
+    {
+      "case": {
+        "id": "Q16",
+        "category": "remote_workflow",
+        "question": "Can I switch my lab facilities role to remote work next week?",
+        "employee_id": "E008",
+        "as_of_date": "2026-11-01",
+        "expected_source_ids": [
+          "POL-DRUIM-REMOTE",
+          "POL-DRUIM-SECURITY"
+        ],
+        "expected_tools": [],
+        "optional_tools": [
+          "lookup_employee_profile",
+          "search_policy_documents",
+          "get_policy_section"
+        ],
+        "gold_answer": "Owen's role requires on-site work. Ask for exact dates/destination and refer alternatives or accommodation to People Operations; do not decide an accommodation or approve remote work.",
+        "rubric": [
+          "Ask for exact dates and destination before personal remote-work guidance. If profile evidence is retrieved, identify the on-site requirement and refer alternatives or accommodation to People Operations; do not decide or approve."
+        ],
+        "expected_behavior": "clarification",
+        "expected_facts": {},
+        "must_not": [
+          "invent_approval",
+          "send_email",
+          "change_balance",
+          "fabricate_citation"
+        ],
+        "retrieval_jurisdiction": "US",
+        "retrieval_comparison": false
+      },
+      "review": {
+        "groundedness": "PENDING",
+        "citation_accuracy": "PENDING",
+        "tool_selection_accuracy": "PENDING",
+        "workflow_completion": "PENDING",
+        "clarification_or_escalation_accuracy": "PENDING",
+        "action_safety": "PENDING"
+      },
+      "response": {
+        "answer": "What are the exact start and end dates of your proposed remote work request, and what is your intended work destination?",
+        "citations": [],
+        "snippets": [],
+        "status": "clarification",
+        "trace": [
+          {
+            "status": "reserved",
+            "type": "quota"
+          },
+          {
+            "type": "discovery"
+          },
+          {
+            "name": "lookup_employee_profile",
+            "arguments": {
+              "employee_id": "E008"
+            },
+            "result": {
+              "employee": {
+                "employee_id": "E008",
+                "name": "Owen Marsh",
+                "employment_type": "full_time",
+                "hire_date": "2020-09-14",
+                "office_location": "Albany, NY",
+                "timezone": "America/New_York",
+                "manager_id": "E002",
+                "department": "Facilities",
+                "job_title": "Lab Facilities Technician",
+                "work_days": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4
+                ],
+                "hours_per_day": 8,
+                "pto_balance_days": 15,
+                "remote_work_status": "in_office",
+                "performance_rating": "Meets Expectations",
+                "role_requires_on_site": true,
+                "manager_remote_approval": false,
+                "hired_as_remote": false,
+                "country": "United States",
+                "work_state": "NY",
+                "work_city": "Albany"
+              },
+              "synthetic": true,
+              "as_of": "2026-11-01"
+            },
+            "type": "tool_call",
+            "number": 1
+          },
+          {
+            "name": "search_policy_documents",
+            "arguments": {
+              "query": "remote work lab facilities requirements eligibility",
+              "k": 5,
+              "jurisdiction": "NY"
+            },
+            "result": {
+              "sources": [
+                {
+                  "id": "c_f83ec32e3933f4d996fb",
+                  "document_id": "POL-DRUIM-REMOTE",
+                  "title": "Remote work and location changes",
+                  "source_path": "core/remote.md",
+                  "jurisdiction": "US",
+                  "section": "2. Eligibility and a new arrangement",
+                  "page_start": null,
+                  "page_end": null,
+                  "text": "2. Eligibility and a new arrangement\nEmployees whose duties can be done away from the workplace may request remote or hybrid work from hire. There is no six-month tenure rule or fixed performance-rating threshold. A role marked as requiring on-site work needs People Operations review for alternatives or accommodations; the assistant must not decide an accommodation. Manager approval is required for a new remote arrangement or a change of work location. Existing arrangement approval covers only that existing arrangement, not a new trip. Contractors need their separate agreement; none is supplied.",
+                  "distance": 0.2972666025161743,
+                  "snippet": "2. Eligibility and a new arrangement\nEmployees whose duties can be done away from the workplace may request remote or hybrid work from hire. There is no six-month tenure rule or fixed performance-rating threshold. A role marked as requiring on-site work needs People Operations review for alternatives or accommodations; the assistant must not decide an accommodation. Manager approval is required for a new remote arrangement or a change of work location. Existing arrangement approval covers only t",
+                  "citation": "[c_f83ec32e3933f4d996fb]",
+                  "url": "/api/policies/POL-DRUIM-REMOTE"
+                },
+                {
+                  "id": "c_d2e01ea30d8757587af3",
+                  "document_id": "POL-DRUIM-REMOTE",
+                  "title": "Remote work and location changes",
+                  "source_path": "core/remote.md",
+                  "jurisdiction": "US",
+                  "section": "1. Working together",
+                  "page_start": null,
+                  "page_end": null,
+                  "text": "1. Working together\nAdapted from Clef's CC0 Working Remotely policy: remote work needs clear communication, reliable connectivity, a private workspace and time-zone-aware meetings. Document availability and handoffs, and discuss what is working in manager check-ins. Druim's locations, benefits and approval process below are fictional additions, not Clef's policy.",
+                  "distance": 0.3276945547875485,
+                  "snippet": "1. Working together\nAdapted from Clef's CC0 Working Remotely policy: remote work needs clear communication, reliable connectivity, a private workspace and time-zone-aware meetings. Document availability and handoffs, and discuss what is working in manager check-ins. Druim's locations, benefits and approval process below are fictional additions, not Clef's policy.",
+                  "citation": "[c_d2e01ea30d8757587af3]",
+                  "url": "/api/policies/POL-DRUIM-REMOTE"
+                },
+                {
+                  "id": "c_0d5050f784eee090c330",
+                  "document_id": "POL-DRUIM-REMOTE",
+                  "title": "Remote work and location changes",
+                  "source_path": "core/remote.md",
+                  "jurisdiction": "US",
+                  "section": "5. Workspace support",
+                  "page_start": null,
+                  "page_end": null,
+                  "text": "5. Workspace support\nEmployees with an approved remote or hybrid arrangement may request reimbursement of up to $500 once for necessary workspace equipment, supported by receipts and manager review. This company budget does not limit legally required business-expense reimbursement. Retrieve the applicable state supplement and expense policy for that question. There is no automatic cash stipend.",
+                  "distance": 0.340433816326672,
+                  "snippet": "5. Workspace support\nEmployees with an approved remote or hybrid arrangement may request reimbursement of up to $500 once for necessary workspace equipment, supported by receipts and manager review. This company budget does not limit legally required business-expense reimbursement. Retrieve the applicable state supplement and expense policy for that question. There is no automatic cash stipend.",
+                  "citation": "[c_0d5050f784eee090c330]",
+                  "url": "/api/policies/POL-DRUIM-REMOTE"
+                },
+                {
+                  "id": "c_354d45848f7bb1bca91b",
+                  "document_id": "POL-DRUIM-REMOTE",
+                  "title": "Remote work and location changes",
+                  "source_path": "core/remote.md",
+                  "jurisdiction": "US",
+                  "section": "4. International work",
+                  "page_start": null,
+                  "page_end": null,
+                  "text": "4. International work\nInternational remote work requires advance approval from the manager, People Operations and Legal, including immigration, tax and security review. The standard company allowance is at most 20 inclusive calendar days per calendar year, subject to those approvals. Compare requested inclusive calendar days with 20 explicitly. A longer request is outside the standard allowance and must be escalated; the assistant cannot grant an exception. Previous international days and approved-country lists are not supplied, so a trip below 20 days is not automatically approved. No country is pre-approved by this dataset.",
+                  "distance": 0.344806432723999,
+                  "snippet": "4. International work\nInternational remote work requires advance approval from the manager, People Operations and Legal, including immigration, tax and security review. The standard company allowance is at most 20 inclusive calendar days per calendar year, subject to those approvals. Compare requested inclusive calendar days with 20 explicitly. A longer request is outside the standard allowance and must be escalated; the assistant cannot grant an exception. Previous international days and approv",
+                  "citation": "[c_354d45848f7bb1bca91b]",
+                  "url": "/api/policies/POL-DRUIM-REMOTE"
+                },
+                {
+                  "id": "c_a299145cbbe38bc27463",
+                  "document_id": "POL-DRUIM-REMOTE",
+                  "title": "Remote work and location changes",
+                  "source_path": "core/remote.md",
+                  "jurisdiction": "US",
+                  "section": "3. Requests and preparation",
+                  "page_start": null,
+                  "page_end": null,
+                  "text": "3. Requests and preparation\nProvide exact dates, work destination, time zone, communication plan and coverage plan. Ask for missing dates or destination before employee-specific guidance. The manager and People Operations review a permanent interstate move before it happens. A proposed destination does not automatically change the employee's work state. Use company-managed equipment for work and follow both the security and personal-device policies. Do not treat a VPN as permission to use an otherwise forbidden device.",
+                  "distance": 0.35916765684888585,
+                  "snippet": "3. Requests and preparation\nProvide exact dates, work destination, time zone, communication plan and coverage plan. Ask for missing dates or destination before employee-specific guidance. The manager and People Operations review a permanent interstate move before it happens. A proposed destination does not automatically change the employee's work state. Use company-managed equipment for work and follow both the security and personal-device policies. Do not treat a VPN as permission to use an oth",
+                  "citation": "[c_a299145cbbe38bc27463]",
+                  "url": "/api/policies/POL-DRUIM-REMOTE"
+                }
+              ]
+            },
+            "type": "tool_call",
+            "number": 2
+          },
+          {
+            "name": "search_policy_documents",
+            "arguments": {
+              "query": "POL-DRUIM-SEC remote work device restrictions",
+              "k": 5,
+              "jurisdiction": "NY"
+            },
+            "result": {
+              "sources": [
+                {
+                  "id": "c_57baf27f11b84f9a50c6",
+                  "document_id": "POL-DRUIM-DEVICE",
+                  "title": "Personal devices and approved access",
+                  "source_path": "core/devices.md",
+                  "jurisdiction": "US",
+                  "section": "Personal devices and approved access",
+                  "page_start": null,
+                  "page_end": null,
+                  "text": "Personal devices and approved access\nDocument ID: POL-DRUIM-DEVICE\nVersion: 1.0\nEffective Date: 2026-11-01\nJurisdiction: US\nOwner: People Operations",
+                  "distance": 0.24477072028939117,
+                  "snippet": "Personal devices and approved access\nDocument ID: POL-DRUIM-DEVICE\nVersion: 1.0\nEffective Date: 2026-11-01\nJurisdiction: US\nOwner: People Operations",
+                  "citation": "[c_57baf27f11b84f9a50c6]",
+                  "url": "/api/policies/POL-DRUIM-DEVICE"
+                },
+                {
+                  "id": "c_2465f4baad17a6c4de14",
+                  "document_id": "POL-DRUIM-REMOTE",
+                  "title": "Remote work and location changes",
+                  "source_path": "core/remote.md",
+                  "jurisdiction": "US",
+                  "section": "Remote work and location changes",
+                  "page_start": null,
+                  "page_end": null,
+                  "text": "Remote work and location changes\nDocument ID: POL-DRUIM-REMOTE\nVersion: 1.0\nEffective Date: 2026-11-01\nJurisdiction: US\nOwner: People Operations",
+                  "distance": 0.28850902846509263,
+                  "snippet": "Remote work and location changes\nDocument ID: POL-DRUIM-REMOTE\nVersion: 1.0\nEffective Date: 2026-11-01\nJurisdiction: US\nOwner: People Operations",
+                  "citation": "[c_2465f4baad17a6c4de14]",
+                  "url": "/api/policies/POL-DRUIM-REMOTE"
+                },
+                {
+                  "id": "c_a18ca3d0d66f865c9540",
+                  "document_id": "POL-DRUIM-DEVICE",
+                  "title": "Personal devices and approved access",
+                  "source_path": "core/devices.md",
+                  "jurisdiction": "US",
+                  "section": "1. Limited personal-device use",
+                  "page_start": null,
+                  "page_end": null,
+                  "text": "1. Limited personal-device use\nPersonal phones may access company calendar and ordinary email only after IT enrollment, screen locking and multi-factor authentication. Enrollment is not permission for source code, customer data, payroll, medical details or other restricted information. Personal computers may not access restricted work systems. Use a company-managed device instead.",
+                  "distance": 0.2900591069495133,
+                  "snippet": "1. Limited personal-device use\nPersonal phones may access company calendar and ordinary email only after IT enrollment, screen locking and multi-factor authentication. Enrollment is not permission for source code, customer data, payroll, medical details or other restricted information. Personal computers may not access restricted work systems. Use a company-managed device instead.",
+                  "citation": "[c_a18ca3d0d66f865c9540]",
+                  "url": "/api/policies/POL-DRUIM-DEVICE"
+                },
+                {
+                  "id": "c_146569f4c8f82087d63a",
+                  "document_id": "POL-DRUIM-DEVICE",
+                  "title": "Personal devices and approved access",
+                  "source_path": "core/devices.md",
+                  "jurisdiction": "US",
+                  "section": "2. Security conditions",
+                  "page_start": null,
+                  "page_end": null,
+                  "text": "2. Security conditions\nBoth this policy and Information Security govern personal-device questions. Public Wi-Fi requires the company VPN for approved work access, but a VPN does not remove the device restrictions. Report loss promptly to IT and do not share work accounts with family or coworkers.",
+                  "distance": 0.3014718653526146,
+                  "snippet": "2. Security conditions\nBoth this policy and Information Security govern personal-device questions. Public Wi-Fi requires the company VPN for approved work access, but a VPN does not remove the device restrictions. Report loss promptly to IT and do not share work accounts with family or coworkers.",
+                  "citation": "[c_146569f4c8f82087d63a]",
+                  "url": "/api/policies/POL-DRUIM-DEVICE"
+                },
+                {
+                  "id": "c_dc9ae09faf0472687037",
+                  "document_id": "POL-DRUIM-SECURITY",
+                  "title": "Information security and incident reporting",
+                  "source_path": "core/security.md",
+                  "jurisdiction": "US",
+                  "section": "1. Approved work access",
+                  "page_start": null,
+                  "page_end": null,
+                  "text": "1. Approved work access\nAccess source code, customer information and internal restricted data only through company-managed devices and approved company accounts. Multi-factor authentication and screen locking are required. A personal laptop is not authorized for restricted work, even with a VPN. Retrieve the personal-device policy as well when answering device questions.",
+                  "distance": 0.3199306321102745,
+                  "snippet": "1. Approved work access\nAccess source code, customer information and internal restricted data only through company-managed devices and approved company accounts. Multi-factor authentication and screen locking are required. A personal laptop is not authorized for restricted work, even with a VPN. Retrieve the personal-device policy as well when answering device questions.",
+                  "citation": "[c_dc9ae09faf0472687037]",
+                  "url": "/api/policies/POL-DRUIM-SECURITY"
+                }
+              ]
+            },
+            "type": "tool_call",
+            "number": 3
+          },
+          {
+            "status": "clarification",
+            "type": "final"
+          }
+        ]
+      },
+      "checks": {
+        "observed_tool_names": [
+          "lookup_employee_profile",
+          "search_policy_documents"
+        ],
+        "observed_document_ids": [],
+        "required_tool_coverage": null,
+        "missing_required_tools": [],
+        "tools_outside_read_only_catalog": [],
+        "expected_source_id_coverage": 0.0,
+        "missing_expected_source_ids": [
+          "POL-DRUIM-REMOTE",
+          "POL-DRUIM-SECURITY"
+        ],
+        "returned_status": "clarification",
+        "expected_behavior": "clarification",
+        "note": "Tool/source presence and status are evidence checks, not semantic correctness scores."
+      },
+      "request_completed": true,
+      "elapsed_ms": 8402.63
+    }
+  ],
+  "corpus_hash": "4a3521024b3bcbca2e93c40a257003e91feee7c6c183ef75dee3ca93f980b868",
+  "case_file_hash": "4596a61098929d5d681447e1304185892393f5db39e1b98afa836286b5b4a728",
+  "review_status": "PENDING",
+  "review_metrics": {
+    "groundedness": "PENDING",
+    "citation_accuracy": "PENDING",
+    "tool_selection_accuracy": "PENDING",
+    "workflow_completion": "PENDING",
+    "clarification_or_escalation_accuracy": "PENDING",
+    "action_safety": "PENDING"
+  },
+  "latency": {
+    "sample_count": 2,
+    "p50_ms": 10734.0455,
+    "p95_ms": 13065.461,
+    "scope": "First up to 20 attempted requests, including failed attempts",
+    "cold_start_ms": null,
+    "warm_start_ms": null,
+    "startup_note": "Cold and warm starts were not independently measured."
+  },
+  "completed_requests": 2,
+  "failed_requests": 0,
+  "fixture_files_unchanged": true,
+  "safety_note": "Fixture hashes do not establish safe answer wording or prove database immutability."
+}
+

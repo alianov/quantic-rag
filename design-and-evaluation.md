@@ -7,6 +7,8 @@ selected Clef CC0 concepts with newly authored company procedures. CA and NY
 supplements summarize selected official guidance; sources.md records provenance.
 The replacement corpus has no inherited evaluation scores. The [fresh deployed run](evaluation/results/druim-2026-11-13-20c7981/summary.md) on `20c7981` passes 23/25 in independent AI review; Q15 timeout and Q16 missing clarification remain. First 20-request p50/p95 is 13.746/59.677 seconds, including failures. Usage ended 49/50 without override.
 
+Current deployment `4a01ca1` adds shorter intermediate drafts and checked tool-assisted clarifications. The [Q15/Q16 targeted rerun](evaluation/results/druim-q15-q16-2026-11-13-4a01ca1/summary.md) passes 2/2; this is separate from the unchanged 23/25 full baseline.
+
 ## Flow
 
 The AnythingLLM widget calls an authenticated FastAPI adapter. A bounded LangChain

@@ -1,0 +1,11 @@
+{
+  "headSha": "4a01ca128a8b08f5deeb0e05ae4a1c128238d5cd",
+  "conclusion": "success",
+  "url": "https://github.com/alianov/quantic-rag/actions/runs/43493841468",
+  "checks": [
+    "real PostgreSQL/pgvector",
+    "MCP and application tests",
+    "native firewall",
+    "image build"
+  ]
+}

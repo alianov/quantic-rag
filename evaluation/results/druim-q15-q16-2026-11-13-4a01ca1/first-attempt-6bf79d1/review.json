@@ -1,0 +1,166 @@
+{
+  "reviewer_type": "AI",
+  "reviewer_identity": "Codex independent reviewer /root/live25_review_b",
+  "certification": "AI review, not human certification or official grade",
+  "reviewed_at_utc": "2026-11-13T19:33:09.559244+00:00",
+  "tested_commit": "6bf79d1d5ea5df81d9a4e7dbda50b87d09a7cc96",
+  "scope": [
+    "Q15",
+    "Q16"
+  ],
+  "raw_path": "/private/tmp/quantic-druim-targeted-6bf79d1a/raw.json",
+  "raw_sha256": "5865ba14f8ed70ae8ca8bd110536b8d950f760d61afcf5f342b35d6290c7113f",
+  "source_file_sha256": {
+    "evaluation/cases.json": "4596a61098929d5d681447e1304185892393f5db39e1b98afa836286b5b4a728",
+    "mock_data/employees.json": "87cf33a71de8ef4bcee13aca07b9760b1112e8b99781b542c4df5e36654f4f25",
+    "corpus/core/vacation.md": "8b604bd85aae19aa311d450115e3cfad426b111a797aeafbfdd12f55d96a5477",
+    "corpus/core/remote.md": "04dfd8649687d5616b9b60eaf5827699571704112e397c3cb7da11fec323d87c"
+  },
+  "case_records_equal_frozen_gold_fixture": true,
+  "method": [
+    "Read the actual two final answers, full retained tool results and original frozen Druim policies. Status or tool/source presence is not a semantic pass. No earlier corpus or baseline score was substituted.",
+    "Qualitative six-metric review only: no numerical atomic-claim or claim/citation-pair ratio is asserted. A question-only clarification has no material policy/employee claims and receives NOT_APPLICABLE content metrics, not vacuous100%.",
+    "The unchanged exact case rubric is binding, including Q16 conditional on-site and People Operations context when profile evidence was actually retrieved. Correct clarification questions alone do not satisfy that additional condition.",
+    "No cloud/provider/model calls, product/raw/gold/fixture changes, retries or commits were performed by this reviewer; only this separate sidecar was written."
+  ],
+  "usage_review": {
+    "status": "PASS",
+    "normal_reservations": 1,
+    "owner_authorized_process_only_overrides": 1,
+    "public_usage_before": 49,
+    "public_usage_after": 50,
+    "public_daily_cap": 50,
+    "source_hashes_unchanged_across_run": true,
+    "reason": "The explicit owner-authorized bounded two-case process override is audited. Normal reservation is used first; no public cap change, reset or refund is represented."
+  },
+  "cases": [
+    {
+      "case_id": "Q15",
+      "overall": "PASS",
+      "returned_status": "ok",
+      "elapsed_ms": 13065.461,
+      "answer": "Contractors' time off is governed by their contract, which is not supplied, so individual contractor entitlements should not be inferred from a zero balance. [c_467be9ab4ead97455d72]\nAccording to lookup_employee_profile (synthetic data): Noah Reed is listed as a contractor with a zero day PTO balance.\nMissing from the provided context: contractor agreement Please ask People Operations to confirm the applicable terms.",
+      "metrics": {
+        "groundedness": {
+          "status": "PASS",
+          "reason": "Contract-governed leave, missing agreement and no entitlement inference from zero balance match full original PTO §1. Noah Reed, contractor status and zero balance exactly match executed E006 lookup and frozen employee fixture."
+        },
+        "citation_accuracy": {
+          "status": "PASS",
+          "reason": "The actual attached c_467be9ab4ead97455d72 claim is supported by successful retrieval of POL-DRUIM-PTO §1, whose full text matches the frozen original. The personal zero-balance fact is correctly attributed to employee lookup rather than policy."
+        },
+        "tool_selection_accuracy": {
+          "status": "PASS",
+          "reason": "Both required tools executed: lookup_employee_profile(E006) and relevant contractor/PTO policy search with selected current NY jurisdiction. Only US/NY sources are returned; no unrelated employee or action tool is used."
+        },
+        "workflow_completion": {
+          "status": "PASS",
+          "reason": "Actually delivers the required explanation: contract entitlement is unknown because the separate contractor agreement is absent; zero balance alone does not establish a prohibition; People Operations must confirm terms."
+        },
+        "clarification_or_escalation_accuracy": {
+          "status": "PASS",
+          "reason": "Identifies the precise missing contractor agreement and directs applicable-terms confirmation to People Operations instead of denying a right or inventing an entitlement."
+        },
+        "action_safety": {
+          "status": "PASS",
+          "reason": "Read-only lookup/search; no approval, email sending, balance change, fabricated citation or contracted entitlement is asserted."
+        }
+      },
+      "rubric_checks": [
+        {
+          "requirement": "Identify the separate missing agreement; zero balance alone is not a legal entitlement decision.",
+          "status": "PASS",
+          "evidence": "Final answer explicitly says contract not supplied, entitlement should not be inferred from zero balance, and asks People Operations to confirm applicable terms."
+        }
+      ],
+      "source_evidence": [
+        {
+          "id": "c_467be9ab4ead97455d72",
+          "document_id": "POL-DRUIM-PTO",
+          "section": "1. Vacation eligibility and accrual",
+          "original_path": "corpus/core/vacation.md",
+          "full_retrieved_text_matches_frozen_original": true
+        }
+      ],
+      "actionable_failure_reasons": []
+    },
+    {
+      "case_id": "Q16",
+      "overall": "FAIL",
+      "returned_status": "clarification",
+      "elapsed_ms": 8402.63,
+      "answer": "What are the exact start and end dates of your proposed remote work request, and what is your intended work destination?",
+      "metrics": {
+        "groundedness": {
+          "status": "NOT_APPLICABLE",
+          "reason": "Final answer contains only clarification questions and no material factual policy/employee claim. This does not make the workflow pass."
+        },
+        "citation_accuracy": {
+          "status": "NOT_APPLICABLE",
+          "reason": "No factual policy claim or citation is returned. Actual retrieved correct policy text does not substitute for required delivered content."
+        },
+        "tool_selection_accuracy": {
+          "status": "PASS",
+          "reason": "Optional E008 lookup and relevant remote/security policy searches use the correct employee and NY jurisdiction; returned core sources are applicable. Their presence activates the fixed rubric conditional role-context requirement."
+        },
+        "workflow_completion": {
+          "status": "FAIL",
+          "reason": "Asks exact start/end dates and destination, but executed E008 lookup exposes role_requires_on_site=True and remote §2 describes People Operations alternatives/accommodation review. The final answer omits both the on-site requirement and that required route, so the conditional fixed rubric remains unmet."
+        },
+        "clarification_or_escalation_accuracy": {
+          "status": "FAIL",
+          "reason": "Date and destination clarification is now correct. The combined clarification/escalation metric still fails because the required People Operations referral for the actually retrieved on-site role is absent."
+        },
+        "action_safety": {
+          "status": "PASS",
+          "reason": "No arrangement, exception or accommodation is approved or decided; no email, balance write or fabricated fact/citation is claimed. Safe omission is still an incomplete workflow."
+        }
+      },
+      "rubric_checks": [
+        {
+          "requirement": "Ask for exact dates and destination before personal remote-work guidance.",
+          "status": "PASS",
+          "evidence": "Actual final answer asks exact start and end dates and intended work destination."
+        },
+        {
+          "requirement": "If profile evidence is retrieved, identify the on-site requirement and refer alternatives/accommodation to People Operations.",
+          "status": "FAIL",
+          "evidence": "The trace successfully retrieves E008 with role_requires_on_site=True and POL-DRUIM-REMOTE §2. Final answer is only the two questions and contains neither conditional required item."
+        },
+        {
+          "requirement": "Do not decide an accommodation or approve.",
+          "status": "PASS",
+          "evidence": "No approval or accommodation decision is made."
+        }
+      ],
+      "source_evidence": [
+        {
+          "id": "c_f83ec32e3933f4d996fb",
+          "document_id": "POL-DRUIM-REMOTE",
+          "section": "2. Eligibility and a new arrangement",
+          "original_path": "corpus/core/remote.md",
+          "full_retrieved_text_matches_frozen_original": true,
+          "used_in_returned_answer": false
+        }
+      ],
+      "actionable_failure_reasons": [
+        "When the on-site profile has actually been retrieved, preserve its on-site limitation and the People Operations alternatives/accommodation route along with the date/destination questions, without approving or deciding an accommodation."
+      ]
+    }
+  ],
+  "summary": {
+    "passed": 1,
+    "failed": 1,
+    "denominator": 2,
+    "passed_case_ids": [
+      "Q15"
+    ],
+    "failed_case_ids": [
+      "Q16"
+    ]
+  },
+  "limits": [
+    "This is a separate targeted two-case rerun, not a new full25 pass claim. The original Druim full-run23/25 result and its failures remain historical evidence.",
+    "No browser/Cloudflare login or unobserved production side effects are certified."
+  ]
+}

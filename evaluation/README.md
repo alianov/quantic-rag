@@ -4,6 +4,8 @@ This is a new 25-case evaluation for the Druim handbook. Old evaluation/results
 files and the historical reviews/ archive were removed at the owner's request.
 The [fresh live baseline](results/druim-2026-11-13-20c7981/summary.md) passes 23/25 in independent AI review: Q15 timeout; Q16 missing required date/destination clarification. Raw outputs, separate reviews and runtime proofs are retained; no old-corpus scores carry forward.
 
+The [Q15/Q16 follow-up](results/druim-q15-q16-2026-11-13-4a01ca1/summary.md) passes 2/2 on deployed `4a01ca1`. It retains the first failed targeted attempt and uses explicitly authorized process-only quota exceptions after normal reservations fail; the public cap/counter remain unchanged. It is not a new full 25-case run.
+
 The questions and gold answers in cases.json use the fixed 2026-11-01 employee
 snapshot. They cover CA/NY applicability, sick versus vacation versus prenatal
 leave, new company benefits, vacation math, remote work, clarification, refusal,

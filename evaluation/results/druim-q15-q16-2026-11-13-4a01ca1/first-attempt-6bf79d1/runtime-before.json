@@ -1,0 +1,144 @@
+{
+  "health": {
+    "status": "ok",
+    "database": true,
+    "mcp": true,
+    "indexed_documents": 15,
+    "tools": [
+      "check_pto_balance",
+      "draft_hr_email",
+      "get_policy_section",
+      "lookup_employee_profile",
+      "search_policy_documents"
+    ]
+  },
+  "documents": [
+    [
+      "POL-DRUIM-BUYING",
+      "US",
+      4
+    ],
+    [
+      "POL-DRUIM-CA",
+      "CA",
+      6
+    ],
+    [
+      "POL-DRUIM-CALENDAR",
+      "US",
+      3
+    ],
+    [
+      "POL-DRUIM-CONDUCT",
+      "US",
+      6
+    ],
+    [
+      "POL-DRUIM-DEVICE",
+      "US",
+      4
+    ],
+    [
+      "POL-DRUIM-EXPENSE",
+      "US",
+      4
+    ],
+    [
+      "POL-DRUIM-GROWTH",
+      "US",
+      4
+    ],
+    [
+      "POL-DRUIM-NY",
+      "NY",
+      6
+    ],
+    [
+      "POL-DRUIM-PARENTAL",
+      "US",
+      4
+    ],
+    [
+      "POL-DRUIM-PRIVACY",
+      "US",
+      6
+    ],
+    [
+      "POL-DRUIM-PTO",
+      "US",
+      6
+    ],
+    [
+      "POL-DRUIM-REMOTE",
+      "US",
+      6
+    ],
+    [
+      "POL-DRUIM-SECURITY",
+      "US",
+      5
+    ],
+    [
+      "POL-DRUIM-START",
+      "US",
+      5
+    ],
+    [
+      "POL-DRUIM-TRAVEL",
+      "US",
+      4
+    ]
+  ],
+  "usage": {
+    "date": "2026-11-13",
+    "used": 49,
+    "limit": 50
+  },
+  "hashes": {
+    "corpus/CA/supplement.md": "b8fd11ba0b74a78ebf8234296f6b2bb2153cabb68f73d6ee26d2b8a45ea36e90",
+    "corpus/NY/supplement.md": "d5058254dcfd0420a06bf99f3f52d9c82415cd27861363a9317ed5966a1c3740",
+    "corpus/core/calendar-2026.html": "f60749ab47f0343f9dd2f28568cca6034d086e7ef35e8ae4aa2f9e2ae987c4e6",
+    "corpus/core/conduct.pdf": "d549cb9aa344557e7780bba05e282ef2b35a1eb442afedc1ee93d16b8c8ca75a",
+    "corpus/core/devices.md": "31a1571c3df1262e6ca6f7c71751e4b19113955b4295cfe14171e2b752bc12d8",
+    "corpus/core/expenses.md": "4a8a41c6aac3e259d6249e64ad362442d9de89591bf91d021f97b315697c3a58",
+    "corpus/core/growth.md": "246b7e709a71e3b0c4919085b9265bd6483521f7ac3c800d1d9679ad6132a900",
+    "corpus/core/overview.md": "e98609e4a7625d459c79bb62af49c7b158836ce5158fea37f5b57b702e67cba0",
+    "corpus/core/parental.md": "2ce480dcd5b20bbdef5340e3b701dc2cb710339c2cf8e274e22ad2086a02e886",
+    "corpus/core/privacy.pdf": "56d1af69207b59ac231c7aeeb8adef8c5f7d5f2b3782f8a40bed9dd7950ed5bb",
+    "corpus/core/purchasing.md": "afb72b77024a0d60630fbee238551de2856fdf5f41676d13f29e1e201fc59811",
+    "corpus/core/remote.md": "04dfd8649687d5616b9b60eaf5827699571704112e397c3cb7da11fec323d87c",
+    "corpus/core/security.md": "2e357bf6d66be728af0f9e593322c192bee05c9cdf83ccbc63b8a5b07e1c0bf2",
+    "corpus/core/travel.txt": "1594a4ea7b817580c597748d7b1e4ca777c15e092d8f74369a56d7a4f593639f",
+    "corpus/core/vacation.md": "8b604bd85aae19aa311d450115e3cfad426b111a797aeafbfdd12f55d96a5477",
+    "evaluation/README.md": "0ba92af2842a3ea92d8380dce65b2f4a2bf526e94363dc939893a8e5e05dee1d",
+    "evaluation/cases.json": "4596a61098929d5d681447e1304185892393f5db39e1b98afa836286b5b4a728",
+    "evaluation/run.py": "e865a268cc273fd8fb2f85ac28a6f49ce5499897a54b40b16b0b2f381f3fbbc5",
+    "evaluation/validation.md": "3dcabaa6491f95033226789a4db80bf6a12683f99b1e928962d871323db96c42",
+    "migrations/001_policies.sql": "e09731bf2692c709c78ced7a37da26f6a45e681943a8be05a8460bb2600ab50b",
+    "migrations/002_daily_ai_usage.sql": "cc91e7f371fa18444068c4ac527e9efe45d4de4aaa67e5e45642cb1681a7ea39",
+    "migrations/003_policy_jurisdiction.sql": "32251204fedc55cb35d43541877e2e417a7ff6fbe80f3e0c4f4ebbe6bb222973",
+    "mock_data/README.md": "280ecaafb0fb7af458208b719fb6b88adf5a17b575188312ba6e855e9c805147",
+    "mock_data/employees.json": "87cf33a71de8ef4bcee13aca07b9760b1112e8b99781b542c4df5e36654f4f25",
+    "mock_data/holidays.json": "6d5ba3544399bfc161fc21f4d333a5900a6efedf604ec8aa87c00541045ec953",
+    "quantic/__init__.py": "8dc3a11cec8d62c09ddb88e4d1b4fd9bbeb48577002413be30148a957bb7f7a4",
+    "quantic/agent.py": "5261f423bca14852b6fa494ce33556ce39f470758476d9008f9814ddb93565e8",
+    "quantic/auth.py": "44d35b4a9c1a2c3e482c8645df64c8c331aed432af11da68d2d6a0548d05c92e",
+    "quantic/config.py": "b3f69a22a0a61f764325d2a0e2b648027eda3167fafbf0af8caca6af8f0bf4ce",
+    "quantic/embeddings.py": "9bce713435acd7e81c4ca513d665a7f03fa0b154378afa4b4ab7c54f7b75aa3d",
+    "quantic/ingest.py": "772d0d167e2794a0580a79eb0aed4a2c5e8f3e6d6d16fd306e2bb5eb71d8ec25",
+    "quantic/mcp_server.py": "665c6ec8db40b7a1798f323e44a6a32fc039b9ba4381120edffef844eeb2a51b",
+    "quantic/migrate.py": "93341e95a07462978348623bf51b9a8fb8f54d0893092feeb46c54ead329857d",
+    "quantic/retrieval.py": "6ac825ff0fdcc5d66070bcc75eba6613546d08a6d4f28ca0c23f9b2b6b4a6591",
+    "quantic/tools.py": "e2818e3100ae3b8f144a9b594e48b1959dfcd267fcb27f36909587e4f3a05317",
+    "quantic/usage.py": "c152510d1623e8099f2339070f7f00d604884825aeaba78c88aad9d858554432",
+    "quantic/web.py": "7ecdd10cb041f504484df8dee7c1da1e5dc3516bee952aaa2725425c4c1ae663",
+    "static/chat.css": "f865cdab8a71ed094ddd300ea88531a77e55ea320726cbee382cd35f413216c2",
+    "static/chat.js": "4fd8b7167871170f9459026efd2a73d28a12b8b5a786146968a52c3f5e9e8155",
+    "static/index.html": "54023a379f7ec5d93c29d830d26da51ce687c73f59352d468906fae5e2cf21af",
+    "static/widget/LICENSE": "782d2dc18a1ed9028ca992520f42b2e0b6187807da0d14455b8ae608e2e5692e",
+    "static/widget/README.md": "4b743ba445e4b3d56d697ce4106ae785703b346c247ca9164c3a615daf4121a4",
+    "static/widget/anythingllm-chat-widget.min.css": "d1fb1733044c923908cbbf839897fcced3ee5bd9c6ce066ca35822c79b7a5937",
+    "static/widget/anythingllm-chat-widget.min.js": "f396c2b73beed14fda1c7585f716df8146d12c616c8cae173382fee9b4a4bc62"
+  },
+  "generation_model": "gemini-3.6-flash"
+}

@@ -1,0 +1,20 @@
+{
+  "tested_commit": "4a01ca128a8b08f5deeb0e05ae4a1c128238d5cd",
+  "before_usage": {
+    "date": "2026-11-13",
+    "used": 50,
+    "limit": 50
+  },
+  "after_usage": {
+    "date": "2026-11-13",
+    "used": 50,
+    "limit": 50
+  },
+  "normal_reservations_observed": 0,
+  "temporary_override_reservations": 2,
+  "quota_override": true,
+  "case_count": 2,
+  "source_files_verified": 44,
+  "raw_sha256": "2dd1429da16fc23544f6138e3e68742ebb621faf582d17c2eea68fa3f39e3114",
+  "scope": "Actual deployed Vertex/MCP/pgvector; independent histories. Operational recorder extension only; no model/settings changes. Owner-authorized quota exception is process-only for Q15/Q16, at most2 reservations, normal reservation first; no public setting/reset/refund. Semantic review is separate."
+}
