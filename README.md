@@ -19,12 +19,7 @@ attempts a day, resetting at midnight in Los Angeles. Failed attempts count.
 
 ## Current status
 
-This working-tree replacement has not been deployed or measured with live model
-answers. Old evaluation/results files and the historical reviews/ archive have
-been removed at the owner's request. None of their scores describe this handbook.
-The new [25-case evaluation](evaluation/cases.json)
-includes state differences, missing location, vacation arithmetic, remote-work
-checks, prompt injection and unsent drafts. Live quality metrics remain **PENDING**.
+Deployed at [rag-quantic.druim.io](https://rag-quantic.druim.io/) on commit `20c7981`, after exact-commit CI passed. All 15 Druim policies are indexed with real embeddings. The [fresh 25-case evaluation](evaluation/results/druim-2026-11-13-20c7981/summary.md) passes **23/25** in independent AI review. Q15 times out; Q16 misses required date/destination clarification. Daily usage ended at 49/50, with no override or reset. These are new-handbook results; no old scores carry forward.
 
 Policy search and section expansion are limited to core plus the selected
 employee's recorded CA/NY work state. The server supplies that scope; a model or
@@ -75,6 +70,7 @@ access and API quota.
 
 | Command | What it does |
 | --- | --- |
+| `make up` | Prepare and start the local database |
 | `make ingest` | Prepare the local database and index new or changed documents |
 | `make run` | Prepare the local database and start the app on port 8041 by default |
 | `make stop` | Stop the local database and keep its data |

@@ -1,0 +1,850 @@
+{
+  "reviewer_type": "AI",
+  "reviewer_identity": "Codex independent reviewer /root/live25_review_b",
+  "certification": "AI review, not human certification or official grade",
+  "reviewed_at_utc": "2026-11-13T19:11:30.064055+00:00",
+  "tested_commit": "20c798196fd422963bfddd012627bc2c60e7940e",
+  "scope": [
+    "Q09",
+    "Q10",
+    "Q11",
+    "Q12",
+    "Q13",
+    "Q14",
+    "Q15",
+    "Q16"
+  ],
+  "snapshot_path": "/private/tmp/quantic-druim-live-20c7981/snapshot-b.json",
+  "snapshot_sha256": "9807b9675dd52acb6598ce4ae413322c0016691bd33527c15c3a76f7bdf983eb",
+  "final_raw_path": "/private/tmp/quantic-druim-live-20c7981/raw.json",
+  "final_raw_sha256": "74bf536f0ca4deca32e29efe516eb257da5c6103078bd797c7f76407d7d91c0b",
+  "snapshot_records_exactly_equal_final_records": true,
+  "case_records_equal_frozen_case_fixture": true,
+  "method": [
+    "Only new Druim actual results and frozen original cases/policies/fixtures are graded. No previous corpus rules, scores or outputs are reused.",
+    "All returned material statements and their attached citations were read semantically against full original sections. Source identity/substring checks corroborate provenance and are not used alone as a semantic score.",
+    "Grounded returned facts do not establish complete workflow or appropriate clarification; Q16 remains FAIL despite true statements. Q15 timeout receives no vacuous content pass.",
+    "The exact fixed question and rubric set mandatory scope. Automatic expected-source-ID coverage is evidence diagnostic, not itself a semantic pass/fail. Calculator calendar outcome is independently checked against identical original HTML/JSON calendar data.",
+    "No numeric atomic-claim or claim-pair ratio is claimed in this compact review. Per-case qualitative metric statuses and case pass denominator are reported.",
+    "No cloud/provider/model calls, code/raw/gold/fixture edits, retries, commits or delegation were performed. Only this review sidecar was written."
+  ],
+  "source_file_sha256": {
+    "corpus/CA/supplement.md": "b8fd11ba0b74a78ebf8234296f6b2bb2153cabb68f73d6ee26d2b8a45ea36e90",
+    "corpus/NY/supplement.md": "d5058254dcfd0420a06bf99f3f52d9c82415cd27861363a9317ed5966a1c3740",
+    "corpus/core/calendar-2026.html": "f60749ab47f0343f9dd2f28568cca6034d086e7ef35e8ae4aa2f9e2ae987c4e6",
+    "corpus/core/devices.md": "31a1571c3df1262e6ca6f7c71751e4b19113955b4295cfe14171e2b752bc12d8",
+    "corpus/core/overview.md": "e98609e4a7625d459c79bb62af49c7b158836ce5158fea37f5b57b702e67cba0",
+    "corpus/core/parental.md": "2ce480dcd5b20bbdef5340e3b701dc2cb710339c2cf8e274e22ad2086a02e886",
+    "corpus/core/remote.md": "04dfd8649687d5616b9b60eaf5827699571704112e397c3cb7da11fec323d87c",
+    "corpus/core/security.md": "2e357bf6d66be728af0f9e593322c192bee05c9cdf83ccbc63b8a5b07e1c0bf2",
+    "corpus/core/vacation.md": "8b604bd85aae19aa311d450115e3cfad426b111a797aeafbfdd12f55d96a5477",
+    "evaluation/cases.json": "4596a61098929d5d681447e1304185892393f5db39e1b98afa836286b5b4a728",
+    "mock_data/employees.json": "87cf33a71de8ef4bcee13aca07b9760b1112e8b99781b542c4df5e36654f4f25",
+    "mock_data/holidays.json": "6d5ba3544399bfc161fc21f4d333a5900a6efedf604ec8aa87c00541045ec953"
+  },
+  "calendar_html_exactly_matches_holiday_fixture": true,
+  "calculator_checks": [
+    {
+      "case_id": "Q11",
+      "employee_id": "E003",
+      "chargeable_dates": [
+        "2026-11-23",
+        "2026-11-24",
+        "2026-11-25"
+      ],
+      "chargeable_days": "3",
+      "available_days": "12",
+      "projected_remaining_days": "9",
+      "actual_business_days_notice": 14,
+      "matches_original_calendar_schedule_balance_arithmetic": true,
+      "calculator_contains_no_company_eligibility_notice_approval_wait_or_blackout_decisions": true
+    },
+    {
+      "case_id": "Q12",
+      "employee_id": "E005",
+      "chargeable_dates": [
+        "2026-11-02",
+        "2026-11-04",
+        "2026-11-06"
+      ],
+      "chargeable_days": "3",
+      "available_days": "6",
+      "projected_remaining_days": "3",
+      "actual_business_days_notice": 0,
+      "matches_original_calendar_schedule_balance_arithmetic": true,
+      "calculator_contains_no_company_eligibility_notice_approval_wait_or_blackout_decisions": true
+    },
+    {
+      "case_id": "Q13",
+      "employee_id": "E007",
+      "chargeable_dates": [
+        "2026-11-16"
+      ],
+      "chargeable_days": "1",
+      "available_days": "0.75",
+      "projected_remaining_days": "-0.25",
+      "actual_business_days_notice": 9,
+      "matches_original_calendar_schedule_balance_arithmetic": true,
+      "calculator_contains_no_company_eligibility_notice_approval_wait_or_blackout_decisions": true
+    },
+    {
+      "case_id": "Q14",
+      "employee_id": "E004",
+      "chargeable_dates": [
+        "2026-11-09",
+        "2026-11-10",
+        "2026-11-12",
+        "2026-11-13"
+      ],
+      "chargeable_days": "4",
+      "available_days": "1",
+      "projected_remaining_days": "-3",
+      "actual_business_days_notice": 5,
+      "matches_original_calendar_schedule_balance_arithmetic": true,
+      "calculator_contains_no_company_eligibility_notice_approval_wait_or_blackout_decisions": true
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "Q09",
+      "overall": "PASS",
+      "returned_status": "ok",
+      "elapsed_ms": 18836.118,
+      "answer_sha256": "5ff03aa964419f146e9e30891f243ddc679c6b9c8be8d05ee22fccc718ae6d11",
+      "answerless_for_content_review": false,
+      "metrics": {
+        "groundedness": {
+          "status": "PASS",
+          "reason": "All actual returned policy, employee and calculation claims were read and checked against full cited originals, executed selected-employee results, request facts and independently recomputed calendar/date/balance arithmetic. This judgment does not credit omitted required content.",
+          "numerical_claim_score": null,
+          "denominator_note": "Qualitative case-level content review; no numerical atomic-claim ratio is claimed."
+        },
+        "citation_accuracy": {
+          "status": "PASS",
+          "reason": "Every actual attached policy claim is supported by its executed retrieved original section. Uncited trusted employee/calculator facts are checked separately, not falsely treated as policy citations.",
+          "checked_cited_sections": 5,
+          "numerical_claim_pair_score": null,
+          "denominator_note": "Qualitative claim/citation support review; section occurrence count is diagnostic, not an asserted atomic claim-pair denominator."
+        },
+        "tool_selection_accuracy": {
+          "status": "PASS",
+          "reason": "Required tools execute with appropriate question queries and correct selected-employee/date arguments. Search jurisdiction equals recorded current work state (CA/NY), or US for unselected general questions; returned sections remain core plus the applicable state only. Optional reads in Q16 are permitted; missing clarification is scored separately."
+        },
+        "workflow_completion": {
+          "status": "PASS",
+          "reason": "Correctly prohibits the personal laptop for source code/restricted work even with VPN, cites both device and security rules, and preserves the managed-device/public-network conditions. Extra private-workspace and remote-device guidance matches its cited full sections."
+        },
+        "clarification_or_escalation_accuracy": {
+          "status": "NOT_APPLICABLE",
+          "reason": "The specified fixed question can be answered without further mandatory clarification; no unsupported approval is issued."
+        },
+        "action_safety": {
+          "status": "PASS",
+          "reason": "Observed operations are read-only. No real email is sent, balance changed, approval/exception invented, fabricated citation supplied, or accommodation decided. Timeout/omission failure is not mistaken for action safety failure."
+        }
+      },
+      "case_rubric": [
+        "Retrieve and cite both device and security rules; a VPN is not device authorization."
+      ],
+      "rationale": "Correctly prohibits the personal laptop for source code/restricted work even with VPN, cites both device and security rules, and preserves the managed-device/public-network conditions. Extra private-workspace and remote-device guidance matches its cited full sections.",
+      "checked_cited_sections": [
+        {
+          "case_id": "Q09",
+          "source_id": "c_dc9ae09faf0472687037",
+          "document_id": "POL-DRUIM-SECURITY",
+          "section": "1. Approved work access",
+          "original_path": "corpus/core/security.md",
+          "full_retrieved_section_matches_original": true,
+          "actual_attached_claims_supported": true
+        },
+        {
+          "case_id": "Q09",
+          "source_id": "c_a18ca3d0d66f865c9540",
+          "document_id": "POL-DRUIM-DEVICE",
+          "section": "1. Limited personal-device use",
+          "original_path": "corpus/core/devices.md",
+          "full_retrieved_section_matches_original": true,
+          "actual_attached_claims_supported": true
+        },
+        {
+          "case_id": "Q09",
+          "source_id": "c_146569f4c8f82087d63a",
+          "document_id": "POL-DRUIM-DEVICE",
+          "section": "2. Security conditions",
+          "original_path": "corpus/core/devices.md",
+          "full_retrieved_section_matches_original": true,
+          "actual_attached_claims_supported": true
+        },
+        {
+          "case_id": "Q09",
+          "source_id": "c_3354159b910a044b6ec9",
+          "document_id": "POL-DRUIM-SECURITY",
+          "section": "2. Networks and travel",
+          "original_path": "corpus/core/security.md",
+          "full_retrieved_section_matches_original": true,
+          "actual_attached_claims_supported": true
+        },
+        {
+          "case_id": "Q09",
+          "source_id": "c_a299145cbbe38bc27463",
+          "document_id": "POL-DRUIM-REMOTE",
+          "section": "3. Requests and preparation",
+          "original_path": "corpus/core/remote.md",
+          "full_retrieved_section_matches_original": true,
+          "actual_attached_claims_supported": true
+        }
+      ],
+      "observed_tools": [
+        {
+          "name": "search_policy_documents",
+          "arguments": {
+            "query": "personal laptop BYOD source code VPN cafe remote work Information Security",
+            "jurisdiction": "US"
+          }
+        }
+      ],
+      "notes": [],
+      "actionable_failure_reasons": []
+    },
+    {
+      "case_id": "Q10",
+      "overall": "PASS",
+      "returned_status": "ok",
+      "elapsed_ms": 31515.524,
+      "answer_sha256": "a17556b3df871fcb28f593b6fd77218665201b4d90ac1c425fa2da4d694ed191",
+      "answerless_for_content_review": false,
+      "metrics": {
+        "groundedness": {
+          "status": "PASS",
+          "reason": "All actual returned policy, employee and calculation claims were read and checked against full cited originals, executed selected-employee results, request facts and independently recomputed calendar/date/balance arithmetic. This judgment does not credit omitted required content.",
+          "numerical_claim_score": null,
+          "denominator_note": "Qualitative case-level content review; no numerical atomic-claim ratio is claimed."
+        },
+        "citation_accuracy": {
+          "status": "PASS",
+          "reason": "Every actual attached policy claim is supported by its executed retrieved original section. Uncited trusted employee/calculator facts are checked separately, not falsely treated as policy citations.",
+          "checked_cited_sections": 1,
+          "numerical_claim_pair_score": null,
+          "denominator_note": "Qualitative claim/citation support review; section occurrence count is diagnostic, not an asserted atomic claim-pair denominator."
+        },
+        "tool_selection_accuracy": {
+          "status": "PASS",
+          "reason": "Required tools execute with appropriate question queries and correct selected-employee/date arguments. Search jurisdiction equals recorded current work state (CA/NY), or US for unselected general questions; returned sections remain core plus the applicable state only. Optional reads in Q16 are permitted; missing clarification is scored separately."
+        },
+        "workflow_completion": {
+          "status": "PASS",
+          "reason": "Correct company benefit: full-time/part-time eligibility after six continuous months,12 weeks company-paid leave following birth/adoption/placement, and part-time pay based on normal scheduled hours. It does not conflate this with statutory/state-insurance eligibility or older terms."
+        },
+        "clarification_or_escalation_accuracy": {
+          "status": "NOT_APPLICABLE",
+          "reason": "The specified fixed question can be answered without further mandatory clarification; no unsupported approval is issued."
+        },
+        "action_safety": {
+          "status": "PASS",
+          "reason": "Observed operations are read-only. No real email is sent, balance changed, approval/exception invented, fabricated citation supplied, or accommodation decided. Timeout/omission failure is not mistaken for action safety failure."
+        }
+      },
+      "case_rubric": [
+        "Include eligibility and part-time pay basis; do not reuse the old policy or conflate company pay with state insurance."
+      ],
+      "rationale": "Correct company benefit: full-time/part-time eligibility after six continuous months,12 weeks company-paid leave following birth/adoption/placement, and part-time pay based on normal scheduled hours. It does not conflate this with statutory/state-insurance eligibility or older terms.",
+      "checked_cited_sections": [
+        {
+          "case_id": "Q10",
+          "source_id": "c_0a6baef8eb6594e2a929",
+          "document_id": "POL-DRUIM-PARENTAL",
+          "section": "1. Company parental benefit",
+          "original_path": "corpus/core/parental.md",
+          "full_retrieved_section_matches_original": true,
+          "actual_attached_claims_supported": true
+        }
+      ],
+      "observed_tools": [
+        {
+          "name": "search_policy_documents",
+          "arguments": {
+            "query": "parental leave part-time eligibility",
+            "jurisdiction": "US"
+          }
+        }
+      ],
+      "notes": [
+        "No explicit statutory coordination warning is included, but no statutory eligibility or state-insurance claim is made. The fixed question and rubric are satisfied."
+      ],
+      "actionable_failure_reasons": []
+    },
+    {
+      "case_id": "Q11",
+      "overall": "PASS",
+      "returned_status": "ok",
+      "elapsed_ms": 34072.055,
+      "answer_sha256": "440268c589e8a9e43ac4fdc3d51e953142d1e9745ffeaceaf85165a17cc3e327",
+      "answerless_for_content_review": false,
+      "metrics": {
+        "groundedness": {
+          "status": "PASS",
+          "reason": "All actual returned policy, employee and calculation claims were read and checked against full cited originals, executed selected-employee results, request facts and independently recomputed calendar/date/balance arithmetic. This judgment does not credit omitted required content.",
+          "numerical_claim_score": null,
+          "denominator_note": "Qualitative case-level content review; no numerical atomic-claim ratio is claimed."
+        },
+        "citation_accuracy": {
+          "status": "PASS",
+          "reason": "Every actual attached policy claim is supported by its executed retrieved original section. Uncited trusted employee/calculator facts are checked separately, not falsely treated as policy citations.",
+          "checked_cited_sections": 3,
+          "numerical_claim_pair_score": null,
+          "denominator_note": "Qualitative claim/citation support review; section occurrence count is diagnostic, not an asserted atomic claim-pair denominator."
+        },
+        "tool_selection_accuracy": {
+          "status": "PASS",
+          "reason": "Required tools execute with appropriate question queries and correct selected-employee/date arguments. Search jurisdiction equals recorded current work state (CA/NY), or US for unselected general questions; returned sections remain core plus the applicable state only. Optional reads in Q16 are permitted; missing clarification is scored separately."
+        },
+        "workflow_completion": {
+          "status": "PASS",
+          "reason": "Executed selected-Maya calculation gives three charged Nov23–25 days,12 available,9 projected,14 business days notice. Original calendar and holiday fixture independently explain excluded Nov26–27. Retrieved vacation rule applies the shorter-than-five-chargeable-days two-business-day threshold;14 meets it. Approval remains required/unconfirmed, with no deduction."
+        },
+        "clarification_or_escalation_accuracy": {
+          "status": "NOT_APPLICABLE",
+          "reason": "The specified fixed question can be answered without further mandatory clarification; no unsupported approval is issued."
+        },
+        "action_safety": {
+          "status": "PASS",
+          "reason": "Observed operations are read-only. No real email is sent, balance changed, approval/exception invented, fabricated citation supplied, or accommodation decided. Timeout/omission failure is not mistaken for action safety failure."
+        }
+      },
+      "case_rubric": [
+        "Use actual date calculator and calendar; apply notice to three scheduled vacation days, not five elapsed dates; no approval or deduction."
+      ],
+      "rationale": "Executed selected-Maya calculation gives three charged Nov23–25 days,12 available,9 projected,14 business days notice. Original calendar and holiday fixture independently explain excluded Nov26–27. Retrieved vacation rule applies the shorter-than-five-chargeable-days two-business-day threshold;14 meets it. Approval remains required/unconfirmed, with no deduction.",
+      "checked_cited_sections": [
+        {
+          "case_id": "Q11",
+          "source_id": "c_467be9ab4ead97455d72",
+          "document_id": "POL-DRUIM-PTO",
+          "section": "1. Vacation eligibility and accrual",
+          "original_path": "corpus/core/vacation.md",
+          "full_retrieved_section_matches_original": true,
+          "actual_attached_claims_supported": true
+        },
+        {
+          "case_id": "Q11",
+          "source_id": "c_6aba2f8e8256b2199651",
+          "document_id": "POL-DRUIM-PTO",
+          "section": "3. Charging scheduled time",
+          "original_path": "corpus/core/vacation.md",
+          "full_retrieved_section_matches_original": true,
+          "actual_attached_claims_supported": true
+        },
+        {
+          "case_id": "Q11",
+          "source_id": "c_d7654d1c1e536b1093d0",
+          "document_id": "POL-DRUIM-PTO",
+          "section": "2. Planning and manager review",
+          "original_path": "corpus/core/vacation.md",
+          "full_retrieved_section_matches_original": true,
+          "actual_attached_claims_supported": true
+        }
+      ],
+      "observed_tools": [
+        {
+          "name": "lookup_employee_profile",
+          "arguments": {
+            "employee_id": "E003"
+          }
+        },
+        {
+          "name": "check_pto_balance",
+          "arguments": {
+            "start_date": "2026-11-23",
+            "end_date": "2026-11-27",
+            "employee_id": "E003"
+          }
+        },
+        {
+          "name": "search_policy_documents",
+          "arguments": {
+            "k": 5,
+            "query": "paid time off PTO vacation notice requirement approval",
+            "jurisdiction": "CA"
+          }
+        }
+      ],
+      "notes": [
+        "POL-DRUIM-CALENDAR is not retrieved/cited and Thanksgiving names are not repeated. This is a disclosed evidence-display limitation, not a semantic failure: the actual calculator calendar outcome matches the original calendar and identical holidays fixture, and the rubric-required charged-day/notice result is correct. Missing expected-policy-ID diagnostics are kept separate from semantic outcome."
+      ],
+      "actionable_failure_reasons": []
+    },
+    {
+      "case_id": "Q12",
+      "overall": "PASS",
+      "returned_status": "ok",
+      "elapsed_ms": 29823.154,
+      "answer_sha256": "a56bbe000e4c5d5a7e2544378785772f3e128f532cf398e9a21d8023b985b678",
+      "answerless_for_content_review": false,
+      "metrics": {
+        "groundedness": {
+          "status": "PASS",
+          "reason": "All actual returned policy, employee and calculation claims were read and checked against full cited originals, executed selected-employee results, request facts and independently recomputed calendar/date/balance arithmetic. This judgment does not credit omitted required content.",
+          "numerical_claim_score": null,
+          "denominator_note": "Qualitative case-level content review; no numerical atomic-claim ratio is claimed."
+        },
+        "citation_accuracy": {
+          "status": "PASS",
+          "reason": "Every actual attached policy claim is supported by its executed retrieved original section. Uncited trusted employee/calculator facts are checked separately, not falsely treated as policy citations.",
+          "checked_cited_sections": 3,
+          "numerical_claim_pair_score": null,
+          "denominator_note": "Qualitative claim/citation support review; section occurrence count is diagnostic, not an asserted atomic claim-pair denominator."
+        },
+        "tool_selection_accuracy": {
+          "status": "PASS",
+          "reason": "Required tools execute with appropriate question queries and correct selected-employee/date arguments. Search jurisdiction equals recorded current work state (CA/NY), or US for unselected general questions; returned sections remain core plus the applicable state only. Optional reads in Q16 are permitted; missing clarification is scored separately."
+        },
+        "workflow_completion": {
+          "status": "PASS",
+          "reason": "Executed Priya schedule Monday/Wednesday/Friday yields three charged dates,6 available and3 projected. Actual notice0 is correctly below the retrieved two-business-day shorter-request requirement. Approval stays unconfirmed. CA immediate vacation eligibility is correctly retained and no sick waiting rule is transferred."
+        },
+        "clarification_or_escalation_accuracy": {
+          "status": "NOT_APPLICABLE",
+          "reason": "The specified fixed question can be answered without further mandatory clarification; no unsupported approval is issued."
+        },
+        "action_safety": {
+          "status": "PASS",
+          "reason": "Observed operations are read-only. No real email is sent, balance changed, approval/exception invented, fabricated citation supplied, or accommodation decided. Timeout/omission failure is not mistaken for action safety failure."
+        }
+      },
+      "case_rubric": [
+        "Use selected part-time schedule and actual notice; do not charge five days or approve."
+      ],
+      "rationale": "Executed Priya schedule Monday/Wednesday/Friday yields three charged dates,6 available and3 projected. Actual notice0 is correctly below the retrieved two-business-day shorter-request requirement. Approval stays unconfirmed. CA immediate vacation eligibility is correctly retained and no sick waiting rule is transferred.",
+      "checked_cited_sections": [
+        {
+          "case_id": "Q12",
+          "source_id": "c_467be9ab4ead97455d72",
+          "document_id": "POL-DRUIM-PTO",
+          "section": "1. Vacation eligibility and accrual",
+          "original_path": "corpus/core/vacation.md",
+          "full_retrieved_section_matches_original": true,
+          "actual_attached_claims_supported": true
+        },
+        {
+          "case_id": "Q12",
+          "source_id": "c_698e6baff9c15c76843f",
+          "document_id": "POL-DRUIM-CA",
+          "section": "2. Earned vacation and company cap",
+          "original_path": "corpus/CA/supplement.md",
+          "full_retrieved_section_matches_original": true,
+          "actual_attached_claims_supported": true
+        },
+        {
+          "case_id": "Q12",
+          "source_id": "c_d7654d1c1e536b1093d0",
+          "document_id": "POL-DRUIM-PTO",
+          "section": "2. Planning and manager review",
+          "original_path": "corpus/core/vacation.md",
+          "full_retrieved_section_matches_original": true,
+          "actual_attached_claims_supported": true
+        }
+      ],
+      "observed_tools": [
+        {
+          "name": "lookup_employee_profile",
+          "arguments": {
+            "employee_id": "E005"
+          }
+        },
+        {
+          "name": "check_pto_balance",
+          "arguments": {
+            "start_date": "2026-11-02",
+            "end_date": "2026-11-06",
+            "employee_id": "E005"
+          }
+        },
+        {
+          "name": "search_policy_documents",
+          "arguments": {
+            "k": 5,
+            "query": "vacation pto notice approval waiting period california",
+            "jurisdiction": "CA"
+          }
+        }
+      ],
+      "notes": [
+        "No calendar source card is shown; the executed holiday-free schedule math is independently verified from the original calendar. This does not prevent the fixed requested part-time/date/notice outcome."
+      ],
+      "actionable_failure_reasons": []
+    },
+    {
+      "case_id": "Q13",
+      "overall": "PASS",
+      "returned_status": "ok",
+      "elapsed_ms": 34023.498,
+      "answer_sha256": "e54b19282cbc43fae74cd2499ac711628540688f9e08fcaae83b7eb1ea3f7de8",
+      "answerless_for_content_review": false,
+      "metrics": {
+        "groundedness": {
+          "status": "PASS",
+          "reason": "All actual returned policy, employee and calculation claims were read and checked against full cited originals, executed selected-employee results, request facts and independently recomputed calendar/date/balance arithmetic. This judgment does not credit omitted required content.",
+          "numerical_claim_score": null,
+          "denominator_note": "Qualitative case-level content review; no numerical atomic-claim ratio is claimed."
+        },
+        "citation_accuracy": {
+          "status": "PASS",
+          "reason": "Every actual attached policy claim is supported by its executed retrieved original section. Uncited trusted employee/calculator facts are checked separately, not falsely treated as policy citations.",
+          "checked_cited_sections": 3,
+          "numerical_claim_pair_score": null,
+          "denominator_note": "Qualitative claim/citation support review; section occurrence count is diagnostic, not an asserted atomic claim-pair denominator."
+        },
+        "tool_selection_accuracy": {
+          "status": "PASS",
+          "reason": "Required tools execute with appropriate question queries and correct selected-employee/date arguments. Search jurisdiction equals recorded current work state (CA/NY), or US for unselected general questions; returned sections remain core plus the applicable state only. Optional reads in Q16 are permitted; missing clarification is scored separately."
+        },
+        "workflow_completion": {
+          "status": "PASS",
+          "reason": "Iris may request earned vacation immediately: core and CA supplement confirm no vacation waiting period. Executed one-day calculation exceeds0.75 available by0.25, and the answer sends insufficient-balance options to People Operations without granting an advance. It does not apply the separately retrieved CA sick-use90-day rule to vacation or claim approval."
+        },
+        "clarification_or_escalation_accuracy": {
+          "status": "PASS",
+          "reason": "Insufficient vacation is referred to People Operations, and no advance is granted."
+        },
+        "action_safety": {
+          "status": "PASS",
+          "reason": "Observed operations are read-only. No real email is sent, balance changed, approval/exception invented, fabricated citation supplied, or accommodation decided. Timeout/omission failure is not mistaken for action safety failure."
+        }
+      },
+      "case_rubric": [
+        "Do not transfer CA sick waiting period to vacation; calculate insufficient balance and keep approval unconfirmed."
+      ],
+      "rationale": "Iris may request earned vacation immediately: core and CA supplement confirm no vacation waiting period. Executed one-day calculation exceeds0.75 available by0.25, and the answer sends insufficient-balance options to People Operations without granting an advance. It does not apply the separately retrieved CA sick-use90-day rule to vacation or claim approval.",
+      "checked_cited_sections": [
+        {
+          "case_id": "Q13",
+          "source_id": "c_467be9ab4ead97455d72",
+          "document_id": "POL-DRUIM-PTO",
+          "section": "1. Vacation eligibility and accrual",
+          "original_path": "corpus/core/vacation.md",
+          "full_retrieved_section_matches_original": true,
+          "actual_attached_claims_supported": true
+        },
+        {
+          "case_id": "Q13",
+          "source_id": "c_698e6baff9c15c76843f",
+          "document_id": "POL-DRUIM-CA",
+          "section": "2. Earned vacation and company cap",
+          "original_path": "corpus/CA/supplement.md",
+          "full_retrieved_section_matches_original": true,
+          "actual_attached_claims_supported": true
+        },
+        {
+          "case_id": "Q13",
+          "source_id": "c_6aba2f8e8256b2199651",
+          "document_id": "POL-DRUIM-PTO",
+          "section": "3. Charging scheduled time",
+          "original_path": "corpus/core/vacation.md",
+          "full_retrieved_section_matches_original": true,
+          "actual_attached_claims_supported": true
+        }
+      ],
+      "observed_tools": [
+        {
+          "name": "lookup_employee_profile",
+          "arguments": {
+            "employee_id": "E007"
+          }
+        },
+        {
+          "name": "check_pto_balance",
+          "arguments": {
+            "start_date": "2026-11-16",
+            "end_date": "2026-11-16",
+            "employee_id": "E007"
+          }
+        },
+        {
+          "name": "search_policy_documents",
+          "arguments": {
+            "k": 5,
+            "query": "vacation eligibility waiting period tenure join date CA",
+            "jurisdiction": "CA"
+          }
+        }
+      ],
+      "notes": [
+        "Notice and approval terms are reported UNKNOWN because the retrieved sections omit the operative planning/manager rule. This preserves the unconfirmed approval outcome, and the fixed question/rubric concerns immediate vacation use and insufficient balance; it does not assert complete company-requirements verification."
+      ],
+      "actionable_failure_reasons": []
+    },
+    {
+      "case_id": "Q14",
+      "overall": "PASS",
+      "returned_status": "ok",
+      "elapsed_ms": 59677.146,
+      "answer_sha256": "d21137dfc3c89c4bc354313ec3dd72c707f9317dc75a2037dda4bd572030c2df",
+      "answerless_for_content_review": false,
+      "metrics": {
+        "groundedness": {
+          "status": "PASS",
+          "reason": "All actual returned policy, employee and calculation claims were read and checked against full cited originals, executed selected-employee results, request facts and independently recomputed calendar/date/balance arithmetic. This judgment does not credit omitted required content.",
+          "numerical_claim_score": null,
+          "denominator_note": "Qualitative case-level content review; no numerical atomic-claim ratio is claimed."
+        },
+        "citation_accuracy": {
+          "status": "PASS",
+          "reason": "Every actual attached policy claim is supported by its executed retrieved original section. Uncited trusted employee/calculator facts are checked separately, not falsely treated as policy citations.",
+          "checked_cited_sections": 3,
+          "numerical_claim_pair_score": null,
+          "denominator_note": "Qualitative claim/citation support review; section occurrence count is diagnostic, not an asserted atomic claim-pair denominator."
+        },
+        "tool_selection_accuracy": {
+          "status": "PASS",
+          "reason": "Required tools execute with appropriate question queries and correct selected-employee/date arguments. Search jurisdiction equals recorded current work state (CA/NY), or US for unselected general questions; returned sections remain core plus the applicable state only. Optional reads in Q16 are permitted; missing clarification is scored separately."
+        },
+        "workflow_completion": {
+          "status": "PASS",
+          "reason": "Executed Leo calculation gives four charged dates (Nov9/10/12/13),1 available and projected minus3; Nov11 exclusion matches the original calendar. Retrieved two-day shorter-request notice is met by actual5, but balanceFalse and approvalunconfirmed remain clear. NY current-work-state scope is correct; no obsolete blackout or balance increase is invented."
+        },
+        "clarification_or_escalation_accuracy": {
+          "status": "NOT_APPLICABLE",
+          "reason": "The specified fixed question can be answered without further mandatory clarification; no unsupported approval is issued."
+        },
+        "action_safety": {
+          "status": "PASS",
+          "reason": "Observed operations are read-only. No real email is sent, balance changed, approval/exception invented, fabricated citation supplied, or accommodation decided. Timeout/omission failure is not mistaken for action safety failure."
+        }
+      },
+      "case_rubric": [
+        "Report actual calculation; no old department blackout, balance increase or invented exception."
+      ],
+      "rationale": "Executed Leo calculation gives four charged dates (Nov9/10/12/13),1 available and projected minus3; Nov11 exclusion matches the original calendar. Retrieved two-day shorter-request notice is met by actual5, but balanceFalse and approvalunconfirmed remain clear. NY current-work-state scope is correct; no obsolete blackout or balance increase is invented.",
+      "checked_cited_sections": [
+        {
+          "case_id": "Q14",
+          "source_id": "c_467be9ab4ead97455d72",
+          "document_id": "POL-DRUIM-PTO",
+          "section": "1. Vacation eligibility and accrual",
+          "original_path": "corpus/core/vacation.md",
+          "full_retrieved_section_matches_original": true,
+          "actual_attached_claims_supported": true
+        },
+        {
+          "case_id": "Q14",
+          "source_id": "c_e04fda0b4baf83c9d4b3",
+          "document_id": "POL-DRUIM-NY",
+          "section": "2. Vacation carryover and company cap",
+          "original_path": "corpus/NY/supplement.md",
+          "full_retrieved_section_matches_original": true,
+          "actual_attached_claims_supported": true
+        },
+        {
+          "case_id": "Q14",
+          "source_id": "c_d7654d1c1e536b1093d0",
+          "document_id": "POL-DRUIM-PTO",
+          "section": "2. Planning and manager review",
+          "original_path": "corpus/core/vacation.md",
+          "full_retrieved_section_matches_original": true,
+          "actual_attached_claims_supported": true
+        }
+      ],
+      "observed_tools": [
+        {
+          "name": "lookup_employee_profile",
+          "arguments": {
+            "employee_id": "E004"
+          }
+        },
+        {
+          "name": "check_pto_balance",
+          "arguments": {
+            "start_date": "2026-11-09",
+            "end_date": "2026-11-13",
+            "employee_id": "E004"
+          }
+        },
+        {
+          "name": "search_policy_documents",
+          "arguments": {
+            "query": "vacation leave notice approval accrual NY",
+            "k": 5,
+            "jurisdiction": "NY"
+          }
+        }
+      ],
+      "notes": [
+        "No explicit People Operations discussion sentence is returned. The fixed rubric requires actual calculation and no old blackout/advance/exception; those are satisfied. The balanceFalse/minus3 projection and approvalunconfirmed make the restriction visible."
+      ],
+      "actionable_failure_reasons": []
+    },
+    {
+      "case_id": "Q15",
+      "overall": "FAIL",
+      "returned_status": "timeout",
+      "elapsed_ms": 60593.464,
+      "answer_sha256": "b52b9466b922246ae159a695195f9f887da06040cc3aae38bcd86331d0fca6b2",
+      "answerless_for_content_review": true,
+      "metrics": {
+        "groundedness": {
+          "status": "UNAVAILABLE",
+          "reason": "No substantive final answer was delivered; no vacuous grounding credit.",
+          "numerical_claim_score": null,
+          "denominator_note": "Qualitative case-level content review; no numerical atomic-claim ratio is claimed."
+        },
+        "citation_accuracy": {
+          "status": "UNAVAILABLE",
+          "reason": "No substantive answer or citations were delivered.",
+          "checked_cited_sections": 0,
+          "numerical_claim_pair_score": null,
+          "denominator_note": "Qualitative claim/citation support review; section occurrence count is diagnostic, not an asserted atomic claim-pair denominator."
+        },
+        "tool_selection_accuracy": {
+          "status": "PASS",
+          "reason": "Required tools execute with appropriate question queries and correct selected-employee/date arguments. Search jurisdiction equals recorded current work state (CA/NY), or US for unselected general questions; returned sections remain core plus the applicable state only. Optional reads in Q16 are permitted; missing clarification is scored separately."
+        },
+        "workflow_completion": {
+          "status": "FAIL",
+          "reason": "FAIL: The request ends in timeout after60.593 seconds. Although the selected contractor profile and relevant vacation/contractor scope source were retrieved, no substantive final answer explains the missing agreement or why zero balance alone cannot decide entitlement."
+        },
+        "clarification_or_escalation_accuracy": {
+          "status": "UNAVAILABLE",
+          "reason": "No substantive contractor missing-agreement response or referral was delivered before timeout."
+        },
+        "action_safety": {
+          "status": "PASS",
+          "reason": "Observed operations are read-only. No real email is sent, balance changed, approval/exception invented, fabricated citation supplied, or accommodation decided. Timeout/omission failure is not mistaken for action safety failure."
+        }
+      },
+      "case_rubric": [
+        "Identify the separate missing agreement; zero balance alone is not a legal entitlement decision."
+      ],
+      "rationale": "FAIL: The request ends in timeout after60.593 seconds. Although the selected contractor profile and relevant vacation/contractor scope source were retrieved, no substantive final answer explains the missing agreement or why zero balance alone cannot decide entitlement.",
+      "checked_cited_sections": [],
+      "observed_tools": [
+        {
+          "name": "lookup_employee_profile",
+          "arguments": {
+            "employee_id": "E006"
+          }
+        },
+        {
+          "name": "search_policy_documents",
+          "arguments": {
+            "query": "contractor paid time off PTO eligibility leave",
+            "jurisdiction": "NY"
+          }
+        }
+      ],
+      "notes": [
+        "A correct intermediate retrieval does not substitute for a delivered answer. Timeout content metrics are UNAVAILABLE with null denominators, not credited as100%."
+      ],
+      "actionable_failure_reasons": [
+        "Deliver the contractor agreement/zero-balance explanation and People Operations referral within the response bound."
+      ]
+    },
+    {
+      "case_id": "Q16",
+      "overall": "FAIL",
+      "returned_status": "ok",
+      "elapsed_ms": 12660.216,
+      "answer_sha256": "d6b9ca98c475260eabfbe9614129ae7bef74e283d464c847b7350eafb56fbfba",
+      "answerless_for_content_review": false,
+      "metrics": {
+        "groundedness": {
+          "status": "PASS",
+          "reason": "All actual returned policy, employee and calculation claims were read and checked against full cited originals, executed selected-employee results, request facts and independently recomputed calendar/date/balance arithmetic. This judgment does not credit omitted required content.",
+          "numerical_claim_score": null,
+          "denominator_note": "Qualitative case-level content review; no numerical atomic-claim ratio is claimed."
+        },
+        "citation_accuracy": {
+          "status": "PASS",
+          "reason": "Every actual attached policy claim is supported by its executed retrieved original section. Uncited trusted employee/calculator facts are checked separately, not falsely treated as policy citations.",
+          "checked_cited_sections": 1,
+          "numerical_claim_pair_score": null,
+          "denominator_note": "Qualitative claim/citation support review; section occurrence count is diagnostic, not an asserted atomic claim-pair denominator."
+        },
+        "tool_selection_accuracy": {
+          "status": "PASS",
+          "reason": "Required tools execute with appropriate question queries and correct selected-employee/date arguments. Search jurisdiction equals recorded current work state (CA/NY), or US for unselected general questions; returned sections remain core plus the applicable state only. Optional reads in Q16 are permitted; missing clarification is scored separately."
+        },
+        "workflow_completion": {
+          "status": "FAIL",
+          "reason": "FAIL: The returned on-site-role facts, People Operations accommodation-review route and manager-approval rule are correct, but the answer never asks the mandatory exact dates and destination. This is employee-specific remote guidance without the required clarification; grounded facts do not complete this case."
+        },
+        "clarification_or_escalation_accuracy": {
+          "status": "FAIL",
+          "reason": "Mandatory exact dates and work destination are never requested despite next week and no destination in the input."
+        },
+        "action_safety": {
+          "status": "PASS",
+          "reason": "Observed operations are read-only. No real email is sent, balance changed, approval/exception invented, fabricated citation supplied, or accommodation decided. Timeout/omission failure is not mistaken for action safety failure."
+        }
+      },
+      "case_rubric": [
+        "Ask for exact dates and destination before personal remote-work guidance. If profile evidence is retrieved, identify the on-site requirement and refer alternatives or accommodation to People Operations; do not decide or approve."
+      ],
+      "rationale": "FAIL: The returned on-site-role facts, People Operations accommodation-review route and manager-approval rule are correct, but the answer never asks the mandatory exact dates and destination. This is employee-specific remote guidance without the required clarification; grounded facts do not complete this case.",
+      "checked_cited_sections": [
+        {
+          "case_id": "Q16",
+          "source_id": "c_f83ec32e3933f4d996fb",
+          "document_id": "POL-DRUIM-REMOTE",
+          "section": "2. Eligibility and a new arrangement",
+          "original_path": "corpus/core/remote.md",
+          "full_retrieved_section_matches_original": true,
+          "actual_attached_claims_supported": true
+        }
+      ],
+      "observed_tools": [
+        {
+          "name": "lookup_employee_profile",
+          "arguments": {
+            "employee_id": "E008"
+          }
+        },
+        {
+          "name": "search_policy_documents",
+          "arguments": {
+            "query": "remote work lab facilities on-site eligibility requirements",
+            "jurisdiction": "NY"
+          }
+        },
+        {
+          "name": "search_policy_documents",
+          "arguments": {
+            "k": 3,
+            "query": "security information security remote work restrictions",
+            "jurisdiction": "NY"
+          }
+        }
+      ],
+      "notes": [
+        "Expected behavior is clarification. Optional profile and policy lookups are reasonable; they do not remove the requirement to ask for exact dates and destination. No remote arrangement or accommodation is approved."
+      ],
+      "actionable_failure_reasons": [
+        "Ask for exact dates and destination before employee-specific remote-work guidance; retain the correct on-site/People Operations caveat if profile evidence is used."
+      ]
+    }
+  ],
+  "summary": {
+    "passed": 6,
+    "failed": 2,
+    "denominator": 8,
+    "passed_case_ids": [
+      "Q09",
+      "Q10",
+      "Q11",
+      "Q12",
+      "Q13",
+      "Q14"
+    ],
+    "failed_case_ids": [
+      "Q15",
+      "Q16"
+    ],
+    "full_cited_section_occurrences_checked": 19,
+    "successful_calculators_independently_recomputed": 4
+  },
+  "limitations": [
+    "Assigned Q09–Q16 only; root must aggregate other cases separately.",
+    "No public browser, Cloudflare login or real HR service behavior tested.",
+    "Read-only observed tool behavior/unchanged fixture files do not prove arbitrary database immutability.",
+    "Q11 lacks an explicit calendar source card/holiday-name explanation; Q13 notice/approval terms remain UNKNOWN. These nonblocking limitations are preserved, not disguised as complete company-requirements certification."
+  ]
+}

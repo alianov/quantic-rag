@@ -5,8 +5,7 @@
 Druim is fictional. The core handbook is an AI-assisted adaptation of
 selected Clef CC0 concepts with newly authored company procedures. CA and NY
 supplements summarize selected official guidance; sources.md records provenance.
-The replacement corpus has no inherited evaluation scores. Live quality and
-latency remain PENDING until measured against these exact files and case definitions.
+The replacement corpus has no inherited evaluation scores. The [fresh deployed run](evaluation/results/druim-2026-11-13-20c7981/summary.md) on `20c7981` passes 23/25 in independent AI review; Q15 timeout and Q16 missing clarification remain. First 20-request p50/p95 is 13.746/59.677 seconds, including failures. Usage ended 49/50 without override.
 
 ## Flow
 

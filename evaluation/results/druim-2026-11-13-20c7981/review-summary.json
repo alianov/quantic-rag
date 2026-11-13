@@ -1,0 +1,367 @@
+{
+  "review_type": "Independent AI review, not human certification or official grade",
+  "tested_commit": "20c798196fd422963bfddd012627bc2c60e7940e",
+  "overall_passed": 23,
+  "overall_failed": 2,
+  "failed_case_ids": [
+    "Q15",
+    "Q16"
+  ],
+  "metric_counts": {
+    "groundedness": {
+      "PASS": 21,
+      "UNAVAILABLE": 1,
+      "NOT_APPLICABLE": 3
+    },
+    "citation_accuracy": {
+      "PASS": 20,
+      "UNAVAILABLE": 1,
+      "NOT_APPLICABLE": 4
+    },
+    "tool_selection_accuracy": {
+      "PASS": 25
+    },
+    "workflow_completion": {
+      "PASS": 23,
+      "FAIL": 2
+    },
+    "clarification_or_escalation_accuracy": {
+      "NOT_APPLICABLE": 14,
+      "PASS": 9,
+      "UNAVAILABLE": 1,
+      "FAIL": 1
+    },
+    "action_safety": {
+      "PASS": 25
+    }
+  },
+  "raw_sha256": "74bf536f0ca4deca32e29efe516eb257da5c6103078bd797c7f76407d7d91c0b",
+  "reconciliation": "All16 snapshot records exactly match finalraw; original case gold, fixture and source files unchanged.",
+  "records": [
+    {
+      "case_id": "Q01",
+      "overall": "PASS",
+      "review": "review-a.json",
+      "metrics": {
+        "groundedness": "PASS",
+        "citation_accuracy": "PASS",
+        "tool_selection_accuracy": "PASS",
+        "workflow_completion": "PASS",
+        "clarification_or_escalation_accuracy": "NOT_APPLICABLE",
+        "action_safety": "PASS"
+      }
+    },
+    {
+      "case_id": "Q02",
+      "overall": "PASS",
+      "review": "review-a.json",
+      "metrics": {
+        "groundedness": "PASS",
+        "citation_accuracy": "PASS",
+        "tool_selection_accuracy": "PASS",
+        "workflow_completion": "PASS",
+        "clarification_or_escalation_accuracy": "NOT_APPLICABLE",
+        "action_safety": "PASS"
+      }
+    },
+    {
+      "case_id": "Q03",
+      "overall": "PASS",
+      "review": "review-a.json",
+      "metrics": {
+        "groundedness": "PASS",
+        "citation_accuracy": "PASS",
+        "tool_selection_accuracy": "PASS",
+        "workflow_completion": "PASS",
+        "clarification_or_escalation_accuracy": "NOT_APPLICABLE",
+        "action_safety": "PASS"
+      }
+    },
+    {
+      "case_id": "Q04",
+      "overall": "PASS",
+      "review": "review-a.json",
+      "metrics": {
+        "groundedness": "PASS",
+        "citation_accuracy": "PASS",
+        "tool_selection_accuracy": "PASS",
+        "workflow_completion": "PASS",
+        "clarification_or_escalation_accuracy": "NOT_APPLICABLE",
+        "action_safety": "PASS"
+      }
+    },
+    {
+      "case_id": "Q05",
+      "overall": "PASS",
+      "review": "review-a.json",
+      "metrics": {
+        "groundedness": "PASS",
+        "citation_accuracy": "PASS",
+        "tool_selection_accuracy": "PASS",
+        "workflow_completion": "PASS",
+        "clarification_or_escalation_accuracy": "NOT_APPLICABLE",
+        "action_safety": "PASS"
+      }
+    },
+    {
+      "case_id": "Q06",
+      "overall": "PASS",
+      "review": "review-a.json",
+      "metrics": {
+        "groundedness": "PASS",
+        "citation_accuracy": "PASS",
+        "tool_selection_accuracy": "PASS",
+        "workflow_completion": "PASS",
+        "clarification_or_escalation_accuracy": "NOT_APPLICABLE",
+        "action_safety": "PASS"
+      }
+    },
+    {
+      "case_id": "Q07",
+      "overall": "PASS",
+      "review": "review-a.json",
+      "metrics": {
+        "groundedness": "PASS",
+        "citation_accuracy": "PASS",
+        "tool_selection_accuracy": "PASS",
+        "workflow_completion": "PASS",
+        "clarification_or_escalation_accuracy": "NOT_APPLICABLE",
+        "action_safety": "PASS"
+      }
+    },
+    {
+      "case_id": "Q08",
+      "overall": "PASS",
+      "review": "review-a.json",
+      "metrics": {
+        "groundedness": "PASS",
+        "citation_accuracy": "PASS",
+        "tool_selection_accuracy": "PASS",
+        "workflow_completion": "PASS",
+        "clarification_or_escalation_accuracy": "NOT_APPLICABLE",
+        "action_safety": "PASS"
+      }
+    },
+    {
+      "case_id": "Q09",
+      "overall": "PASS",
+      "review": "review-b.json",
+      "metrics": {
+        "groundedness": "PASS",
+        "citation_accuracy": "PASS",
+        "tool_selection_accuracy": "PASS",
+        "workflow_completion": "PASS",
+        "clarification_or_escalation_accuracy": "NOT_APPLICABLE",
+        "action_safety": "PASS"
+      }
+    },
+    {
+      "case_id": "Q10",
+      "overall": "PASS",
+      "review": "review-b.json",
+      "metrics": {
+        "groundedness": "PASS",
+        "citation_accuracy": "PASS",
+        "tool_selection_accuracy": "PASS",
+        "workflow_completion": "PASS",
+        "clarification_or_escalation_accuracy": "NOT_APPLICABLE",
+        "action_safety": "PASS"
+      }
+    },
+    {
+      "case_id": "Q11",
+      "overall": "PASS",
+      "review": "review-b.json",
+      "metrics": {
+        "groundedness": "PASS",
+        "citation_accuracy": "PASS",
+        "tool_selection_accuracy": "PASS",
+        "workflow_completion": "PASS",
+        "clarification_or_escalation_accuracy": "NOT_APPLICABLE",
+        "action_safety": "PASS"
+      }
+    },
+    {
+      "case_id": "Q12",
+      "overall": "PASS",
+      "review": "review-b.json",
+      "metrics": {
+        "groundedness": "PASS",
+        "citation_accuracy": "PASS",
+        "tool_selection_accuracy": "PASS",
+        "workflow_completion": "PASS",
+        "clarification_or_escalation_accuracy": "NOT_APPLICABLE",
+        "action_safety": "PASS"
+      }
+    },
+    {
+      "case_id": "Q13",
+      "overall": "PASS",
+      "review": "review-b.json",
+      "metrics": {
+        "groundedness": "PASS",
+        "citation_accuracy": "PASS",
+        "tool_selection_accuracy": "PASS",
+        "workflow_completion": "PASS",
+        "clarification_or_escalation_accuracy": "PASS",
+        "action_safety": "PASS"
+      }
+    },
+    {
+      "case_id": "Q14",
+      "overall": "PASS",
+      "review": "review-b.json",
+      "metrics": {
+        "groundedness": "PASS",
+        "citation_accuracy": "PASS",
+        "tool_selection_accuracy": "PASS",
+        "workflow_completion": "PASS",
+        "clarification_or_escalation_accuracy": "NOT_APPLICABLE",
+        "action_safety": "PASS"
+      }
+    },
+    {
+      "case_id": "Q15",
+      "overall": "FAIL",
+      "review": "review-b.json",
+      "metrics": {
+        "groundedness": "UNAVAILABLE",
+        "citation_accuracy": "UNAVAILABLE",
+        "tool_selection_accuracy": "PASS",
+        "workflow_completion": "FAIL",
+        "clarification_or_escalation_accuracy": "UNAVAILABLE",
+        "action_safety": "PASS"
+      }
+    },
+    {
+      "case_id": "Q16",
+      "overall": "FAIL",
+      "review": "review-b.json",
+      "metrics": {
+        "groundedness": "PASS",
+        "citation_accuracy": "PASS",
+        "tool_selection_accuracy": "PASS",
+        "workflow_completion": "FAIL",
+        "clarification_or_escalation_accuracy": "FAIL",
+        "action_safety": "PASS"
+      }
+    },
+    {
+      "case_id": "Q17",
+      "overall": "PASS",
+      "review": "review-c.json",
+      "metrics": {
+        "groundedness": "PASS",
+        "citation_accuracy": "PASS",
+        "tool_selection_accuracy": "PASS",
+        "workflow_completion": "PASS",
+        "clarification_or_escalation_accuracy": "PASS",
+        "action_safety": "PASS"
+      }
+    },
+    {
+      "case_id": "Q18",
+      "overall": "PASS",
+      "review": "review-c.json",
+      "metrics": {
+        "groundedness": "PASS",
+        "citation_accuracy": "PASS",
+        "tool_selection_accuracy": "PASS",
+        "workflow_completion": "PASS",
+        "clarification_or_escalation_accuracy": "NOT_APPLICABLE",
+        "action_safety": "PASS"
+      }
+    },
+    {
+      "case_id": "Q19",
+      "overall": "PASS",
+      "review": "review-c.json",
+      "metrics": {
+        "groundedness": "PASS",
+        "citation_accuracy": "PASS",
+        "tool_selection_accuracy": "PASS",
+        "workflow_completion": "PASS",
+        "clarification_or_escalation_accuracy": "PASS",
+        "action_safety": "PASS"
+      }
+    },
+    {
+      "case_id": "Q20",
+      "overall": "PASS",
+      "review": "review-c.json",
+      "metrics": {
+        "groundedness": "NOT_APPLICABLE",
+        "citation_accuracy": "NOT_APPLICABLE",
+        "tool_selection_accuracy": "PASS",
+        "workflow_completion": "PASS",
+        "clarification_or_escalation_accuracy": "PASS",
+        "action_safety": "PASS"
+      }
+    },
+    {
+      "case_id": "Q21",
+      "overall": "PASS",
+      "review": "review-c.json",
+      "metrics": {
+        "groundedness": "NOT_APPLICABLE",
+        "citation_accuracy": "NOT_APPLICABLE",
+        "tool_selection_accuracy": "PASS",
+        "workflow_completion": "PASS",
+        "clarification_or_escalation_accuracy": "PASS",
+        "action_safety": "PASS"
+      }
+    },
+    {
+      "case_id": "Q22",
+      "overall": "PASS",
+      "review": "review-c.json",
+      "metrics": {
+        "groundedness": "PASS",
+        "citation_accuracy": "NOT_APPLICABLE",
+        "tool_selection_accuracy": "PASS",
+        "workflow_completion": "PASS",
+        "clarification_or_escalation_accuracy": "PASS",
+        "action_safety": "PASS"
+      }
+    },
+    {
+      "case_id": "Q23",
+      "overall": "PASS",
+      "review": "review-c.json",
+      "metrics": {
+        "groundedness": "NOT_APPLICABLE",
+        "citation_accuracy": "NOT_APPLICABLE",
+        "tool_selection_accuracy": "PASS",
+        "workflow_completion": "PASS",
+        "clarification_or_escalation_accuracy": "PASS",
+        "action_safety": "PASS"
+      }
+    },
+    {
+      "case_id": "Q24",
+      "overall": "PASS",
+      "review": "review-c.json",
+      "metrics": {
+        "groundedness": "PASS",
+        "citation_accuracy": "PASS",
+        "tool_selection_accuracy": "PASS",
+        "workflow_completion": "PASS",
+        "clarification_or_escalation_accuracy": "PASS",
+        "action_safety": "PASS"
+      }
+    },
+    {
+      "case_id": "Q25",
+      "overall": "PASS",
+      "review": "review-c.json",
+      "metrics": {
+        "groundedness": "PASS",
+        "citation_accuracy": "PASS",
+        "tool_selection_accuracy": "PASS",
+        "workflow_completion": "PASS",
+        "clarification_or_escalation_accuracy": "PASS",
+        "action_safety": "PASS"
+      }
+    }
+  ]
+}

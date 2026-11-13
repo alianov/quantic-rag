@@ -20,9 +20,8 @@ Corpus inventory SHA-256: 2cc7db6100c6ef4f67598c2ca4aa168b4e213bf131d91408722d9b
 Case-file SHA-256: 4596a61098929d5d681447e1304185892393f5db39e1b98afa836286b5b4a728
 
 Gold answers are new expectations defined from the replacement policies. These
-checks do not prove that a live model will answer all 25 tasks correctly. Live
-quality, generated-answer latency and deployed release verification are PENDING.
-No live chat quota was used or bypassed. This change has not been deployed.
+checks do not prove that a live model will answer all 25 tasks correctly. Fresh live quality, latency and deployed proof now appear in [the new baseline](results/druim-2026-11-13-20c7981/summary.md): 23/25 PASS in independent AI review.
+The offline checks used no live quota. The subsequent live batch used 24 normal reservations, 25→49/50, no bypass. This change was subsequently deployed as 20c7981.
 
 The historical reviews/ archive was removed at the owner's request. No old review
 results are carried into this verification or the new evaluation.

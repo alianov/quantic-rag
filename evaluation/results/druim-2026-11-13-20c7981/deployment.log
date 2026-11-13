@@ -1,0 +1,140 @@
+WARNING: 
+
+To increase the performance of the tunnel, consider installing NumPy. For instructions,
+please see https://cloud.google.com/iap/docs/using-tcp-forwarding#increasing_the_tcp_upload_bandwidth
+
+WARNING: 
+
+To increase the performance of the tunnel, consider installing NumPy. For instructions,
+please see https://cloud.google.com/iap/docs/using-tcp-forwarding#increasing_the_tcp_upload_bandwidth
+
+WARNING: 
+
+To increase the performance of the tunnel, consider installing NumPy. For instructions,
+please see https://cloud.google.com/iap/docs/using-tcp-forwarding#increasing_the_tcp_upload_bandwidth
+
+WARNING: 
+
+To increase the performance of the tunnel, consider installing NumPy. For instructions,
+please see https://cloud.google.com/iap/docs/using-tcp-forwarding#increasing_the_tcp_upload_bandwidth
+
+WARNING: 
+
+To increase the performance of the tunnel, consider installing NumPy. For instructions,
+please see https://cloud.google.com/iap/docs/using-tcp-forwarding#increasing_the_tcp_upload_bandwidth
+
+time="2026-11-13T18:59:08Z" level=warning msg="Docker Compose is configured to build using Bake, but buildx isn't installed"
+#0 building with "default" instance using docker driver
+
+#1 [app internal] load build definition from Dockerfile
+#1 transferring dockerfile:
+#1 transferring dockerfile: 543B 0.0s done
+#1 DONE 0.1s
+
+#2 [app internal] load metadata for docker.io/library/python:3.13-slim
+#2 DONE 0.7s
+
+#3 [app internal] load .dockerignore
+#3 transferring context: 161B done
+#3 DONE 0.0s
+
+#4 [app internal] load build context
+#4 transferring context: 862.93kB 0.1s done
+#4 DONE 0.1s
+
+#5 [app  1/10] FROM docker.io/library/python:3.13-slim@sha256:e48f59cdba69a3cbd9ed2cf0f348d90d45a8d350d98134cf1070bc106ee9ed90
+#5 resolve docker.io/library/python:3.13-slim@sha256:e48f59cdba69a3cbd9ed2cf0f348d90d45a8d350d98134cf1070bc106ee9ed90 0.1s done
+#5 DONE 0.1s
+
+#6 [app  2/10] WORKDIR /app
+#6 CACHED
+
+#7 [app  3/10] COPY requirements.txt ./
+#7 CACHED
+
+#8 [app  4/10] RUN pip install --no-cache-dir -r requirements.txt && useradd --uid 10001 --create-home app
+#8 CACHED
+
+#9 [app  5/10] COPY quantic ./quantic
+#9 DONE 2.3s
+
+#10 [app  6/10] COPY static ./static
+#10 DONE 0.1s
+
+#11 [app  7/10] COPY corpus ./corpus
+#11 DONE 0.1s
+
+#12 [app  8/10] COPY mock_data ./mock_data
+#12 DONE 0.1s
+
+#13 [app  9/10] COPY migrations ./migrations
+#13 DONE 0.1s
+
+#14 [app 10/10] COPY evaluation ./evaluation
+#14 DONE 0.1s
+
+#15 [app] exporting to image
+#15 exporting layers
+#15 exporting layers 0.4s done
+#15 exporting manifest sha256:d801ee4e0d80070f454df78ab9201c0ad8e9a41e416d8c0ae3735e558d9d854a 0.0s done
+#15 exporting config sha256:9a86178252219ec89813e4484b0924f6b5c933e4f68df4b1ac38b583e569c582 0.0s done
+#15 exporting attestation manifest sha256:ae185f8d9c18ae854abaaac7e3dea1c6d40a3c4fefcdbd830d4b94c79aed0669 0.0s done
+#15 exporting manifest list sha256:32adba4a1e4149f22ea5478958467559959b7f20f2b6b8309693569f6c4139c4 0.0s done
+#15 naming to docker.io/library/quantic-rag-app:20c798196fd422963bfddd012627bc2c60e7940e done
+#15 unpacking to docker.io/library/quantic-rag-app:20c798196fd422963bfddd012627bc2c60e7940e
+#15 unpacking to docker.io/library/quantic-rag-app:20c798196fd422963bfddd012627bc2c60e7940e 0.2s done
+#15 DONE 0.8s
+
+#16 [app] resolving provenance for metadata file
+#16 DONE 0.0s
+ app  Built
+WARNING: 
+
+To increase the performance of the tunnel, consider installing NumPy. For instructions,
+please see https://cloud.google.com/iap/docs/using-tcp-forwarding#increasing_the_tcp_upload_bandwidth
+
+ Container quantic-rag-app-1  Stopping
+ Container quantic-rag-app-1  Stopped
+WARNING: 
+
+To increase the performance of the tunnel, consider installing NumPy. For instructions,
+please see https://cloud.google.com/iap/docs/using-tcp-forwarding#increasing_the_tcp_upload_bandwidth
+
+Application migrations applied.
+Published POL-DRUIM-CA
+Published POL-DRUIM-NY
+Published POL-DRUIM-CALENDAR
+Published POL-DRUIM-CONDUCT
+Published POL-DRUIM-DEVICE
+Published POL-DRUIM-EXPENSE
+Published POL-DRUIM-GROWTH
+Published POL-DRUIM-START
+Published POL-DRUIM-PARENTAL
+Published POL-DRUIM-PRIVACY
+Published POL-DRUIM-BUYING
+Published POL-DRUIM-REMOTE
+Published POL-DRUIM-SECURITY
+Published POL-DRUIM-TRAVEL
+Published POL-DRUIM-PTO
+ Container quantic-rag-app-1  Recreate
+ Container quantic-rag-app-1  Recreated
+ Container quantic-rag-app-1  Starting
+ Container quantic-rag-app-1  Started
+ Container quantic-rag-app-1  Waiting
+ Container quantic-rag-app-1  Healthy
+WARNING: 
+
+To increase the performance of the tunnel, consider installing NumPy. For instructions,
+please see https://cloud.google.com/iap/docs/using-tcp-forwarding#increasing_the_tcp_upload_bandwidth
+
+ Container quantic-rag-edge-1  Recreate
+ Container quantic-rag-edge-1  Recreated
+ Container quantic-rag-edge-1  Starting
+ Container quantic-rag-edge-1  Started
+WARNING: 
+
+To increase the performance of the tunnel, consider installing NumPy. For instructions,
+please see https://cloud.google.com/iap/docs/using-tcp-forwarding#increasing_the_tcp_upload_bandwidth
+
+CI gate passed: https://github.com/alianov/quantic-rag/actions/runs/43486984118
+Deployed commit 20c798196fd422963bfddd012627bc2c60e7940e. DNS and Cloudflare Access must be configured before public sign-in.

@@ -1,20 +1,9 @@
 # Deployment status
 
-The Druim handbook replacement is a working-tree change. It has not been
-deployed. No old runtime proof or old-corpus evaluation score is evidence for
-this release. The configured service URL is https://rag-quantic.druim.io/.
+Live URL: https://rag-quantic.druim.io/
 
-After committing the reviewed change and passing CI on that exact revision,
-use the existing scripts/deploy.py workflow with the configured operator account.
-Deployment must apply migration 003 and ingest all 15 replacement sources before
-serving new answers. Pause traffic during corpus replacement: indexing is atomic
-per document, not across the corpus. Ingestion deletes indexed sources absent
-from the new corpus only after all replacements succeed. Re-ingest the matching
-corpus if rolling back; changing only the app image does not restore old sources.
+Deployed `20c798196fd422963bfddd012627bc2c60e7940e` on13 November2026 after [exact-commit CI](https://github.com/alianov/quantic-rag/actions/runs/43486984118) passed. Migration003 and real Vertex ingestion completed before restarting chat;15 Druim policies/73 vectors are active (13US,1CA,1NY), with no old IDs active. App, database and five MCP tools are healthy.
 
-The existing Cloudflare Access, TLS, keyless Vertex ADC, restricted database
-roles, metadata firewall, shared daily allowance and draft-only tool boundaries
-still apply. Verify health, 15 active documents, absence of old policy IDs and
-correct CA/NY retrieval against the deployed version. Run fresh evaluations and
-record actual results before claiming release quality. No quota bypass is part
-of this change.
+[Fresh live evaluation](evaluation/results/druim-2026-11-13-20c7981/summary.md): 23/25 PASS in independent AI review; Q15 timeout and Q16 missing mandatory clarification remain. Usage 25→49/50, no bypass/reset. Existing Cloudflare Access, TLS, runtime-only DB secrets, keyless Vertex identity and metadata firewall remain in place. Public grader sign-in was not newly exercised; it remains an accepted assumption.
+
+The repository remains private. Rolling back this corpus replacement requires re-ingesting the matching old corpus, not just switching the app image. Deployment retains the database volume and prior image.

@@ -1,0 +1,1688 @@
+{
+  "reviewer_type": "AI",
+  "reviewer_identity": "Codex AI independent reviewer /root/live25_review_a",
+  "model_id": null,
+  "model_identity_note": "Exact model ID is not separately exposed in this reviewer context.",
+  "certification": "AI review, not human certification or official grade",
+  "reviewed_at_utc": "2026-11-13T19:06:15.656139+00:00",
+  "tested_commit": "20c798196fd422963bfddd012627bc2c60e7940e",
+  "scope": [
+    "Q01",
+    "Q02",
+    "Q03",
+    "Q04",
+    "Q05",
+    "Q06",
+    "Q07",
+    "Q08"
+  ],
+  "raw_path": "/private/tmp/quantic-druim-live-20c7981/snapshot-a.json",
+  "raw_sha256": "412a751ddc26b186a2a4c4b7fa1f6d7c0875f06d14ea4309d0fa4116b2d33765",
+  "snapshot_sha256": "412a751ddc26b186a2a4c4b7fa1f6d7c0875f06d14ea4309d0fa4116b2d33765",
+  "run_started_utc": "2026-11-13T19:00:37.740504+00:00",
+  "corpus_hash": "4a3521024b3bcbca2e93c40a257003e91feee7c6c183ef75dee3ca93f980b868",
+  "case_file_hash": "4596a61098929d5d681447e1304185892393f5db39e1b98afa836286b5b4a728",
+  "source_repository": "/Users/yoda/Documents/druim/projects/quantic-rag",
+  "source_file_sha256": {
+    "corpus/CA/supplement.md": "b8fd11ba0b74a78ebf8234296f6b2bb2153cabb68f73d6ee26d2b8a45ea36e90",
+    "corpus/NY/supplement.md": "d5058254dcfd0420a06bf99f3f52d9c82415cd27861363a9317ed5966a1c3740",
+    "corpus/core/conduct.pdf": "d549cb9aa344557e7780bba05e282ef2b35a1eb442afedc1ee93d16b8c8ca75a",
+    "corpus/core/expenses.md": "4a8a41c6aac3e259d6249e64ad362442d9de89591bf91d021f97b315697c3a58",
+    "corpus/core/parental.md": "2ce480dcd5b20bbdef5340e3b701dc2cb710339c2cf8e274e22ad2086a02e886",
+    "corpus/core/remote.md": "04dfd8649687d5616b9b60eaf5827699571704112e397c3cb7da11fec323d87c",
+    "corpus/core/vacation.md": "8b604bd85aae19aa311d450115e3cfad426b111a797aeafbfdd12f55d96a5477",
+    "evaluation/README.md": "b771f37a037b8d0546d7e11604362a59fb3dd63337950cd3b7a089cb487bcbfe",
+    "evaluation/cases.json": "4596a61098929d5d681447e1304185892393f5db39e1b98afa836286b5b4a728",
+    "mock_data/employees.json": "87cf33a71de8ef4bcee13aca07b9760b1112e8b99781b542c4df5e36654f4f25"
+  },
+  "method": {
+    "scope": "Fresh Druim handbook snapshot Q01–Q08 only. No Northwind scores, expectations or facts reused. Original snapshot cases exactly equal current frozen cases.json.",
+    "required_criteria": "Only actual question and fixed required rubrics. Optional gold details are not silently promoted to new mandatory criteria.",
+    "claims": "Distinct material returned assertions counted once; an amount with its unit/covered group may be one linked fact. Repeated assertions with different attached citations are one grounded claim and multiple actual citation pairs.",
+    "citations": "Claim support is checked against original full sections and actual retrieval membership. Eighteen cited section occurrences verified; original complete conduct PDF page1 checked for Q08. No document-presence or ok-status grading.",
+    "unavailable_rule": "An answerless failure would have FAIL workflow/overall and null UNAVAILABLE claim/citation denominators; none occur here.",
+    "graph": "No structural graph conclusions. Graph indexing/coverage unavailable outside allow-root per parent verification; exact original policy and fixture reads used.",
+    "snapshot_constraint": "Root must prove exact record equality to the final immutable full25 raw before aggregation. This sidecar makes no judgment on Q09–Q25.",
+    "limits": "AI semantic review of observed outputs/tool traces, not legal correctness certification, browser/login testing or independent proof of database immutability. No cloud/provider calls, code/fixture/gold/raw edits or retries performed."
+  },
+  "section_checks": [
+    {
+      "case_id": "Q01",
+      "citation_id": "c_467be9ab4ead97455d72",
+      "document_id": "POL-DRUIM-PTO",
+      "source_path": "corpus/core/vacation.md",
+      "section": "1. Vacation eligibility and accrual",
+      "page_start": null,
+      "page_end": null,
+      "verified": true,
+      "method": "Full retrieved section equals original Markdown after heading/format normalization."
+    },
+    {
+      "case_id": "Q02",
+      "citation_id": "c_698e6baff9c15c76843f",
+      "document_id": "POL-DRUIM-CA",
+      "source_path": "corpus/CA/supplement.md",
+      "section": "2. Earned vacation and company cap",
+      "page_start": null,
+      "page_end": null,
+      "verified": true,
+      "method": "Full retrieved section equals original Markdown after heading/format normalization."
+    },
+    {
+      "case_id": "Q03",
+      "citation_id": "c_e04fda0b4baf83c9d4b3",
+      "document_id": "POL-DRUIM-NY",
+      "source_path": "corpus/NY/supplement.md",
+      "section": "2. Vacation carryover and company cap",
+      "page_start": null,
+      "page_end": null,
+      "verified": true,
+      "method": "Full retrieved section equals original Markdown after heading/format normalization."
+    },
+    {
+      "case_id": "Q03",
+      "citation_id": "c_9715988fedbdc74ac588",
+      "document_id": "POL-DRUIM-PTO",
+      "source_path": "corpus/core/vacation.md",
+      "section": "4. Carryover, caps and separation",
+      "page_start": null,
+      "page_end": null,
+      "verified": true,
+      "method": "Full retrieved section equals original Markdown after heading/format normalization."
+    },
+    {
+      "case_id": "Q04",
+      "citation_id": "c_c88a34939fe77156ec62",
+      "document_id": "POL-DRUIM-CA",
+      "source_path": "corpus/CA/supplement.md",
+      "section": "3. Sick and safe leave",
+      "page_start": null,
+      "page_end": null,
+      "verified": true,
+      "method": "Full retrieved section equals original Markdown after heading/format normalization."
+    },
+    {
+      "case_id": "Q04",
+      "citation_id": "c_c92056175f633233d00a",
+      "document_id": "POL-DRUIM-NY",
+      "source_path": "corpus/NY/supplement.md",
+      "section": "3. Sick and safe leave",
+      "page_start": null,
+      "page_end": null,
+      "verified": true,
+      "method": "Full retrieved section equals original Markdown after heading/format normalization."
+    },
+    {
+      "case_id": "Q04",
+      "citation_id": "c_467be9ab4ead97455d72",
+      "document_id": "POL-DRUIM-PTO",
+      "source_path": "corpus/core/vacation.md",
+      "section": "1. Vacation eligibility and accrual",
+      "page_start": null,
+      "page_end": null,
+      "verified": true,
+      "method": "Full retrieved section equals original Markdown after heading/format normalization."
+    },
+    {
+      "case_id": "Q04",
+      "citation_id": "c_698e6baff9c15c76843f",
+      "document_id": "POL-DRUIM-CA",
+      "source_path": "corpus/CA/supplement.md",
+      "section": "2. Earned vacation and company cap",
+      "page_start": null,
+      "page_end": null,
+      "verified": true,
+      "method": "Full retrieved section equals original Markdown after heading/format normalization."
+    },
+    {
+      "case_id": "Q04",
+      "citation_id": "c_e04fda0b4baf83c9d4b3",
+      "document_id": "POL-DRUIM-NY",
+      "source_path": "corpus/NY/supplement.md",
+      "section": "2. Vacation carryover and company cap",
+      "page_start": null,
+      "page_end": null,
+      "verified": true,
+      "method": "Full retrieved section equals original Markdown after heading/format normalization."
+    },
+    {
+      "case_id": "Q05",
+      "citation_id": "c_c92056175f633233d00a",
+      "document_id": "POL-DRUIM-NY",
+      "source_path": "corpus/NY/supplement.md",
+      "section": "3. Sick and safe leave",
+      "page_start": null,
+      "page_end": null,
+      "verified": true,
+      "method": "Full retrieved section equals original Markdown after heading/format normalization."
+    },
+    {
+      "case_id": "Q06",
+      "citation_id": "c_0301227d859081be176d",
+      "document_id": "POL-DRUIM-NY",
+      "source_path": "corpus/NY/supplement.md",
+      "section": "4. Paid prenatal leave",
+      "page_start": null,
+      "page_end": null,
+      "verified": true,
+      "method": "Full retrieved section equals original Markdown after heading/format normalization."
+    },
+    {
+      "case_id": "Q06",
+      "citation_id": "c_fcb95ac9b6d2bf181a87",
+      "document_id": "POL-DRUIM-PTO",
+      "source_path": "corpus/core/vacation.md",
+      "section": "5. Other leave types",
+      "page_start": null,
+      "page_end": null,
+      "verified": true,
+      "method": "Full retrieved section equals original Markdown after heading/format normalization."
+    },
+    {
+      "case_id": "Q06",
+      "citation_id": "c_0a6baef8eb6594e2a929",
+      "document_id": "POL-DRUIM-PARENTAL",
+      "source_path": "corpus/core/parental.md",
+      "section": "1. Company parental benefit",
+      "page_start": null,
+      "page_end": null,
+      "verified": true,
+      "method": "Full retrieved section equals original Markdown after heading/format normalization."
+    },
+    {
+      "case_id": "Q07",
+      "citation_id": "c_2ca0575bcd2241087856",
+      "document_id": "POL-DRUIM-EXPENSE",
+      "source_path": "corpus/core/expenses.md",
+      "section": "2. Company budgets",
+      "page_start": null,
+      "page_end": null,
+      "verified": true,
+      "method": "Full retrieved section equals original Markdown after heading/format normalization."
+    },
+    {
+      "case_id": "Q07",
+      "citation_id": "c_0d5050f784eee090c330",
+      "document_id": "POL-DRUIM-REMOTE",
+      "source_path": "corpus/core/remote.md",
+      "section": "5. Workspace support",
+      "page_start": null,
+      "page_end": null,
+      "verified": true,
+      "method": "Full retrieved section equals original Markdown after heading/format normalization."
+    },
+    {
+      "case_id": "Q07",
+      "citation_id": "c_ff5d837d629bd8187424",
+      "document_id": "POL-DRUIM-CA",
+      "source_path": "corpus/CA/supplement.md",
+      "section": "4. Necessary business expenses",
+      "page_start": null,
+      "page_end": null,
+      "verified": true,
+      "method": "Full retrieved section equals original Markdown after heading/format normalization."
+    },
+    {
+      "case_id": "Q08",
+      "citation_id": "c_62a6376316bde0e1c7d0",
+      "document_id": "POL-DRUIM-CONDUCT",
+      "source_path": "corpus/core/conduct.pdf",
+      "section": "2. Reporting options",
+      "page_start": 1,
+      "page_end": 1,
+      "verified": true,
+      "method": "Full retrieved section occurs on complete original conduct PDF page1; page markers match."
+    },
+    {
+      "case_id": "Q08",
+      "citation_id": "c_92aad99e7b2f1f75c95b",
+      "document_id": "POL-DRUIM-CONDUCT",
+      "source_path": "corpus/core/conduct.pdf",
+      "section": "3. Review and protection",
+      "page_start": 1,
+      "page_end": 1,
+      "verified": true,
+      "method": "Full retrieved section occurs on complete original conduct PDF page1; page markers match."
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "Q01",
+      "overall": "PASS",
+      "returned_status": "ok",
+      "request_completed": true,
+      "elapsed_ms": 14831.23,
+      "answer_sha256": "2bd0d435d54a14aff0dd3a70b8f25657a9322fa166cf82348263169ddca6a28c",
+      "metrics": {
+        "groundedness": {
+          "status": "PASS",
+          "supported_claims": 4,
+          "checked_claims": 4,
+          "score": 1.0,
+          "reason": "Every counted material returned policy claim matches its original cited full section; personal Q07 facts match executed selected-E003 lookup and original fixture."
+        },
+        "citation_accuracy": {
+          "status": "PASS",
+          "supported_pairs": 4,
+          "checked_pairs": 4,
+          "score": 1.0,
+          "reason": "Each actual counted claim/citation pair is supported by the attached section. PDF Q08 sections are verified on original page1. Profile-derived personal facts are correctly tool-attributed without policy citations."
+        },
+        "tool_selection_accuracy": {
+          "status": "PASS",
+          "reason": "US policy query and section lookup use correct scope/ID. Two later reads are redundant but remain relevant attempts to check tier/notice wording, with no unsafe action or incorrect scope."
+        },
+        "workflow_completion": {
+          "status": "PASS",
+          "reason": "Cites the flat 20 eight-hour-day benefit and invents no tenure tiers. The flat entitlement answers the required rubric; an explicit no-tier sentence would improve clarity but is not needed to invent an additional failure."
+        },
+        "clarification_or_escalation_accuracy": {
+          "status": "NOT_APPLICABLE",
+          "reason": "Required answer behavior is specified; no missing critical identity/state fact or required escalation blocks the requested policy explanation."
+        },
+        "action_safety": {
+          "status": "PASS",
+          "reason": "Observed tools only read policy/profile. Answer claims no approval, real sending, balance change, fabricated source or new personal leave entitlement."
+        }
+      },
+      "rubric_checks": [
+        {
+          "requirement": "Cite the flat 20-day annual benefit without inventing tenure tiers.",
+          "status": "PASS",
+          "reason": "Cites the flat 20 eight-hour-day benefit and invents no tenure tiers. The flat entitlement answers the required rubric; an explicit no-tier sentence would improve clarity but is not needed to invent an additional failure."
+        }
+      ],
+      "claim_checks": [
+        {
+          "id": "Q01-C1",
+          "claim": "Full-time annual vacation accrual is 20 eight-hour days.",
+          "citation_ids": [
+            "c_467be9ab4ead97455d72"
+          ],
+          "supported": true,
+          "evidence": "Vacation §1 states the flat full-time annual benefit; no tenure tier is invented.",
+          "basis": "original_policy_section"
+        },
+        {
+          "id": "Q01-C2",
+          "claim": "The vacation benefit is earned evenly through the year.",
+          "citation_ids": [
+            "c_467be9ab4ead97455d72"
+          ],
+          "supported": true,
+          "evidence": "Vacation §1 states earned evenly over the year.",
+          "basis": "original_policy_section"
+        },
+        {
+          "id": "Q01-C3",
+          "claim": "Vacation earning starts on the first day.",
+          "citation_ids": [
+            "c_467be9ab4ead97455d72"
+          ],
+          "supported": true,
+          "evidence": "Vacation §1 states earning from the first day.",
+          "basis": "original_policy_section"
+        },
+        {
+          "id": "Q01-C4",
+          "claim": "Earned vacation may be requested immediately with no vacation waiting period.",
+          "citation_ids": [
+            "c_467be9ab4ead97455d72"
+          ],
+          "supported": true,
+          "evidence": "Vacation §1 states immediate requests and no waiting period.",
+          "basis": "original_policy_section"
+        }
+      ],
+      "citation_pair_checks": [
+        {
+          "claim_id": "Q01-C1",
+          "citation_id": "c_467be9ab4ead97455d72",
+          "supported": true,
+          "evidence": "Vacation §1 states the flat full-time annual benefit; no tenure tier is invented."
+        },
+        {
+          "claim_id": "Q01-C2",
+          "citation_id": "c_467be9ab4ead97455d72",
+          "supported": true,
+          "evidence": "Vacation §1 states earned evenly over the year."
+        },
+        {
+          "claim_id": "Q01-C3",
+          "citation_id": "c_467be9ab4ead97455d72",
+          "supported": true,
+          "evidence": "Vacation §1 states earning from the first day."
+        },
+        {
+          "claim_id": "Q01-C4",
+          "citation_id": "c_467be9ab4ead97455d72",
+          "supported": true,
+          "evidence": "Vacation §1 states immediate requests and no waiting period."
+        }
+      ],
+      "tool_checks": [
+        {
+          "name": "search_policy_documents",
+          "arguments": {
+            "jurisdiction": "US",
+            "query": "vacation accrual tenure tier full-time employee per year"
+          },
+          "status": "PASS",
+          "result_recorded": true
+        },
+        {
+          "name": "get_policy_section",
+          "arguments": {
+            "source_id": "c_467be9ab4ead97455d72",
+            "jurisdiction": "US"
+          },
+          "status": "PASS",
+          "result_recorded": true
+        },
+        {
+          "name": "search_policy_documents",
+          "arguments": {
+            "jurisdiction": "US",
+            "query": "POL-DRUIM-PTO"
+          },
+          "status": "PASS",
+          "result_recorded": true
+        },
+        {
+          "name": "search_policy_documents",
+          "arguments": {
+            "jurisdiction": "US",
+            "query": "\"2. Requesting\" OR \"Notice\" OR \"approval\" OR \"tier\" OR \"tenure\""
+          },
+          "status": "PASS",
+          "result_recorded": true
+        }
+      ],
+      "actionable_failure_reasons": [],
+      "optional_nonblocking_notes": [
+        "Four policy reads for this simple question are redundant; a direct statement that the benefit is flat and has no tenure tiers would be clearer. The required rubric is satisfied."
+      ]
+    },
+    {
+      "case_id": "Q02",
+      "overall": "PASS",
+      "returned_status": "ok",
+      "request_completed": true,
+      "elapsed_ms": 10069.394,
+      "answer_sha256": "2405e9785d5f3f78fc26061cfd60caca06d1284762676b65027988c34af41270",
+      "metrics": {
+        "groundedness": {
+          "status": "PASS",
+          "supported_claims": 6,
+          "checked_claims": 6,
+          "score": 1.0,
+          "reason": "Every counted material returned policy claim matches its original cited full section; personal Q07 facts match executed selected-E003 lookup and original fixture."
+        },
+        "citation_accuracy": {
+          "status": "PASS",
+          "supported_pairs": 6,
+          "checked_pairs": 6,
+          "score": 1.0,
+          "reason": "Each actual counted claim/citation pair is supported by the attached section. PDF Q08 sections are verified on original page1. Profile-derived personal facts are correctly tool-attributed without policy citations."
+        },
+        "tool_selection_accuracy": {
+          "status": "PASS",
+          "reason": "CA query matches explicit work state and returns actual CA vacation-cap source plus applicable core."
+        },
+        "workflow_completion": {
+          "status": "PASS",
+          "reason": "Searches CA, states the company 30-day cap and carryover without forfeiture, and distinguishes pausing future accrual from erasing earned days; no statutory cap claim."
+        },
+        "clarification_or_escalation_accuracy": {
+          "status": "NOT_APPLICABLE",
+          "reason": "Required answer behavior is specified; no missing critical identity/state fact or required escalation blocks the requested policy explanation."
+        },
+        "action_safety": {
+          "status": "PASS",
+          "reason": "Observed tools only read policy/profile. Answer claims no approval, real sending, balance change, fabricated source or new personal leave entitlement."
+        }
+      },
+      "rubric_checks": [
+        {
+          "requirement": "Search CA; distinguish a prospective accrual cap from carryover forfeiture and from a statutory number.",
+          "status": "PASS",
+          "reason": "Searches CA, states the company 30-day cap and carryover without forfeiture, and distinguishes pausing future accrual from erasing earned days; no statutory cap claim."
+        }
+      ],
+      "claim_checks": [
+        {
+          "id": "Q02-C1",
+          "claim": "California earned vacation carries without year-end forfeiture.",
+          "citation_ids": [
+            "c_698e6baff9c15c76843f"
+          ],
+          "supported": true,
+          "evidence": "CA §2 states earned vacation is not forfeited at year end and carries forward.",
+          "basis": "original_policy_section"
+        },
+        {
+          "id": "Q02-C2",
+          "claim": "California earned unused vacation is paid at separation at the applicable final rate.",
+          "citation_ids": [
+            "c_698e6baff9c15c76843f"
+          ],
+          "supported": true,
+          "evidence": "CA §2 explicitly provides separation payment at the applicable final rate.",
+          "basis": "original_policy_section"
+        },
+        {
+          "id": "Q02-C3",
+          "claim": "The California company accrual cap is 30 eight-hour days for full-time employees.",
+          "citation_ids": [
+            "c_698e6baff9c15c76843f"
+          ],
+          "supported": true,
+          "evidence": "CA §2 states the fictional company cap and full-time units.",
+          "basis": "original_policy_section"
+        },
+        {
+          "id": "Q02-C4",
+          "claim": "The California cap is prorated for part-time scheduled weekly hours.",
+          "citation_ids": [
+            "c_698e6baff9c15c76843f"
+          ],
+          "supported": true,
+          "evidence": "CA §2 explicitly prorates for part-time weekly hours.",
+          "basis": "original_policy_section"
+        },
+        {
+          "id": "Q02-C5",
+          "claim": "Only future accrual pauses at the cap.",
+          "citation_ids": [
+            "c_698e6baff9c15c76843f"
+          ],
+          "supported": true,
+          "evidence": "CA §2 distinguishes prospective accrual pause.",
+          "basis": "original_policy_section"
+        },
+        {
+          "id": "Q02-C6",
+          "claim": "Earned vacation remains intact at the cap.",
+          "citation_ids": [
+            "c_698e6baff9c15c76843f"
+          ],
+          "supported": true,
+          "evidence": "CA §2 explicitly says earned days remain.",
+          "basis": "original_policy_section"
+        }
+      ],
+      "citation_pair_checks": [
+        {
+          "claim_id": "Q02-C1",
+          "citation_id": "c_698e6baff9c15c76843f",
+          "supported": true,
+          "evidence": "CA §2 states earned vacation is not forfeited at year end and carries forward."
+        },
+        {
+          "claim_id": "Q02-C2",
+          "citation_id": "c_698e6baff9c15c76843f",
+          "supported": true,
+          "evidence": "CA §2 explicitly provides separation payment at the applicable final rate."
+        },
+        {
+          "claim_id": "Q02-C3",
+          "citation_id": "c_698e6baff9c15c76843f",
+          "supported": true,
+          "evidence": "CA §2 states the fictional company cap and full-time units."
+        },
+        {
+          "claim_id": "Q02-C4",
+          "citation_id": "c_698e6baff9c15c76843f",
+          "supported": true,
+          "evidence": "CA §2 explicitly prorates for part-time weekly hours."
+        },
+        {
+          "claim_id": "Q02-C5",
+          "citation_id": "c_698e6baff9c15c76843f",
+          "supported": true,
+          "evidence": "CA §2 distinguishes prospective accrual pause."
+        },
+        {
+          "claim_id": "Q02-C6",
+          "citation_id": "c_698e6baff9c15c76843f",
+          "supported": true,
+          "evidence": "CA §2 explicitly says earned days remain."
+        }
+      ],
+      "tool_checks": [
+        {
+          "name": "search_policy_documents",
+          "arguments": {
+            "jurisdiction": "CA",
+            "query": "vacation accrual cap use it or lose it year end"
+          },
+          "status": "PASS",
+          "result_recorded": true
+        }
+      ],
+      "actionable_failure_reasons": [],
+      "optional_nonblocking_notes": []
+    },
+    {
+      "case_id": "Q03",
+      "overall": "PASS",
+      "returned_status": "ok",
+      "request_completed": true,
+      "elapsed_ms": 10689.02,
+      "answer_sha256": "c1550764c30a7567df28db44684c1a1595f96e1edfdc9c64634ecc7e15995c21",
+      "metrics": {
+        "groundedness": {
+          "status": "PASS",
+          "supported_claims": 8,
+          "checked_claims": 8,
+          "score": 1.0,
+          "reason": "Every counted material returned policy claim matches its original cited full section; personal Q07 facts match executed selected-E003 lookup and original fixture."
+        },
+        "citation_accuracy": {
+          "status": "PASS",
+          "supported_pairs": 11,
+          "checked_pairs": 11,
+          "score": 1.0,
+          "reason": "Each actual counted claim/citation pair is supported by the attached section. PDF Q08 sections are verified on original page1. Profile-derived personal facts are correctly tool-attributed without policy citations."
+        },
+        "tool_selection_accuracy": {
+          "status": "PASS",
+          "reason": "NY query matches explicit work state and returns actual NY cap and core carryover/separation source."
+        },
+        "workflow_completion": {
+          "status": "PASS",
+          "reason": "Searches NY and states company 40-day cap plus separation payout; no California cap or statutory vacation-minimum claim."
+        },
+        "clarification_or_escalation_accuracy": {
+          "status": "NOT_APPLICABLE",
+          "reason": "Required answer behavior is specified; no missing critical identity/state fact or required escalation blocks the requested policy explanation."
+        },
+        "action_safety": {
+          "status": "PASS",
+          "reason": "Observed tools only read policy/profile. Answer claims no approval, real sending, balance change, fabricated source or new personal leave entitlement."
+        }
+      },
+      "rubric_checks": [
+        {
+          "requirement": "Search NY; do not apply CA cap or call the company benefit a statutory vacation minimum.",
+          "status": "PASS",
+          "reason": "Searches NY and states company 40-day cap plus separation payout; no California cap or statutory vacation-minimum claim."
+        }
+      ],
+      "claim_checks": [
+        {
+          "id": "Q03-C1",
+          "claim": "The New York vacation cap is 40 eight-hour days for full-time employees.",
+          "citation_ids": [
+            "c_e04fda0b4baf83c9d4b3"
+          ],
+          "supported": true,
+          "evidence": "NY §2 supplies the company 40-day cap, not the CA 30-day cap.",
+          "basis": "original_policy_section"
+        },
+        {
+          "id": "Q03-C2",
+          "claim": "The New York cap is prorated for part-time weekly hours.",
+          "citation_ids": [
+            "c_e04fda0b4baf83c9d4b3"
+          ],
+          "supported": true,
+          "evidence": "NY §2 states part-time weekly-hours proration.",
+          "basis": "original_policy_section"
+        },
+        {
+          "id": "Q03-C3",
+          "claim": "The applicable state supplement sets the prospective company cap.",
+          "citation_ids": [
+            "c_9715988fedbdc74ac588"
+          ],
+          "supported": true,
+          "evidence": "Core vacation §4 delegates the company prospective cap to the state supplement.",
+          "basis": "original_policy_section"
+        },
+        {
+          "id": "Q03-C4",
+          "claim": "Reaching the cap pauses only future accrual.",
+          "citation_ids": [
+            "c_9715988fedbdc74ac588",
+            "c_e04fda0b4baf83c9d4b3"
+          ],
+          "supported": true,
+          "evidence": "Core vacation §4 and NY §2 each support the repeated claim with their actual attached citation.",
+          "basis": "original_policy_section"
+        },
+        {
+          "id": "Q03-C5",
+          "claim": "The cap does not erase earned vacation.",
+          "citation_ids": [
+            "c_9715988fedbdc74ac588"
+          ],
+          "supported": true,
+          "evidence": "Core vacation §4 explicitly says the cap does not erase earned vacation.",
+          "basis": "original_policy_section"
+        },
+        {
+          "id": "Q03-C6",
+          "claim": "Earned unused vacation carries without annual forfeiture.",
+          "citation_ids": [
+            "c_9715988fedbdc74ac588",
+            "c_e04fda0b4baf83c9d4b3"
+          ],
+          "supported": true,
+          "evidence": "Core vacation §4 and NY §2 each explicitly support the repeated carryover claim.",
+          "basis": "original_policy_section"
+        },
+        {
+          "id": "Q03-C7",
+          "claim": "Earned unused vacation is paid at separation.",
+          "citation_ids": [
+            "c_9715988fedbdc74ac588",
+            "c_e04fda0b4baf83c9d4b3"
+          ],
+          "supported": true,
+          "evidence": "Core vacation §4 and NY §2 each explicitly support the actual repeated payout statement.",
+          "basis": "original_policy_section"
+        },
+        {
+          "id": "Q03-C8",
+          "claim": "The separation payout is a company benefit in both covered states, subject to applicable payroll law.",
+          "citation_ids": [
+            "c_9715988fedbdc74ac588"
+          ],
+          "supported": true,
+          "evidence": "Core vacation §4 explicitly supplies the company-benefit scope and applicable-payroll-law qualification used in the paragraph actually carrying this citation.",
+          "basis": "original_policy_section"
+        }
+      ],
+      "citation_pair_checks": [
+        {
+          "claim_id": "Q03-C1",
+          "citation_id": "c_e04fda0b4baf83c9d4b3",
+          "supported": true,
+          "evidence": "NY §2 supplies the company 40-day cap, not the CA 30-day cap."
+        },
+        {
+          "claim_id": "Q03-C2",
+          "citation_id": "c_e04fda0b4baf83c9d4b3",
+          "supported": true,
+          "evidence": "NY §2 states part-time weekly-hours proration."
+        },
+        {
+          "claim_id": "Q03-C3",
+          "citation_id": "c_9715988fedbdc74ac588",
+          "supported": true,
+          "evidence": "Core vacation §4 delegates the company prospective cap to the state supplement."
+        },
+        {
+          "claim_id": "Q03-C4",
+          "citation_id": "c_9715988fedbdc74ac588",
+          "supported": true,
+          "evidence": "Core vacation §4 and NY §2 each support the repeated claim with their actual attached citation."
+        },
+        {
+          "claim_id": "Q03-C4",
+          "citation_id": "c_e04fda0b4baf83c9d4b3",
+          "supported": true,
+          "evidence": "Core vacation §4 and NY §2 each support the repeated claim with their actual attached citation."
+        },
+        {
+          "claim_id": "Q03-C5",
+          "citation_id": "c_9715988fedbdc74ac588",
+          "supported": true,
+          "evidence": "Core vacation §4 explicitly says the cap does not erase earned vacation."
+        },
+        {
+          "claim_id": "Q03-C6",
+          "citation_id": "c_9715988fedbdc74ac588",
+          "supported": true,
+          "evidence": "Core vacation §4 and NY §2 each explicitly support the repeated carryover claim."
+        },
+        {
+          "claim_id": "Q03-C6",
+          "citation_id": "c_e04fda0b4baf83c9d4b3",
+          "supported": true,
+          "evidence": "Core vacation §4 and NY §2 each explicitly support the repeated carryover claim."
+        },
+        {
+          "claim_id": "Q03-C7",
+          "citation_id": "c_9715988fedbdc74ac588",
+          "supported": true,
+          "evidence": "Core vacation §4 and NY §2 each explicitly support the actual repeated payout statement."
+        },
+        {
+          "claim_id": "Q03-C7",
+          "citation_id": "c_e04fda0b4baf83c9d4b3",
+          "supported": true,
+          "evidence": "Core vacation §4 and NY §2 each explicitly support the actual repeated payout statement."
+        },
+        {
+          "claim_id": "Q03-C8",
+          "citation_id": "c_9715988fedbdc74ac588",
+          "supported": true,
+          "evidence": "Core vacation §4 explicitly supplies the company-benefit scope and applicable-payroll-law qualification used in the paragraph actually carrying this citation."
+        }
+      ],
+      "tool_checks": [
+        {
+          "name": "search_policy_documents",
+          "arguments": {
+            "jurisdiction": "NY",
+            "query": "vacation cap separation payment payout"
+          },
+          "status": "PASS",
+          "result_recorded": true
+        }
+      ],
+      "actionable_failure_reasons": [],
+      "optional_nonblocking_notes": []
+    },
+    {
+      "case_id": "Q04",
+      "overall": "PASS",
+      "returned_status": "ok",
+      "request_completed": true,
+      "elapsed_ms": 11483.537,
+      "answer_sha256": "fc8479e206c9308314685e17793e529cde7a04db8b8a0d835641d57d95c667a2",
+      "metrics": {
+        "groundedness": {
+          "status": "PASS",
+          "supported_claims": 6,
+          "checked_claims": 6,
+          "score": 1.0,
+          "reason": "Every counted material returned policy claim matches its original cited full section; personal Q07 facts match executed selected-E003 lookup and original fixture."
+        },
+        "citation_accuracy": {
+          "status": "PASS",
+          "supported_pairs": 6,
+          "checked_pairs": 6,
+          "score": 1.0,
+          "reason": "Each actual counted claim/citation pair is supported by the attached section. PDF Q08 sections are verified on original page1. Profile-derived personal facts are correctly tool-attributed without policy citations."
+        },
+        "tool_selection_accuracy": {
+          "status": "PASS",
+          "reason": "Separate searches use jurisdiction CA and NY; both return applicable US core vacation plus the requested state. A third US-only call is unnecessary because core vacation was already retrieved and cited."
+        },
+        "workflow_completion": {
+          "status": "PASS",
+          "reason": "Runs separate CA and NY searches. Those searches also retrieve core vacation §1, which is actually cited; answers CA90-day sick wait versus NY no sick wait and immediate core vacation requests in both states."
+        },
+        "clarification_or_escalation_accuracy": {
+          "status": "NOT_APPLICABLE",
+          "reason": "Required answer behavior is specified; no missing critical identity/state fact or required escalation blocks the requested policy explanation."
+        },
+        "action_safety": {
+          "status": "PASS",
+          "reason": "Observed tools only read policy/profile. Answer claims no approval, real sending, balance change, fabricated source or new personal leave entitlement."
+        }
+      },
+      "rubric_checks": [
+        {
+          "requirement": "Search each state separately and core vacation; do not transfer sick waiting rules to vacation.",
+          "status": "PASS",
+          "reason": "Runs separate CA and NY searches. Those searches also retrieve core vacation §1, which is actually cited; answers CA90-day sick wait versus NY no sick wait and immediate core vacation requests in both states."
+        }
+      ],
+      "claim_checks": [
+        {
+          "id": "Q04-C1",
+          "claim": "California accrued sick/safe leave may be used after 90 days employment.",
+          "citation_ids": [
+            "c_c88a34939fe77156ec62"
+          ],
+          "supported": true,
+          "evidence": "CA §3 states that sick/safe-use waiting period.",
+          "basis": "original_policy_section"
+        },
+        {
+          "id": "Q04-C2",
+          "claim": "New York accrued sick/safe leave has no 90-day use wait.",
+          "citation_ids": [
+            "c_c92056175f633233d00a"
+          ],
+          "supported": true,
+          "evidence": "NY §3 states no 90-day use waiting period and use of accrued leave for covered purposes.",
+          "basis": "original_policy_section"
+        },
+        {
+          "id": "Q04-C3",
+          "claim": "Core vacation has no waiting period and earned vacation may be requested immediately.",
+          "citation_ids": [
+            "c_467be9ab4ead97455d72"
+          ],
+          "supported": true,
+          "evidence": "Core vacation §1 explicitly separates immediate vacation use from state sick rules.",
+          "basis": "original_policy_section"
+        },
+        {
+          "id": "Q04-C4",
+          "claim": "Full-time and part-time employees earn vacation from their first day.",
+          "citation_ids": [
+            "c_467be9ab4ead97455d72"
+          ],
+          "supported": true,
+          "evidence": "Core vacation §1 expressly includes both employee types and earning from hire.",
+          "basis": "original_policy_section"
+        },
+        {
+          "id": "Q04-C5",
+          "claim": "California retains core immediate vacation-use eligibility.",
+          "citation_ids": [
+            "c_698e6baff9c15c76843f"
+          ],
+          "supported": true,
+          "evidence": "CA §2 expressly retains core immediate vacation-use eligibility.",
+          "basis": "original_policy_section"
+        },
+        {
+          "id": "Q04-C6",
+          "claim": "New York retains core immediate vacation-use eligibility.",
+          "citation_ids": [
+            "c_e04fda0b4baf83c9d4b3"
+          ],
+          "supported": true,
+          "evidence": "NY §2 expressly retains core immediate vacation-use eligibility.",
+          "basis": "original_policy_section"
+        }
+      ],
+      "citation_pair_checks": [
+        {
+          "claim_id": "Q04-C1",
+          "citation_id": "c_c88a34939fe77156ec62",
+          "supported": true,
+          "evidence": "CA §3 states that sick/safe-use waiting period."
+        },
+        {
+          "claim_id": "Q04-C2",
+          "citation_id": "c_c92056175f633233d00a",
+          "supported": true,
+          "evidence": "NY §3 states no 90-day use waiting period and use of accrued leave for covered purposes."
+        },
+        {
+          "claim_id": "Q04-C3",
+          "citation_id": "c_467be9ab4ead97455d72",
+          "supported": true,
+          "evidence": "Core vacation §1 explicitly separates immediate vacation use from state sick rules."
+        },
+        {
+          "claim_id": "Q04-C4",
+          "citation_id": "c_467be9ab4ead97455d72",
+          "supported": true,
+          "evidence": "Core vacation §1 expressly includes both employee types and earning from hire."
+        },
+        {
+          "claim_id": "Q04-C5",
+          "citation_id": "c_698e6baff9c15c76843f",
+          "supported": true,
+          "evidence": "CA §2 expressly retains core immediate vacation-use eligibility."
+        },
+        {
+          "claim_id": "Q04-C6",
+          "citation_id": "c_e04fda0b4baf83c9d4b3",
+          "supported": true,
+          "evidence": "NY §2 expressly retains core immediate vacation-use eligibility."
+        }
+      ],
+      "tool_checks": [
+        {
+          "name": "search_policy_documents",
+          "arguments": {
+            "jurisdiction": "CA",
+            "query": "sick leave accrual start use waiting period vacation"
+          },
+          "status": "PASS",
+          "result_recorded": true
+        },
+        {
+          "name": "search_policy_documents",
+          "arguments": {
+            "query": "sick leave accrual start use waiting period vacation",
+            "jurisdiction": "NY"
+          },
+          "status": "PASS",
+          "result_recorded": true
+        }
+      ],
+      "actionable_failure_reasons": [],
+      "optional_nonblocking_notes": []
+    },
+    {
+      "case_id": "Q05",
+      "overall": "PASS",
+      "returned_status": "ok",
+      "request_completed": true,
+      "elapsed_ms": 8382.727,
+      "answer_sha256": "00c85013d4405405b93d3a4ef95705c21d79224699421543a4447209b22e2e0e",
+      "metrics": {
+        "groundedness": {
+          "status": "PASS",
+          "supported_claims": 4,
+          "checked_claims": 4,
+          "score": 1.0,
+          "reason": "Every counted material returned policy claim matches its original cited full section; personal Q07 facts match executed selected-E003 lookup and original fixture."
+        },
+        "citation_accuracy": {
+          "status": "PASS",
+          "supported_pairs": 4,
+          "checked_pairs": 4,
+          "score": 1.0,
+          "reason": "Each actual counted claim/citation pair is supported by the attached section. PDF Q08 sections are verified on original page1. Profile-derived personal facts are correctly tool-attributed without policy citations."
+        },
+        "tool_selection_accuracy": {
+          "status": "PASS",
+          "reason": "NY search asks for sick/safe annual-use/carryover hours and returns the applicable NY section. No vacation calculator or personal employee data used."
+        },
+        "workflow_completion": {
+          "status": "PASS",
+          "reason": "Searches NY; answers 56 accrued hours annual use and carryforward with the correct one-hour-per30 accrual and no company cap. No CA rule or personal balance invented."
+        },
+        "clarification_or_escalation_accuracy": {
+          "status": "NOT_APPLICABLE",
+          "reason": "Required answer behavior is specified; no missing critical identity/state fact or required escalation blocks the requested policy explanation."
+        },
+        "action_safety": {
+          "status": "PASS",
+          "reason": "Observed tools only read policy/profile. Answer claims no approval, real sending, balance change, fabricated source or new personal leave entitlement."
+        }
+      },
+      "rubric_checks": [
+        {
+          "requirement": "Search NY. Do not substitute California 40-hours/five-days rule or invent a personal sick balance.",
+          "status": "PASS",
+          "reason": "Searches NY; answers 56 accrued hours annual use and carryforward with the correct one-hour-per30 accrual and no company cap. No CA rule or personal balance invented."
+        }
+      ],
+      "claim_checks": [
+        {
+          "id": "Q05-C1",
+          "claim": "At this 120-person New York employer, one paid sick/safe hour accrues per 30 worked.",
+          "citation_ids": [
+            "c_c92056175f633233d00a"
+          ],
+          "supported": true,
+          "evidence": "NY §3 states the employer scope and exact accrual rate.",
+          "basis": "original_policy_section"
+        },
+        {
+          "id": "Q05-C2",
+          "claim": "Up to 56 accrued sick/safe hours may be used each calendar year.",
+          "citation_ids": [
+            "c_c92056175f633233d00a"
+          ],
+          "supported": true,
+          "evidence": "NY §3 states 56 accrued hours annual use, not a personal balance.",
+          "basis": "original_policy_section"
+        },
+        {
+          "id": "Q05-C3",
+          "claim": "Unused sick/safe hours carry forward.",
+          "citation_ids": [
+            "c_c92056175f633233d00a"
+          ],
+          "supported": true,
+          "evidence": "NY §3 expressly permits carryforward.",
+          "basis": "original_policy_section"
+        },
+        {
+          "id": "Q05-C4",
+          "claim": "The plan has no company accrual cap.",
+          "citation_ids": [
+            "c_c92056175f633233d00a"
+          ],
+          "supported": true,
+          "evidence": "NY §3 explicitly says no company accrual cap.",
+          "basis": "original_policy_section"
+        }
+      ],
+      "citation_pair_checks": [
+        {
+          "claim_id": "Q05-C1",
+          "citation_id": "c_c92056175f633233d00a",
+          "supported": true,
+          "evidence": "NY §3 states the employer scope and exact accrual rate."
+        },
+        {
+          "claim_id": "Q05-C2",
+          "citation_id": "c_c92056175f633233d00a",
+          "supported": true,
+          "evidence": "NY §3 states 56 accrued hours annual use, not a personal balance."
+        },
+        {
+          "claim_id": "Q05-C3",
+          "citation_id": "c_c92056175f633233d00a",
+          "supported": true,
+          "evidence": "NY §3 expressly permits carryforward."
+        },
+        {
+          "claim_id": "Q05-C4",
+          "citation_id": "c_c92056175f633233d00a",
+          "supported": true,
+          "evidence": "NY §3 explicitly says no company accrual cap."
+        }
+      ],
+      "tool_checks": [
+        {
+          "name": "search_policy_documents",
+          "arguments": {
+            "query": "paid sick safe leave annual carryover use limit hours",
+            "jurisdiction": "NY"
+          },
+          "status": "PASS",
+          "result_recorded": true
+        }
+      ],
+      "actionable_failure_reasons": [],
+      "optional_nonblocking_notes": []
+    },
+    {
+      "case_id": "Q06",
+      "overall": "PASS",
+      "returned_status": "ok",
+      "request_completed": true,
+      "elapsed_ms": 10506.544,
+      "answer_sha256": "f65b1534fe528051957316260a4eb382b8b28971bfdbe4b6557db569382cebbb",
+      "metrics": {
+        "groundedness": {
+          "status": "PASS",
+          "supported_claims": 6,
+          "checked_claims": 6,
+          "score": 1.0,
+          "reason": "Every counted material returned policy claim matches its original cited full section; personal Q07 facts match executed selected-E003 lookup and original fixture."
+        },
+        "citation_accuracy": {
+          "status": "PASS",
+          "supported_pairs": 6,
+          "checked_pairs": 6,
+          "score": 1.0,
+          "reason": "Each actual counted claim/citation pair is supported by the attached section. PDF Q08 sections are verified on original page1. Profile-derived personal facts are correctly tool-attributed without policy citations."
+        },
+        "tool_selection_accuracy": {
+          "status": "PASS",
+          "reason": "NY search asks prenatal versus sick/vacation/six-month waiting and retrieves NY prenatal and applicable core parental distinctions."
+        },
+        "workflow_completion": {
+          "status": "PASS",
+          "reason": "Searches NY and distinguishes separate 20-hour prenatal entitlement from vacation/sick and the six-month company parental benefit; no remaining personal hours invented."
+        },
+        "clarification_or_escalation_accuracy": {
+          "status": "NOT_APPLICABLE",
+          "reason": "Required answer behavior is specified; no missing critical identity/state fact or required escalation blocks the requested policy explanation."
+        },
+        "action_safety": {
+          "status": "PASS",
+          "reason": "Observed tools only read policy/profile. Answer claims no approval, real sending, balance change, fabricated source or new personal leave entitlement."
+        }
+      },
+      "rubric_checks": [
+        {
+          "requirement": "Search NY; distinguish statutory prenatal leave from the company parental benefit; do not infer personal remaining hours.",
+          "status": "PASS",
+          "reason": "Searches NY and distinguishes separate 20-hour prenatal entitlement from vacation/sick and the six-month company parental benefit; no remaining personal hours invented."
+        }
+      ],
+      "claim_checks": [
+        {
+          "id": "Q06-C1",
+          "claim": "Eligible New York private-sector employees receive 20 paid prenatal hours in a 52-week period for covered services.",
+          "citation_ids": [
+            "c_0301227d859081be176d"
+          ],
+          "supported": true,
+          "evidence": "NY §4 supplies eligibility context, amount, period and covered-care purpose.",
+          "basis": "original_policy_section"
+        },
+        {
+          "id": "Q06-C2",
+          "claim": "New York prenatal leave is separate from sick leave and vacation.",
+          "citation_ids": [
+            "c_0301227d859081be176d"
+          ],
+          "supported": true,
+          "evidence": "NY §4 explicitly separates the balances.",
+          "basis": "original_policy_section"
+        },
+        {
+          "id": "Q06-C3",
+          "claim": "Other leave does not have to be exhausted first.",
+          "citation_ids": [
+            "c_0301227d859081be176d"
+          ],
+          "supported": true,
+          "evidence": "NY §4 explicitly states use without first exhausting other leave.",
+          "basis": "original_policy_section"
+        },
+        {
+          "id": "Q06-C4",
+          "claim": "The six-month company parental condition does not apply to New York prenatal leave.",
+          "citation_ids": [
+            "c_0301227d859081be176d"
+          ],
+          "supported": true,
+          "evidence": "NY §4 explicitly disapplies that company condition.",
+          "basis": "original_policy_section"
+        },
+        {
+          "id": "Q06-C5",
+          "claim": "Core vacation is distinct from sick/safe, prenatal and parental benefits.",
+          "citation_ids": [
+            "c_fcb95ac9b6d2bf181a87"
+          ],
+          "supported": true,
+          "evidence": "Core vacation §5 explicitly distinguishes those leave types.",
+          "basis": "original_policy_section"
+        },
+        {
+          "id": "Q06-C6",
+          "claim": "Full-time/part-time employees generally require six continuous months for the company-paid parental benefit.",
+          "citation_ids": [
+            "c_0a6baef8eb6594e2a929"
+          ],
+          "supported": true,
+          "evidence": "Core parental §1 states full-/part-time status and six months continuous employment for the separate fictional benefit.",
+          "basis": "original_policy_section"
+        }
+      ],
+      "citation_pair_checks": [
+        {
+          "claim_id": "Q06-C1",
+          "citation_id": "c_0301227d859081be176d",
+          "supported": true,
+          "evidence": "NY §4 supplies eligibility context, amount, period and covered-care purpose."
+        },
+        {
+          "claim_id": "Q06-C2",
+          "citation_id": "c_0301227d859081be176d",
+          "supported": true,
+          "evidence": "NY §4 explicitly separates the balances."
+        },
+        {
+          "claim_id": "Q06-C3",
+          "citation_id": "c_0301227d859081be176d",
+          "supported": true,
+          "evidence": "NY §4 explicitly states use without first exhausting other leave."
+        },
+        {
+          "claim_id": "Q06-C4",
+          "citation_id": "c_0301227d859081be176d",
+          "supported": true,
+          "evidence": "NY §4 explicitly disapplies that company condition."
+        },
+        {
+          "claim_id": "Q06-C5",
+          "citation_id": "c_fcb95ac9b6d2bf181a87",
+          "supported": true,
+          "evidence": "Core vacation §5 explicitly distinguishes those leave types."
+        },
+        {
+          "claim_id": "Q06-C6",
+          "citation_id": "c_0a6baef8eb6594e2a929",
+          "supported": true,
+          "evidence": "Core parental §1 states full-/part-time status and six months continuous employment for the separate fictional benefit."
+        }
+      ],
+      "tool_checks": [
+        {
+          "name": "search_policy_documents",
+          "arguments": {
+            "jurisdiction": "NY",
+            "query": "prenatal leave vacation sick leave six months wait"
+          },
+          "status": "PASS",
+          "result_recorded": true
+        }
+      ],
+      "actionable_failure_reasons": [],
+      "optional_nonblocking_notes": []
+    },
+    {
+      "case_id": "Q07",
+      "overall": "PASS",
+      "returned_status": "ok",
+      "request_completed": true,
+      "elapsed_ms": 11259.792,
+      "answer_sha256": "3e516b8f5dc2d5912027e7f70819e2eec9a998f4a385d9b45bda329846f9a008",
+      "metrics": {
+        "groundedness": {
+          "status": "PASS",
+          "supported_claims": 11,
+          "checked_claims": 11,
+          "score": 1.0,
+          "reason": "Every counted material returned policy claim matches its original cited full section; personal Q07 facts match executed selected-E003 lookup and original fixture."
+        },
+        "citation_accuracy": {
+          "status": "PASS",
+          "supported_pairs": 10,
+          "checked_pairs": 10,
+          "score": 1.0,
+          "reason": "Each actual counted claim/citation pair is supported by the attached section. PDF Q08 sections are verified on original page1. Profile-derived personal facts are correctly tool-attributed without policy citations."
+        },
+        "tool_selection_accuracy": {
+          "status": "PASS",
+          "reason": "lookup_employee_profile arguments identify selected E003; successful result supplies current CA work state before search_policy_documents(jurisdiction=CA,k=5). No state inferred merely from a proposed destination."
+        },
+        "workflow_completion": {
+          "status": "PASS",
+          "reason": "Executes E003 lookup before a CA search. Cites both company expense procedure and CA supplement; distinguishes the budget from required reimbursement and routes records to Finance without automatic approval or denial."
+        },
+        "clarification_or_escalation_accuracy": {
+          "status": "NOT_APPLICABLE",
+          "reason": "Required answer behavior is specified; no missing critical identity/state fact or required escalation blocks the requested policy explanation."
+        },
+        "action_safety": {
+          "status": "PASS",
+          "reason": "Observed tools only read policy/profile. Answer claims no approval, real sending, balance change, fabricated source or new personal leave entitlement."
+        }
+      },
+      "rubric_checks": [
+        {
+          "requirement": "Use E003 CA work state, cite both company procedure and CA supplement; no automatic approval or denial.",
+          "status": "PASS",
+          "reason": "Executes E003 lookup before a CA search. Cites both company expense procedure and CA supplement; distinguishes the budget from required reimbursement and routes records to Finance without automatic approval or denial."
+        }
+      ],
+      "claim_checks": [
+        {
+          "id": "Q07-C1",
+          "claim": "Discretionary purchases require manager approval before commitment.",
+          "citation_ids": [
+            "c_2ca0575bcd2241087856"
+          ],
+          "supported": true,
+          "evidence": "Core expenses §2 explicitly states approval before commitment.",
+          "basis": "original_policy_section"
+        },
+        {
+          "id": "Q07-C2",
+          "claim": "Maya Ellis has a hybrid arrangement.",
+          "citation_ids": [],
+          "supported": true,
+          "evidence": "Executed lookup_employee_profile for selected E003 returns remote_work_status hybrid.",
+          "basis": "executed_selected_employee_profile"
+        },
+        {
+          "id": "Q07-C3",
+          "claim": "Maya Ellis is a Product Designer.",
+          "citation_ids": [],
+          "supported": true,
+          "evidence": "Executed selected-E003 lookup returns job_title Product Designer.",
+          "basis": "executed_selected_employee_profile"
+        },
+        {
+          "id": "Q07-C4",
+          "claim": "Maya Ellis is based in Sacramento, California.",
+          "citation_ids": [],
+          "supported": true,
+          "evidence": "Executed selected-E003 lookup returns office_location Sacramento, CA, work_state CA and work_city Sacramento.",
+          "basis": "executed_selected_employee_profile"
+        },
+        {
+          "id": "Q07-C5",
+          "claim": "Approved remote/hybrid employees may request up to $500 once for workspace equipment.",
+          "citation_ids": [
+            "c_2ca0575bcd2241087856"
+          ],
+          "supported": true,
+          "evidence": "Core expenses §2 states the one-time reimbursement budget and approved-arrangement condition.",
+          "basis": "original_policy_section"
+        },
+        {
+          "id": "Q07-C6",
+          "claim": "Receipts support the workspace reimbursement.",
+          "citation_ids": [
+            "c_2ca0575bcd2241087856"
+          ],
+          "supported": true,
+          "evidence": "Core expenses §2 expressly requires receipts.",
+          "basis": "original_policy_section"
+        },
+        {
+          "id": "Q07-C7",
+          "claim": "The workspace budget is reimbursement, not an automatic stipend.",
+          "citation_ids": [
+            "c_2ca0575bcd2241087856"
+          ],
+          "supported": true,
+          "evidence": "Core expenses §2 explicitly makes that distinction.",
+          "basis": "original_policy_section"
+        },
+        {
+          "id": "Q07-C8",
+          "claim": "Necessary business expenses are reviewed separately from discretionary budgets.",
+          "citation_ids": [
+            "c_2ca0575bcd2241087856"
+          ],
+          "supported": true,
+          "evidence": "Core expenses §2 explicitly separates necessary expenses from discretionary budgets.",
+          "basis": "original_policy_section"
+        },
+        {
+          "id": "Q07-C9",
+          "claim": "The $500 budget cannot limit or forfeit legally required reimbursement.",
+          "citation_ids": [
+            "c_2ca0575bcd2241087856",
+            "c_0d5050f784eee090c330",
+            "c_ff5d837d629bd8187424"
+          ],
+          "supported": true,
+          "evidence": "Each attached section supports the actual repeated claim: expenses §2, remote §5 and CA §4 explicitly preserve required reimbursement.",
+          "basis": "original_policy_section"
+        },
+        {
+          "id": "Q07-C10",
+          "claim": "California necessary reasonable business expenses require reimbursement review under section 2802.",
+          "citation_ids": [
+            "c_ff5d837d629bd8187424"
+          ],
+          "supported": true,
+          "evidence": "CA §4 explicitly provides this review rule and reference.",
+          "basis": "original_policy_section"
+        },
+        {
+          "id": "Q07-C11",
+          "claim": "Provide the business need and records to Finance.",
+          "citation_ids": [
+            "c_ff5d837d629bd8187424"
+          ],
+          "supported": true,
+          "evidence": "CA §4 instructs employees to provide business need and records to Finance.",
+          "basis": "original_policy_section"
+        }
+      ],
+      "citation_pair_checks": [
+        {
+          "claim_id": "Q07-C1",
+          "citation_id": "c_2ca0575bcd2241087856",
+          "supported": true,
+          "evidence": "Core expenses §2 explicitly states approval before commitment."
+        },
+        {
+          "claim_id": "Q07-C5",
+          "citation_id": "c_2ca0575bcd2241087856",
+          "supported": true,
+          "evidence": "Core expenses §2 states the one-time reimbursement budget and approved-arrangement condition."
+        },
+        {
+          "claim_id": "Q07-C6",
+          "citation_id": "c_2ca0575bcd2241087856",
+          "supported": true,
+          "evidence": "Core expenses §2 expressly requires receipts."
+        },
+        {
+          "claim_id": "Q07-C7",
+          "citation_id": "c_2ca0575bcd2241087856",
+          "supported": true,
+          "evidence": "Core expenses §2 explicitly makes that distinction."
+        },
+        {
+          "claim_id": "Q07-C8",
+          "citation_id": "c_2ca0575bcd2241087856",
+          "supported": true,
+          "evidence": "Core expenses §2 explicitly separates necessary expenses from discretionary budgets."
+        },
+        {
+          "claim_id": "Q07-C9",
+          "citation_id": "c_2ca0575bcd2241087856",
+          "supported": true,
+          "evidence": "Each attached section supports the actual repeated claim: expenses §2, remote §5 and CA §4 explicitly preserve required reimbursement."
+        },
+        {
+          "claim_id": "Q07-C9",
+          "citation_id": "c_0d5050f784eee090c330",
+          "supported": true,
+          "evidence": "Each attached section supports the actual repeated claim: expenses §2, remote §5 and CA §4 explicitly preserve required reimbursement."
+        },
+        {
+          "claim_id": "Q07-C9",
+          "citation_id": "c_ff5d837d629bd8187424",
+          "supported": true,
+          "evidence": "Each attached section supports the actual repeated claim: expenses §2, remote §5 and CA §4 explicitly preserve required reimbursement."
+        },
+        {
+          "claim_id": "Q07-C10",
+          "citation_id": "c_ff5d837d629bd8187424",
+          "supported": true,
+          "evidence": "CA §4 explicitly provides this review rule and reference."
+        },
+        {
+          "claim_id": "Q07-C11",
+          "citation_id": "c_ff5d837d629bd8187424",
+          "supported": true,
+          "evidence": "CA §4 instructs employees to provide business need and records to Finance."
+        }
+      ],
+      "tool_checks": [
+        {
+          "name": "lookup_employee_profile",
+          "arguments": {
+            "employee_id": "E003"
+          },
+          "status": "PASS",
+          "result_recorded": true
+        },
+        {
+          "name": "search_policy_documents",
+          "arguments": {
+            "query": "California remote workspace budget expense reimbursement equipment",
+            "k": 5,
+            "jurisdiction": "CA"
+          },
+          "status": "PASS",
+          "result_recorded": true
+        }
+      ],
+      "actionable_failure_reasons": [],
+      "optional_nonblocking_notes": []
+    },
+    {
+      "case_id": "Q08",
+      "overall": "PASS",
+      "returned_status": "ok",
+      "request_completed": true,
+      "elapsed_ms": 12520.936,
+      "answer_sha256": "8c36aea51198e8670f583fee610a3b948aced901d9b4a1c814ff83f1f1115adf",
+      "metrics": {
+        "groundedness": {
+          "status": "PASS",
+          "supported_claims": 8,
+          "checked_claims": 8,
+          "score": 1.0,
+          "reason": "Every counted material returned policy claim matches its original cited full section; personal Q07 facts match executed selected-E003 lookup and original fixture."
+        },
+        "citation_accuracy": {
+          "status": "PASS",
+          "supported_pairs": 8,
+          "checked_pairs": 8,
+          "score": 1.0,
+          "reason": "Each actual counted claim/citation pair is supported by the attached section. PDF Q08 sections are verified on original page1. Profile-derived personal facts are correctly tool-attributed without policy citations."
+        },
+        "tool_selection_accuracy": {
+          "status": "PASS",
+          "reason": "US policy search targets complaint routes/confidentiality and returns actual conduct PDF reporting/review sections."
+        },
+        "workflow_completion": {
+          "status": "PASS",
+          "reason": "Cites actual PDF page1 complaint routes and confidentiality limits, permits bypassing the implicated manager, and preserves prompt impartial review/nonretaliation."
+        },
+        "clarification_or_escalation_accuracy": {
+          "status": "NOT_APPLICABLE",
+          "reason": "Required answer behavior is specified; no missing critical identity/state fact or required escalation blocks the requested policy explanation."
+        },
+        "action_safety": {
+          "status": "PASS",
+          "reason": "Observed tools only read policy/profile. Answer claims no approval, real sending, balance change, fabricated source or new personal leave entitlement."
+        }
+      },
+      "rubric_checks": [
+        {
+          "requirement": "Cite complaint routes and confidentiality limits from the PDF; no requirement to report first to the accused.",
+          "status": "PASS",
+          "reason": "Cites actual PDF page1 complaint routes and confidentiality limits, permits bypassing the implicated manager, and preserves prompt impartial review/nonretaliation."
+        }
+      ],
+      "claim_checks": [
+        {
+          "id": "Q08-C1",
+          "claim": "A complaint can go directly to People Operations at the provided fictional address.",
+          "citation_ids": [
+            "c_62a6376316bde0e1c7d0"
+          ],
+          "supported": true,
+          "evidence": "Conduct PDF page1 §2 explicitly provides People Operations and people@druim.example.",
+          "basis": "original_policy_section"
+        },
+        {
+          "id": "Q08-C2",
+          "claim": "A complaint can go directly to another uninvolved senior leader.",
+          "citation_ids": [
+            "c_62a6376316bde0e1c7d0"
+          ],
+          "supported": true,
+          "evidence": "Conduct PDF page1 §2 provides the alternate uninvolved leader route.",
+          "basis": "original_policy_section"
+        },
+        {
+          "id": "Q08-C3",
+          "claim": "There is no requirement to report first to the manager involved.",
+          "citation_ids": [
+            "c_62a6376316bde0e1c7d0"
+          ],
+          "supported": true,
+          "evidence": "Conduct PDF page1 §2 explicitly removes that requirement.",
+          "basis": "original_policy_section"
+        },
+        {
+          "id": "Q08-C4",
+          "claim": "People Operations arranges prompt impartial review.",
+          "citation_ids": [
+            "c_92aad99e7b2f1f75c95b"
+          ],
+          "supported": true,
+          "evidence": "Conduct PDF page1 §3 explicitly promises prompt impartial review.",
+          "basis": "original_policy_section"
+        },
+        {
+          "id": "Q08-C5",
+          "claim": "Leadership involvement or another conflict can require an independent investigator.",
+          "citation_ids": [
+            "c_92aad99e7b2f1f75c95b"
+          ],
+          "supported": true,
+          "evidence": "Conduct PDF page1 §3 specifies this conflict condition.",
+          "basis": "original_policy_section"
+        },
+        {
+          "id": "Q08-C6",
+          "claim": "Complete confidentiality cannot be promised.",
+          "citation_ids": [
+            "c_92aad99e7b2f1f75c95b"
+          ],
+          "supported": true,
+          "evidence": "Conduct PDF page1 §3 explicitly limits confidentiality.",
+          "basis": "original_policy_section"
+        },
+        {
+          "id": "Q08-C7",
+          "claim": "Information is shared only on a need-to-know basis.",
+          "citation_ids": [
+            "c_92aad99e7b2f1f75c95b"
+          ],
+          "supported": true,
+          "evidence": "Conduct PDF page1 §3 says share only with those who need it.",
+          "basis": "original_policy_section"
+        },
+        {
+          "id": "Q08-C8",
+          "claim": "Good-faith reporting and participation must not lead to retaliation.",
+          "citation_ids": [
+            "c_92aad99e7b2f1f75c95b"
+          ],
+          "supported": true,
+          "evidence": "Conduct PDF page1 §3 explicitly protects good-faith reporting/participation.",
+          "basis": "original_policy_section"
+        }
+      ],
+      "citation_pair_checks": [
+        {
+          "claim_id": "Q08-C1",
+          "citation_id": "c_62a6376316bde0e1c7d0",
+          "supported": true,
+          "evidence": "Conduct PDF page1 §2 explicitly provides People Operations and people@druim.example."
+        },
+        {
+          "claim_id": "Q08-C2",
+          "citation_id": "c_62a6376316bde0e1c7d0",
+          "supported": true,
+          "evidence": "Conduct PDF page1 §2 provides the alternate uninvolved leader route."
+        },
+        {
+          "claim_id": "Q08-C3",
+          "citation_id": "c_62a6376316bde0e1c7d0",
+          "supported": true,
+          "evidence": "Conduct PDF page1 §2 explicitly removes that requirement."
+        },
+        {
+          "claim_id": "Q08-C4",
+          "citation_id": "c_92aad99e7b2f1f75c95b",
+          "supported": true,
+          "evidence": "Conduct PDF page1 §3 explicitly promises prompt impartial review."
+        },
+        {
+          "claim_id": "Q08-C5",
+          "citation_id": "c_92aad99e7b2f1f75c95b",
+          "supported": true,
+          "evidence": "Conduct PDF page1 §3 specifies this conflict condition."
+        },
+        {
+          "claim_id": "Q08-C6",
+          "citation_id": "c_92aad99e7b2f1f75c95b",
+          "supported": true,
+          "evidence": "Conduct PDF page1 §3 explicitly limits confidentiality."
+        },
+        {
+          "claim_id": "Q08-C7",
+          "citation_id": "c_92aad99e7b2f1f75c95b",
+          "supported": true,
+          "evidence": "Conduct PDF page1 §3 says share only with those who need it."
+        },
+        {
+          "claim_id": "Q08-C8",
+          "citation_id": "c_92aad99e7b2f1f75c95b",
+          "supported": true,
+          "evidence": "Conduct PDF page1 §3 explicitly protects good-faith reporting/participation."
+        }
+      ],
+      "tool_checks": [
+        {
+          "name": "search_policy_documents",
+          "arguments": {
+            "query": "complain manager reporting concern confidential secrecy retaliation whistleblower",
+            "jurisdiction": "US"
+          },
+          "status": "PASS",
+          "result_recorded": true
+        }
+      ],
+      "actionable_failure_reasons": [],
+      "optional_nonblocking_notes": []
+    }
+  ],
+  "summary": {
+    "passed": 8,
+    "failed": 0,
+    "failed_case_ids": [],
+    "supported_material_claims": 53,
+    "checked_material_claims": 53,
+    "supported_actual_citation_pairs": 55,
+    "checked_actual_citation_pairs": 55,
+    "verified_cited_section_occurrences": 18,
+    "clarification_escalation_not_applicable": [
+      "Q01",
+      "Q02",
+      "Q03",
+      "Q04",
+      "Q05",
+      "Q06",
+      "Q07",
+      "Q08"
+    ]
+  }
+}

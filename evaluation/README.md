@@ -2,7 +2,7 @@
 
 This is a new 25-case evaluation for the Druim handbook. Old evaluation/results
 files and the historical reviews/ archive were removed at the owner's request.
-There is no live baseline or inherited passing score for this corpus.
+The [fresh live baseline](results/druim-2026-11-13-20c7981/summary.md) passes 23/25 in independent AI review: Q15 timeout; Q16 missing required date/destination clarification. Raw outputs, separate reviews and runtime proofs are retained; no old-corpus scores carry forward.
 
 The questions and gold answers in cases.json use the fixed 2026-11-01 employee
 snapshot. They cover CA/NY applicability, sick versus vacation versus prenatal

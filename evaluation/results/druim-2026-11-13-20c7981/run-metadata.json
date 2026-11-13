@@ -1,0 +1,19 @@
+{
+  "tested_commit": "20c798196fd422963bfddd012627bc2c60e7940e",
+  "before_usage": {
+    "date": "2026-11-13",
+    "used": 25,
+    "limit": 50
+  },
+  "after_usage": {
+    "date": "2026-11-13",
+    "used": 49,
+    "limit": 50
+  },
+  "normal_reservations_observed": 24,
+  "quota_override": false,
+  "case_count": 25,
+  "source_files_verified": 44,
+  "raw_sha256": "74bf536f0ca4deca32e29efe516eb257da5c6103078bd797c7f76407d7d91c0b",
+  "scope": "Actual deployed Vertex/MCP/pgvector; independent histories. Operational recorder extension only; no model/settings/quota changes. Semantic review is separate."
+}
