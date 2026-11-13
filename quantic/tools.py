@@ -50,7 +50,6 @@ def check_pto_balance(employee_id: str, start_date: str, end_date: str):
         raise ValueError("Invalid synthetic PTO balance")
     business_day = lambda day: day.weekday() < 5 and day.isoformat() not in holidays
     notice = sum(business_day(as_of + timedelta(days=offset)) for offset in range(1, (start - as_of).days))
-    required_notice = 10 if len(charged) >= 3 else 3
     blackout = []
     for day in charged:
         quarter_month = ((day.month - 1) // 3 + 1) * 3
@@ -73,11 +72,9 @@ def check_pto_balance(employee_id: str, start_date: str, end_date: str):
         remaining_days=str(balance - requested), balance_sufficient=requested <= balance,
         eligible_employment_type=eligible, service_days_at_start=service_days,
         ninety_day_wait_complete=service_days >= 90,
-        business_days_notice=notice, required_business_days_notice=required_notice,
-        standard_notice_met=notice >= required_notice, blackout_dates=blackout,
-        manager_approval_required=True, approval_granted=False,
-        future_accrual_included=False, policy_reference="POL-HR-001 version 2.4 sections 2,3,5,9",
-        note="Guidance only. Retrieve the governing policies; illness/emergency exceptions require manager review.",
+        business_days_notice=notice, blackout_dates=blackout,
+        future_accrual_included=False, policy_reference="POL-HR-001 version 2.4 sections 2,3,9",
+        note="Synthetic calculation only. Retrieve governing policy text to assess company requirements; no approval records are available.",
     )
 
 

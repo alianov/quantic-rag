@@ -39,6 +39,18 @@ Employee tools, citation/freshness validation, the final checker and the eight-t
 60-second bounds remain active. Tool run includes the retrieved text and actual
 operations. Both generated answers use the normal 50-message daily allowance;
 this experiment does not promise that six passages always improves an answer.
+PTO replies separate **Calculator result** from **Company requirements**. The
+calculator keeps the same charged dates, balance arithmetic and actual business
+days of notice. Its existing employment, waiting-period and blackout flags remain;
+it no longer decides the notice threshold or manager-approval requirement.
+Those two requirements come from quoted, freshly retrieved governing policy text.
+A calendar cross-reference is insufficient. Missing terms stay **UNKNOWN**;
+an applicable notice threshold is compared with the actual notice, while required
+approval stays **UNCONFIRMED** because this demo has no approval records.
+The folded Tool run includes each accepted rule quote, source ID and assessment.
+If model verification fails after a successful calculation, that calculation is
+still shown with **UNKNOWN** requirements and the original failure/referral status;
+no unverified policy conclusion is published.
 The **Run an evaluation case · 25 questions** selector loads the existing case
 catalog without its gold answers or grading rubrics. **Run selected case** starts
 a fresh conversation with that case's exact employee context, including the

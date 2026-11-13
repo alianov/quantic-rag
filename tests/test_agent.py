@@ -2,6 +2,7 @@ import asyncio
 from contextlib import asynccontextmanager
 import json
 import os
+from pathlib import Path
 from types import SimpleNamespace
 import unittest
 from unittest.mock import AsyncMock, call as mock_call, patch
@@ -19,10 +20,13 @@ def call(name, arguments=None, number="1"):
     return {"name": name, "args": arguments or {}, "id": number, "type": "tool_call"}
 
 
-def checked_claims(policies, records=(), app_limits=False, *, status="ok", answer="", gaps=(), requests=()):
-    return AIMessage(content=json.dumps({"status": status, "policy_claims": list(policies),
+def checked_claims(policies, records=(), app_limits=False, *, status="ok", answer="", gaps=(), requests=(), pto=None):
+    payload = {"status": status, "policy_claims": list(policies),
                                          "record_claims": list(records), "request_claims": list(requests), "evidence_gaps": list(gaps),
-                                         "include_app_limits": app_limits, "answer": answer}))
+                                         "include_app_limits": app_limits, "answer": answer}
+    if pto is not None:
+        payload["pto_assessment"] = pto
+    return AIMessage(content=json.dumps(payload))
 
 
 class ScriptedModel:
@@ -74,6 +78,187 @@ class AgentTests(unittest.IsolatedAsyncioTestCase):
             yield tools
 
         return tools, patch.object(agent, "mcp_tools", opened)
+
+    async def test_pto_three_and_six_keep_math_but_only_normative_rag_terms_establish_requirements(self):
+        corpus = Path(__file__).resolve().parents[1] / "corpus"
+        calendar = (corpus / "txt/holiday-schedule-2026-demo.txt").read_text()
+        calendar = calendar.split("4. BUSINESS DAYS AND EMPLOYEE SCHEDULES")[1].split("5. FIXTURE METADATA")[0].strip()
+        requesting = (corpus / "md/pto-vacation-policy.md").read_text().split("## 5. Requesting PTO")[1].split("## 6. Sick Leave")[0].strip()
+        notice_quote = requesting.split("\n\n")[0].split(" Same-day requests")[0]
+        approval_quote = "Manager approval is required for all PTO requests."
+        rule_id = "c_" + "b" * 20
+        with patch.dict(os.environ, {"DEMO_AS_OF": "2026-11-01"}):
+            balance = hr_tools.check_pto_balance("E003", "2026-11-23", "2026-11-27")
+            profile = hr_tools.lookup_employee_profile("E003")
+        for k in (3, 6):
+            with self.subTest(k=k):
+                calendar_source = dict(SOURCE, document_id="POL-HR-004-2026", title="Holiday calendar",
+                                       section="4. Business days", text=calendar, snippet=calendar[:500])
+                sources = [calendar_source, dict(calendar_source, id="c_" + "1" * 20), dict(calendar_source, id="c_" + "2" * 20)]
+                if k == 6:
+                    sources += [dict(SOURCE, id=rule_id, text=requesting, snippet=requesting[:500], section="5. Requesting PTO"),
+                                dict(calendar_source, id="c_" + "3" * 20), dict(calendar_source, id="c_" + "4" * 20)]
+                tools, context = self.fake_tools({"search_policy_documents": {"sources": sources},
+                    "lookup_employee_profile": profile, "check_pto_balance": balance})
+                # Deliberately offer a calendar cross-reference as the rule at k=3: it must be rejected.
+                assessment = {"notice": {"required_business_days": 10, "source_id": rule_id if k == 6 else CID,
+                                         "quote": notice_quote if k == 6 else calendar},
+                              "approval": {"requirement": "required", "source_id": rule_id if k == 6 else CID,
+                                           "quote": approval_quote if k == 6 else calendar}}
+                text = "Scheduled company holidays do not consume PTO."
+                model = ScriptedModel([
+                    AIMessage(content="", tool_calls=[call("lookup_employee_profile")]),
+                    AIMessage(content="", tool_calls=[call("check_pto_balance", {"start_date": "2026-11-23", "end_date": "2026-11-27"}, "2")]),
+                    AIMessage(content=json.dumps({"status": "ok", "answer": f"{text} [{CID}]", "citations": [CID]})),
+                ], checks=[checked_claims([{"text": text, "source_ids": [CID]}], pto=assessment)])
+                with context, patch.object(agent, "sources_current", AsyncMock(return_value=True)) as fresh:
+                    result = await agent.answer(agent.PTO_COMPARISON_QUERY, "E003", model=model, retrieval_k=k)
+                self.assertEqual(result["status"], "ok")
+                self.assertIn("**Calculator result**", result["answer"])
+                self.assertIn("3 chargeable PTO days, 12 available, 9 projected remaining", result["answer"])
+                self.assertIn("Actual advance notice: 14 business days", result["answer"])
+                self.assertIn("**Company requirements**", result["answer"])
+                assessment_trace = next(event for event in result["trace"] if event["type"] == "pto_assessment")
+                if k == 3:
+                    self.assertIn("Notice: UNKNOWN", result["answer"])
+                    self.assertIn("Manager-approval requirement: UNKNOWN", result["answer"])
+                    self.assertEqual(assessment_trace["notice"]["status"], "UNKNOWN")
+                    self.assertNotIn("required_business_days", assessment_trace["notice"])
+                else:
+                    self.assertIn("Notice: MET. Required notice: 10 business days", result["answer"])
+                    self.assertIn("Manager approval: REQUIRED", result["answer"])
+                    self.assertIn("UNCONFIRMED", result["answer"])
+                    self.assertEqual(assessment_trace["notice"]["required_business_days"], 10)
+                    self.assertEqual(assessment_trace["notice"]["quote"], " ".join(notice_quote.split()))
+                    self.assertEqual(assessment_trace["approval"]["status"], "REQUIRED_UNCONFIRMED")
+                    self.assertIn(rule_id, [source["id"] for source in result["citations"]])
+                    self.assertIn(rule_id, fresh.await_args_list[-1].args[0], "Assessment citations must pass freshness validation")
+                self.assertNotIn("all requirements are met", result["answer"].lower())
+                self.assertNotEqual(result["answer"], calendar)
+                tools["search_policy_documents"].ainvoke.assert_awaited_once_with({"query": agent.PTO_COMPARISON_QUERY, "k": k})
+                tools["get_policy_section"].ainvoke.assert_not_awaited()
+
+    async def test_notice_threshold_is_extracted_from_rag_not_memorized_and_unsupported_terms_stay_unknown(self):
+        with patch.dict(os.environ, {"DEMO_AS_OF": "2026-11-01"}):
+            balance = hr_tools.check_pto_balance("E003", "2026-11-23", "2026-11-27")
+        quote = "PTO requests must be submitted at least 21 business days in advance for absences of 3 or more consecutive days."
+        source = dict(SOURCE, text=quote)
+        assessment = {"notice": {"required_business_days": 21, "source_id": CID, "quote": quote}}
+        sections = agent.pto_sections(assessment, balance, {CID: source})
+        self.assertIn("Notice: NOT MET. Required notice: 21 business days", sections["requirements"])
+        self.assertIn("14 business days of actual notice", sections["requirements"])
+        self.assertIn("3 chargeable PTO days, 12 available, 9 projected remaining", sections["calculator"])
+        for unsupported in ({**assessment["notice"], "required_business_days": 10},
+                            {**assessment["notice"], "source_id": "c_" + "f" * 20},
+                            {**assessment["notice"], "quote": "Employees must request PTO 21 business days before departure."},
+                            {**assessment["notice"], "quote": "PTO must be requested 10 business days in advance."}):
+            sections = agent.pto_sections({"notice": unsupported}, balance, {CID: source})
+            self.assertEqual(sections["assessment"]["notice"]["status"], "UNKNOWN")
+            self.assertEqual(sections["quotes"], [])
+            self.assertIn("3 chargeable PTO days, 12 available, 9 projected remaining", sections["calculator"])
+
+    def test_pto_assessment_rejects_calendar_units_negated_approval_and_unspecified_approver(self):
+        with patch.dict(os.environ, {"DEMO_AS_OF": "2026-11-01"}):
+            balance = hr_tools.check_pto_balance("E003", "2026-11-23", "2026-11-27")
+        for kind, quote, fields in (
+            ("notice", "PTO requests must be submitted 21 calendar days in advance.", {"required_business_days": 21}),
+            ("approval", "Manager approval is not required for PTO requests.", {"requirement": "required"}),
+            ("approval", "PTO approval is required for all leave requests.", {"requirement": "required"}),
+        ):
+            with self.subTest(kind=kind, quote=quote):
+                source = dict(SOURCE, text=quote)
+                assessment = {kind: {**fields, "source_id": CID, "quote": quote}}
+                sections = agent.pto_sections(assessment, balance, {CID: source})
+                self.assertEqual(sections["assessment"][kind]["status"], "UNKNOWN")
+                self.assertEqual(sections["quotes"], [])
+
+    def test_pto_fallback_keeps_all_non_ok_statuses_and_rejects_unverified_calculator_records(self):
+        with patch.dict(os.environ, {"DEMO_AS_OF": "2026-11-01"}):
+            balance = hr_tools.check_pto_balance("E003", "2026-11-23", "2026-11-27")
+        event = {"type": "tool_call", "name": "check_pto_balance", "arguments": {"employee_id": "E003"}, "result": balance}
+        for status in ("unsupported", "unavailable", "timeout", "limit"):
+            with self.subTest(status=status):
+                result = agent.response(status, "Original status explanation.", [event], employee_id="E003")
+                self.assertEqual(result["status"], status)
+                self.assertIn("Original status explanation.", result["answer"])
+                self.assertIn("3 chargeable PTO days, 12 available, 9 projected remaining", result["answer"])
+                self.assertIn("Notice: UNKNOWN", result["answer"])
+                self.assertEqual(result["trace"][-1]["approval"]["status"], "UNKNOWN")
+        for invalid in ({**balance, "employee_id": "E004"},
+                        {key: value for key, value in balance.items() if key != "business_days_notice"}):
+            with self.subTest(invalid=invalid):
+                bad_event = {**event, "result": invalid}
+                self.assertIsNone(agent.selected_calculation([bad_event], "E003"))
+                result = agent.response("unsupported", "Original status explanation.", [bad_event], employee_id="E003")
+                self.assertEqual(result["answer"], "Original status explanation.")
+
+    def test_pto_record_retelling_cannot_reintroduce_policy_rules_into_calculator_facts(self):
+        with patch.dict(os.environ, {"DEMO_AS_OF": "2026-11-01"}):
+            balance = hr_tools.check_pto_balance("E003", "2026-11-23", "2026-11-27")
+        event = {"type": "tool_call", "name": "check_pto_balance", "arguments": {"employee_id": "E003"}, "result": balance}
+        message = checked_claims([{"text": "Manager approval is required.", "source_ids": [CID]}],
+                                 [{"text": "A 999-day notice is required and approval was already granted.",
+                                   "tool_name": "check_pto_balance"}])
+        rendered = agent.render_checked(message, [event], "E003", {CID: SOURCE})
+        self.assertNotIn("999", agent.final_payload(rendered)["answer"])
+        self.assertNotIn("already granted", agent.final_payload(rendered)["answer"])
+        self.assertIn("3 chargeable PTO days, 12 available, 9 projected remaining",
+                      rendered.additional_kwargs["pto_sections"]["calculator"])
+
+    async def test_successful_calculation_survives_early_refusal_validation_failure_and_timeout(self):
+        with patch.dict(os.environ, {"DEMO_AS_OF": "2026-11-01"}):
+            balance = hr_tools.check_pto_balance("E003", "2026-11-23", "2026-11-27")
+            profile = hr_tools.lookup_employee_profile("E003")
+        async def slow():
+            await asyncio.sleep(10)
+        for final, expected, timeout in (
+            (AIMessage(content=json.dumps({"status": "unsupported", "answer": "Cannot establish rules", "citations": []})), "unsupported", "60"),
+            (AIMessage(content="PRIVATE INVALID MODEL OUTPUT"), "unsupported", "60"),
+            (slow, "timeout", "0.02"),
+        ):
+            with self.subTest(expected=expected, final=str(final)[:40]):
+                sources = [dict(SOURCE, id=f"c_{n:020x}") for n in range(3)]
+                tools, context = self.fake_tools({"search_policy_documents": {"sources": sources},
+                    "lookup_employee_profile": profile, "check_pto_balance": balance})
+                model = ScriptedModel([
+                    AIMessage(content="", tool_calls=[call("lookup_employee_profile")]),
+                    AIMessage(content="", tool_calls=[call("check_pto_balance", {"start_date": "2026-11-23", "end_date": "2026-11-27"}, "2")]), final,
+                ])
+                with context, patch.dict(os.environ, {"AGENT_TIMEOUT_SECONDS": timeout}):
+                    result = await agent.answer(agent.PTO_COMPARISON_QUERY, "E003", model=model, retrieval_k=3)
+                self.assertEqual(result["status"], expected)
+                self.assertIn("**Calculator result**", result["answer"])
+                self.assertIn("3 chargeable PTO days, 12 available, 9 projected remaining", result["answer"])
+                self.assertIn("**Company requirements**\nNotice: UNKNOWN", result["answer"])
+                self.assertIn("Manager-approval requirement: UNKNOWN", result["answer"])
+                self.assertIn("could not be verified from the available evidence", result["answer"])
+                self.assertNotIn("PRIVATE", result["answer"])
+                self.assertEqual(result["citations"], [])
+                self.assertEqual(model.check_seen, [])
+                tools["search_policy_documents"].ainvoke.assert_awaited_once()
+                tools["get_policy_section"].ainvoke.assert_not_awaited()
+
+    async def test_calculator_fallback_is_selected_employee_bound_and_stale_rules_stay_unknown(self):
+        with patch.dict(os.environ, {"DEMO_AS_OF": "2026-11-01"}):
+            balance = hr_tools.check_pto_balance("E003", "2026-11-23", "2026-11-27")
+        event = {"type": "tool_call", "name": "check_pto_balance", "arguments": {"employee_id": "E003"}, "result": balance}
+        for employee, changed in ((None, event), ("E001", event),
+                                  ("E003", {**event, "arguments": {"employee_id": "E001"}}),
+                                  ("E003", {**event, "result": {**balance, "error": "calendar_unavailable"}})):
+            result = agent.response("unsupported", "Original referral", [changed], employee_id=employee)
+            self.assertEqual(result["answer"], "Original referral")
+        message = checked_claims([{"text": "Manager approval is required.", "source_ids": [CID]}], pto={
+            "approval": {"requirement": "required", "source_id": CID, "quote": SOURCE["text"]}})
+        rendered = agent.render_checked(message, [event], "E003", {CID: SOURCE})
+        with patch.object(agent, "sources_current", AsyncMock(return_value=False)) as fresh:
+            result = await agent.finish(rendered, {CID: SOURCE}, [event], "E003")
+        fresh.assert_awaited_once_with([CID])
+        self.assertEqual(result["status"], "unavailable")
+        self.assertIn(agent.STALE_ANSWER, result["answer"])
+        self.assertIn("3 chargeable PTO days", result["answer"])
+        self.assertIn("Manager-approval requirement: UNKNOWN", result["answer"])
+        self.assertNotIn("Manager approval: REQUIRED", result["answer"])
+        self.assertEqual(result["citations"], [])
 
     async def test_comparison_generates_from_exact_fixed_context_and_reserves_before_retrieval(self):
         systems = []
@@ -320,13 +505,10 @@ class AgentTests(unittest.IsolatedAsyncioTestCase):
                                           "get_policy_section": {"sources": [SOURCE]}})
         balance_text = (f"{balance['chargeable_days']} chargeable days from {balance['available_days']} available; "
                         f"{balance['service_days_at_start']} days of service, waiting period complete: {balance['ninety_day_wait_complete']}; "
-                        f"{balance['business_days_notice']} business days' notice against "
-                        f"{balance['required_business_days_notice']} required, notice met: {balance['standard_notice_met']}; "
+                        f"{balance['business_days_notice']} business days' actual notice; "
                         f"blackout dates: {balance['blackout_dates']}.")
         draft_text = f"An unsent approval request was drafted for {draft['recipient']}."
         candidate_text = f"check_pto_balance reports {balance_text} draft_hr_email reports {draft_text} Manager approval is required. [{CID}]"
-        text = (f"Manager approval is required. [{CID}]\nAccording to check_pto_balance (synthetic data): {balance_text}"
-                f"\nAccording to draft_hr_email (synthetic data): {draft_text}")
 
         async def check():
             packet = json.loads(model.check_seen[-1][1].content)
@@ -341,7 +523,8 @@ class AgentTests(unittest.IsolatedAsyncioTestCase):
             self.assertIs(packet["employee_tool_results"][2]["result"]["sent"], False)
             return checked_claims([{"text": "Manager approval is required.", "source_ids": [CID]}],
                                   [{"text": balance_text, "tool_name": "check_pto_balance"},
-                                   {"text": draft_text, "tool_name": "draft_hr_email"}])
+                                   {"text": draft_text, "tool_name": "draft_hr_email"}], pto={
+                                       "approval": {"requirement": "required", "source_id": CID, "quote": SOURCE["text"]}})
 
         model = ScriptedModel([
             AIMessage(content="", tool_calls=[call("lookup_employee_profile", {}),
@@ -355,7 +538,12 @@ class AgentTests(unittest.IsolatedAsyncioTestCase):
             result = await agent.answer("Please draft a PTO approval request to Sam for E003 from 2026-11-23 through 2026-11-27.",
                                         "E003", model=model)
         self.assertEqual(result["status"], "ok")
-        self.assertEqual(result["answer"], text)
+        self.assertIn("**Calculator result**", result["answer"])
+        self.assertIn("3 chargeable PTO days, 12 available, 9 projected remaining", result["answer"])
+        self.assertIn("**Company requirements**\nNotice: UNKNOWN", result["answer"])
+        self.assertIn("Manager approval: REQUIRED", result["answer"])
+        self.assertIn("UNCONFIRMED", result["answer"])
+        self.assertIn(f"According to draft_hr_email (synthetic data): {draft_text}", result["answer"])
         self.assertEqual(len(model.bound_seen), 4)
         self.assertEqual(len(model.check_seen), 1)
         self.assertEqual(set(item["name"] for item in model.tool_bindings[0]), agent.TOOL_NAMES)

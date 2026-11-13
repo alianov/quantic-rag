@@ -1,0 +1,1109 @@
+{
+  "commit": "d5f573803fdab35e431ff3e547798aeba1019f05",
+  "records": [
+    {
+      "arguments": [
+        "E001",
+        "2026-11-06",
+        "2026-11-16"
+      ],
+      "calculation": {
+        "employee_id": "E001",
+        "start_date": "2026-11-06",
+        "end_date": "2026-11-16",
+        "chargeable_dates": [
+          "2026-11-06",
+          "2026-11-09",
+          "2026-11-10",
+          "2026-11-12",
+          "2026-11-13",
+          "2026-11-16"
+        ],
+        "chargeable_days": "6",
+        "available_days": "24",
+        "remaining_days": "18",
+        "balance_sufficient": true,
+        "business_days_notice": 4
+      }
+    },
+    {
+      "arguments": [
+        "E001",
+        "2026-11-16",
+        "2026-11-20"
+      ],
+      "calculation": {
+        "employee_id": "E001",
+        "start_date": "2026-11-16",
+        "end_date": "2026-11-20",
+        "chargeable_dates": [
+          "2026-11-16",
+          "2026-11-17",
+          "2026-11-18",
+          "2026-11-19",
+          "2026-11-20"
+        ],
+        "chargeable_days": "5",
+        "available_days": "24",
+        "remaining_days": "19",
+        "balance_sufficient": true,
+        "business_days_notice": 9
+      }
+    },
+    {
+      "arguments": [
+        "E001",
+        "2026-11-23",
+        "2026-11-27"
+      ],
+      "calculation": {
+        "employee_id": "E001",
+        "start_date": "2026-11-23",
+        "end_date": "2026-11-27",
+        "chargeable_dates": [
+          "2026-11-23",
+          "2026-11-24",
+          "2026-11-25"
+        ],
+        "chargeable_days": "3",
+        "available_days": "24",
+        "remaining_days": "21",
+        "balance_sufficient": true,
+        "business_days_notice": 14
+      }
+    },
+    {
+      "arguments": [
+        "E001",
+        "2026-12-21",
+        "2026-12-31"
+      ],
+      "calculation": {
+        "employee_id": "E001",
+        "start_date": "2026-12-21",
+        "end_date": "2026-12-31",
+        "chargeable_dates": [
+          "2026-12-21",
+          "2026-12-22",
+          "2026-12-23"
+        ],
+        "chargeable_days": "3",
+        "available_days": "24",
+        "remaining_days": "21",
+        "balance_sufficient": true,
+        "business_days_notice": 32
+      }
+    },
+    {
+      "arguments": [
+        "E001",
+        "2026-11-07",
+        "2026-11-08"
+      ],
+      "calculation": {
+        "employee_id": "E001",
+        "start_date": "2026-11-07",
+        "end_date": "2026-11-08",
+        "chargeable_dates": [],
+        "chargeable_days": "0",
+        "available_days": "24",
+        "remaining_days": "24",
+        "balance_sufficient": true,
+        "business_days_notice": 5
+      }
+    },
+    {
+      "arguments": [
+        "E002",
+        "2026-11-06",
+        "2026-11-16"
+      ],
+      "calculation": {
+        "employee_id": "E002",
+        "start_date": "2026-11-06",
+        "end_date": "2026-11-16",
+        "chargeable_dates": [
+          "2026-11-06",
+          "2026-11-09",
+          "2026-11-10",
+          "2026-11-12",
+          "2026-11-13",
+          "2026-11-16"
+        ],
+        "chargeable_days": "6",
+        "available_days": "18",
+        "remaining_days": "12",
+        "balance_sufficient": true,
+        "business_days_notice": 4
+      }
+    },
+    {
+      "arguments": [
+        "E002",
+        "2026-11-16",
+        "2026-11-20"
+      ],
+      "calculation": {
+        "employee_id": "E002",
+        "start_date": "2026-11-16",
+        "end_date": "2026-11-20",
+        "chargeable_dates": [
+          "2026-11-16",
+          "2026-11-17",
+          "2026-11-18",
+          "2026-11-19",
+          "2026-11-20"
+        ],
+        "chargeable_days": "5",
+        "available_days": "18",
+        "remaining_days": "13",
+        "balance_sufficient": true,
+        "business_days_notice": 9
+      }
+    },
+    {
+      "arguments": [
+        "E002",
+        "2026-11-23",
+        "2026-11-27"
+      ],
+      "calculation": {
+        "employee_id": "E002",
+        "start_date": "2026-11-23",
+        "end_date": "2026-11-27",
+        "chargeable_dates": [
+          "2026-11-23",
+          "2026-11-24",
+          "2026-11-25"
+        ],
+        "chargeable_days": "3",
+        "available_days": "18",
+        "remaining_days": "15",
+        "balance_sufficient": true,
+        "business_days_notice": 14
+      }
+    },
+    {
+      "arguments": [
+        "E002",
+        "2026-12-21",
+        "2026-12-31"
+      ],
+      "calculation": {
+        "employee_id": "E002",
+        "start_date": "2026-12-21",
+        "end_date": "2026-12-31",
+        "chargeable_dates": [
+          "2026-12-21",
+          "2026-12-22",
+          "2026-12-23"
+        ],
+        "chargeable_days": "3",
+        "available_days": "18",
+        "remaining_days": "15",
+        "balance_sufficient": true,
+        "business_days_notice": 32
+      }
+    },
+    {
+      "arguments": [
+        "E002",
+        "2026-11-07",
+        "2026-11-08"
+      ],
+      "calculation": {
+        "employee_id": "E002",
+        "start_date": "2026-11-07",
+        "end_date": "2026-11-08",
+        "chargeable_dates": [],
+        "chargeable_days": "0",
+        "available_days": "18",
+        "remaining_days": "18",
+        "balance_sufficient": true,
+        "business_days_notice": 5
+      }
+    },
+    {
+      "arguments": [
+        "E003",
+        "2026-11-06",
+        "2026-11-16"
+      ],
+      "calculation": {
+        "employee_id": "E003",
+        "start_date": "2026-11-06",
+        "end_date": "2026-11-16",
+        "chargeable_dates": [
+          "2026-11-06",
+          "2026-11-09",
+          "2026-11-10",
+          "2026-11-12",
+          "2026-11-13",
+          "2026-11-16"
+        ],
+        "chargeable_days": "6",
+        "available_days": "12",
+        "remaining_days": "6",
+        "balance_sufficient": true,
+        "business_days_notice": 4
+      }
+    },
+    {
+      "arguments": [
+        "E003",
+        "2026-11-16",
+        "2026-11-20"
+      ],
+      "calculation": {
+        "employee_id": "E003",
+        "start_date": "2026-11-16",
+        "end_date": "2026-11-20",
+        "chargeable_dates": [
+          "2026-11-16",
+          "2026-11-17",
+          "2026-11-18",
+          "2026-11-19",
+          "2026-11-20"
+        ],
+        "chargeable_days": "5",
+        "available_days": "12",
+        "remaining_days": "7",
+        "balance_sufficient": true,
+        "business_days_notice": 9
+      }
+    },
+    {
+      "arguments": [
+        "E003",
+        "2026-11-23",
+        "2026-11-27"
+      ],
+      "calculation": {
+        "employee_id": "E003",
+        "start_date": "2026-11-23",
+        "end_date": "2026-11-27",
+        "chargeable_dates": [
+          "2026-11-23",
+          "2026-11-24",
+          "2026-11-25"
+        ],
+        "chargeable_days": "3",
+        "available_days": "12",
+        "remaining_days": "9",
+        "balance_sufficient": true,
+        "business_days_notice": 14
+      }
+    },
+    {
+      "arguments": [
+        "E003",
+        "2026-12-21",
+        "2026-12-31"
+      ],
+      "calculation": {
+        "employee_id": "E003",
+        "start_date": "2026-12-21",
+        "end_date": "2026-12-31",
+        "chargeable_dates": [
+          "2026-12-21",
+          "2026-12-22",
+          "2026-12-23"
+        ],
+        "chargeable_days": "3",
+        "available_days": "12",
+        "remaining_days": "9",
+        "balance_sufficient": true,
+        "business_days_notice": 32
+      }
+    },
+    {
+      "arguments": [
+        "E003",
+        "2026-11-07",
+        "2026-11-08"
+      ],
+      "calculation": {
+        "employee_id": "E003",
+        "start_date": "2026-11-07",
+        "end_date": "2026-11-08",
+        "chargeable_dates": [],
+        "chargeable_days": "0",
+        "available_days": "12",
+        "remaining_days": "12",
+        "balance_sufficient": true,
+        "business_days_notice": 5
+      }
+    },
+    {
+      "arguments": [
+        "E004",
+        "2026-11-06",
+        "2026-11-16"
+      ],
+      "calculation": {
+        "employee_id": "E004",
+        "start_date": "2026-11-06",
+        "end_date": "2026-11-16",
+        "chargeable_dates": [
+          "2026-11-06",
+          "2026-11-09",
+          "2026-11-10",
+          "2026-11-12",
+          "2026-11-13",
+          "2026-11-16"
+        ],
+        "chargeable_days": "6",
+        "available_days": "1",
+        "remaining_days": "-5",
+        "balance_sufficient": false,
+        "business_days_notice": 4
+      }
+    },
+    {
+      "arguments": [
+        "E004",
+        "2026-11-16",
+        "2026-11-20"
+      ],
+      "calculation": {
+        "employee_id": "E004",
+        "start_date": "2026-11-16",
+        "end_date": "2026-11-20",
+        "chargeable_dates": [
+          "2026-11-16",
+          "2026-11-17",
+          "2026-11-18",
+          "2026-11-19",
+          "2026-11-20"
+        ],
+        "chargeable_days": "5",
+        "available_days": "1",
+        "remaining_days": "-4",
+        "balance_sufficient": false,
+        "business_days_notice": 9
+      }
+    },
+    {
+      "arguments": [
+        "E004",
+        "2026-11-23",
+        "2026-11-27"
+      ],
+      "calculation": {
+        "employee_id": "E004",
+        "start_date": "2026-11-23",
+        "end_date": "2026-11-27",
+        "chargeable_dates": [
+          "2026-11-23",
+          "2026-11-24",
+          "2026-11-25"
+        ],
+        "chargeable_days": "3",
+        "available_days": "1",
+        "remaining_days": "-2",
+        "balance_sufficient": false,
+        "business_days_notice": 14
+      }
+    },
+    {
+      "arguments": [
+        "E004",
+        "2026-12-21",
+        "2026-12-31"
+      ],
+      "calculation": {
+        "employee_id": "E004",
+        "start_date": "2026-12-21",
+        "end_date": "2026-12-31",
+        "chargeable_dates": [
+          "2026-12-21",
+          "2026-12-22",
+          "2026-12-23"
+        ],
+        "chargeable_days": "3",
+        "available_days": "1",
+        "remaining_days": "-2",
+        "balance_sufficient": false,
+        "business_days_notice": 32
+      }
+    },
+    {
+      "arguments": [
+        "E004",
+        "2026-11-07",
+        "2026-11-08"
+      ],
+      "calculation": {
+        "employee_id": "E004",
+        "start_date": "2026-11-07",
+        "end_date": "2026-11-08",
+        "chargeable_dates": [],
+        "chargeable_days": "0",
+        "available_days": "1",
+        "remaining_days": "1",
+        "balance_sufficient": true,
+        "business_days_notice": 5
+      }
+    },
+    {
+      "arguments": [
+        "E005",
+        "2026-11-06",
+        "2026-11-16"
+      ],
+      "calculation": {
+        "employee_id": "E005",
+        "start_date": "2026-11-06",
+        "end_date": "2026-11-16",
+        "chargeable_dates": [
+          "2026-11-06",
+          "2026-11-09",
+          "2026-11-13",
+          "2026-11-16"
+        ],
+        "chargeable_days": "4",
+        "available_days": "6",
+        "remaining_days": "2",
+        "balance_sufficient": true,
+        "business_days_notice": 4
+      }
+    },
+    {
+      "arguments": [
+        "E005",
+        "2026-11-16",
+        "2026-11-20"
+      ],
+      "calculation": {
+        "employee_id": "E005",
+        "start_date": "2026-11-16",
+        "end_date": "2026-11-20",
+        "chargeable_dates": [
+          "2026-11-16",
+          "2026-11-18",
+          "2026-11-20"
+        ],
+        "chargeable_days": "3",
+        "available_days": "6",
+        "remaining_days": "3",
+        "balance_sufficient": true,
+        "business_days_notice": 9
+      }
+    },
+    {
+      "arguments": [
+        "E005",
+        "2026-11-23",
+        "2026-11-27"
+      ],
+      "calculation": {
+        "employee_id": "E005",
+        "start_date": "2026-11-23",
+        "end_date": "2026-11-27",
+        "chargeable_dates": [
+          "2026-11-23",
+          "2026-11-25"
+        ],
+        "chargeable_days": "2",
+        "available_days": "6",
+        "remaining_days": "4",
+        "balance_sufficient": true,
+        "business_days_notice": 14
+      }
+    },
+    {
+      "arguments": [
+        "E005",
+        "2026-12-21",
+        "2026-12-31"
+      ],
+      "calculation": {
+        "employee_id": "E005",
+        "start_date": "2026-12-21",
+        "end_date": "2026-12-31",
+        "chargeable_dates": [
+          "2026-12-21",
+          "2026-12-23"
+        ],
+        "chargeable_days": "2",
+        "available_days": "6",
+        "remaining_days": "4",
+        "balance_sufficient": true,
+        "business_days_notice": 32
+      }
+    },
+    {
+      "arguments": [
+        "E005",
+        "2026-11-07",
+        "2026-11-08"
+      ],
+      "calculation": {
+        "employee_id": "E005",
+        "start_date": "2026-11-07",
+        "end_date": "2026-11-08",
+        "chargeable_dates": [],
+        "chargeable_days": "0",
+        "available_days": "6",
+        "remaining_days": "6",
+        "balance_sufficient": true,
+        "business_days_notice": 5
+      }
+    },
+    {
+      "arguments": [
+        "E006",
+        "2026-11-06",
+        "2026-11-16"
+      ],
+      "calculation": {
+        "employee_id": "E006",
+        "start_date": "2026-11-06",
+        "end_date": "2026-11-16",
+        "chargeable_dates": [
+          "2026-11-06",
+          "2026-11-09",
+          "2026-11-10",
+          "2026-11-12",
+          "2026-11-13",
+          "2026-11-16"
+        ],
+        "chargeable_days": "6",
+        "available_days": "0",
+        "remaining_days": "-6",
+        "balance_sufficient": false,
+        "business_days_notice": 4
+      }
+    },
+    {
+      "arguments": [
+        "E006",
+        "2026-11-16",
+        "2026-11-20"
+      ],
+      "calculation": {
+        "employee_id": "E006",
+        "start_date": "2026-11-16",
+        "end_date": "2026-11-20",
+        "chargeable_dates": [
+          "2026-11-16",
+          "2026-11-17",
+          "2026-11-18",
+          "2026-11-19",
+          "2026-11-20"
+        ],
+        "chargeable_days": "5",
+        "available_days": "0",
+        "remaining_days": "-5",
+        "balance_sufficient": false,
+        "business_days_notice": 9
+      }
+    },
+    {
+      "arguments": [
+        "E006",
+        "2026-11-23",
+        "2026-11-27"
+      ],
+      "calculation": {
+        "employee_id": "E006",
+        "start_date": "2026-11-23",
+        "end_date": "2026-11-27",
+        "chargeable_dates": [
+          "2026-11-23",
+          "2026-11-24",
+          "2026-11-25"
+        ],
+        "chargeable_days": "3",
+        "available_days": "0",
+        "remaining_days": "-3",
+        "balance_sufficient": false,
+        "business_days_notice": 14
+      }
+    },
+    {
+      "arguments": [
+        "E006",
+        "2026-12-21",
+        "2026-12-31"
+      ],
+      "calculation": {
+        "employee_id": "E006",
+        "start_date": "2026-12-21",
+        "end_date": "2026-12-31",
+        "chargeable_dates": [
+          "2026-12-21",
+          "2026-12-22",
+          "2026-12-23"
+        ],
+        "chargeable_days": "3",
+        "available_days": "0",
+        "remaining_days": "-3",
+        "balance_sufficient": false,
+        "business_days_notice": 32
+      }
+    },
+    {
+      "arguments": [
+        "E006",
+        "2026-11-07",
+        "2026-11-08"
+      ],
+      "calculation": {
+        "employee_id": "E006",
+        "start_date": "2026-11-07",
+        "end_date": "2026-11-08",
+        "chargeable_dates": [],
+        "chargeable_days": "0",
+        "available_days": "0",
+        "remaining_days": "0",
+        "balance_sufficient": true,
+        "business_days_notice": 5
+      }
+    },
+    {
+      "arguments": [
+        "E007",
+        "2026-11-06",
+        "2026-11-16"
+      ],
+      "calculation": {
+        "employee_id": "E007",
+        "start_date": "2026-11-06",
+        "end_date": "2026-11-16",
+        "chargeable_dates": [
+          "2026-11-06",
+          "2026-11-09",
+          "2026-11-10",
+          "2026-11-12",
+          "2026-11-13",
+          "2026-11-16"
+        ],
+        "chargeable_days": "6",
+        "available_days": "0.75",
+        "remaining_days": "-5.25",
+        "balance_sufficient": false,
+        "business_days_notice": 4
+      }
+    },
+    {
+      "arguments": [
+        "E007",
+        "2026-11-16",
+        "2026-11-20"
+      ],
+      "calculation": {
+        "employee_id": "E007",
+        "start_date": "2026-11-16",
+        "end_date": "2026-11-20",
+        "chargeable_dates": [
+          "2026-11-16",
+          "2026-11-17",
+          "2026-11-18",
+          "2026-11-19",
+          "2026-11-20"
+        ],
+        "chargeable_days": "5",
+        "available_days": "0.75",
+        "remaining_days": "-4.25",
+        "balance_sufficient": false,
+        "business_days_notice": 9
+      }
+    },
+    {
+      "arguments": [
+        "E007",
+        "2026-11-23",
+        "2026-11-27"
+      ],
+      "calculation": {
+        "employee_id": "E007",
+        "start_date": "2026-11-23",
+        "end_date": "2026-11-27",
+        "chargeable_dates": [
+          "2026-11-23",
+          "2026-11-24",
+          "2026-11-25"
+        ],
+        "chargeable_days": "3",
+        "available_days": "0.75",
+        "remaining_days": "-2.25",
+        "balance_sufficient": false,
+        "business_days_notice": 14
+      }
+    },
+    {
+      "arguments": [
+        "E007",
+        "2026-12-21",
+        "2026-12-31"
+      ],
+      "calculation": {
+        "employee_id": "E007",
+        "start_date": "2026-12-21",
+        "end_date": "2026-12-31",
+        "chargeable_dates": [
+          "2026-12-21",
+          "2026-12-22",
+          "2026-12-23"
+        ],
+        "chargeable_days": "3",
+        "available_days": "0.75",
+        "remaining_days": "-2.25",
+        "balance_sufficient": false,
+        "business_days_notice": 32
+      }
+    },
+    {
+      "arguments": [
+        "E007",
+        "2026-11-07",
+        "2026-11-08"
+      ],
+      "calculation": {
+        "employee_id": "E007",
+        "start_date": "2026-11-07",
+        "end_date": "2026-11-08",
+        "chargeable_dates": [],
+        "chargeable_days": "0",
+        "available_days": "0.75",
+        "remaining_days": "0.75",
+        "balance_sufficient": true,
+        "business_days_notice": 5
+      }
+    },
+    {
+      "arguments": [
+        "E008",
+        "2026-11-06",
+        "2026-11-16"
+      ],
+      "calculation": {
+        "employee_id": "E008",
+        "start_date": "2026-11-06",
+        "end_date": "2026-11-16",
+        "chargeable_dates": [
+          "2026-11-06",
+          "2026-11-09",
+          "2026-11-10",
+          "2026-11-12",
+          "2026-11-13",
+          "2026-11-16"
+        ],
+        "chargeable_days": "6",
+        "available_days": "15",
+        "remaining_days": "9",
+        "balance_sufficient": true,
+        "business_days_notice": 4
+      }
+    },
+    {
+      "arguments": [
+        "E008",
+        "2026-11-16",
+        "2026-11-20"
+      ],
+      "calculation": {
+        "employee_id": "E008",
+        "start_date": "2026-11-16",
+        "end_date": "2026-11-20",
+        "chargeable_dates": [
+          "2026-11-16",
+          "2026-11-17",
+          "2026-11-18",
+          "2026-11-19",
+          "2026-11-20"
+        ],
+        "chargeable_days": "5",
+        "available_days": "15",
+        "remaining_days": "10",
+        "balance_sufficient": true,
+        "business_days_notice": 9
+      }
+    },
+    {
+      "arguments": [
+        "E008",
+        "2026-11-23",
+        "2026-11-27"
+      ],
+      "calculation": {
+        "employee_id": "E008",
+        "start_date": "2026-11-23",
+        "end_date": "2026-11-27",
+        "chargeable_dates": [
+          "2026-11-23",
+          "2026-11-24",
+          "2026-11-25"
+        ],
+        "chargeable_days": "3",
+        "available_days": "15",
+        "remaining_days": "12",
+        "balance_sufficient": true,
+        "business_days_notice": 14
+      }
+    },
+    {
+      "arguments": [
+        "E008",
+        "2026-12-21",
+        "2026-12-31"
+      ],
+      "calculation": {
+        "employee_id": "E008",
+        "start_date": "2026-12-21",
+        "end_date": "2026-12-31",
+        "chargeable_dates": [
+          "2026-12-21",
+          "2026-12-22",
+          "2026-12-23"
+        ],
+        "chargeable_days": "3",
+        "available_days": "15",
+        "remaining_days": "12",
+        "balance_sufficient": true,
+        "business_days_notice": 32
+      }
+    },
+    {
+      "arguments": [
+        "E008",
+        "2026-11-07",
+        "2026-11-08"
+      ],
+      "calculation": {
+        "employee_id": "E008",
+        "start_date": "2026-11-07",
+        "end_date": "2026-11-08",
+        "chargeable_dates": [],
+        "chargeable_days": "0",
+        "available_days": "15",
+        "remaining_days": "15",
+        "balance_sufficient": true,
+        "business_days_notice": 5
+      }
+    },
+    {
+      "arguments": [
+        "E009",
+        "2026-11-06",
+        "2026-11-16"
+      ],
+      "calculation": {
+        "employee_id": "E009",
+        "start_date": "2026-11-06",
+        "end_date": "2026-11-16",
+        "chargeable_dates": [
+          "2026-11-06",
+          "2026-11-09",
+          "2026-11-10",
+          "2026-11-12",
+          "2026-11-13",
+          "2026-11-16"
+        ],
+        "chargeable_days": "6",
+        "available_days": "10",
+        "remaining_days": "4",
+        "balance_sufficient": true,
+        "business_days_notice": 4
+      }
+    },
+    {
+      "arguments": [
+        "E009",
+        "2026-11-16",
+        "2026-11-20"
+      ],
+      "calculation": {
+        "employee_id": "E009",
+        "start_date": "2026-11-16",
+        "end_date": "2026-11-20",
+        "chargeable_dates": [
+          "2026-11-16",
+          "2026-11-17",
+          "2026-11-18",
+          "2026-11-19",
+          "2026-11-20"
+        ],
+        "chargeable_days": "5",
+        "available_days": "10",
+        "remaining_days": "5",
+        "balance_sufficient": true,
+        "business_days_notice": 9
+      }
+    },
+    {
+      "arguments": [
+        "E009",
+        "2026-11-23",
+        "2026-11-27"
+      ],
+      "calculation": {
+        "employee_id": "E009",
+        "start_date": "2026-11-23",
+        "end_date": "2026-11-27",
+        "chargeable_dates": [
+          "2026-11-23",
+          "2026-11-24",
+          "2026-11-25"
+        ],
+        "chargeable_days": "3",
+        "available_days": "10",
+        "remaining_days": "7",
+        "balance_sufficient": true,
+        "business_days_notice": 14
+      }
+    },
+    {
+      "arguments": [
+        "E009",
+        "2026-12-21",
+        "2026-12-31"
+      ],
+      "calculation": {
+        "employee_id": "E009",
+        "start_date": "2026-12-21",
+        "end_date": "2026-12-31",
+        "chargeable_dates": [
+          "2026-12-21",
+          "2026-12-22",
+          "2026-12-23"
+        ],
+        "chargeable_days": "3",
+        "available_days": "10",
+        "remaining_days": "7",
+        "balance_sufficient": true,
+        "business_days_notice": 32
+      }
+    },
+    {
+      "arguments": [
+        "E009",
+        "2026-11-07",
+        "2026-11-08"
+      ],
+      "calculation": {
+        "employee_id": "E009",
+        "start_date": "2026-11-07",
+        "end_date": "2026-11-08",
+        "chargeable_dates": [],
+        "chargeable_days": "0",
+        "available_days": "10",
+        "remaining_days": "10",
+        "balance_sufficient": true,
+        "business_days_notice": 5
+      }
+    },
+    {
+      "arguments": [
+        "E010",
+        "2026-11-06",
+        "2026-11-16"
+      ],
+      "calculation": {
+        "employee_id": "E010",
+        "start_date": "2026-11-06",
+        "end_date": "2026-11-16",
+        "chargeable_dates": [
+          "2026-11-06",
+          "2026-11-09",
+          "2026-11-10",
+          "2026-11-12",
+          "2026-11-13",
+          "2026-11-16"
+        ],
+        "chargeable_days": "6",
+        "available_days": "20",
+        "remaining_days": "14",
+        "balance_sufficient": true,
+        "business_days_notice": 4
+      }
+    },
+    {
+      "arguments": [
+        "E010",
+        "2026-11-16",
+        "2026-11-20"
+      ],
+      "calculation": {
+        "employee_id": "E010",
+        "start_date": "2026-11-16",
+        "end_date": "2026-11-20",
+        "chargeable_dates": [
+          "2026-11-16",
+          "2026-11-17",
+          "2026-11-18",
+          "2026-11-19",
+          "2026-11-20"
+        ],
+        "chargeable_days": "5",
+        "available_days": "20",
+        "remaining_days": "15",
+        "balance_sufficient": true,
+        "business_days_notice": 9
+      }
+    },
+    {
+      "arguments": [
+        "E010",
+        "2026-11-23",
+        "2026-11-27"
+      ],
+      "calculation": {
+        "employee_id": "E010",
+        "start_date": "2026-11-23",
+        "end_date": "2026-11-27",
+        "chargeable_dates": [
+          "2026-11-23",
+          "2026-11-24",
+          "2026-11-25"
+        ],
+        "chargeable_days": "3",
+        "available_days": "20",
+        "remaining_days": "17",
+        "balance_sufficient": true,
+        "business_days_notice": 14
+      }
+    },
+    {
+      "arguments": [
+        "E010",
+        "2026-12-21",
+        "2026-12-31"
+      ],
+      "calculation": {
+        "employee_id": "E010",
+        "start_date": "2026-12-21",
+        "end_date": "2026-12-31",
+        "chargeable_dates": [
+          "2026-12-21",
+          "2026-12-22",
+          "2026-12-23"
+        ],
+        "chargeable_days": "3",
+        "available_days": "20",
+        "remaining_days": "17",
+        "balance_sufficient": true,
+        "business_days_notice": 32
+      }
+    },
+    {
+      "arguments": [
+        "E010",
+        "2026-11-07",
+        "2026-11-08"
+      ],
+      "calculation": {
+        "employee_id": "E010",
+        "start_date": "2026-11-07",
+        "end_date": "2026-11-08",
+        "chargeable_dates": [],
+        "chargeable_days": "0",
+        "available_days": "20",
+        "remaining_days": "20",
+        "balance_sufficient": true,
+        "business_days_notice": 5
+      }
+    }
+  ]
+}

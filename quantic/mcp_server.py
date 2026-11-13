@@ -28,7 +28,9 @@ async def lookup_employee_profile(employee_id: str) -> dict:
 async def check_pto_balance(employee_id: str, start_date: str, end_date: str) -> dict:
     """Compare PTO against exact inclusive ISO dates, excluding scheduled nonwork days and company holidays.
 
-    Returns waiting-period, notice and blackout flags. Never approves leave or changes balances.
+    Returns balance/date calculations, actual business days of notice, waiting-period and blackout flags.
+    Notice thresholds and approval requirements must come from retrieved policy text, not this calculator.
+    Never approves leave or changes balances.
     """
     return tools.check_pto_balance(employee_id, start_date, end_date)
 

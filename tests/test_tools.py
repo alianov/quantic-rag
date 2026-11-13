@@ -25,13 +25,15 @@ class HRToolsTests(unittest.TestCase):
             self.assertTrue(result["synthetic"])
             self.assertEqual(result["as_of"], "2026-11-01")
             self.assertEqual((result["start_date"], result["end_date"]), ("2026-11-06", "2026-11-16"))
-            self.assertEqual(result["policy_reference"], "POL-HR-001 version 2.4 sections 2,3,5,9")
+            self.assertEqual(result["policy_reference"], "POL-HR-001 version 2.4 sections 2,3,9")
             self.assertTrue(result["note"])
+            self.assertNotRegex(result["note"].casefold(), r"\b(?:must|required|requires)\b",
+                                "The calculator note must not supply notice or approval rules")
         self.assertEqual(full["employee_id"], "E003")
         self.assertEqual(part["employee_id"], "E005")
-        self.assertFalse(full["approval_granted"])
-        self.assertTrue(full["manager_approval_required"])
-        self.assertFalse(full["standard_notice_met"])
+        for removed in ("approval_granted", "manager_approval_required", "standard_notice_met", "required_business_days_notice"):
+            self.assertNotIn(removed, full)
+            self.assertNotIn(removed, part)
 
     def test_insufficient_balance_is_guidance_not_missing_data(self):
         result = check_pto_balance("E004", "2026-11-09", "2026-11-13")
@@ -58,19 +60,20 @@ class HRToolsTests(unittest.TestCase):
                     self.assertEqual(result["service_days_at_start"], service)
                     self.assertEqual(result["ninety_day_wait_complete"], complete)
 
-    def test_notice_thresholds_count_business_days_and_holidays(self):
+    def test_actual_notice_counts_business_days_and_holidays_without_policy_thresholds(self):
         # Nov 11 is a holiday: only nine business days precede Nov 16, ten precede Nov 17.
-        for start, end, notice, required, met in (
-            ("2026-11-04", "2026-11-05", 2, 3, False),
-            ("2026-11-05", "2026-11-06", 3, 3, True),
-            ("2026-11-16", "2026-11-18", 9, 10, False),
-            ("2026-11-17", "2026-11-19", 10, 10, True),
+        for start, end, notice in (
+            ("2026-11-04", "2026-11-05", 2),
+            ("2026-11-05", "2026-11-06", 3),
+            ("2026-11-16", "2026-11-18", 9),
+            ("2026-11-17", "2026-11-19", 10),
+            ("2026-11-23", "2026-11-27", 14),
         ):
             with self.subTest(start=start, end=end):
                 result = check_pto_balance("E003", start, end)
                 self.assertEqual(result["business_days_notice"], notice)
-                self.assertEqual(result["required_business_days_notice"], required)
-                self.assertEqual(result["standard_notice_met"], met)
+                self.assertFalse({"required_business_days_notice", "standard_notice_met",
+                                  "manager_approval_required", "approval_granted"} & result.keys())
 
     def test_eligibility_waiting_period_and_blackout(self):
         self.assertFalse(check_pto_balance("E006", "2026-11-09", "2026-11-09")["eligible_employment_type"])
