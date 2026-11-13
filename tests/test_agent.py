@@ -13,7 +13,7 @@ from evaluation.run import operational_response
 from quantic import agent, tools as hr_tools
 
 CID = "c_" + "a" * 20
-SOURCE = dict(id=CID, document_id="POL-HR-001", title="PTO", section="3. PTO", text="Manager approval is required.", snippet="Manager approval is required.", page_start=None, page_end=None, source_path="md/pto-vacation-policy.md", url="/api/policies/POL-HR-001")
+SOURCE = dict(id=CID, document_id="POL-DRUIM-PTO", title="PTO", section="3. PTO", text="Manager approval is required.", snippet="Manager approval is required.", page_start=None, page_end=None, source_path="core/vacation.md", url="/api/policies/POL-DRUIM-PTO")
 
 
 def call(name, arguments=None, number="1"):
@@ -81,18 +81,18 @@ class AgentTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_pto_three_and_six_keep_math_but_only_normative_rag_terms_establish_requirements(self):
         corpus = Path(__file__).resolve().parents[1] / "corpus"
-        calendar = (corpus / "txt/holiday-schedule-2026-demo.txt").read_text()
-        calendar = calendar.split("4. BUSINESS DAYS AND EMPLOYEE SCHEDULES")[1].split("5. FIXTURE METADATA")[0].strip()
-        requesting = (corpus / "md/pto-vacation-policy.md").read_text().split("## 5. Requesting PTO")[1].split("## 6. Sick Leave")[0].strip()
-        notice_quote = requesting.split("\n\n")[0].split(" Same-day requests")[0]
-        approval_quote = "Manager approval is required for all PTO requests."
+        from quantic.ingest import pages
+        calendar = pages(corpus / "core/calendar-2026.html")[0][1].split("2. Scope")[1].strip()
+        requesting = (corpus / "core/vacation.md").read_text().split("## 2. Planning and manager review")[1].split("## 3. Charging scheduled time")[0].strip()
+        notice_quote = requesting.split(" Manager approval")[0]
+        approval_quote = "Manager approval is required before planned vacation is taken."
         rule_id = "c_" + "b" * 20
         with patch.dict(os.environ, {"DEMO_AS_OF": "2026-11-01"}):
             balance = hr_tools.check_pto_balance("E003", "2026-11-23", "2026-11-27")
             profile = hr_tools.lookup_employee_profile("E003")
         for k in (3, 6):
             with self.subTest(k=k):
-                calendar_source = dict(SOURCE, document_id="POL-HR-004-2026", title="Holiday calendar",
+                calendar_source = dict(SOURCE, document_id="POL-DRUIM-CALENDAR", title="Holiday calendar",
                                        section="4. Business days", text=calendar, snippet=calendar[:500])
                 sources = [calendar_source, dict(calendar_source, id="c_" + "1" * 20), dict(calendar_source, id="c_" + "2" * 20)]
                 if k == 6:
@@ -101,7 +101,7 @@ class AgentTests(unittest.IsolatedAsyncioTestCase):
                 tools, context = self.fake_tools({"search_policy_documents": {"sources": sources},
                     "lookup_employee_profile": profile, "check_pto_balance": balance})
                 # Deliberately offer a calendar cross-reference as the rule at k=3: it must be rejected.
-                assessment = {"notice": {"required_business_days": 10, "source_id": rule_id if k == 6 else CID,
+                assessment = {"notice": {"required_business_days": 2, "source_id": rule_id if k == 6 else CID,
                                          "quote": notice_quote if k == 6 else calendar},
                               "approval": {"requirement": "required", "source_id": rule_id if k == 6 else CID,
                                            "quote": approval_quote if k == 6 else calendar}}
@@ -125,17 +125,17 @@ class AgentTests(unittest.IsolatedAsyncioTestCase):
                     self.assertEqual(assessment_trace["notice"]["status"], "UNKNOWN")
                     self.assertNotIn("required_business_days", assessment_trace["notice"])
                 else:
-                    self.assertIn("Notice: MET. Required notice: 10 business days", result["answer"])
+                    self.assertIn("Notice: MET. Required notice: 2 business days", result["answer"])
                     self.assertIn("Manager approval: REQUIRED", result["answer"])
                     self.assertIn("UNCONFIRMED", result["answer"])
-                    self.assertEqual(assessment_trace["notice"]["required_business_days"], 10)
+                    self.assertEqual(assessment_trace["notice"]["required_business_days"], 2)
                     self.assertEqual(assessment_trace["notice"]["quote"], " ".join(notice_quote.split()))
                     self.assertEqual(assessment_trace["approval"]["status"], "REQUIRED_UNCONFIRMED")
                     self.assertIn(rule_id, [source["id"] for source in result["citations"]])
                     self.assertIn(rule_id, fresh.await_args_list[-1].args[0], "Assessment citations must pass freshness validation")
                 self.assertNotIn("all requirements are met", result["answer"].lower())
                 self.assertNotEqual(result["answer"], calendar)
-                tools["search_policy_documents"].ainvoke.assert_awaited_once_with({"query": agent.PTO_COMPARISON_QUERY, "k": k})
+                tools["search_policy_documents"].ainvoke.assert_awaited_once_with({"query": agent.PTO_COMPARISON_QUERY, "k": k, "jurisdiction": "CA"})
                 tools["get_policy_section"].ainvoke.assert_not_awaited()
 
     async def test_notice_threshold_is_extracted_from_rag_not_memorized_and_unsupported_terms_stay_unknown(self):
@@ -287,7 +287,7 @@ class AgentTests(unittest.IsolatedAsyncioTestCase):
                 self.assertEqual(result["answer"], f"{text} [{cid}]", "Publish the checked model output, not canned retrieval text")
                 reserve.assert_awaited_once_with()
                 factory.assert_called_once_with()
-                tools["search_policy_documents"].ainvoke.assert_awaited_once_with({"query": agent.PTO_COMPARISON_QUERY, "k": k})
+                tools["search_policy_documents"].ainvoke.assert_awaited_once_with({"query": agent.PTO_COMPARISON_QUERY, "k": k, "jurisdiction": "CA"})
                 tools["get_policy_section"].ainvoke.assert_not_awaited()
                 self.assertEqual({tool["name"] for tool in model.tool_bindings[0]}, agent.EMPLOYEE_TOOLS)
                 context_sources = json.loads(model.bound_seen[0][-1].content)["retrieved_policy_evidence"]
@@ -504,9 +504,8 @@ class AgentTests(unittest.IsolatedAsyncioTestCase):
                                           "search_policy_documents": {"sources": [SOURCE]},
                                           "get_policy_section": {"sources": [SOURCE]}})
         balance_text = (f"{balance['chargeable_days']} chargeable days from {balance['available_days']} available; "
-                        f"{balance['service_days_at_start']} days of service, waiting period complete: {balance['ninety_day_wait_complete']}; "
-                        f"{balance['business_days_notice']} business days' actual notice; "
-                        f"blackout dates: {balance['blackout_dates']}.")
+                        f"{balance['service_days_at_start']} days of service; "
+                        f"{balance['business_days_notice']} business days' actual notice.")
         draft_text = f"An unsent approval request was drafted for {draft['recipient']}."
         candidate_text = f"check_pto_balance reports {balance_text} draft_hr_email reports {draft_text} Manager approval is required. [{CID}]"
 
@@ -554,6 +553,8 @@ class AgentTests(unittest.IsolatedAsyncioTestCase):
         for name, arguments in (("lookup_employee_profile", profile_args), ("check_pto_balance", balance_args),
                                 ("draft_hr_email", draft_args), ("search_policy_documents", {"query": "PTO manager approval"}),
                                 ("get_policy_section", {"source_id": CID})):
+            if name in agent.POLICY_TOOLS:
+                arguments = {**arguments, "jurisdiction": "CA"}
             tools[name].ainvoke.assert_awaited_once_with(arguments)
 
     async def test_original_ok_is_never_published_when_evidence_check_fails(self):
@@ -643,15 +644,15 @@ class AgentTests(unittest.IsolatedAsyncioTestCase):
                 current.assert_not_awaited()
 
     async def test_request_date_comparison_survives_the_full_checked_answer_path(self):
-        source = dict(SOURCE, document_id="POL-HR-002", text="International work is limited to 30 calendar days per year, subject to approval.")
+        source = dict(SOURCE, document_id="POL-DRUIM-REMOTE", text="International work is limited to 20 calendar days per year, subject to approval.")
         _, context = self.fake_tools({"search_policy_documents": {"sources": [source]}})
         calculations = [
             "2026-11-16 through 2026-12-27 inclusive is 42 calendar days.",
-            "42 days exceeds the 30-day ceiling by 12 days; the usual allowance cannot cover all six weeks.",
+            "42 days exceeds the 20-day ceiling by 22 days; the usual allowance cannot cover all six weeks.",
         ]
         model = ScriptedModel([
             AIMessage(content="", tool_calls=[call("search_policy_documents", {"query": "international work annual allowance"})]),
-            AIMessage(content=json.dumps({"status": "ok", "answer": f"International work is subject to a 30-day annual ceiling. [{CID}]", "citations": [CID]})),
+            AIMessage(content=json.dumps({"status": "ok", "answer": f"International work is subject to a 20-day annual ceiling. [{CID}]", "citations": [CID]})),
         ], checks=[checked_claims([{"text": source["text"], "source_ids": [CID]}], requests=calculations)])
         with context, patch.object(agent, "sources_current", AsyncMock(return_value=True)):
             result = await agent.answer("Can the usual international allowance cover 2026-11-16 through 2026-12-27 inclusive?", None, model=model)
@@ -981,7 +982,7 @@ class AgentTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual([event["name"] for event in result["trace"] if event["type"] == "tool_call"],
                          ["search_policy_documents"])
         self.assertNotIn("PRIVATE", json.dumps(result))
-        tools["search_policy_documents"].ainvoke.assert_awaited_once_with({"query": "PTO approval"})
+        tools["search_policy_documents"].ainvoke.assert_awaited_once_with({"query": "PTO approval", "jurisdiction": "CA"})
         tools["draft_hr_email"].ainvoke.assert_not_awaited()
         current.assert_awaited_once_with([CID])
         self.assertEqual(result["trace"][-1], {"type": "validation_error", "error": "invalid_payload"})

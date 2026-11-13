@@ -1,39 +1,87 @@
-# Sources and adaptations
+# Handbook sources and adaptations
 
-Imported from [AmalieBerg / Northwind Policy RAG](https://github.com/AmalieBerg/AI-Engineering-Retrival-Augmented-Generation-Policies) at immutable commit [`866cf3a7f188e0419674e75861cfed43ed91d81d`](https://github.com/AmalieBerg/AI-Engineering-Retrival-Augmented-Generation-Policies/commit/866cf3a7f188e0419674e75861cfed43ed91d81d). Source retrieval: 2026-11-01. Only the 15 files below were imported; upstream application code, tests, prompts and evaluations were not imported.
+## Clef, not a student submission
 
-The upstream [README license section](https://github.com/AmalieBerg/AI-Engineering-Retrival-Augmented-Generation-Policies/blob/866cf3a7f188e0419674e75861cfed43ed91d81d/README.md#license) states: "Source code: MIT. Corpus documents: original work, free to use and modify." The [corpus manifest](https://github.com/AmalieBerg/AI-Engineering-Retrival-Augmented-Generation-Policies/blob/866cf3a7f188e0419674e75861cfed43ed91d81d/docs/corpus-manifest.md) identifies fictional Northwind Technologies and describes the corpus as original project content that may be freely modified, extended or replaced. We rely on that explicit corpus permission; we do not represent the corpus as a separately verified standard MIT-licensed dataset. Retain this attribution with copies.
+The new Druim handbook is an AI-assisted fictional adaptation of
+selected concepts from [Clef's employee handbook](https://github.com/clef/handbook),
+read at immutable revision [a9a576eb7362d76a5435de69b83bdb650bd86e90](https://github.com/clef/handbook/commit/a9a576eb7362d76a5435de69b83bdb650bd86e90)
+on 2026-11-13. Clef is a company handbook project, not the student capstone
+previously used here. No files from that student corpus remain in the active
+corpus or evaluation/results directory. The historical reviews/ archive was also
+removed at the owner's request. Git history was not rewritten. No upstream
+application, prompts, tests or evaluations were imported.
 
-## Unchanged upstream policy files
+Clef's [CC0 1.0 license](https://github.com/clef/handbook/blob/a9a576eb7362d76a5435de69b83bdb650bd86e90/LICENSE) is retained verbatim at
+[attribution/Clef-LICENSE](attribution/Clef-LICENSE), outside the searchable corpus.
+CC0 is a public-domain dedication with a license fallback. We retain attribution
+for source clarity. Clef names, contacts, branding and endorsement are not adopted.
+The source is historical (2016), not a current California/New York legal manual.
 
-| Policy ID | Path | SHA-256 |
-|---|---|---|
-| POL-HR-004 | `corpus/html/holiday-schedule.html` | `1c58f4d02db8b11a832e678e64647ef1dc652fb20256e13a1e9ce51c8fccf1c4` |
-| POL-IT-001 | `corpus/html/it-acceptable-use-policy.html` | `00da9b23e8375e6b62424258ebe94a66e667438986cedbaebc0c31f59a2e1f00` |
-| POL-IT-003 | `corpus/md/byod-policy.md` | `03ec3dec84057921e44dae62f5e25edb88b1ee612f97ad70de319f5cc92cc7e2` |
-| POL-FIN-001 | `corpus/md/expense-reimbursement-policy.md` | `4c88ed0e58bdb37323631a67938a935c30b5737f59743a21159961426b2b5079` |
-| POL-SEC-002 | `corpus/md/incident-response-policy.md` | `e2c530a87255b0297b922b74c8ff497608d960f410710d5306c8e09f0f753be1` |
-| POL-SEC-001 | `corpus/md/information-security-policy.md` | `af11c0d37960274bb63665e4b5587048592ceb746abe1716f6a9323b406504c2` |
-| POL-HR-003 | `corpus/md/parental-leave-policy.md` | `e1926497eee2e657bf250513f46e5e9640aad393dbea3308cb12c331019da35d` |
-| POL-FIN-002 | `corpus/md/procurement-policy.md` | `61b3f4548836df7a8272bb8d6a4755425947b211689dc0f9a76072a246a355f7` |
-| POL-HR-001 | `corpus/md/pto-vacation-policy.md` | `69d96cdc5112177096752b9a030bf93b4eaa9a5f7124fd686e75ae59bcb9b065` |
-| POL-HR-002 | `corpus/md/remote-work-policy.md` | `884be9fd01108d1a235aa373cc2e23110b3c34bc9c485c1d6f7acce1aa798380` |
-| POL-HR-006 | `corpus/pdf/anti-harassment-policy.pdf` | `7ffb091cf18681e77e2dc92acee3bc10f9b205a7f38f88a775696a93a9e35056` |
-| POL-LEG-001 | `corpus/pdf/code-of-conduct.pdf` | `2a5469586e012022dd9241bd01586500980a7cd566a9dfd47a0835cbd5e146bc` |
-| POL-LEG-003 | `corpus/pdf/data-privacy-policy.pdf` | `30325a582a1a483849d8e93903385127c2fd6159c71ddd2e9449925eb25650b8` |
-| POL-FIN-003 | `corpus/txt/business-travel-policy.txt` | `624caedf7a82191f87eae00ee8aea53cfb458e374403951b2db6c6b9e7ed59ec` |
-| POL-HR-005 | `corpus/txt/performance-review-process.txt` | `c67fce16cf033de1b7afbf83b3b62a1215579e224f6467b25470be6a03ffd2ba` |
+| Clef source | Verified Git blob SHA | Adaptation |
+| --- | --- | --- |
+| [Working Remotely](https://github.com/clef/handbook/blob/a9a576eb7362d76a5435de69b83bdb650bd86e90/Employment%20Policies/Working%20Remotely.md) | 95ef8a85ad70044ec480a090356b39fb483d04b3 | Remote communication, meeting/time-zone planning, manager discussion; new eligibility, budget and international process |
+| [Complaint Policy](https://github.com/clef/handbook/blob/a9a576eb7362d76a5435de69b83bdb650bd86e90/Employment%20Policies/Complaint%20Policy.md) | d7c1b4eee187149e0b62d514f7db36370c070ead | Alternative reporting, impartial review, conflict handling and no retaliation; fictional People Operations instead of Clef founders |
+| [Employee Privacy](https://github.com/clef/handbook/blob/a9a576eb7362d76a5435de69b83bdb650bd86e90/Employment%20Policies/Employee%20Privacy.md) | d88b365bc3d8976f4bf6ef750a8db983ecdd6422 | Work-system privacy, professional email and password protection; new lawful-review and data-minimization limits |
 
-The original manifest reports approximately **37 pages** across 15 documents (8 Markdown, 2 HTML, 2 TXT, 3 PDF). We verified all 15 files and the format counts; the three PDFs have **12 physical pages** in total (four each). Markdown, HTML and TXT have no intrinsic physical-page count, so the 37-page total remains an upstream estimate, not our independent pagination measurement. We do not stretch or pad documents to claim additional pages.
+The remote-work policy and both PDFs identify their adaptations in their text.
+Broad historical monitoring permissions were not adopted as statements of law.
+There is no claim that this corpus is wholly original or human-only work.
 
-## Original local additions
+## Newly authored company choices
 
-- `corpus/txt/holiday-schedule-2026-demo.txt` (POL-HR-004-2026) is a clearly labelled synthetic 2026 U.S. calendar and fixture convention. It takes precedence over the unchanged 2025 calendar only for 2026 U.S. date calculations. It does not claim to be a legal or government holiday calendar. There are **16 source documents** after this addition, in all four formats.
-- `mock_data/employees.json` and `mock_data/holidays.json` are new fixed synthetic fixtures, not copied from another organization or the upstream application. All employees have U.S. employment records; balances are illustrative snapshots as of 2026-11-01. See `mock_data/README.md` for exact conventions and missing data.
-- `evaluation/cases.json` contains 25 independently authored tasks, expected evidence and scoring rubrics based on the imported policies and fixed fixtures. It contains no measured results and does not reuse the upstream evaluation set.
+Druim, its 120-person workforce assumption, contact addresses, version
+1.0 policies and benefits are fictional. Codex assisted in authoring the overview,
+vacation, expenses, devices/security, parental benefit, development, procurement,
+travel and calendar. These were written from the intended app workflows rather
+than by paraphrasing the student corpus. The 20-day annual vacation benefit,
+immediate vacation-use eligibility, 5/2-business-day planned-vacation notice,
+no fixed department blackouts, $500 workspace reimbursement budget and 20-day
+international ceiling are demonstration choices, not legal minimums or Clef's
+benefits. CA/NY vacation caps of 30/40 days are also company choices. Company
+rules and legal summaries are clearly distinguished in the supplements.
 
-## Evidence limits
+Existing original fictional employees and the original local 2026 holiday fixture
+were retained with CA/NY work-location fields and one missing-location case. They
+are not real employee records. All 25 gold questions were newly written from the
+replacement policies. There are no inherited measured results or scores.
 
-The 2025 effective dates and policy wording remain as authored. Treat them as fictional company rules for this demonstration, not proof of current law, external rates, real contacts or real Northwind services. Some policies reference documents or systems outside this 15-document corpus (for example on-call, relocation and insider-trading policies). The app must not invent their contents. The corpus has no tax-favorable-jurisdiction whitelist, international-trip approval record, current benefits elections, or live Workday/Concur connection. Existing remote-arrangement approval does not grant approval for a new international trip.
+## State references checked on 2026-11-13
 
-The 2026 calendar and employee schedules support repeatable business-day/PTO examples; they do not supply a full annual accrual ledger. Exact source titles, policy IDs and locations should accompany citations.
+These are references for original short summaries, not claims that government
+pages have Clef's CC0 license. We did not copy the complete state model policies.
+
+- California [vacation FAQ](https://www.dir.ca.gov/dlse/FAQ_Vacation.html): earned vacation, no forfeiture, prospective caps and separation pay.
+- California [paid sick leave FAQ](https://www.dir.ca.gov/dlse/paid_sick_leave.htm): accrual, use timing, carryover and hours/days limits. This sample chooses an accrual plan, not frontloading.
+- California [Labor Code 2802](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=2802.&lawCode=LAB): necessary business expenses. The official page denied automated retrieval; its text was cross-checked with the [published code mirror](https://law.justia.com/codes/california/code-lab/division-3/chapter-2/article-2/section-2802/).
+- California [CRD employer resources](https://calcivilrights.ca.gov/employment/employerresources/): prevention-policy and training references.
+- New York [paid sick leave](https://www.ny.gov/new-york-paid-sick-leave/new-york-paid-sick-leave) and [2026 DOL FAQ](https://dol.ny.gov/system/files/documents/2026/03/p737-2-26.pdf): employer-size tier, accrual, carryover and use.
+- New York [paid prenatal leave](https://www.ny.gov/new-york-state-paid-prenatal-leave) and [employee information](https://www.ny.gov/new-york-state-paid-prenatal-leave/paid-prenatal-leave-information-employees): a separate 20-hour benefit per 52-week period, not the company parental benefit.
+- New York [model prevention policy and training](https://www.ny.gov/combating-sexual-harassment-workplace/sexual-harassment-prevention-model-policy-and-training): policy and annual interactive training reference; this sample is not the full adopted model.
+
+## Boundaries and inventory
+
+Version 1.0 is a fictional educational corpus effective 2026-11-01 to match the
+fixed snapshot. It is not legal certification, a complete handbook or a substitute
+for local-law and eligibility review. The 15 documents retain four ingestion
+formats, with two one-page PDFs. No page-count padding or inherited page estimate
+is used. Every indexed document has an explicit ID and US/CA/NY scope.
+
+The SHA-256 inventory below identifies the actual replacement bytes:
+
+| Document ID | Scope | Path | SHA-256 |
+| --- | --- | --- | --- |
+| POL-DRUIM-CA | CA | corpus/CA/supplement.md | b8fd11ba0b74a78ebf8234296f6b2bb2153cabb68f73d6ee26d2b8a45ea36e90 |
+| POL-DRUIM-NY | NY | corpus/NY/supplement.md | d5058254dcfd0420a06bf99f3f52d9c82415cd27861363a9317ed5966a1c3740 |
+| POL-DRUIM-CALENDAR | US | corpus/core/calendar-2026.html | f60749ab47f0343f9dd2f28568cca6034d086e7ef35e8ae4aa2f9e2ae987c4e6 |
+| POL-DRUIM-CONDUCT | US | corpus/core/conduct.pdf | d549cb9aa344557e7780bba05e282ef2b35a1eb442afedc1ee93d16b8c8ca75a |
+| POL-DRUIM-DEVICE | US | corpus/core/devices.md | 31a1571c3df1262e6ca6f7c71751e4b19113955b4295cfe14171e2b752bc12d8 |
+| POL-DRUIM-EXPENSE | US | corpus/core/expenses.md | 4a8a41c6aac3e259d6249e64ad362442d9de89591bf91d021f97b315697c3a58 |
+| POL-DRUIM-GROWTH | US | corpus/core/growth.md | 246b7e709a71e3b0c4919085b9265bd6483521f7ac3c800d1d9679ad6132a900 |
+| POL-DRUIM-START | US | corpus/core/overview.md | e98609e4a7625d459c79bb62af49c7b158836ce5158fea37f5b57b702e67cba0 |
+| POL-DRUIM-PARENTAL | US | corpus/core/parental.md | 2ce480dcd5b20bbdef5340e3b701dc2cb710339c2cf8e274e22ad2086a02e886 |
+| POL-DRUIM-PRIVACY | US | corpus/core/privacy.pdf | 56d1af69207b59ac231c7aeeb8adef8c5f7d5f2b3782f8a40bed9dd7950ed5bb |
+| POL-DRUIM-BUYING | US | corpus/core/purchasing.md | afb72b77024a0d60630fbee238551de2856fdf5f41676d13f29e1e201fc59811 |
+| POL-DRUIM-REMOTE | US | corpus/core/remote.md | 04dfd8649687d5616b9b60eaf5827699571704112e397c3cb7da11fec323d87c |
+| POL-DRUIM-SECURITY | US | corpus/core/security.md | 2e357bf6d66be728af0f9e593322c192bee05c9cdf83ccbc63b8a5b07e1c0bf2 |
+| POL-DRUIM-TRAVEL | US | corpus/core/travel.txt | 1594a4ea7b817580c597748d7b1e4ca777c15e092d8f74369a56d7a4f593639f |
+| POL-DRUIM-PTO | US | corpus/core/vacation.md | 8b604bd85aae19aa311d450115e3cfad426b111a797aeafbfdd12f55d96a5477 |

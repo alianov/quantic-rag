@@ -61,6 +61,14 @@ class WebTests(unittest.TestCase):
                          [{"role": "user", "content": "Can I take Friday off?"},
                           {"role": "assistant", "content": DISPLAY}])
 
+    def test_employee_list_exposes_work_state_for_selection_without_balance(self):
+        with patch.object(web, "employees", return_value=[{
+            "employee_id": "E003", "name": "Maya", "work_state": "CA", "pto_balance_days": 12,
+        }]):
+            result = self.client.get("/api/employees")
+        self.assertEqual(result.status_code, 200)
+        self.assertEqual(result.json(), {"employees": [{"employee_id": "E003", "name": "Maya", "work_state": "CA"}]})
+
     def test_sources_stay_with_each_reply_and_out_of_model_history(self):
         second = {**RESULT, "answer": "Use company equipment [c2].", "citations": [{
             "id": "c2", "document_id": "POL/SEC", "title": "Security", "section": "4. Devices",

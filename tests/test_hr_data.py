@@ -25,7 +25,7 @@ class HRDataTests(unittest.TestCase):
         required = {'employee_id', 'name', 'employment_type', 'hire_date', 'country',
                     'office_location', 'timezone', 'manager_id', 'department',
                     'job_title', 'work_days', 'hours_per_day', 'pto_balance_days',
-                    'remote_work_status', 'performance_rating', 'role_requires_on_site',
+                    'remote_work_status', 'performance_rating', 'role_requires_on_site', 'work_state', 'work_city',
                     'manager_remote_approval', 'hired_as_remote'}
         for employee in self.employees:
             with self.subTest(employee=employee['employee_id']):
@@ -49,10 +49,12 @@ class HRDataTests(unittest.TestCase):
                     manager = by_id[manager]['manager_id']
 
     def test_holiday_fixture_matches_cited_synthetic_calendar(self):
-        policy = (ROOT / 'corpus/txt/holiday-schedule-2026-demo.txt').read_text()
+        policy = (ROOT / 'corpus/core/calendar-2026.html').read_text()
+        from quantic.ingest import pages
+        policy = pages(ROOT / 'corpus/core/calendar-2026.html')[0][1]
         declared = dict(re.findall(r'^(2026-\d{2}-\d{2}): (.+)$', policy, re.M))
         self.assertEqual(self.holidays, declared)
-        self.assertIn('Document ID: POL-HR-004-2026', policy)
+        self.assertIn('Document ID: POL-DRUIM-CALENDAR', policy)
         for date, name in self.holidays.items():
             self.assertEqual(dt.date.fromisoformat(date).year, 2026)
             self.assertTrue(name.strip())
@@ -67,11 +69,9 @@ class HRDataTests(unittest.TestCase):
     def test_evaluation_has_real_sources_and_required_edge_cases(self):
         self.assertEqual(len(self.cases), 25)
         self.assertEqual(len({case['id'] for case in self.cases}), 25)
-        valid_sources = {'POL-HR-001', 'POL-HR-002', 'POL-HR-003', 'POL-HR-004',
-                         'POL-HR-004-2026', 'POL-HR-005', 'POL-HR-006',
-                         'POL-FIN-001', 'POL-FIN-002', 'POL-FIN-003', 'POL-IT-001',
-                         'POL-IT-003', 'POL-SEC-001', 'POL-SEC-002', 'POL-LEG-001',
-                         'POL-LEG-003'}
+        from quantic.ingest import prepare
+        corpus = ROOT / 'corpus'
+        valid_sources = {prepare(path, corpus)['document_id'] for path in corpus.rglob('*') if path.is_file()}
         tools = {'search_policy_documents', 'get_policy_section',
                  'lookup_employee_profile', 'check_pto_balance', 'draft_hr_email'}
         categories = {case['category'] for case in self.cases}

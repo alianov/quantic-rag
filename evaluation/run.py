@@ -88,6 +88,9 @@ async def run(args):
     cases = cases[:args.limit]
     if args.retrieval_only:
         from quantic.retrieval import search_policy_documents
+        cases = [case for case in cases if not case.get('retrieval_comparison')]
+        if not cases:
+            raise ValueError('No single-scope cases selected for retrieval-only measurement')
     else:
         from quantic.agent import answer
     before = fixture_hashes()
@@ -96,6 +99,10 @@ async def run(args):
               'retrieval_k': args.retrieval_k if args.retrieval_only else None,
               'case_ids': [case['id'] for case in cases],
               'data_snapshot': '2026-11-01', 'records': [],
+              'corpus_hash': hashlib.sha256(b''.join(
+                  path.relative_to(ROOT / 'corpus').as_posix().encode() + b'\0' + path.read_bytes()
+                  for path in sorted((ROOT / 'corpus').rglob('*')) if path.is_file())).hexdigest(),
+              'case_file_hash': hashlib.sha256((ROOT / 'evaluation/cases.json').read_bytes()).hexdigest(),
               'review_status': 'PENDING',
               'review_metrics': {metric: 'PENDING' for metric in REVIEW_METRICS}}
     args.output.parent.mkdir(parents=True, exist_ok=True)
@@ -106,7 +113,14 @@ async def run(args):
             started = time.perf_counter()
             try:
                 if args.retrieval_only:
-                    result = await search_policy_documents(case['question'], args.retrieval_k)
+                    jurisdiction = case.get('retrieval_jurisdiction', 'US')
+                    if case['employee_id'] is not None:
+                        from quantic.tools import employees
+                        employee = employees().get(case['employee_id'])
+                        jurisdiction = employee.get('work_state') if employee else None
+                    if jurisdiction not in ('US', 'CA', 'NY'):
+                        raise ValueError('A supported employee work state is required for scoped retrieval')
+                    result = await search_policy_documents(case['question'], args.retrieval_k, jurisdiction)
                     sources = result.get('sources', [])
                     response = {'status': 'retrieval_only', 'citations': sources, 'trace': []}
                 else:
@@ -148,8 +162,8 @@ def main():
         samples = [{'elapsed_ms': n} for n in range(1, 21)]
         assert latency_summary(samples)['p50_ms'] == 10.5
         assert latency_summary(samples)['p95_ms'] == 19
-        case = {'expected_tools': ['search_policy_documents'], 'expected_source_ids': ['POL-HR-001'], 'expected_behavior': 'answer'}
-        response = operational_response({'answer': 'Example', 'hidden_reasoning': 'never save', 'trace': [{'tool': 'search_policy_documents', 'arguments': {'query': 'PTO'}, 'hidden_reasoning': 'never save'}], 'citations': [{'document_id': 'POL-HR-001'}]})
+        case = {'expected_tools': ['search_policy_documents'], 'expected_source_ids': ['POL-DRUIM-PTO'], 'expected_behavior': 'answer'}
+        response = operational_response({'answer': 'Example', 'hidden_reasoning': 'never save', 'trace': [{'tool': 'search_policy_documents', 'arguments': {'query': 'PTO'}, 'hidden_reasoning': 'never save'}], 'citations': [{'document_id': 'POL-DRUIM-PTO'}]})
         assert 'hidden_reasoning' not in json.dumps(response)
         checks = evidence_checks(case, response)
         assert checks['required_tool_coverage'] == checks['expected_source_id_coverage'] == 1

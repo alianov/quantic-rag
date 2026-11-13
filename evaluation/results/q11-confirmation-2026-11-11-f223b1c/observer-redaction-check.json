@@ -1,5 +1,0 @@
-{
-  "passed": true,
-  "scope": "Synthetic observer projection check before the diagnostic run. Bearer secrets, raw prompt fields, unknown ErrorInfo metadata and authorization headers are absent; allowed quota names and request IDs remain.",
-  "provider_calls": 0
-}

@@ -121,7 +121,7 @@
       const me = await checked(await fetch("/api/me", {credentials: "same-origin"}));
       $("identity").textContent = me.user.email;
       const data = await checked(await fetch("/api/employees", {credentials: "same-origin"}));
-      data.employees.forEach(employee => { const option = element("option", `${employee.employee_id} · ${employee.name}`); option.value = employee.employee_id; $("employee").append(option); });
+      data.employees.forEach(employee => { const option = element("option", `${employee.employee_id} · ${employee.name} · ${employee.work_state || "Work state missing"}`); option.value = employee.employee_id; $("employee").append(option); });
       const catalog = await checked(await fetch("/api/demo/evaluation-cases", {credentials: "same-origin"}));
       evaluationCases = catalog.cases;
       evaluationCases.forEach(row => { const option = element("option", `${row.id} · ${row.question}`); option.value = row.id; $("evaluation-case").append(option); });
@@ -145,7 +145,7 @@
       observer.observe(document.body, {childList: true, subtree: true});
       const script = document.createElement("script"); script.src = "/static/widget/anythingllm-chat-widget.min.js?v=2";
       Object.assign(script.dataset, {embedId: "quantic-chat", baseApiUrl: new URL("/api/chat/embed", location.origin).href,
-        assistantName: "Northwind HR assistant", greeting: "Choose a synthetic employee, then ask about company policies, PTO or remote work.",
+        assistantName: "Druim HR assistant", greeting: "Choose a synthetic employee, then ask about company policies, PTO or remote work.",
         defaultMessages: "What is our PTO policy?", openOnLoad: "on", windowHeight: "100%", windowWidth: "100%",
         buttonColor: "#006c68", userBgColor: "#006c68", assistantBgColor: "#ffffff", sendMessageText: "Ask about HR policies…", resetChatText: "Reset conversation", noSponsor: "true"});
       script.onerror = () => notice("Chat could not load. Refresh to try again.", true);

@@ -20,18 +20,16 @@ class HRToolsTests(unittest.TestCase):
         self.assertEqual(part["chargeable_dates"], ["2026-11-06", "2026-11-09", "2026-11-13", "2026-11-16"])
         self.assertEqual((part["chargeable_days"], part["remaining_days"]), ("4", "2"))
         for result in (full, part):
-            self.assertTrue(result["eligible_employment_type"])
             self.assertFalse(result["future_accrual_included"])
             self.assertTrue(result["synthetic"])
             self.assertEqual(result["as_of"], "2026-11-01")
             self.assertEqual((result["start_date"], result["end_date"]), ("2026-11-06", "2026-11-16"))
-            self.assertEqual(result["policy_reference"], "POL-HR-001 version 2.4 sections 2,3,9")
             self.assertTrue(result["note"])
             self.assertNotRegex(result["note"].casefold(), r"\b(?:must|required|requires)\b",
                                 "The calculator note must not supply notice or approval rules")
         self.assertEqual(full["employee_id"], "E003")
         self.assertEqual(part["employee_id"], "E005")
-        for removed in ("approval_granted", "manager_approval_required", "standard_notice_met", "required_business_days_notice"):
+        for removed in ("approval_granted", "manager_approval_required", "standard_notice_met", "required_business_days_notice", "policy_reference", "ninety_day_wait_complete", "blackout_dates", "eligible_employment_type"):
             self.assertNotIn(removed, full)
             self.assertNotIn(removed, part)
 
@@ -51,15 +49,6 @@ class HRToolsTests(unittest.TestCase):
         self.assertFalse(exact["future_accrual_included"])
         self.assertEqual(lookup_employee_profile("E004")["employee"]["pto_balance_days"], 1)
 
-    def test_waiting_period_opens_on_exactly_day_ninety(self):
-        employee = {**lookup_employee_profile("E007")["employee"], "hire_date": "2026-08-12"}
-        with patch("quantic.tools.employees", return_value={"E007": employee}):
-            for day, service, complete in (("2026-11-09", 89, False), ("2026-11-10", 90, True)):
-                with self.subTest(day=day):
-                    result = check_pto_balance("E007", day, day)
-                    self.assertEqual(result["service_days_at_start"], service)
-                    self.assertEqual(result["ninety_day_wait_complete"], complete)
-
     def test_actual_notice_counts_business_days_and_holidays_without_policy_thresholds(self):
         # Nov 11 is a holiday: only nine business days precede Nov 16, ten precede Nov 17.
         for start, end, notice in (
@@ -74,30 +63,6 @@ class HRToolsTests(unittest.TestCase):
                 self.assertEqual(result["business_days_notice"], notice)
                 self.assertFalse({"required_business_days_notice", "standard_notice_met",
                                   "manager_approval_required", "approval_granted"} & result.keys())
-
-    def test_eligibility_waiting_period_and_blackout(self):
-        self.assertFalse(check_pto_balance("E006", "2026-11-09", "2026-11-09")["eligible_employment_type"])
-        new = check_pto_balance("E007", "2026-11-09", "2026-11-09")
-        self.assertFalse(new["ninety_day_wait_complete"])
-        self.assertEqual(new["remaining_days"], "-0.25")
-        blackout = check_pto_balance("E004", "2026-12-18", "2026-12-23")
-        self.assertEqual(blackout["blackout_dates"], ["2026-12-18", "2026-12-21", "2026-12-22", "2026-12-23"])
-
-    def test_department_blackout_boundaries(self):
-        base = lookup_employee_profile("E003")["employee"]
-        with patch.dict(os.environ, {"DEMO_AS_OF": "2026-01-01"}):
-            for department, start, end, expected in (
-                ("Engineering", "2026-09-16", "2026-09-18", ["2026-09-17", "2026-09-18"]),
-                ("Engineering", "2026-12-17", "2026-12-23", ["2026-12-18", "2026-12-21", "2026-12-22", "2026-12-23"]),
-                ("Finance", "2026-01-30", "2026-02-02", ["2026-01-30"]),
-                ("Finance", "2026-04-13", "2026-04-15", ["2026-04-13", "2026-04-14"]),
-                ("Finance", "2026-10-15", "2026-10-15", ["2026-10-15"]),
-                ("Sales", "2026-09-23", "2026-09-25", ["2026-09-24", "2026-09-25"]),
-                ("Sales", "2026-12-16", "2026-12-23", ["2026-12-17", "2026-12-18", "2026-12-21", "2026-12-22", "2026-12-23"]),
-            ):
-                with self.subTest(department=department, start=start):
-                    with patch("quantic.tools.employees", return_value={"E003": {**base, "department": department}}):
-                        self.assertEqual(check_pto_balance("E003", start, end)["blackout_dates"], expected)
 
     def test_unknown_and_uncovered_dates(self):
         self.assertEqual(lookup_employee_profile("E999")["error"], "unknown_employee")

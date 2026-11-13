@@ -2,6 +2,8 @@ import asyncio
 from contextlib import asynccontextmanager
 from copy import deepcopy
 import os
+from pathlib import Path
+import tempfile
 from threading import Event
 from types import SimpleNamespace
 import unittest
@@ -27,12 +29,53 @@ def embedded(values):
 
 
 class VertexSettingsTests(unittest.TestCase):
+    def test_local_clients_use_explicit_key_without_adc_or_vertex(self):
+        environment = {**ENVIRONMENT, "APP_ENV": "local", "GEMINI_API_KEY": "local-test-key",
+                       "GOOGLE_GENAI_USE_VERTEXAI": "true"}
+        with patch.dict(os.environ, environment, clear=True), patch.object(config.google.auth, "default") as discover:
+            embedding_client = embeddings.client()
+            chat = agent.model_client()
+            try:
+                for client in (embedding_client, chat.client):
+                    self.assertFalse(client._api_client.vertexai)
+                    self.assertEqual(client._api_client.api_key, "local-test-key")
+                discover.assert_not_called()
+            finally:
+                embedding_client.close()
+                chat.client.close()
+        for missing in ("", " "):
+            with patch.dict(os.environ, {**environment, "GEMINI_API_KEY": missing}, clear=True), \
+                    patch.object(config.google.auth, "default") as discover:
+                with self.assertRaisesRegex(RuntimeError, "GEMINI_API_KEY"):
+                    config.model_parameters("global")
+                discover.assert_not_called()
+
+    def test_database_passwords_use_env_only_locally_and_files_in_production(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "password"
+            path.write_text("file-test-password\n")
+            environment = {"DATABASE_PASSWORD": "local-runtime", "DATABASE_MIGRATOR_PASSWORD": "local-migrator",
+                           "DATABASE_PASSWORD_FILE": str(path), "DATABASE_MIGRATOR_PASSWORD_FILE": str(path)}
+            with patch.dict(os.environ, {**environment, "APP_ENV": "local"}, clear=True):
+                self.assertEqual(config.database_parameters()["password"], "local-runtime")
+                self.assertEqual(config.database_parameters(migrator=True)["password"], "local-migrator")
+                for invalid in ("", " ", "two\nlines", "two\rlines"):
+                    with patch.dict(os.environ, {"DATABASE_PASSWORD": invalid}):
+                        with self.assertRaisesRegex(RuntimeError, "DATABASE_PASSWORD"):
+                            config.database_parameters()
+            with patch.dict(os.environ, {**environment, "APP_ENV": "production"}, clear=True):
+                self.assertEqual(config.database_parameters()["password"], "file-test-password")
+                self.assertEqual(config.database_parameters(migrator=True)["password"], "file-test-password")
+                del os.environ["DATABASE_PASSWORD_FILE"]
+                with self.assertRaisesRegex(RuntimeError, "DATABASE_PASSWORD_FILE"):
+                    config.database_parameters()
+
     def test_project_required_before_credential_discovery(self):
         for environment in ({}, {"GOOGLE_CLOUD_PROJECT": " "}):
             with self.subTest(environment=environment), patch.dict(os.environ, environment, clear=True), \
                     patch.object(config.google.auth, "default") as discover:
                 with self.assertRaisesRegex(RuntimeError, "GOOGLE_CLOUD_PROJECT"):
-                    config.vertex_parameters("global")
+                    config.model_parameters("global")
                 discover.assert_not_called()
 
     def test_both_clients_use_explicit_adc_project_quota_and_locations(self):
@@ -143,6 +186,8 @@ class VertexEmbeddingTests(unittest.IsolatedAsyncioTestCase):
                         if item["name"] in agent.EMPLOYEE_TOOLS:
                             del expected["properties"]["employee_id"]
                             expected["required"].remove("employee_id")
+                        if item["name"] in agent.POLICY_TOOLS:
+                            del expected["properties"]["jurisdiction"]
                         self.assertEqual(item["parameters"], expected)
                         self.assertEqual(item["description"], tools[item["name"]].description)
                     bound = chat.bind_tools(selected)
@@ -155,8 +200,10 @@ class VertexEmbeddingTests(unittest.IsolatedAsyncioTestCase):
                                          ("draft_hr_email", {"subject", "body"})):
                         self.assertEqual(set(declarations[name].parameters.properties), fields)
                         self.assertEqual(set(declarations[name].parameters.required), fields)
-                    for name in agent.TOOL_NAMES - agent.EMPLOYEE_TOOLS:
-                        self.assertEqual(declarations[name].model_dump(), prior[name].model_dump())
+                    for name in agent.POLICY_TOOLS:
+                        expected = prior[name].model_copy(deep=True)
+                        del expected.parameters.properties["jurisdiction"]
+                        self.assertEqual(declarations[name].model_dump(), expected.model_dump())
                     unselected = chat.bind_tools(agent.model_tools(tools, None))
                     self.assertEqual(chat._prepare_request(messages, **unselected.kwargs)["config"].tools, baseline.tools)
                     checker = chat.bind(response_mime_type="application/json", response_json_schema=agent.CHECK_SCHEMA)
@@ -316,6 +363,21 @@ class VertexEmbeddingTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(child_environment[name], value)
         self.assertFalse({"GOOGLE_API_KEY", "GEMINI_API_KEY", "GEMINI_API_KEY_FILE",
                           "DATABASE_MIGRATOR_PASSWORD_FILE"} & child_environment.keys())
+
+    async def test_local_mcp_receives_key_and_runtime_password_without_admin_passwords(self):
+        client = MagicMock()
+        environment = {"APP_ENV": "local", "GEMINI_API_KEY": "local-test-key",
+                       "DATABASE_PASSWORD": "local-runtime", "DATABASE_MIGRATOR_PASSWORD": "unused-migrator",
+                       "POSTGRES_BOOTSTRAP_PASSWORD": "unused-bootstrap"}
+        with patch.dict(os.environ, environment, clear=True), \
+                patch.object(agent, "MultiServerMCPClient", return_value=client) as factory, \
+                patch.object(agent, "load_mcp_tools", AsyncMock(
+                    return_value=[SimpleNamespace(name=name) for name in agent.TOOL_NAMES])):
+            async with agent.mcp_tools():
+                pass
+        self.assertEqual(factory.call_args.args[0]["hr"]["env"], {
+            "APP_ENV": "local", "GEMINI_API_KEY": "local-test-key", "DATABASE_PASSWORD": "local-runtime",
+            "PYTHONUNBUFFERED": "1"})
 
 
 if __name__ == "__main__":

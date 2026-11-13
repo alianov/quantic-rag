@@ -1,9 +1,0 @@
-{
-  "cardinality-probe.json": "a39d06e4fa0b2e1ceb0e6d04cca130a174556ea49884f1693abeef6d03d8c785",
-  "cardinality-probe.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-  "inverse-and-ponytail-v1.json": "86adbf3367715f99095a884d47f267fef84a68da90bc8ee2300451b2485f8c29",
-  "inverse-and-ponytail.json": "2c9ff6860ef928a1c7789c546d168a64057fd9b171920b4ee0dc2d45fb07ec34",
-  "probe_cardinality.py": "74303b9178bd3505b935fb15b5eeb58d850be42e156ccf62d1f0b23eecefdc1c",
-  "source-contract-proof-v1.json": "2b6bdbbe2c36f0d63c836284ac7657911cb8ebaa089dda6daa2395d44d945569",
-  "source-contract-proof.json": "b82005f086c2ca5b933a2e7c4b8c59d73d3501e3973f4bb83ef7dd92aad56812"
-}

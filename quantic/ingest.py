@@ -11,7 +11,7 @@ from pypdf import PdfReader
 from quantic.config import EMBEDDING_DIMENSIONS, EMBEDDING_MODEL, corpus_directory, database_parameters
 from quantic.embeddings import embed_documents, literal
 
-PROFILE = "headings-1600-overlap160-v2"
+PROFILE = "druim-handbook-1-headings-1600-overlap160"
 
 
 class HTMLText(HTMLParser):
@@ -89,6 +89,9 @@ def prepare(path, directory=None):
     if not match:
         raise ValueError(f"Source has no document ID: {path.name}")
     document_id = match[1]
+    scope = re.search(r"\bJurisdiction\s*:\s*(US|CA|NY)\b", all_text.replace("*", ""))
+    if not scope:
+        raise ValueError(f"Source has no supported jurisdiction: {path.name}")
     title = next((line.strip().lstrip("# ") for line in all_text.splitlines() if line.strip()), document_id)
     content_hash = hashlib.sha256(path.read_bytes()).hexdigest()
     source_path = path.resolve().relative_to(directory.resolve()).as_posix()
@@ -111,7 +114,7 @@ def prepare(path, directory=None):
     return dict(
         version_id=version_id, document_id=document_id, title=title,
         source_path=source_path,
-        content_hash=content_hash, chunks=prepared,
+        content_hash=content_hash, jurisdiction=scope[1], chunks=prepared,
     )
 
 
@@ -140,12 +143,12 @@ def publish(document, embeddings):
         connection.execute("DELETE FROM app.policy_chunks WHERE version_id=%s", (document["version_id"],))
         connection.execute("""
 INSERT INTO app.policy_versions
- (version_id,document_id,title,source_path,content_hash,embedding_model,embedding_dimensions,active)
-VALUES (%s,%s,%s,%s,%s,%s,%s,true)
+ (version_id,document_id,title,source_path,content_hash,embedding_model,embedding_dimensions,jurisdiction,active)
+VALUES (%s,%s,%s,%s,%s,%s,%s,%s,true)
 ON CONFLICT (version_id) DO UPDATE SET active=true
 """, (
             document["version_id"], document["document_id"], document["title"], document["source_path"],
-            document["content_hash"], EMBEDDING_MODEL, EMBEDDING_DIMENSIONS,
+            document["content_hash"], EMBEDDING_MODEL, EMBEDDING_DIMENSIONS, document.get("jurisdiction", "US"),
         ))
         with connection.cursor() as cursor:
             cursor.executemany("""
@@ -180,6 +183,11 @@ def main():
             print(f"Published {document['document_id']}")
         else:
             print(f"Unchanged {document['document_id']}")
+    if not args.check:
+        # Retire removed documents only after every replacement was published successfully.
+        with psycopg.connect(**database_parameters()) as connection:
+            connection.execute("DELETE FROM app.policy_versions WHERE NOT (document_id=ANY(%s))",
+                               ([document["document_id"] for document in documents],))
 
 
 if __name__ == "__main__":

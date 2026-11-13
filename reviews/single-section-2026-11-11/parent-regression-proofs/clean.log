@@ -1,9 +1,0 @@
-test_checked_claim_renderer_keeps_citations_on_policy_and_attributes_every_record (test_agent.AgentTests.test_checked_claim_renderer_keeps_citations_on_policy_and_attributes_every_record) ... ok
-test_checked_claim_requires_one_source_before_deduplication_or_truncation (test_agent.AgentTests.test_checked_claim_requires_one_source_before_deduplication_or_truncation) ... ok
-test_native_checker_schema_keeps_tools_off_and_original_generation_unchanged (test_vertex.VertexSettingsTests.test_native_checker_schema_keeps_tools_off_and_original_generation_unchanged) ... Both GOOGLE_API_KEY and GEMINI_API_KEY are set. Using GOOGLE_API_KEY.
-ok
-
-----------------------------------------------------------------------
-Ran 3 tests in 0.028s
-
-OK

@@ -1,9 +1,0 @@
-test_every_employee_tool_requires_matching_selected_employee (test_agent.AgentTests.test_every_employee_tool_requires_matching_selected_employee) ... {"source_sha256": "ec5faba55fb011cda02d103eaf7f920257c827267106e5ab2fe40a321dba5c9a", "test_ids": ["test_agent.AgentTests.test_every_employee_tool_requires_matching_selected_employee", "test_agent.AgentTests.test_request_draft_check_receives_profile_balance_and_unsent_draft_results", "test_agent.AgentTests.test_tool_employee_cannot_override_selected_employee"]}
-ok
-test_request_draft_check_receives_profile_balance_and_unsent_draft_results (test_agent.AgentTests.test_request_draft_check_receives_profile_balance_and_unsent_draft_results) ... ok
-test_tool_employee_cannot_override_selected_employee (test_agent.AgentTests.test_tool_employee_cannot_override_selected_employee) ... ok
-
-----------------------------------------------------------------------
-Ran 3 tests in 0.009s
-
-OK

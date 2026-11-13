@@ -1,8 +1,0 @@
-test_request_date_comparison_survives_the_full_checked_answer_path (test_agent.AgentTests.test_request_date_comparison_survives_the_full_checked_answer_path) ... ok
-test_checked_claim_renderer_rejects_invalid_fields_markers_and_legacy_free_form (test_agent.AgentTests.test_checked_claim_renderer_rejects_invalid_fields_markers_and_legacy_free_form) ... ok
-test_checked_claim_non_substantive_output_rejects_each_mixed_claim_kind (test_agent.AgentTests.test_checked_claim_non_substantive_output_rejects_each_mixed_claim_kind) ... ok
-
-----------------------------------------------------------------------
-Ran 3 tests in 0.007s
-
-OK

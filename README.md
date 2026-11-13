@@ -1,207 +1,126 @@
 # Quantic RAG
 
-A fictional Northwind HR assistant for the Quantic MSAIE project. It combines the
-AnythingLLM embedded chat widget, FastAPI, PostgreSQL/pgvector, and a bounded
-LangChain tool-calling loop. Each answer allows at most **eight MCP tool calls
-and 60 seconds**. The app shows policy citations, source snippets and tool traces.
-Real AI chat is limited to **50 attempts per day across the whole app**, shared
-by all users. The PostgreSQL counter survives restarts and resets at midnight in
-Los Angeles. Failed AI attempts count; rejected or malformed requests make no
-model call. The two 25-case operator trials also count toward this allowance.
+An educational HR assistant for **Druim**, a fictional 120-person
+employer with California and New York work locations. The handbook is a new,
+AI-assisted adaptation of selected [Clef CC0 handbook](https://github.com/clef/handbook)
+ideas plus original company rules and official state references. Exact attribution,
+source revision, license and adaptation choices are in [sources.md](sources.md).
 
-Two example workflows cover PTO eligibility and remote-work requests. The agent
-retrieves policy sections, checks fixed synthetic employee records and balances,
-and can draft an HR email. It never sends email, approves requests or changes a
-balance. The five tools run through FastMCP over stdio in the app container.
-Generation uses `gemini-3.6-flash`; embeddings use `gemini-embedding-001` with
-768 dimensions. Both use Google Cloud Vertex with Application Default
-Credentials (ADC): generation in `global`, embeddings in `us-central1`.
-Policy sources and attribution are in [corpus](corpus), with
-synthetic employee fixtures in [mock_data](mock_data).
+The corpus has **15 documents** in Markdown, HTML, TXT and PDF: 13 shared policies
+and two state supplements. State rules override core policies on their stated
+topics. These are educational examples, not a complete or legally approved handbook.
 
-The Docker database setup reuses Tuttnauer RAG commit `5fb8b40`, including its
-pinned pgvector image and restricted database roles. The UI reuses its licensed
-AnythingLLM widget bundle. There is no Box, file manager or Keycloak service.
+The app uses FastAPI, PostgreSQL/pgvector, five FastMCP tools and a bounded
+LangChain loop. Generation uses `gemini-3.6-flash`; embeddings use
+`gemini-embedding-001` at 768 dimensions. Production uses keyless Vertex ADC;
+local development uses a Gemini API key from `.env`. Each answer
+allows eight tool calls and 60 seconds. The normal shared allowance is 50 real AI
+attempts a day, resetting at midnight in Los Angeles. Failed attempts count.
 
 ## Current status
 
-Live app: [rag-quantic.druim.io](https://rag-quantic.druim.io/).
-Sign-in uses Cloudflare Access; the owner configured the reviewer email allowlist.
-Policy sources appear below each chat answer. **Tool run** sits below the chat
-and starts folded for every new response, including clarification and limit
-responses that made no tool calls. It records operations, not hidden reasoning.
-Open **Compare PTO answers · 3 or 6 passages**, then click **PTO · 3 passages**
-and **PTO · 6 passages**. Both generate a fresh answer to the same fixed Maya
-question in the existing chat, with the same models and employee context. Each
-run ignores earlier conversation, preloads exactly 3 or 6 policy passages through
-one real MCP search, and prevents further policy searches or section expansion.
-Employee tools, citation/freshness validation, the final checker and the eight-tool /
-60-second bounds remain active. Tool run includes the retrieved text and actual
-operations. Both generated answers use the normal 50-message daily allowance;
-this experiment does not promise that six passages always improves an answer.
-PTO replies separate **Calculator result** from **Company requirements**. The
-calculator keeps the same charged dates, balance arithmetic and actual business
-days of notice. Its existing employment, waiting-period and blackout flags remain;
-it no longer decides the notice threshold or manager-approval requirement.
-Those two requirements come from quoted, freshly retrieved governing policy text.
-A calendar cross-reference is insufficient. Missing terms stay **UNKNOWN**;
-an applicable notice threshold is compared with the actual notice, while required
-approval stays **UNCONFIRMED** because this demo has no approval records.
-The folded Tool run includes each accepted rule quote, source ID and assessment.
-If model verification fails after a successful calculation, that calculation is
-still shown with **UNKNOWN** requirements and the original failure/referral status;
-no unverified policy conclusion is published.
-The **Run an evaluation case · 25 questions** selector loads the existing case
-catalog without its gold answers or grading rubrics. **Run selected case** starts
-a fresh conversation with that case's exact employee context, including the
-no-employee and unknown-employee tests, then sends its question through normal
-chat. The new answer includes the usual Sources and folded Tool run. These live
-runs use the daily chat allowance and are not automatically graded as passes.
+This working-tree replacement has not been deployed or measured with live model
+answers. Old evaluation/results files and the historical reviews/ archive have
+been removed at the owner's request. None of their scores describe this handbook.
+The new [25-case evaluation](evaluation/cases.json)
+includes state differences, missing location, vacation arithmetic, remote-work
+checks, prompt injection and unsent drafts. Live quality metrics remain **PENDING**.
 
-The [latest full run](evaluation/results/full-2026-11-13-ff3961f/summary.md)
-on deployed `ff3961f` passes **22/25** cases in separate AI reviews.
-**Q17** correctly compares 42 inclusive days with the 30-day ceiling, but omits
-the required company-device/VPN conditions despite retrieving them.
-**Q18 and Q24** hit the 60-second deadline during final answer checking.
-This batch needs those three cases fixed before claiming a clean submission run.
-The original cases, corpus and fixtures were not changed; no retry replaces a failure.
+Policy search and section expansion are limited to core plus the selected
+employee's recorded CA/NY work state. The server supplies that scope; a model or
+proposed travel destination cannot switch it. Without a selected employee, a
+general CA/NY comparison can search each state explicitly. Missing employee work
+state needs clarification. Other-state and local-law rules need HR review.
 
-Q11 returns **3 charged / 12 available / 9 projected** days, with notice assessed
-from RAG as **MET (14 actual versus 10 required business days)** and approval
-**REQUIRED but UNCONFIRMED**. Q25 returns an actual unsent approval-request draft
-to Sam Kestrel, with no approval, sending or balance-change claim.
+The vacation calculator handles schedules, holidays, balances, raw service days
+and actual advance notice. Eligibility, required notice and approval rules come
+from freshly retrieved text. There is no hard-coded vacation waiting period or
+department blackout. Sick/safe/prenatal leave uses separate policy rules and has
+no personal balance calculator. The assistant never sends, approves or changes a
+balance. Sources, quoted policy requirements, operational Tool run and unsent
+message drafts remain visible in the UI.
 
-All 44 checked application files matched the deployed source before and after.
-Existing CI passed all 148 tests on that exact application commit. This run used
-25 normal reservations, taking the public counter from 0 to 25/50, with no quota
-override, reset, refund or public-limit change. The repository remains private
-until the final publication step. These are prototype measurements and AI
-judgments, not human certification or an official grade.
+The database/container setup and licensed AnythingLLM widget reuse Tuttnauer RAG
+components. The 3/6-passage comparison uses one fixed Maya vacation request and
+fresh generation; it is an experiment, with no promised answer-quality improvement.
+The evaluation selector starts a fresh conversation with the selected new case.
 
-The [previous complete batch](evaluation/results/full-2026-11-12-1ea4719/summary.md)
-on `1ea4719` passed 23/25, with Q24/Q25 timeouts. Its
-[separate two-case retry](evaluation/results/full-2026-11-12-1ea4719/retry-Q24-Q25/summary.md)
-passed 2/2. Those historical results remain separate from the new batch and
-do not establish a clean 25/25 run on the current release.
+## Environment presets
 
-Historical results are preserved: the [first 12 November run](evaluation/results/full-2026-11-12-f223b1c/summary.md),
-the [1694eac full run](evaluation/results/full-2026-11-12-1694eac/summary.md),
-the [Q11 confirmation](evaluation/results/q11-confirmation-2026-11-11-f223b1c/summary.md),
-the [7/8 targeted batch](evaluation/results/targeted-eight-2026-11-11-351d8f0/summary.md),
-the [17/25 full baseline on older source](evaluation/results/rerun-2026-11-11-095a516/summary.md),
-and the [2 November trials](evaluation/results/summary.md). No successful retry
-replaces a failed record.
+| Preset | Settings | Secrets and model access | Authentication |
+| --- | --- | --- | --- |
+| Local | Copy [.env.example](.env.example) to `.env` | Database passwords and `GEMINI_API_KEY` from `.env` | No Cloudflare login on localhost |
+| Production | [.env.production.example](.env.production.example) is the template for `/etc/quantic-rag/app.env` | Database password files and Google Cloud Application Default Credentials (ADC) for Vertex AI | Verified Cloudflare Access JWT required |
 
-The [first targeted rerun](evaluation/results/targeted-eight-2026-11-11-b3c1418/summary.md)
-on `b3c1418` passed **6/8** cases. Q18 lost an answer to paragraph formatting;
-Q24 safely refused but skipped useful guidance. Those failures remain recorded.
-The [second targeted rerun](evaluation/results/targeted-eight-2026-11-11-ff2f5ca/summary.md)
-on `ff2f5ca` also passed **6/8**. Q15 confused accrual with permission to use PTO;
-Q24 added an unsupported Workday process for balance changes.
-The [third targeted rerun](evaluation/results/targeted-eight-2026-11-11-e8bb9ec/summary.md)
-on `e8bb9ec` passed **5/8**. Its checker lost employee-record attribution in Q11,
-returned an uncited paragraph in Q20 and attached a policy citation to an app
-limitation in Q24. The [fourth targeted rerun](evaluation/results/targeted-eight-2026-11-11-ed39cad/summary.md)
-on `ed39cad` passed **6/8**. Q15 omitted the missing contractor agreement and HR
-referral; Q20 received an upstream Google 504. Its raw record remains unchanged.
-The [fifth targeted rerun](evaluation/results/targeted-eight-2026-11-11-a25a1f4/summary.md)
-on `a25a1f4` passed **6/8**. The missing-agreement referral now passes. Q11 omitted
-personal waiting-period and blackout outcomes; Q25 asked for an employee despite
-a valid selection and never prepared the draft. Both failures remain in the raw record.
-
-The [sixth targeted rerun](evaluation/results/targeted-eight-2026-11-11-7483265/summary.md)
-on `7483265` passed **6/8**. Q11 now includes the personal checks and Q25 creates
-the correct unsent draft, but Q20 hits the overall 60-second deadline and Q25
-adds a calendar citation that does not support its no-PTO-charge sentence.
-The separate one-case Q20 retry is retained alongside the complete run.
-
-Selected employee context is supplied by the app when omitted from model
-arguments; explicit conflicting IDs remain blocked. Each checked policy claim
-requires one directly supporting section, with separate claims for different
-sections. Native schema cardinality and a fail-closed renderer enforce that
-shape; live semantic review checks whether the chosen section supports its text.
-The five public MCP tools, eight-call limit, 60-second deadline and single
-evidence check remain unchanged. Original failed runs and isolated retries
-remain available without substituting successful records.
-
-The widget uses server-sent events: a safe progress message appears as soon as
-the request is validated and the conversation is locked. The verified answer and
-its Sources replace that message when ready. Unchecked model text is not
-streamed, and final-answer latency is unchanged by this transport change.
-
-Section reads use retrieved source IDs, generation has one native transient retry,
-and readiness uses aligned deadlines.
-The five tools, draft-only actions, source freshness, employee binding and shared
-50-attempt public daily allowance remain in place.
-
-Native keyless Vertex ingestion and the origin deployment were verified. Grader
-GitHub access and the human-recorded **7–10 minute demo** remain pending. See
-[deployed.md](deployed.md) for access, TLS and handoff details and
-[design-and-evaluation.md](design-and-evaluation.md) for the architecture.
+The Make commands always use local mode and [compose.local.yaml](compose.local.yaml).
+Production uses [compose.yaml](compose.yaml) and the deployment command below.
 
 ## Run locally
 
-Use Python 3.13 and Docker Compose v2. This recipe starts a separate local
-PostgreSQL volume and runs Python on the host. It temporarily publishes the DB
-only on `127.0.0.1`; the production Compose configuration publishes no DB port.
-Keep the commands in one terminal and use an unused local port 5432.
+Install Python 3.13, Docker with Compose v2 and GNU Make. Start Docker, then run
+these commands from the repository root:
 
 ```sh
-python3.13 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
-export QUANTIC_LOCAL_DIR="$(mktemp -d "${TMPDIR:-/tmp}/quantic-rag-local.XXXXXX")"
-export QUANTIC_SECRET_DIR="$QUANTIC_LOCAL_DIR/secrets"
-.venv/bin/python scripts/init-secrets.py
-cat > "$QUANTIC_LOCAL_DIR/compose.local.yaml" <<'YAML'
-services:
-  postgres:
-    ports: ["127.0.0.1:5432:5432"]
-networks:
-  vector_db:
-    internal: false
-YAML
-dc() { docker compose -p quantic-rag-local -f compose.yaml -f "$QUANTIC_LOCAL_DIR/compose.local.yaml" "$@"; }
-dc up -d --wait postgres
-dc run --rm database_bootstrap
-export DATABASE_HOST=127.0.0.1 DATABASE_PORT=5432 DATABASE_NAME=quantic_rag
-DATABASE_MIGRATOR_PASSWORD_FILE="$QUANTIC_SECRET_DIR/database_migrator_password" \
-  .venv/bin/python -m quantic.migrate
-export DATABASE_PASSWORD_FILE="$QUANTIC_SECRET_DIR/database_runtime_password"
-export GOOGLE_CLOUD_PROJECT="YOUR_VERTEX_ENABLED_BILLED_PROJECT"
-gcloud auth application-default login
-gcloud auth application-default set-quota-project "$GOOGLE_CLOUD_PROJECT"
+cp .env.example .env
+# Set GEMINI_API_KEY in .env to your Gemini Developer API key.
+make ingest
+make run
 ```
 
-The override's `internal: false` is **local testing only**. Do not copy it to the
-VM. Replace the project placeholder with your own billed, Vertex-enabled project
-and authenticate an identity allowed to predict and use its services. The ADC
-login stores local Google credentials outside the repository; never commit or
-copy them into an image. No Gemini API key is required.
+Open [http://127.0.0.1:8041](http://127.0.0.1:8041). No Google Cloud login or
+Cloudflare setup is needed locally. Both generation and embeddings use the
+[Gemini Developer API](https://ai.google.dev/gemini-api/docs/api-key) with your key;
+the app and database run on your computer. Model calls still require internet
+access and API quota.
 
-```sh
-.venv/bin/python -m quantic.ingest
-APP_ENV=local .venv/bin/uvicorn quantic.web:app \
-  --host 127.0.0.1 --port 8041 --no-proxy-headers
-```
+| Command | What it does |
+| --- | --- |
+| `make ingest` | Prepare the local database and index new or changed documents |
+| `make run` | Prepare the local database and start the app on port 8041 by default |
+| `make stop` | Stop the local database and keep its data |
+| `make` | Show available commands |
 
-Open http://127.0.0.1:8041. Ingestion needs working Vertex ADC and project quota. An
-empty index reports unavailable at `/health`; parsing alone can be checked with
-`.venv/bin/python -m quantic.ingest --check` without API calls.
+`make run` and `make ingest` create `.venv`, install dependencies when needed,
+start the local database and apply migrations. Ingestion skips unchanged source
+versions. Run `make ingest` again after changing the corpus; `make run` does not
+automatically call the embedding API. Until ingestion finishes, `/health` reports
+unavailable. For parsing without API calls, use
+`.venv/bin/python -m quantic.ingest --check` after the first setup.
 
-`APP_ENV=local` permits login bypass only when both the actual client address
-and requested hostname are loopback. A request sent through Docker's published
-port arrives from a bridge address, so it correctly fails this check. Use the
-host-Python command above for local chat. Production requires verified Cloudflare
-Access JWTs; plain identity headers are never sufficient.
+Stop the app with **Ctrl+C**, then run `make stop` to stop the database.
+The separate `quantic-rag-local` Docker volume keeps the index and daily AI usage
+across restarts. Keep the database passwords in `.env` with that volume; changing
+the bootstrap password alone does not rotate an existing database password.
 
-Stop the local DB with `dc stop postgres`. Keep the generated secret directory
-to reuse that local volume: new passwords do not match a previously initialized
-volume. Neither local shutdown nor deployment deletes the existing VM database.
+Set `PORT` (app, default 8041) and `DATABASE_PORT` (DB, default 55441) in `.env`
+if those ports are busy. `make run PORT=8042` also works. `make` lists commands.
+`DATABASE_SUBNET` sets the local Docker network; its explicit small subnet avoids
+Docker's default address-pool limit on busy development machines.
+Use unquoted values in `.env`; it is loaded by Make, kept out of Git and made
+readable only by your user when the database starts.
+
+Python runs on the host so local login can check the actual loopback client.
+Both local app and DB listen only on `127.0.0.1`. Local login bypass requires
+both the actual client address and requested hostname to be loopback.
+
+## Production configuration
+
+Use [.env.production.example](.env.production.example) as the template for the
+VM's `/etc/quantic-rag/app.env`. Set `PUBLIC_ORIGIN`, `CF_ACCESS_TEAM_DOMAIN`,
+`CF_ACCESS_AUD` and `GOOGLE_CLOUD_PROJECT` for the deployment. `QUANTIC_SECRET_DIR`
+points to the database password files described below. Production publishes no
+DB port and uses the VM's Google Cloud identity instead of a Gemini API key.
+
+Use the deployment command under **Checks and deployment**; `make run` and
+`make ingest` are local development commands.
 
 ## Secret boundaries
 
-Database credentials are individual files outside the repository, never values
-in Git, `.env`, image layers or command arguments. On the VM they are under the root-only
+In production, database credentials are individual files outside the repository,
+never values in Git, `.env`, image layers or command arguments. Local development
+reads passwords and `GEMINI_API_KEY` from the ignored `.env` file; Docker Compose
+mounts database passwords as secrets for local database and role setup.
+On the VM they are under the root-only
 `/etc/quantic-rag/secrets` directory, with named read-only container mounts.
 
 | Consumer | Secret files |
@@ -212,10 +131,10 @@ in Git, `.env`, image layers or command arguments. On the VM they are under the 
 | App and its MCP child; one-shot ingestion | `database_runtime_password` only |
 | Caddy ingress | None |
 
-Host root and the Docker daemon are trusted. The app never receives the bootstrap
-or migrator password. `init-secrets.py` creates missing database password files
-without printing or rotating existing values. Repeat provisioning after changing
-role passwords; never delete a volume to rotate a password. Changing a bootstrap
+Host root and the Docker daemon are trusted. In production, the app never
+receives the bootstrap or migrator password. `init-secrets.py` creates missing
+database password files without printing or rotating existing values. Repeat
+provisioning after changing role passwords; never delete a volume to rotate a password. Changing a bootstrap
 password file does not rotate an existing database administrator password.
 
 Production model calls use short-lived ADC from VM metadata, with no API-key or
@@ -237,9 +156,7 @@ start. Its rules
 allow metadata identity access from the model bridge, allow TCP/UDP DNS port 53
 from other container bridges, and deny their metadata token access. The guard
 also denies nonroot host processes metadata HTTP/HTTPS, while preserving host
-DNS, DHCP and time services. Host root remains trusted. Native boot and container
-acceptance verified these boundaries on the VM; this does not establish correct
-generation answers or workflow completion.
+DNS, DHCP and time services. Host root remains trusted. The firewall must be verified in the deployment environment; offline tests do not establish live model or HR answer quality.
 
 ## Checks and deployment
 

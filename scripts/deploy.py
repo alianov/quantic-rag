@@ -50,9 +50,6 @@ def main():
                                 text=True, capture_output=capture, check=True)
         return result.stdout.strip() if capture else None
 
-    previous = ssh("test -L /opt/quantic-rag/current && readlink -f /opt/quantic-rag/current || true", capture=True)
-    if previous and not re.fullmatch(r"/opt/quantic-rag/releases/[a-f0-9]{40}", previous):
-        raise SystemExit("Unexpected previous release path")
     with tempfile.TemporaryDirectory(prefix="quantic-deploy-") as directory:
         archive = Path(directory) / "release.tar.gz"
         subprocess.run(["git", "archive", "--format=tar.gz", "--output=" + str(archive), revision], cwd=ROOT, check=True)
@@ -79,15 +76,16 @@ def main():
         + " && sudo systemctl enable --now quantic-metadata-firewall.service"
         + " && sudo systemctl is-active --quiet quantic-metadata-firewall.service")
     dc = compose(release, revision)
+    ssh(dc + " build app")
+    # A corpus replacement must not serve an old app against partially replaced policies.
+    ssh(dc + " stop app")
     try:
-        ssh(dc + " build app && " + dc + " run --rm --no-deps -T migrate && "
+        ssh(dc + " run --rm --no-deps -T migrate && "
             + dc + " run --rm --no-deps -T ingest && " + dc + " up -d --no-deps --wait app")
         if args.edge:
             ssh(dc + " --profile edge up -d --no-deps edge")
     except subprocess.CalledProcessError:
-        if previous:
-            print("Deployment failed; restoring the previous app container.")
-            ssh(compose(previous, previous.rsplit("/", 1)[1]) + " up -d --no-deps --wait app")
+        print("Deployment failed; app remains stopped. Restore and re-ingest a matching corpus before restarting.")
         raise
     ssh("sudo ln -sfn " + shlex.quote(release) + " /opt/quantic-rag/current")
     print("Deployed commit " + revision + ". DNS and Cloudflare Access must be configured before public sign-in.")

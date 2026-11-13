@@ -1,39 +1,20 @@
-# Synthetic HR fixtures
+# Fictional employee snapshot
 
-All ten records are original fictional examples authored for this project. They
-do not describe real employees. IDs, relationships, schedules, current ratings,
-remote arrangements and balances are deliberately fixed for repeatable tests.
+Ten original fictional Druim profiles support repeatable checks as of 2026-11-01.
+work_state is the recorded current work state; work_city and office_location are
+illustrative. It is not derived from residence or a travel destination. CA/NY
+profiles alternate, with E009 deliberately missing work state and city to exercise
+clarification. The company has a fictional workforce of 120; these ten are sample
+records, not the employer-size count used for New York leave rules.
 
-`employees.json` is a JSON list. `employee_id` is the stable key; `manager_id`
-references another fixture or is null for the executive. `work_days` uses Python
-weekday numbers: Monday is 0 and Sunday is 6. Balances are remaining scheduled
-work days as of **2026-11-01**, without future automatic accrual or real writes.
-They are illustrative snapshots rather than values reconstructed from a leave
-ledger. A request wholly in the past requires clarification instead of a fresh
-approval. Later projections must not assume the snapshot is a live balance.
+Schedules use Monday=0 through Sunday=6. E005 works Monday/Wednesday/Friday.
+Vacation balances are remaining scheduled workdays, fixed snapshots with no
+future accrual. E003 has 12 days, E004 one, E005 six, E006 zero and E007 0.75.
+A zero contractor balance is not a determination of contract entitlement.
 
-`holidays.json` maps ISO dates to holiday names. It applies only to the U.S.
-demo employees in 2026 and matches synthetic policy **POL-HR-004-2026** exactly.
-The imported 2025 calendar is retained unchanged as historical source material.
-The 2026 supplement takes precedence for 2026 U.S. date calculations.
-
-| Fixture | Purpose |
-|---|---|
-| E003 Maya Ellis | Established eligible employee, 12 remaining PTO days |
-| E004 Leo Arden | One remaining day; Engineering quarter-end blackout applies |
-| E005 Priya Wren | Part-time; Monday/Wednesday/Friday, 24 hours per week |
-| E006 Noah Reed | Contractor; PTO policy excludes contractors; contract not supplied |
-| E007 Iris Sol | New hire on 2026-10-12; 90-day PTO waiting period not complete |
-| E008 Owen Marsh | Facilities role requires presence; remote-work exclusion |
-| E009 Lina Rowan | Rating below Meets Expectations; no manager remote approval |
-| E010 Sam Kestrel | Fully remote hire, existing manager remote approval |
-
-`manager_remote_approval` records approval of the existing work arrangement.
-It does not approve a new location, international travel, leave, or any new
-request. `hired_as_remote` records the policy's six-month eligibility exception.
-A null performance rating means evidence is missing, not an automatic pass.
-No fixture grants People Operations/Legal approval for international work.
-
-No benefits elections, accrued-leave ledger, international holiday calendar,
-tax-jurisdiction whitelist, or real HR system is supplied. Missing facts must
-lead to a qualification, clarification, or escalation rather than invention.
+holidays.json matches corpus/core/calendar-2026.html exactly. It is a fictional
+2026 company calendar, not a government calendar. No 2027 calendar, approval
+records, sick/prenatal usage ledger, benefits elections or live HR service exists.
+manager_remote_approval covers the existing arrangement only; it never approves
+a new location or international trip. Unknown ratings or other missing records
+need qualification or HR review; they are not an automatic policy failure.

@@ -16,8 +16,8 @@ class IngestionTests(unittest.TestCase):
         directory = corpus_directory()
         paths = [p for p in directory.rglob("*") if p.suffix.lower() in {".md", ".txt", ".html", ".pdf"}]
         documents = [prepare(path, directory) for path in paths]
-        self.assertEqual(len(documents), 16)
-        self.assertEqual(len({item["document_id"] for item in documents}), 16)
+        self.assertEqual(len(documents), 15)
+        self.assertEqual(len({item["document_id"] for item in documents}), 15)
         self.assertEqual({path.suffix for path in paths}, {".md", ".html", ".txt", ".pdf"})
         for path, document in zip(paths, documents):
             self.assertTrue(document["chunks"])
@@ -37,22 +37,15 @@ class IngestionTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 vector(values)
 
-    def test_pdf_sections_continue_across_physical_pages(self):
+    def test_pdf_sections_keep_page_and_heading_identity(self):
         directory = corpus_directory()
-        cases = (
-            ("anti-harassment-policy.pdf", "4. Retaliation", 2,
-             "Northwind strictly prohibits retaliation"),
-            ("code-of-conduct.pdf", "4. Conflicts of Interest", 2,
-             "Romantic or close family relationship"),
-            ("code-of-conduct.pdf", "9. Fair Competition", 3,
-             "Northwind competes vigorously but fairly"),
-        )
-        for filename, heading, page, fragment in cases:
-            with self.subTest(filename=filename, heading=heading):
-                document = prepare(directory / "pdf" / filename, directory)
-                matching = [chunk for chunk in document["chunks"]
-                            if chunk["section"] == heading and chunk["page_start"] == page]
-                self.assertIn(fragment, "\n".join(chunk["content"] for chunk in matching))
+        cases = (("conduct.pdf", "3. Review and protection", "complete confidentiality cannot be promised"),
+                 ("privacy.pdf", "4. Data boundaries", "selected fictional employee"))
+        for filename, heading, fragment in cases:
+            document = prepare(directory / "core" / filename, directory)
+            matching = [chunk for chunk in document["chunks"] if chunk["section"] == heading]
+            self.assertIn(fragment, "\n".join(chunk["content"] for chunk in matching))
+            self.assertTrue(all(chunk["page_start"] == 1 for chunk in matching))
 
     def test_chunks_cover_end_and_overlap(self):
         text = " ".join(f"word{i}" for i in range(600))
@@ -73,14 +66,14 @@ class SectionLookupTests(unittest.IsolatedAsyncioTestCase):
         from quantic import agent
         async with agent.mcp_tools() as tools:
             schema = tools["get_policy_section"].args_schema
-            self.assertEqual(set(schema["properties"]), {"source_id"})
+            self.assertEqual(set(schema["properties"]), {"source_id", "jurisdiction"})
             self.assertEqual(schema["required"], ["source_id"])
             self.assertEqual(schema["properties"]["source_id"]["type"], "string")
 
     async def test_invalid_source_ids_fail_before_database_access(self):
         from quantic import retrieval
         with patch.object(retrieval.psycopg.AsyncConnection, "connect", AsyncMock()) as connect:
-            for value in (None, 1, "", "POL-HR-001", "9. Blackout Periods",
+            for value in (None, 1, "", "POL-DRUIM-PTO", "9. Blackout Periods",
                           "c_" + "a" * 19, "c_" + "A" * 20,
                           "c_" + "a" * 20 + "\n"):
                 with self.subTest(value=value), self.assertRaises(ValueError):
@@ -127,6 +120,27 @@ class DatabaseTests(unittest.IsolatedAsyncioTestCase):
         second = self.document("replacement")
         publish(second, [embedding])
         self.assertFalse(await retrieval.sources_current([first["chunks"][0]["chunk_id"]]))
+
+    async def test_state_search_and_section_reads_never_cross_jurisdiction(self):
+        from quantic import retrieval
+        ca, ny = self.document("ca"), self.document("ny")
+        ny["document_id"] += "-OTHER"
+        ca["jurisdiction"], ny["jurisdiction"] = "CA", "NY"
+        embedding = [1.0] + [0.0] * 767
+        publish(ca, [embedding])
+        publish(ny, [embedding])
+        ca_id, ny_id = ca["chunks"][0]["chunk_id"], ny["chunks"][0]["chunk_id"]
+        with patch.object(retrieval, "embed_query", AsyncMock(return_value=embedding)):
+            ca_result = await retrieval.search_policy_documents("leave", 8, "CA")
+            ny_result = await retrieval.search_policy_documents("leave", 8, "NY")
+            core_result = await retrieval.search_policy_documents("leave", 8, "US")
+        self.assertIn(ca_id, {s["id"] for s in ca_result["sources"]})
+        self.assertNotIn(ny_id, {s["id"] for s in ca_result["sources"]})
+        self.assertIn(ny_id, {s["id"] for s in ny_result["sources"]})
+        self.assertNotIn(ca_id, {s["id"] for s in ny_result["sources"]})
+        self.assertFalse({ca_id, ny_id} & {s["id"] for s in core_result["sources"]})
+        self.assertEqual((await retrieval.get_policy_section(ny_id, "CA"))["error"], "section_not_found")
+        self.assertEqual((await retrieval.get_policy_section(ny_id, "NY"))["sources"][0]["id"], ny_id)
 
     async def test_section_expands_source_identity_without_crossing_version_or_heading(self):
         from quantic import retrieval

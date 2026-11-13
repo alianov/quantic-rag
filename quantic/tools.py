@@ -1,7 +1,6 @@
 """Narrow, read-only synthetic HR operations. No sending or approval actions."""
 from datetime import date, timedelta
 from decimal import Decimal
-import calendar
 import json
 import os
 import re
@@ -50,19 +49,6 @@ def check_pto_balance(employee_id: str, start_date: str, end_date: str):
         raise ValueError("Invalid synthetic PTO balance")
     business_day = lambda day: day.weekday() < 5 and day.isoformat() not in holidays
     notice = sum(business_day(as_of + timedelta(days=offset)) for offset in range(1, (start - as_of).days))
-    blackout = []
-    for day in charged:
-        quarter_month = ((day.month - 1) // 3 + 1) * 3
-        quarter_end = date(day.year, quarter_month, calendar.monthrange(day.year, quarter_month)[1])
-        quarter_start = date(day.year, quarter_month - 2, 1)
-        department = employee["department"].casefold()
-        first_days = [quarter_start + timedelta(days=offset) for offset in range((day - quarter_start).days + 1)]
-        last_days = [day + timedelta(days=offset) for offset in range((quarter_end - day).days + 1)]
-        if ((department == "engineering" and day >= quarter_end - timedelta(days=13))
-                or (department == "finance" and (day.month == 1 or sum(map(business_day, first_days)) <= 10))
-                or (department == "sales" and sum(map(business_day, last_days)) <= 5)):
-            blackout.append(day.isoformat())
-    eligible = employee["employment_type"] in {"full_time", "part_time"}
     service_days = (start - date.fromisoformat(employee["hire_date"])).days
     return dict(
         employee_id=employee_id, synthetic=True, as_of=profile["as_of"],
@@ -70,10 +56,9 @@ def check_pto_balance(employee_id: str, start_date: str, end_date: str):
         chargeable_dates=[day.isoformat() for day in charged],
         chargeable_days=str(requested), available_days=str(balance),
         remaining_days=str(balance - requested), balance_sufficient=requested <= balance,
-        eligible_employment_type=eligible, service_days_at_start=service_days,
-        ninety_day_wait_complete=service_days >= 90,
-        business_days_notice=notice, blackout_dates=blackout,
-        future_accrual_included=False, policy_reference="POL-HR-001 version 2.4 sections 2,3,9",
+        service_days_at_start=service_days,
+        business_days_notice=notice,
+        future_accrual_included=False,
         note="Synthetic calculation only. Retrieve governing policy text to assess company requirements; no approval records are available.",
     )
 

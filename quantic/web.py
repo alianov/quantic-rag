@@ -190,7 +190,8 @@ def me(user=Depends(current_user)):
 
 @app.get("/api/employees")
 def employee_list(user=Depends(current_user)):
-    return {"employees": [{"employee_id": row["employee_id"], "name": row["name"]} for row in employees()]}
+    return {"employees": [{"employee_id": row["employee_id"], "name": row["name"],
+                           "work_state": row.get("work_state")} for row in employees()]}
 
 
 @app.post("/api/chat")

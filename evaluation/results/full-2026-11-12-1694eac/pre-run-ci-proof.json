@@ -1,9 +1,0 @@
-{
-  "conclusion": "success",
-  "headSha": "1694eacfe9699a38a44a1f5fc4dd2dfb868e871e",
-  "status": "completed",
-  "url": "https://github.com/alianov/quantic-rag/actions/runs/43314582967",
-  "test_count": 133,
-  "test_seconds": 21.055,
-  "test_result": "See successful job"
-}

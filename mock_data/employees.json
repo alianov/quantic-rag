@@ -4,7 +4,7 @@
     "name": "Avery North",
     "employment_type": "full_time",
     "hire_date": "2017-04-03",
-    "office_location": "Seattle, WA",
+    "office_location": "Sacramento, CA",
     "timezone": "America/Los_Angeles",
     "manager_id": null,
     "department": "Executive",
@@ -23,15 +23,17 @@
     "role_requires_on_site": false,
     "manager_remote_approval": true,
     "hired_as_remote": false,
-    "country": "United States"
+    "country": "United States",
+    "work_state": "CA",
+    "work_city": "Sacramento"
   },
   {
     "employee_id": "E002",
     "name": "Jordan Vale",
     "employment_type": "full_time",
     "hire_date": "2019-05-06",
-    "office_location": "Austin, TX",
-    "timezone": "America/Chicago",
+    "office_location": "Albany, NY",
+    "timezone": "America/New_York",
     "manager_id": "E001",
     "department": "People Operations",
     "job_title": "People Operations Director",
@@ -49,14 +51,16 @@
     "role_requires_on_site": false,
     "manager_remote_approval": true,
     "hired_as_remote": false,
-    "country": "United States"
+    "country": "United States",
+    "work_state": "NY",
+    "work_city": "Albany"
   },
   {
     "employee_id": "E003",
     "name": "Maya Ellis",
     "employment_type": "full_time",
     "hire_date": "2021-02-01",
-    "office_location": "San Francisco, CA",
+    "office_location": "Sacramento, CA",
     "timezone": "America/Los_Angeles",
     "manager_id": "E010",
     "department": "Product",
@@ -75,15 +79,17 @@
     "role_requires_on_site": false,
     "manager_remote_approval": true,
     "hired_as_remote": false,
-    "country": "United States"
+    "country": "United States",
+    "work_state": "CA",
+    "work_city": "Sacramento"
   },
   {
     "employee_id": "E004",
     "name": "Leo Arden",
     "employment_type": "full_time",
     "hire_date": "2023-03-13",
-    "office_location": "Seattle, WA",
-    "timezone": "America/Los_Angeles",
+    "office_location": "Albany, NY",
+    "timezone": "America/New_York",
     "manager_id": "E010",
     "department": "Engineering",
     "job_title": "Software Engineer",
@@ -101,15 +107,17 @@
     "role_requires_on_site": false,
     "manager_remote_approval": true,
     "hired_as_remote": false,
-    "country": "United States"
+    "country": "United States",
+    "work_state": "NY",
+    "work_city": "Albany"
   },
   {
     "employee_id": "E005",
     "name": "Priya Wren",
     "employment_type": "part_time",
     "hire_date": "2022-06-06",
-    "office_location": "Austin, TX",
-    "timezone": "America/Chicago",
+    "office_location": "Sacramento, CA",
+    "timezone": "America/Los_Angeles",
     "manager_id": "E002",
     "department": "Operations",
     "job_title": "Operations Coordinator",
@@ -125,15 +133,17 @@
     "role_requires_on_site": false,
     "manager_remote_approval": true,
     "hired_as_remote": false,
-    "country": "United States"
+    "country": "United States",
+    "work_state": "CA",
+    "work_city": "Sacramento"
   },
   {
     "employee_id": "E006",
     "name": "Noah Reed",
     "employment_type": "contractor",
     "hire_date": "2026-05-04",
-    "office_location": "Seattle, WA",
-    "timezone": "America/Los_Angeles",
+    "office_location": "Albany, NY",
+    "timezone": "America/New_York",
     "manager_id": "E010",
     "department": "Engineering",
     "job_title": "Contract Software Consultant",
@@ -151,15 +161,17 @@
     "role_requires_on_site": false,
     "manager_remote_approval": false,
     "hired_as_remote": false,
-    "country": "United States"
+    "country": "United States",
+    "work_state": "NY",
+    "work_city": "Albany"
   },
   {
     "employee_id": "E007",
     "name": "Iris Sol",
     "employment_type": "full_time",
     "hire_date": "2026-10-12",
-    "office_location": "Austin, TX",
-    "timezone": "America/Chicago",
+    "office_location": "Sacramento, CA",
+    "timezone": "America/Los_Angeles",
     "manager_id": "E002",
     "department": "People Operations",
     "job_title": "People Operations Associate",
@@ -177,15 +189,17 @@
     "role_requires_on_site": false,
     "manager_remote_approval": false,
     "hired_as_remote": false,
-    "country": "United States"
+    "country": "United States",
+    "work_state": "CA",
+    "work_city": "Sacramento"
   },
   {
     "employee_id": "E008",
     "name": "Owen Marsh",
     "employment_type": "full_time",
     "hire_date": "2020-09-14",
-    "office_location": "Seattle, WA",
-    "timezone": "America/Los_Angeles",
+    "office_location": "Albany, NY",
+    "timezone": "America/New_York",
     "manager_id": "E002",
     "department": "Facilities",
     "job_title": "Lab Facilities Technician",
@@ -203,14 +217,16 @@
     "role_requires_on_site": true,
     "manager_remote_approval": false,
     "hired_as_remote": false,
-    "country": "United States"
+    "country": "United States",
+    "work_state": "NY",
+    "work_city": "Albany"
   },
   {
     "employee_id": "E009",
     "name": "Lina Rowan",
     "employment_type": "full_time",
     "hire_date": "2022-01-10",
-    "office_location": "San Francisco, CA",
+    "office_location": "Unconfirmed U.S. work location",
     "timezone": "America/Los_Angeles",
     "manager_id": "E010",
     "department": "Product",
@@ -229,14 +245,16 @@
     "role_requires_on_site": false,
     "manager_remote_approval": false,
     "hired_as_remote": false,
-    "country": "United States"
+    "country": "United States",
+    "work_state": null,
+    "work_city": null
   },
   {
     "employee_id": "E010",
     "name": "Sam Kestrel",
     "employment_type": "full_time",
     "hire_date": "2018-08-06",
-    "office_location": "Boston, MA",
+    "office_location": "Albany, NY",
     "timezone": "America/New_York",
     "manager_id": "E001",
     "department": "Product",
@@ -255,6 +273,8 @@
     "role_requires_on_site": false,
     "manager_remote_approval": true,
     "hired_as_remote": true,
-    "country": "United States"
+    "country": "United States",
+    "work_state": "NY",
+    "work_city": "Albany"
   }
 ]

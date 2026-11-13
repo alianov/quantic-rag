@@ -1,7 +1,0 @@
-test_cancel_before_stream_headers_cancels_answer_and_releases_session (test_web.SessionTests.test_cancel_before_stream_headers_cancels_answer_and_releases_session) ... ok
-test_app_starts_and_widget_adapter_returns_answer_and_evidence (test_web.WebTests.test_app_starts_and_widget_adapter_returns_answer_and_evidence) ... ok
-
-----------------------------------------------------------------------
-Ran 2 tests in 0.017s
-
-OK

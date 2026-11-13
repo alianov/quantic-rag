@@ -1,8 +1,0 @@
-gcloud --version
-gcloud beta quotas info list --help
-gcloud monitoring --help
-gcloud beta monitoring --help
-gcloud services list --enabled --project=funnelops-quantic-ai-20261101 --account=support@funnelops.cv --format=value(config.name) --filter=config.name:(aiplatform.googleapis.com cloudquotas.googleapis.com monitoring.googleapis.com serviceusage.googleapis.com) --quiet
-gcloud beta quotas info list --service=aiplatform.googleapis.com --project=funnelops-quantic-ai-20261101 --account=support@funnelops.cv --filter=metric~(generate_content|prediction|embedding|gemini) --format=json(quotaId,metric,metricDisplayName,dimensions,dimensionsInfos) --quiet
-Monitoring REST requests used the installed gcloud SDK's in-memory account/project overrides and authenticated HTTP client; see read_metrics.py. Additional GETs used the same client for model_invocation_count, quota/ratev2/exceeded, quota/concurrent/exceeded and quota/limit, with the same time window and project.
-The first unfiltered quota-list process was interrupted to reduce irrelevant output; only relevant quota findings were retained.

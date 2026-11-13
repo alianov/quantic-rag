@@ -1,0 +1,37 @@
+# Local database only; make runs Python on the host for loopback-only login.
+name: quantic-rag-local
+services:
+  postgres:
+    image: &postgres_image pgvector/pgvector:0.8.0-pg15-trixie@sha256:8809cfffff0082cf260c9ac752f1dd1afc77f6f0a55c4e6411321e78efc3d9a5
+    environment:
+      POSTGRES_USER: quantic_bootstrap
+      POSTGRES_DB: quantic_rag
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_bootstrap_password
+      POSTGRES_INITDB_ARGS: --auth-host=scram-sha-256
+    secrets: [postgres_bootstrap_password]
+    ports: ["127.0.0.1:${DATABASE_PORT:-55441}:5432"]
+    volumes: ["postgres_data:/var/lib/postgresql/data"]
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U quantic_bootstrap -d quantic_rag"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+  database_bootstrap:
+    image: *postgres_image
+    environment: {PGHOST: postgres, PGUSER: quantic_bootstrap, PGDATABASE: quantic_rag}
+    secrets: [postgres_bootstrap_password, database_migrator_password, database_runtime_password]
+    volumes: ["./docker/postgres/provision.sh:/opt/provision.sh:ro"]
+    entrypoint: [/bin/bash, /opt/provision.sh]
+    depends_on:
+      postgres: {condition: service_healthy}
+volumes:
+  postgres_data:
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: ${DATABASE_SUBNET:-10.253.241.0/24}
+secrets:
+  postgres_bootstrap_password: {environment: POSTGRES_BOOTSTRAP_PASSWORD}
+  database_migrator_password: {environment: DATABASE_MIGRATOR_PASSWORD}
+  database_runtime_password: {environment: DATABASE_PASSWORD}

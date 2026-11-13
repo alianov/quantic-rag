@@ -14,13 +14,15 @@ from evaluation import run as evaluation
 
 
 class EvaluationStatusTests(unittest.IsolatedAsyncioTestCase):
-    async def record_run(self, module_name, module, count, retrieval_only=False, case_ids=None):
+    async def record_run(self, module_name, module, count, retrieval_only=False, case_ids=None, case_values=None):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             (root / 'evaluation').mkdir()
             cases = [dict(id=f'Q{i}', question='Example', employee_id=None,
                           expected_tools=[], expected_source_ids=[],
                           expected_behavior='answer') for i in range(count)]
+            if case_values:
+                cases[0].update(case_values)
             (root / 'evaluation/cases.json').write_text(json.dumps(cases))
             output = root / 'results.json'
             args = argparse.Namespace(limit=count, output=output,
@@ -55,7 +57,30 @@ class EvaluationStatusTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(report['failed_requests'], 0)
         self.assertTrue(report['records'][0]['request_completed'])
         self.assertEqual(report['records'][0]['response']['status'], 'retrieval_only')
-        search.assert_awaited_once_with('Example', 3)
+        search.assert_awaited_once_with('Example', 3, 'US')
+
+    async def test_retrieval_measurement_uses_recorded_employee_state(self):
+        search = AsyncMock(return_value={'sources': []})
+        report = await self.record_run('quantic.retrieval', SimpleNamespace(search_policy_documents=search),
+                                       1, retrieval_only=True,
+                                       case_values={'employee_id': 'E003', 'retrieval_jurisdiction': 'NY'})
+        search.assert_awaited_once_with('Example', 3, 'CA')
+        self.assertEqual(report['review_status'], 'PENDING')
+        self.assertEqual(len(report['corpus_hash']), 64)
+        self.assertEqual(len(report['case_file_hash']), 64)
+
+    async def test_general_state_measurement_uses_the_case_scope(self):
+        search = AsyncMock(return_value={'sources': []})
+        await self.record_run('quantic.retrieval', SimpleNamespace(search_policy_documents=search),
+                              1, retrieval_only=True, case_values={'retrieval_jurisdiction': 'NY'})
+        search.assert_awaited_once_with('Example', 3, 'NY')
+
+    async def test_two_state_comparison_is_not_mislabeled_single_query_measurement(self):
+        search = AsyncMock()
+        with self.assertRaisesRegex(ValueError, 'No single-scope cases'):
+            await self.record_run('quantic.retrieval', SimpleNamespace(search_policy_documents=search),
+                                  1, retrieval_only=True, case_values={'retrieval_comparison': True})
+        search.assert_not_awaited()
 
     async def test_selected_cases_run_once_in_fixed_order(self):
         answer = AsyncMock(return_value=dict(status='ok', answer='Example', citations=[], trace=[]))

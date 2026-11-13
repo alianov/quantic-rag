@@ -5,11 +5,11 @@ import math
 from google import genai
 from google.genai import types
 
-from quantic.config import EMBEDDING_DIMENSIONS, EMBEDDING_MODEL, vertex_parameters
+from quantic.config import EMBEDDING_DIMENSIONS, EMBEDDING_MODEL, model_parameters
 
 
 def client():
-    return genai.Client(**vertex_parameters("us-central1"))
+    return genai.Client(**model_parameters("us-central1"))
 
 
 def vector(values):
