@@ -37,8 +37,7 @@ message drafts remain visible in the UI.
 Answer drafts stream live while the model writes. The checked result replaces
 the draft and is the only version saved in conversation history.
 
-The database/container setup and licensed AnythingLLM widget reuse Tuttnauer RAG
-components. The 3/6-passage comparison uses one fixed Maya vacation request and
+The 3/6-passage comparison uses one fixed Maya vacation request and
 fresh generation; it is an experiment, with no promised answer-quality improvement.
 The evaluation selector starts a fresh conversation with the selected new case.
 
