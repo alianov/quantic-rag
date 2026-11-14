@@ -54,17 +54,18 @@ Production uses [compose.yaml](compose.yaml) and the deployment command below.
 
 ## Run locally
 
-Install Python 3.13, Docker with Compose v2 and GNU Make. Start Docker, then run
+Install Python 3.13, Docker with Compose v2, GNU Make and [mkcert](https://github.com/FiloSottile/mkcert#installation). Start Docker, then run
 these commands from the repository root:
 
 ```sh
+mkcert -install  # One-time setup: trust mkcert's local certificate authority.
 cp .env.example .env
 # Set GEMINI_API_KEY in .env to your Gemini Developer API key.
 make ingest
 make run
 ```
 
-Open [http://127.0.0.1:8041](http://127.0.0.1:8041). No Google Cloud login or
+Open [https://127.0.0.1:8041](https://127.0.0.1:8041). No Google Cloud login or
 Cloudflare setup is needed locally. Both generation and embeddings use the
 [Gemini Developer API](https://ai.google.dev/gemini-api/docs/api-key) with your key;
 the app and database run on your computer. Model calls still require internet
@@ -74,7 +75,9 @@ access and API quota.
 | --- | --- |
 | `make up` | Prepare and start the local database |
 | `make ingest` | Prepare the local database and index new or changed documents |
-| `make run` | Prepare the local database and start the app on port 8041 by default |
+| `make run` | Prepare the local database and serve HTTPS on port 8041 by default |
+| `make cert` | Create missing localhost certificates with mkcert |
+| `make shell` | Open an interactive SQL prompt for the local database |
 | `make stop` | Stop the local database and keep its data |
 | `make` | Show available commands |
 
@@ -100,6 +103,46 @@ readable only by your user when the database starts.
 Python runs on the host so local login can check the actual loopback client.
 Both local app and DB listen only on `127.0.0.1`. Local login bypass requires
 both the actual client address and requested hostname to be loopback.
+
+`make run` creates missing certificates for `localhost`, `127.0.0.1` and `::1`.
+They stay outside the repository in `~/.local/share/quantic-rag/tls`; set
+`LOCAL_TLS_DIR` in `.env` to use another directory. Existing certificate files
+are reused. To renew an expired pair, remove `localhost.pem` and
+`localhost-key.pem` from that directory, then run `make cert`.
+HTTPS terminates in the host Python server, so loopback login checks still use
+the actual client address. Production continues to use Caddy for HTTPS.
+
+## Inspect the local SQL database
+
+```sh
+make shell
+```
+
+At the `quantic_rag=>` prompt, list tables and inspect their columns:
+
+```psql
+\dt app.*
+\d app.policy_versions
+\d app.policy_chunks
+\x auto
+```
+
+Show the stored policies, document text and daily model usage:
+
+```sql
+SELECT document_id, title, jurisdiction, active
+FROM app.policy_versions ORDER BY document_id;
+
+SELECT section, content FROM app.policy_chunks
+ORDER BY version_id, ordinal LIMIT 5;
+
+SELECT * FROM app.daily_ai_usage ORDER BY usage_date DESC;
+```
+
+For every column of a table, use `SELECT * FROM app.policy_versions LIMIT 10;`
+(replace the table name as needed). Vector rows can be wide; `\x auto` switches
+to an expanded display when needed. `\q` exits the shell. `make shell` connects
+to the separate local database as `quantic_runtime` and does not print passwords.
 
 ## Production configuration
 
