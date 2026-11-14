@@ -42,6 +42,21 @@ components. The 3/6-passage comparison uses one fixed Maya vacation request and
 fresh generation; it is an experiment, with no promised answer-quality improvement.
 The evaluation selector starts a fresh conversation with the selected new case.
 
+## Latency
+
+The [13 November 2026 backend baseline](evaluation/results/druim-2026-11-13-20c7981/summary.md#latency)
+on `20c7981` measured the first **20 attempted requests**, including failures:
+
+| Metric | Backend duration |
+| --- | ---: |
+| Median (p50) | 13.746 seconds |
+| p95 (95% of attempts finished within this time) | 59.677 seconds |
+
+These timings exclude browser and Cloudflare transport. Cold and warm starts
+were not measured separately. This is a historical baseline, not a fresh
+measurement of the current production release. Time to first streamed text
+has not been measured.
+
 ## Documentation
 
 - [Prompts](prompts/README.md) — assistant rules, evidence checks and tool instructions.
