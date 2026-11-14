@@ -42,6 +42,13 @@ components. The 3/6-passage comparison uses one fixed Maya vacation request and
 fresh generation; it is an experiment, with no promised answer-quality improvement.
 The evaluation selector starts a fresh conversation with the selected new case.
 
+## Documentation
+
+- [Prompts](prompts/README.md) — assistant rules, evidence checks and tool instructions.
+- [Evaluation](evaluation/README.md) — test cases, live runs and grading.
+- [Mock employee data](mock_data/README.md) — fictional records and the fixed data snapshot.
+- [Embedded chat widget](static/widget/README.md) — source, local changes and licensing.
+
 ## Environment presets
 
 | Preset | Settings | Secrets and model access | Authentication |
