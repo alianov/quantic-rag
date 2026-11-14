@@ -19,7 +19,7 @@ attempts a day, resetting at midnight in Los Angeles. Failed attempts count.
 
 ## Current status
 
-Deployed at [rag-quantic.druim.io](https://rag-quantic.druim.io/) on `4a01ca1`, after exact-commit CI passed. All 15 Druim policies remain indexed. The [targeted Q15/Q16 rerun](evaluation/results/druim-q15-q16-2026-11-13-4a01ca1/summary.md) passes **2/2** in independent AI review. Q15 now explains the missing contractor agreement; Q16 asks dates/destination and retains known on-site/People Operations context. The [latest full baseline](evaluation/results/druim-2026-11-13-20c7981/summary.md) remains **23/25** on its original release; all 25 were not rerun on this fix. Public daily usage is 50/50; scoped process-only evaluation overrides did not change that limit or reset the counter.
+Deployed at [rag-quantic.druim.io](https://rag-quantic.druim.io/) on `0af611f`, after exact-commit CI passed. All 15 Druim policies remain indexed. The [targeted Q15/Q16 rerun](evaluation/results/druim-q15-q16-2026-11-13-4a01ca1/summary.md) passes **2/2** in independent AI review. Q15 now explains the missing contractor agreement; Q16 asks dates/destination and retains known on-site/People Operations context. The [latest full baseline](evaluation/results/druim-2026-11-13-20c7981/summary.md) remains **23/25** on its original release; all 25 were not rerun on this fix. Public daily usage was 50/50 at that evaluation; scoped process-only evaluation overrides did not change that limit or reset the counter.
 
 Policy search and section expansion are limited to core plus the selected
 employee's recorded CA/NY work state. The server supplies that scope; a model or
