@@ -127,6 +127,7 @@ class VertexSettingsTests(unittest.TestCase):
                 request = chat._prepare_request([HumanMessage(content="Offline retry configuration check")])
                 self.assertEqual(request["config"].http_options.retry_options.attempts, 2)
                 self.assertEqual(request["config"].http_options.timeout, 45000)
+                self.assertEqual(request["config"].thinking_config.thinking_level.value, "LOW")
             finally:
                 embedding_client.close()
                 chat.client.close()
