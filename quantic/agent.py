@@ -217,7 +217,7 @@ async def mcp_tools():
 
 def model_client():
     return ChatGoogleGenerativeAI(
-        model=os.environ.get("GENERATION_MODEL", "gemini-3.6-flash"),
+        model=os.environ.get("GENERATION_MODEL", "gemini-3.8-flash"),
         **model_parameters("global"),
         retries=2, request_timeout=45, max_tokens=2500, include_thoughts=False,
         thinking_config={"thinking_level": "MINIMAL"},

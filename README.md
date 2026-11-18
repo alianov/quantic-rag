@@ -11,7 +11,7 @@ and two state supplements. State rules override core policies on their stated
 topics. These are educational examples, not a complete or legally approved handbook.
 
 The app uses FastAPI, PostgreSQL/pgvector, five FastMCP tools and a bounded
-LangChain loop. Generation uses `gemini-3.6-flash`; embeddings use
+LangChain loop. Generation uses `gemini-3.8-flash`; embeddings use
 `gemini-embedding-001` at 768 dimensions. Production uses keyless Vertex ADC;
 local development uses a Gemini API key from `.env`. Each answer
 allows eight tool calls and 60 seconds. The normal shared allowance is 50 real AI

@@ -99,7 +99,7 @@ class VertexSettingsTests(unittest.TestCase):
             self.assertEqual(parameters["project"], PROJECT)
             self.assertEqual(parameters["location"], location)
             self.assertIsNone(parameters.get("api_key"))
-        self.assertEqual(chat_client.call_args.kwargs["model"], "gemini-3.6-flash")
+        self.assertEqual(chat_client.call_args.kwargs["model"], "gemini-3.8-flash")
         self.assertEqual(chat_client.call_args.kwargs["retries"], 2)
         self.assertEqual(chat_client.call_args.kwargs["request_timeout"], 45)
 

@@ -110,7 +110,7 @@ services:
       DATABASE_USER: quantic_runtime
       DATABASE_PASSWORD_FILE: /run/secrets/database_runtime_password
       GOOGLE_CLOUD_PROJECT: ${GOOGLE_CLOUD_PROJECT:?Set GOOGLE_CLOUD_PROJECT in .env}
-      GENERATION_MODEL: gemini-3.6-flash
+      GENERATION_MODEL: gemini-3.8-flash
       EMBEDDING_MODEL: gemini-embedding-001
       AGENT_MAX_TOOL_CALLS: "8"
       AGENT_TIMEOUT_SECONDS: "60"
