@@ -203,12 +203,12 @@ password file does not rotate an existing database administrator password.
 
 Production model calls use short-lived ADC from VM metadata, with no API-key or
 service-account-key mount. The attached VM identity is
-`quantic-rag-vertex@funnelops-quantic-ai-20261101.iam.gserviceaccount.com`, with the
+`quantic-rag-vertex@sturdy-yen-505700-j0.iam.gserviceaccount.com`, with the
 `cloud-platform` OAuth scope. Its custom role
 `quanticVertexCaller` on API project `funnelops-quantic-ai-20261101` grants only
 `aiplatform.endpoints.predict` and `serviceusage.services.use`. The model API
-project and VM hosting target are both `funnelops-quantic-ai-20261101`, billed
-to Druim Pacific LLC 1. API usage, VM, disk and static IP charges are separate.
+project is billed to Druim Pacific LLC 1; the VM stays in FunnelOps. API usage,
+VM, disk and static IP charges are separate.
 The old dedicated Gemini API key was revoked, its Secret Manager version
 disabled, and its staged key files removed.
 
