@@ -74,11 +74,14 @@ def main():
         + " && sudo systemctl enable --now quantic-metadata-firewall.service"
         + " && sudo systemctl is-active --quiet quantic-metadata-firewall.service")
     dc = compose(release, revision)
-    ssh(dc + " build app")
+    ssh(dc + " pull postgres" + (" edge" if args.edge else ""))
+    ssh(dc + " build --pull app")
     # A corpus replacement must not serve an old app against partially replaced policies.
     ssh(dc + " stop app")
     try:
-        ssh(dc + " run --rm --no-deps -T migrate && "
+        ssh(dc + " up -d --no-deps --wait postgres && "
+            + dc + " run --rm --no-deps -T database_bootstrap && "
+            + dc + " run --rm --no-deps -T migrate && "
             + dc + " run --rm --no-deps -T ingest && " + dc + " up -d --no-deps --wait app")
         if args.edge:
             ssh(dc + " --profile edge up -d --no-deps edge")

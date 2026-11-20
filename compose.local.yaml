@@ -2,7 +2,7 @@
 name: quantic-rag-local
 services:
   postgres:
-    image: &postgres_image pgvector/pgvector:0.8.0-pg15-trixie@sha256:8809cfffff0082cf260c9ac752f1dd1afc77f6f0a55c4e6411321e78efc3d9a5
+    image: &postgres_image pgvector/pgvector:0.8.7-pg15-trixie@sha256:becac1db6f17dc1570335730f92a0c7670cf5b039722527c5850b8cae7670a3d
     environment:
       POSTGRES_USER: quantic_bootstrap
       POSTGRES_DB: quantic_rag

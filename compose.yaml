@@ -6,7 +6,7 @@ x-logging: &logging
 
 services:
   postgres:
-    image: &postgres_image pgvector/pgvector:0.8.0-pg15-trixie@sha256:8809cfffff0082cf260c9ac752f1dd1afc77f6f0a55c4e6411321e78efc3d9a5
+    image: &postgres_image pgvector/pgvector:0.8.7-pg15-trixie@sha256:becac1db6f17dc1570335730f92a0c7670cf5b039722527c5850b8cae7670a3d
     restart: unless-stopped
     read_only: true
     cap_drop: [ALL]
@@ -128,7 +128,7 @@ services:
     logging: *logging
 
   edge:
-    image: caddy:2.10-alpine
+    image: caddy:2.11.9-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
     profiles: [edge]
     restart: unless-stopped
     read_only: true

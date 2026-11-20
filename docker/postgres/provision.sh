@@ -40,6 +40,7 @@ REVOKE ALL ON DATABASE quantic_rag FROM PUBLIC;
 REVOKE ALL ON DATABASE postgres, template0, template1 FROM PUBLIC;
 GRANT CONNECT ON DATABASE quantic_rag TO quantic_migrator, quantic_runtime;
 CREATE EXTENSION IF NOT EXISTS vector WITH SCHEMA public;
+ALTER EXTENSION vector UPDATE;
 REVOKE ALL ON SCHEMA public FROM PUBLIC;
 GRANT USAGE ON SCHEMA public TO quantic_migrator, quantic_runtime;
 CREATE SCHEMA IF NOT EXISTS app AUTHORIZATION quantic_migrator;

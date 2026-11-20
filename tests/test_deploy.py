@@ -19,6 +19,26 @@ class DeploymentGateTests(unittest.TestCase):
                 with self.assertRaises(SystemExit):
                     deploy.require_ci(revision)
 
+    def test_updated_database_image_and_extension_are_applied_before_migrations(self):
+        with patch("sys.argv", ["deploy.py", "--edge"]), \
+                patch.object(deploy, "require_ci", return_value="https://ci.example/passed"), \
+                patch.object(deploy.subprocess, "check_output", return_value="a" * 40), \
+                patch.object(deploy.subprocess, "run") as run:
+            deploy.main()
+        commands = [call.args[0][-1] for call in run.call_args_list
+                    if call.args[0][:3] == ["gcloud", "compute", "ssh"]]
+        pull = next(i for i, command in enumerate(commands) if " pull postgres edge" in command)
+        build = next(i for i, command in enumerate(commands) if " build --pull app" in command)
+        stop = next(i for i, command in enumerate(commands) if " stop app" in command)
+        update = next(i for i, command in enumerate(commands) if " up -d --no-deps --wait postgres" in command)
+        self.assertLess(pull, build)
+        self.assertLess(build, stop)
+        self.assertLess(stop, update)
+        rollout = commands[update]
+        self.assertLess(rollout.index("database_bootstrap"), rollout.index("-T migrate"))
+        self.assertLess(rollout.index("-T migrate"), rollout.index("-T ingest"))
+        self.assertLess(rollout.index("-T ingest"), rollout.index("--wait app"))
+
 
 if __name__ == "__main__":
     unittest.main()

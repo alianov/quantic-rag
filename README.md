@@ -224,6 +224,10 @@ DNS, DHCP and time services. Host root remains trusted. The firewall must be ver
 
 ## Checks and deployment
 
+The 20 November 2026 local container baseline pins Python 3.13.18, Caddy 2.11.9, PostgreSQL 15.20 and pgvector 0.8.7 by image digest. PostgreSQL stays on major version 15 so the existing volume can be reused; provisioning updates the installed vector extension. Back up the database before applying an image change. Deployment pulls the pinned images, recreates PostgreSQL and provisions its extension before application migrations.
+
+The local Trivy check found no critical matches in the rebuilt app, Python base or Caddy image. The upstream PostgreSQL image still reports two critical dependency matches: [CVE-2026-6653 in libxml2](https://security-tracker.debian.org/tracker/CVE-2026-6653), which Debian currently treats as a minor issue without a stable-release fix, and [CVE-2025-68121](https://pkg.go.dev/vuln/GO-2026-4337) in the Go library embedded in gosu. The gosu match needs reachability review; it is not claimed fixed or suppressed. These local checks do not establish the live VM Docker Engine version or deployment status.
+
 ```sh
 .venv/bin/python scripts/check-infra.py
 .venv/bin/python -m unittest discover -s tests
