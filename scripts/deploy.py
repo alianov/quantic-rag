@@ -61,6 +61,7 @@ def main():
 
     def compose(path, commit):
         return ("sudo env QUANTIC_SECRET_DIR=/etc/quantic-rag/secrets QUANTIC_APP_IMAGE=quantic-rag-app:" + commit
+                + " QUANTIC_POSTGRES_IMAGE=quantic-rag-postgres:" + commit
                 + " docker compose --project-directory " + shlex.quote(path)
                 + " --env-file /etc/quantic-rag/.env")
 
@@ -74,8 +75,13 @@ def main():
         + " && sudo systemctl enable --now quantic-metadata-firewall.service"
         + " && sudo systemctl is-active --quiet quantic-metadata-firewall.service")
     dc = compose(release, revision)
-    ssh(dc + " pull postgres" + (" edge" if args.edge else ""))
-    ssh(dc + " build --pull --no-cache app")
+    if args.edge:
+        ssh(dc + " --profile edge pull edge")
+    ssh(dc + " build --pull --no-cache postgres app")
+    ssh("sudo docker run --rm -v /var/run/docker.sock:/var/run/docker.sock "
+        + "-v quantic-rag_trivy_cache:/root/.cache/ "
+        + "aquasec/trivy:0.76.2@sha256:8f6bb947dbc528902e11f2f5be52f7b519f6a39d5d148f41166f2040499768fb "
+        + "image --image-src docker --scanners vuln --severity CRITICAL --exit-code 1 quantic-rag-postgres:" + revision)
     # A corpus replacement must not serve an old app against partially replaced policies.
     ssh(dc + " stop app")
     try:

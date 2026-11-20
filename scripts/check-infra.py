@@ -20,7 +20,7 @@ with tempfile.TemporaryDirectory(prefix='quantic-infra-check-') as directory:
     for name in all_secrets:
         (Path(directory) / name).write_text('test-only-password\n')
     settings = {'QUANTIC_SECRET_DIR': directory, 'GOOGLE_CLOUD_PROJECT': 'test-gcp-project',
-                'PUBLIC_ORIGIN': 'https://test.example.com'}
+                'PUBLIC_ORIGIN': 'https://test.example.com', 'QUANTIC_POSTGRES_VOLUME': 'quantic-check-postgres'}
     env_file = Path(directory) / '.env'
     env_file.write_text(''.join(f'{key}={value}\n' for key, value in settings.items()))
     config = json.loads(subprocess.check_output(
@@ -56,6 +56,9 @@ with tempfile.TemporaryDirectory(prefix='quantic-infra-check-') as directory:
             if mount['type'] == 'bind':
                 assert mount['read_only'], name
                 assert mount['source'] in {str(root / 'docker/postgres/provision.sh'), str(root / 'infra/Caddyfile')}, name
+    assert config['volumes']['postgres_data']['name'] == 'quantic-check-postgres'
+    assert config['services']['postgres']['build'] == config['services']['database_bootstrap']['build']
+    assert config['services']['postgres']['image'] == config['services']['database_bootstrap']['image']
     assert config['networks']['vector_db']['internal']
     assert config['networks']['proxy']['internal']
     assert set(config['networks']) == {'vector_db', 'model_egress', 'proxy', 'edge_egress'}

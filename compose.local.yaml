@@ -2,7 +2,8 @@
 name: quantic-rag-local
 services:
   postgres:
-    image: &postgres_image pgvector/pgvector:0.8.7-pg15-trixie@sha256:becac1db6f17dc1570335730f92a0c7670cf5b039722527c5850b8cae7670a3d
+    image: &postgres_image quantic-rag-postgres:local
+    build: &postgres_build {context: ./docker/postgres}
     environment:
       POSTGRES_USER: quantic_bootstrap
       POSTGRES_DB: quantic_rag
@@ -10,7 +11,7 @@ services:
       POSTGRES_INITDB_ARGS: --auth-host=scram-sha-256
     secrets: [postgres_bootstrap_password]
     ports: ["127.0.0.1:${DATABASE_PORT:-55441}:5432"]
-    volumes: ["postgres_data:/var/lib/postgresql/data"]
+    volumes: ["postgres_alpine_data:/var/lib/postgresql/data"]
     healthcheck:
       test: [CMD-SHELL, "pg_isready -U quantic_bootstrap -d quantic_rag"]
       interval: 2s
@@ -18,6 +19,7 @@ services:
       retries: 30
   database_bootstrap:
     image: *postgres_image
+    build: *postgres_build
     environment: {PGHOST: postgres, PGUSER: quantic_bootstrap, PGDATABASE: quantic_rag}
     secrets: [postgres_bootstrap_password, database_migrator_password, database_runtime_password]
     volumes: ["./docker/postgres/provision.sh:/opt/provision.sh:ro"]
@@ -25,7 +27,7 @@ services:
     depends_on:
       postgres: {condition: service_healthy}
 volumes:
-  postgres_data:
+  postgres_alpine_data:
 networks:
   default:
     ipam:

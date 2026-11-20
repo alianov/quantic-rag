@@ -6,7 +6,8 @@ x-logging: &logging
 
 services:
   postgres:
-    image: &postgres_image pgvector/pgvector:0.8.7-pg15-trixie@sha256:becac1db6f17dc1570335730f92a0c7670cf5b039722527c5850b8cae7670a3d
+    image: &postgres_image ${QUANTIC_POSTGRES_IMAGE:-quantic-rag-postgres:local}
+    build: &postgres_build {context: ./docker/postgres}
     restart: unless-stopped
     read_only: true
     cap_drop: [ALL]
@@ -31,6 +32,7 @@ services:
 
   database_bootstrap:
     image: *postgres_image
+    build: *postgres_build
     restart: "no"
     read_only: true
     cap_drop: [ALL]
@@ -153,6 +155,7 @@ networks:
 
 volumes:
   postgres_data:
+    name: ${QUANTIC_POSTGRES_VOLUME:?Set QUANTIC_POSTGRES_VOLUME after initializing or restoring PostgreSQL}
   caddy_data:
   caddy_config:
 

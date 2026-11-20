@@ -31,6 +31,18 @@ jobs:
           echo "DATABASE_HOST=127.0.0.1" >> "$GITHUB_ENV"
           echo "DATABASE_PASSWORD_FILE=$QUANTIC_SECRET_DIR/database_runtime_password" >> "$GITHUB_ENV"
           echo "DATABASE_MIGRATOR_PASSWORD_FILE=$QUANTIC_SECRET_DIR/database_migrator_password" >> "$GITHUB_ENV"
+      - name: Reject critical PostgreSQL image vulnerabilities
+        run: |
+          docker compose run --rm --no-deps --entrypoint sh postgres -ec '
+            ! command -v gosu
+            ! grep -n gosu /usr/local/bin/*.sh
+            test "$(command -v su-exec)" = /sbin/su-exec
+            test "$(su-exec postgres id -u)" = 70
+          '
+          docker compose run --rm --no-deps --entrypoint docker-ensure-initdb.sh postgres
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock \
+            aquasec/trivy:0.76.2@sha256:8f6bb947dbc528902e11f2f5be52f7b519f6a39d5d148f41166f2040499768fb \
+            image --image-src docker --scanners vuln --severity CRITICAL --exit-code 1 quantic-rag-postgres:local
       - name: Migrate and test real MCP and application boundaries
         env:
           QUANTIC_TEST_DATABASE: '1'
