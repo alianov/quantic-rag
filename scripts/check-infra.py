@@ -65,4 +65,5 @@ with tempfile.TemporaryDirectory(prefix='quantic-infra-check-') as directory:
         assert secret['file'] == str(Path(directory) / name)
 subprocess.run(['bash', '-n', str(root / 'docker/postgres/provision.sh')], check=True)
 subprocess.run(['bash', '-n', str(root / 'infra/metadata-firewall.sh')], check=True)
+subprocess.run(['bash', '-n', str(root / 'infra/startup.sh')], check=True)
 print('Container secret scopes, metadata network route, port bindings, and shell syntax passed.')

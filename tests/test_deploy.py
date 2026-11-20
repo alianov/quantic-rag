@@ -28,7 +28,7 @@ class DeploymentGateTests(unittest.TestCase):
         commands = [call.args[0][-1] for call in run.call_args_list
                     if call.args[0][:3] == ["gcloud", "compute", "ssh"]]
         pull = next(i for i, command in enumerate(commands) if " pull postgres edge" in command)
-        build = next(i for i, command in enumerate(commands) if " build --pull app" in command)
+        build = next(i for i, command in enumerate(commands) if " build --pull --no-cache app" in command)
         stop = next(i for i, command in enumerate(commands) if " stop app" in command)
         update = next(i for i, command in enumerate(commands) if " up -d --no-deps --wait postgres" in command)
         self.assertLess(pull, build)
