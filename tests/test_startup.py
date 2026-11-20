@@ -25,21 +25,23 @@ if Path(sys.argv[0]).name == "dpkg-query":
     print(os.environ["PACKAGE_STATUS"])
     sys.exit(1)  # A missing queried package must not hide installed conflicts.
 with open(os.environ["PACKAGE_LOG"], "a") as stream:
-    stream.write(json.dumps(sys.argv[1:]) + "\\n")
-sys.exit(int(os.environ.get("REMOVE_FAILURE", "0")))
+    stream.write(json.dumps([Path(sys.argv[0]).name, *sys.argv[1:]]) + "\\n")
+sys.exit(int(os.environ.get("REMOVE_FAILURE", "0")) if Path(sys.argv[0]).name == "apt-get" else 0)
 ''')
             runner.chmod(0o755)
-            for name in ("dpkg-query", "apt-get"):
+            for name in ("dpkg-query", "apt-get", "systemctl"):
                 (root / name).symlink_to(runner)
             log = root / "calls.jsonl"
             environment = {**os.environ, "PATH": str(root) + os.pathsep + os.environ["PATH"],
                            "PACKAGE_LOG": str(log)}
             scenarios = [
                 ("docker.io ii \ncontainerd ii \nrunc ii \ndocker-compose-v2 rc ", 0,
-                 [["-o", "DPkg::Lock::Timeout=180", "remove", "-y", "docker.io", "containerd", "runc"]]),
+                 [["systemctl", "stop", "docker.service", "docker.socket"],
+                  ["apt-get", "-o", "DPkg::Lock::Timeout=180", "remove", "-y", "docker.io", "containerd", "runc"]]),
                 ("docker.io rc \ncontainerd rc \nrunc rc \ndocker-compose-v2 rc ", 0, []),
                 ("docker.io ii ", 1,
-                 [["-o", "DPkg::Lock::Timeout=180", "remove", "-y", "docker.io"]]),
+                 [["systemctl", "stop", "docker.service", "docker.socket"],
+                  ["apt-get", "-o", "DPkg::Lock::Timeout=180", "remove", "-y", "docker.io"]]),
             ]
             for status, failure, expected in scenarios:
                 with self.subTest(status=status, removal_failure=failure):
